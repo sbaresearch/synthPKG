@@ -1,0 +1,139 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  stage/.style={draw,thick,rounded corners=1.5pt,align=left,inner sep=2.2pt,
+                text width=25.2mm,minimum height=#1,anchor=north west},
+  num/.style={circle,fill=black,text=white,font=\scriptsize\bfseries,inner sep=0pt,minimum size=3.4mm},
+  arrow/.style={-{Latex[length=1.6mm]},thick},
+  consult/.style={black!70,line width=0.6pt,-{Stealth[length=1.6mm]}},
+  ont/.style={ontD,line width=0.6pt,-{Stealth[length=1.6mm]}},
+  bgl/.style={gBgD,line width=0.6pt,-{Stealth[length=1.6mm]}},
+  file/.style={draw=#1D,fill=#1F,rounded corners=1pt,align=center,inner sep=0.5pt,
+               text width=26.2mm,minimum height=5.6mm,anchor=north west},
+  grp/.style={draw=black!60,rounded corners=2pt,inner xsep=1.6mm,inner ysep=1.0mm},
+  glab/.style={font=\fontsize{6.5}{7}\selectfont\bfseries,fill=white,inner sep=0.8pt,anchor=west},
+  res/.style 2 args={draw=#1,fill=#1!8,thick,rounded corners=1.5pt,align=center,
+              inner sep=1pt,minimum height=9mm,text width=#2,anchor=north west},
+  dom/.style={draw,rounded corners=1pt,fill=black!5,align=center,inner sep=0pt,
+              minimum height=3.4mm,minimum width=16mm,font=\fontsize{6}{7}\selectfont},
+  tick/.style={-{Latex[length=1mm]},thin},
+  aim/.style={fill=aimC,text=white,rounded corners=1pt,inner xsep=0.8pt,inner ysep=0.5pt,
+              font=\fontsize{5.5}{6}\selectfont\bfseries},
+  sbox/.style={draw,thin,rounded corners=1pt,fill=black!5,align=center,inner sep=0.5pt,
+               minimum height=5.6mm,text width=10.2mm,font=\fontsize{6}{7}\selectfont},
+]
+\definecolor{ontD}{HTML}{B03060}\definecolor{aimC}{HTML}{D97706}
+% ---------------- generator: two rows, snake order ----------------
+\def\Ha{15.5mm}\def\RB{-33mm}
+\node[stage=\Ha,fill=black!5] (in) at (0,0) {\textbf{Inputs}\\
+  archetype, locale, seed, time span, persona count, LLM config};
+\node[stage=\Ha] (s1) at (31.8mm,0) {\hspace*{1.6mm}\textbf{Persona sampling}\\
+  seeded draws: age, sex, employer, health conditions, home and workplace, preferences};
+\node[stage=\Ha] (s2) at (63.6mm,0) {\hspace*{1.6mm}\textbf{LLM writer}\\
+  JSON: contacts, meetings, documents, transactions, goals, traits, backstory};
+\node[stage=29mm] (s3) at (95.4mm,0) {};
+\node[anchor=north west,text width=25.2mm,inner sep=2.2pt,align=left] at (s3.north west) {\hspace*{1.6mm}\textbf{Domain projections}\\
+  \figdesc{rules build the shared state and a preference policy; one projection per domain (optional alias nodes)}};
+\node[stage=\Ha] (s6) at (31.8mm,\RB) {\hspace*{1.6mm}\textbf{Serialisation}\\
+  writes persona files and optional portrait, then group files with the background graph};
+\node[stage=\Ha] (s5) at (63.6mm,\RB) {\hspace*{1.6mm}\textbf{Task builder}\\
+  questions, reference queries, and answers};
+\node[stage=\Ha] (s4) at (95.4mm,\RB) {\hspace*{1.6mm}\textbf{Disclosure policy}\\
+  52 private-only predicates; none may reach the observed graph};
+\node[aim,anchor=north east] at ([xshift=-0.5mm,yshift=-0.8mm]s2.north east) {LLM text};
+\node[aim,anchor=center] at ([xshift=-5.8mm]s6.south east) {LLM image};
+% shared state inside stage 3
+\node[draw,thin,rounded corners=1.5pt,anchor=south west,inner sep=0pt,minimum width=24mm,
+      minimum height=10.4mm] (ss) at ([xshift=1.2mm,yshift=1.2mm]s3.south west) {};
+\node[sbox,anchor=south west] (tl) at ([xshift=0.7mm,yshift=0.7mm]ss.south west) {event timeline};
+\node[sbox,anchor=south east] (er) at ([xshift=-0.7mm,yshift=0.7mm]ss.south east) {entity registry};
+\node[font=\fontsize{6}{7}\selectfont\bfseries,anchor=north] at ([yshift=-0.2mm]ss.north) {shared state};
+\foreach \s/\n in {s1/1,s2/2,s3/3,s4/4,s5/5,s6/6} \node[num] at (\s.north west) {\n};
+\draw[arrow] (in) -- (s1);\draw[arrow] (s1) -- (s2);\draw[arrow] (s2) -- (s3.west |- s2.east);
+\draw[arrow] (s3.south |- 0,-29mm) -- (s4.north);
+\draw[arrow] (s4) -- (s5);\draw[arrow] (s5) -- (s6);
+
+% ---------------- the ten domains: fan out of the shared state, converge into stage 4 ----------------
+\foreach \d [count=\i from 0] in {health,contacts,calendar,work,finance,sensors,travel,commute,communication,lifestyle}
+  \node[dom] (d\i) at (138mm,{-2.2mm-3.9mm*\i}) {\d};
+\node[font=\scriptsize\bfseries,anchor=south] at ([yshift=0.6mm]d0.north) {Domains};
+\draw[thick] (ss.east) -- (125.5mm,0 |- ss.east);
+\draw[thick] (125.5mm,-2.2mm) -- (125.5mm,-37.3mm);
+\draw[thick] (147.5mm,-2.2mm) -- (147.5mm,-44mm);
+\foreach \i in {0,...,9} {
+  \draw[tick] (125.5mm,{-2.2mm-3.9mm*\i}) -- (d\i.west);
+  \draw[thick] (d\i.east) -- (147.5mm,{-2.2mm-3.9mm*\i});}
+\draw[arrow] (147.5mm,-44mm) -- (122.8mm,-44mm);
+
+% ---------------- shared resources: band between the rows ----------------
+\node[draw=black!60,dashed,rounded corners=2pt,fill=black!4,anchor=north west,
+      minimum width=76mm,minimum height=12mm,inner sep=0pt] (band) at (0,-18mm) {};
+\node[glab,fill=white] at ([xshift=2mm]band.north west) {Shared resources};
+\node[res={gBgD}{36mm}] (bg) at (3mm,-19.5mm) {\figdesc{\textbf{Background graph}\\general knowledge shared by all personas (e.g., medications, conditions)}};
+\node[res={ontD}{23mm}] (on) at (46mm,-19.5mm) {\figdesc{\textbf{SynthPKG ontology}\\with reused vocabularies}};
+\draw[bgl] (35mm,-19.5mm) -- (35mm,-15.5mm);                          % bg -> 1
+\draw[bgl] (35mm,-28.5mm) -- (35mm,\RB);                                % bg -> 6
+\draw[bgl,-] (35mm,-31mm) -- (48.8mm,-31mm);                            % bg -> 5 (bridge over ont -> 6)
+\draw[bgl] (51.2mm,-31mm) -- (70mm,-31mm) -- (70mm,\RB);
+\draw[ont] (66mm,-19.5mm) -- (66mm,-15.5mm);                            % ont -> 2
+\draw[ont] (70mm,-24mm) -- (95.4mm,-24mm);                              % ont -> 3
+\draw[ont] (50mm,-28.5mm) -- (50mm,\RB);                                % ont -> 6
+
+% ---------------- generated files: one outer box, two sub-boxes by writing stage ----------------
+\def\FH{-6.1mm}\def\Y{-66mm}
+\node[file=ttl] (obs) at (37mm,\Y) {\figfn{observed\_pkg.ttl}\\\figdesc{observed graph}};
+\node[file=ttl] (bgf) at ($(obs.north west)+(0,\FH)$) {\figfn{background\_kg.ttl}\\\figdesc{background graph}};
+\node[file=ttl] (src) at ($(obs.north west)+(0,-18mm)$) {\figfn{source\_projection.ttl}\\\figdesc{emitting projection}};
+\node[file=json] (pol) at ($(src.north west)+(0,\FH)$) {\figfn{policy\_report.json}\\\figdesc{preference policy realised}};
+\node[file=dir] (pc) at ($(src.north west)+(0,2*\FH)$) {\figfn{.portrait\_cache/}\\\figdesc{portrait cache (optional)}};
+\node[file=ttl] (priv) at (70.6mm,\Y) {\figfn{private\_truth.ttl}\\\figdesc{withheld facts}};
+\node[file=ttl] (card) at ($(priv.north west)+(0,\FH)$) {\figfn{persona\_card.ttl}\\\figdesc{persona card}};
+\node[file=nq]  (pnq)  at ($(priv.north west)+(0,2*\FH)$) {\figfn{persona.nq}\\\figdesc{all persona graphs}};
+\node[file=nq]  (dnq)  at ($(priv.north west)+(0,3*\FH)$) {\figfn{dataset.nq}\\\figdesc{all graphs}};
+\node[file=png] (png)  at ($(priv.north west)+(0,4*\FH)$) {\figfn{persona\_portrait.png}\\\figdesc{portrait (optional)}};
+\node[file=json] (pjs) at ($(priv.north west)+(0,5*\FH)$) {\figfn{persona\_portrait.json}\\\figdesc{portrait metadata (optional)}};
+\node[file=dir] (tr) at (1.6mm,\Y) {\figfn{llm\_trace/}\\\figdesc{LLM call log}};
+\node[file=dir] (nc) at ($(tr.north west)+(0,\FH)$) {\figfn{.narrative\_cache/}\\\figdesc{LLM story cache}};
+\node[grp,draw=ttlD,thick,fit={(obs)(bgf)($(obs.north)+(0,2.6mm)$)}] (gA) {};
+\node[grp,fit={(src)(pol)(pc)($(src.north)+(0,2.6mm)$)}] (gC) {};
+\node[grp,inner xsep=3.2mm,fit={(priv)(card)(pnq)(dnq)(png)(pjs)($(priv.north)+(0,2.6mm)$)}] (gB) {};
+\node[glab,text=ttlD] at ([xshift=1mm]gA.north west) {to system under test};
+\node[glab] at ([xshift=1mm]gC.north west) {provenance and rebuild};
+\node[glab] at ([xshift=1mm]gB.north west) {reference data, for evaluation only};
+\node[draw=black!60,rounded corners=2pt,inner sep=1.5mm,
+      fit={(gA)(gB)(gC)($(gA.north)+(0,3mm)$)}] (o6) {};
+\node[draw=black!60,rounded corners=2pt,inner sep=1.5mm,
+      fit={(tr)(nc)($(tr.north)+(0,3mm)$)}] (o2) {};
+\node[glab,anchor=south east] at ([xshift=-1mm,yshift=-1.4mm]o6.north east) {written by stage 6};
+\node[glab,anchor=south west] at ([xshift=1mm,yshift=-1.4mm]o2.north west) {written by stage 2};
+\node[draw=black!70,very thick,rounded corners=3pt,inner sep=1.6mm,fit={(o2)(o6)($(o6.north)+(0,3.5mm)$)}] (out) {};
+\node[glab,font=\small\bfseries,anchor=west] at ([xshift=2mm]out.north west) {Generated files};
+\draw[arrow] (s6.south) -- (s6.south |- o6.north);
+\draw[arrow] (s2.north) -- (s2.north |- 0,7mm) -- (-5mm,7mm) -- (-5mm,0 |- o2.west) -- (o2.west);
+
+% ---------------- after generation (not part of the generator) ----------------
+\node[draw=black!60,dashed,thick,rounded corners=1.5pt,fill=black!5,align=left,inner sep=1.6pt,
+      text width=25.4mm,anchor=north west,font=\fontsize{6}{7}\selectfont] (qa)
+  at (107mm,-68mm) {\textbf{After generation}\\SHACL validation; checking the reference queries (\figfn{qa\_gate.json}); benchmark files};
+\node[draw=black!60,dashed,thick,rounded corners=1.5pt,fill=white,align=center,inner sep=1pt,
+      minimum height=7.2mm,text width=25mm,anchor=north west] (cs) at (107mm,-53mm) {\textbf{Constraint shapes}\\\figdesc{SHACL}};
+\draw[consult] (cs.south) -- (cs.south |- qa.north);
+\draw[arrow,dashed,black!60] (gB.east |- qa.west) -- (qa.west);
+
+% ---------------- legend ----------------
+\coordinate (lg) at ($(out.south west)+(0,-3.2mm)$);
+\node[anchor=west,font=\scriptsize\bfseries,inner sep=0pt] (lt) at (lg) {Format:};
+\def\sw#1#2#3{\node[draw=#1D,fill=#1F,thick,minimum width=3.4mm,minimum height=2.4mm,inner sep=0pt,
+   right=#3 of #2] (sw#1) {};}
+\sw{ttl}{lt}{1.2mm}\node[right=0.4mm of swttl,inner sep=0pt] (l1) {Turtle};
+\sw{nq}{l1}{2mm}\node[right=0.4mm of swnq,inner sep=0pt] (l2) {N-Quads};
+\sw{json}{l2}{2mm}\node[right=0.4mm of swjson,inner sep=0pt] (l3) {JSON};
+\sw{png}{l3}{2mm}\node[right=0.4mm of swpng,inner sep=0pt] (l4) {PNG};
+\sw{dir}{l4}{2mm}\node[right=0.4mm of swdir,inner sep=0pt] (l5) {directory};
+\draw[ont] ([xshift=4mm]l5.east) -- ++(6mm,0) coordinate (lc);
+\node[right=0.6mm of lc,inner sep=0pt] (l6) {ontology consulted};
+\draw[bgl] ([xshift=3mm]l6.east) -- ++(6mm,0) coordinate (ld);
+\node[right=0.6mm of ld,inner sep=0pt] (l7) {background graph consulted};
+\node[aim,right=3mm of l7] (lm) {LLM};
+\node[right=0.6mm of lm,inner sep=0pt] {model call};
+\end{tikzpicture}

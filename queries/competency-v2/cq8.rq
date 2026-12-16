@@ -1,0 +1,35 @@
+# CQ8: How do the persona's health and activity measurements change over time?
+# Graphs read: observed_pkg (sosa:Observation, sosa:hasSimpleResult, sosa:resultTime).
+# One row per measurement kind: number of readings, first and last date, lowest, highest, mean.
+# Applicable when: private_truth gives body measurements (synthpkg:weightKg).
+#   Decided from the profile only, never from observed_pkg.
+# Truth: observed_pkg (the readings are the ground-truth record).
+# truth_source: records. No hidden truth exists for this CQ, so truth() lists the persona's
+#   individual records (no grouping or aggregation, separate query) to check this answer against.
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?measurement (COUNT(?o) AS ?readings) (MIN(?day) AS ?from) (MAX(?day) AS ?to)
+       (MIN(?val) AS ?lowest) (MAX(?val) AS ?highest) (AVG(?val) AS ?mean) ?unit WHERE {
+  GRAPH graph:observed_pkg {
+    ?o a sosa:Observation ;
+       sosa:hasFeatureOfInterest ?persona ;
+       sosa:observedProperty ?prop ;
+       sosa:hasSimpleResult ?val ;
+       synthpkg:resultDate ?day .
+    OPTIONAL { ?o schema:name ?name }   # absent on some observations (e.g. bmi, steps)
+    BIND(COALESCE(?name, STRAFTER(STR(?prop), "synthpkg/")) AS ?measurement)
+    OPTIONAL { ?o synthpkg:unit ?unit }
+  }
+}
+GROUP BY ?measurement ?unit
+ORDER BY ?measurement

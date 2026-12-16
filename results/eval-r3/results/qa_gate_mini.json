@@ -1,0 +1,10 @@
+{
+ "asked": 135,
+ "kept": 126,
+ "dropped": 9,
+ "dropped_template": 8,
+ "both_empty": 1,
+ "templates_total": 52,
+ "templates_dropped": 4,
+ "templates_kept": 48
+}

@@ -1,0 +1,105 @@
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_001 synthpkg:hasCondition data:persona_001_condition_0,
+        data:persona_001_condition_1,
+        data:persona_001_condition_2 ;
+    llmp:hasCommunity data:persona_001_affiliation_religious ;
+    llmp:hasHomeLocation data:persona_001_location_home ;
+    synthpkg:bodyMassIndex 31.7 ;
+    synthpkg:hasDocument data:persona_001_doc_0,
+        data:persona_001_doc_1 ;
+    llmp:hasRelationshipEvent data:persona_001_relstatus_0 ;
+    synthpkg:hasSalaryIncome data:persona_001_salary_fact ;
+    synthpkg:heightCm 180 ;
+    synthpkg:weightKg 102.7 .
+
+data:persona_001_affiliation_religious a synthpkg:ReligiousAffiliation ;
+    schema:name "Roman Catholic"@en ;
+    dpv:hasPersonalDataCategory dpv:Religion ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_condition_0 a fhir:Condition ;
+    rdfs:label "Insomnia"@en ;
+    fhir:code [ a fhir:CodeableConcept ; fhir:coding ( [ a fhir:Coding ; fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ; fhir:code [ fhir:v "193462001" ] ] ) ] ;
+    synthpkg:onsetDate "2020-10-13"^^xsd:date ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2020-10-13"^^xsd:date ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_condition_1 a fhir:Condition ;
+    rdfs:label "Anxiety Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ; fhir:coding ( [ a fhir:Coding ; fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ; fhir:code [ fhir:v "48694002" ] ] ) ] ;
+    synthpkg:onsetDate "2020-10-29"^^xsd:date ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "remission"^^xsd:string ;
+    synthpkg:diagnosisDate "2020-10-29"^^xsd:date ;
+    synthpkg:hasConditionPhase data:persona_001_condphase_1_0,
+        data:persona_001_condphase_1_1,
+        data:persona_001_condphase_1_2,
+        data:persona_001_condphase_1_3,
+        data:persona_001_condphase_1_4,
+        data:persona_001_condphase_1_5 ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_condition_2 a fhir:Condition ;
+    rdfs:label "Depressive Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ; fhir:coding ( [ a fhir:Coding ; fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ; fhir:code [ fhir:v "35489007" ] ] ) ] ;
+    synthpkg:onsetDate "2022-12-02"^^xsd:date ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "remission"^^xsd:string ;
+    synthpkg:diagnosisDate "2022-12-02"^^xsd:date ;
+    synthpkg:hasConditionPhase data:persona_001_condphase_2_0,
+        data:persona_001_condphase_2_1,
+        data:persona_001_condphase_2_2,
+        data:persona_001_condphase_2_3 ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_doc_0 a schema:DigitalDocument ;
+    schema:about data:persona_001_project_0,
+        "annual pension statement"@en ;
+    schema:dateModified "2024-01-29"^^xsd:date ;
+    schema:name "pension_statement.pdf"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_001_project_0 ;
+    synthpkg:isConfidential true .
+
+data:persona_001_doc_1 a schema:DigitalDocument ;
+    schema:about "summer travel plans and bookings"@en ;
+    schema:dateModified "2024-02-05"^^xsd:date ;
+    schema:name "travel_itinerary_summer.docx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_geo_home a schema:GeoCoordinates ;
+    schema:latitude 48.376990 ;
+    schema:longitude 16.327971 ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Korneuburg"@en ;
+    schema:geo data:persona_001_geo_home ;
+    schema:postalCode "2100"^^xsd:string ;
+    schema:streetAddress "Hauptstraße 46"@en ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_relstatus_0 a synthpkg:RelationshipStatus ;
+    schema:startDate "2024-01-01"^^xsd:date ;
+    synthpkg:relationshipStatusValue "married"^^xsd:string .
+
+data:persona_001_salary_fact a synthpkg:SalaryFact ;
+    schema:price 22800.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+

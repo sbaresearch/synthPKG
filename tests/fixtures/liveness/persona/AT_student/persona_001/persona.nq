@@ -1,0 +1,26 @@
+# Hand-written persona in the current shapes: LLMP identity and residence events, SOSA observation
+# with feature of interest, FHIR-coded condition with phases. Known violations:
+#   structure.housing   residence event in Vienna, home location Graz
+#   health.score_phase  GAD-7 of 20 on a day the anxiety condition is in remission (band 1-6)
+<https://w3id.org/synthpkg/data/AT_student/p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/llm-persona#LLMPersona> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/llm-persona#hasFullName> "Anna Gruber"@en <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/synthpkg/archetype> "student" <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/llm-persona#hasHomeLocation> <https://w3id.org/synthpkg/data/AT_student/home> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/home> <https://schema.org/addressLocality> "Graz"@en <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/llm-persona#hasOccupation> <https://w3id.org/synthpkg/data/AT_student/occ> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/occ> <https://schema.org/name> "Student"@en <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/llm-persona#hasBirthDate> "1996-01-27"^^<http://www.w3.org/2001/XMLSchema#date> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/llm-persona#hasResidenceEvent> <https://w3id.org/synthpkg/data/AT_student/h1> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/h1> <https://schema.org/addressLocality> "Vienna"@en <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/h1> <https://schema.org/startDate> "2023-01-01"^^<http://www.w3.org/2001/XMLSchema#date> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/synthpkg/hasCondition> <https://w3id.org/synthpkg/data/AT_student/c1> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/c1> <http://www.w3.org/2000/01/rdf-schema#label> "Generalized Anxiety Disorder"@en <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/c1> <https://w3id.org/synthpkg/hasConditionPhase> <https://w3id.org/synthpkg/data/AT_student/cp1> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/cp1> <https://schema.org/startDate> "2024-01-01"^^<http://www.w3.org/2001/XMLSchema#date> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/cp1> <https://schema.org/endDate> "2024-12-31"^^<http://www.w3.org/2001/XMLSchema#date> <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/cp1> <https://w3id.org/synthpkg/conditionStatus> "remission" <https://w3id.org/synthpkg/graph/private_truth> .
+<https://w3id.org/synthpkg/data/AT_student/o1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/Observation> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/o1> <http://www.w3.org/ns/sosa/hasFeatureOfInterest> <https://w3id.org/synthpkg/data/AT_student/p> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/o1> <https://schema.org/name> "GAD-7 Score" <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/o1> <https://w3id.org/synthpkg/resultDate> "2024-03-01" <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_student/o1> <http://www.w3.org/ns/sosa/hasSimpleResult> "20"^^<http://www.w3.org/2001/XMLSchema#decimal> <https://w3id.org/synthpkg/graph/observed_pkg> .

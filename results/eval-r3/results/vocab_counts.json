@@ -1,0 +1,61 @@
+{
+ "files": 60,
+ "observed": {
+  "bio": {
+   "classes": 1,
+   "properties": 0
+  },
+  "dpv": {
+   "classes": 0,
+   "properties": 1
+  },
+  "fhir": {
+   "classes": 3,
+   "properties": 5
+  },
+  "foaf": {
+   "classes": 2,
+   "properties": 1
+  },
+  "llmp": {
+   "classes": 1,
+   "properties": 13
+  },
+  "rdf": {
+   "classes": 0,
+   "properties": 3
+  },
+  "rdfs": {
+   "classes": 0,
+   "properties": 1
+  },
+  "schema": {
+   "classes": 14,
+   "properties": 36
+  },
+  "sioc": {
+   "classes": 1,
+   "properties": 0
+  },
+  "skos": {
+   "classes": 1,
+   "properties": 1
+  },
+  "sosa": {
+   "classes": 3,
+   "properties": 6
+  },
+  "synthpkg": {
+   "classes": 12,
+   "properties": 86
+  },
+  "time": {
+   "classes": 2,
+   "properties": 3
+  }
+ },
+ "privpkg_declared": {
+  "classes": 72,
+  "properties": 233
+ }
+}

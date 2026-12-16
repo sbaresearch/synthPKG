@@ -1,0 +1,10 @@
+{
+  "backend": "photo",
+  "cache_key": "43a325e6dd20d412",
+  "from_cache": false,
+  "model": "gpt-image-2",
+  "prompt": "Head-and-shoulders portrait photo of an older man, Retired, living in Vienna, AT. Neutral background, natural light, no text.",
+  "prompt_version": "c1ecef6f",
+  "request_id": "req_bf3a224ec9a548219af3578330815f63",
+  "size": "1024x1024"
+}

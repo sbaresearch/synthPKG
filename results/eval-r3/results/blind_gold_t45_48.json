@@ -1,0 +1,38 @@
+{
+ "n_asked": 240,
+ "n_kept": 240,
+ "agreement": 1.0,
+ "n_timeouts": 0,
+ "timeouts": [],
+ "n_both_empty_dropped": 0,
+ "agreed_by_kind": {
+  "multi_row": 200,
+  "single_row": 40
+ },
+ "per_domain": {
+  "health": {
+   "asked": 240,
+   "kept": 240,
+   "both_empty": 0
+  }
+ },
+ "per_template": {
+  "t45": {
+   "asked": 60,
+   "kept": 60
+  },
+  "t46": {
+   "asked": 60,
+   "kept": 60
+  },
+  "t47": {
+   "asked": 60,
+   "kept": 60
+  },
+  "t48": {
+   "asked": 60,
+   "kept": 60
+  }
+ },
+ "dropped": []
+}

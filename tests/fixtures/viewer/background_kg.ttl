@@ -1,0 +1,6 @@
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix schema: <https://schema.org/> .
+
+data:contact_shared schema:worksFor data:org_background .
+data:org_background a schema:Organization ;
+    schema:name "Background Org"@en .

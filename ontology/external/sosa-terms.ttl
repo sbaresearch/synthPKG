@@ -1,0 +1,53 @@
+# SOSA terms that SynthPKG data uses (https://www.w3.org/TR/vocab-ssn/).
+#
+# Minimal declarations for vocabulary closure and the OWL 2 DL profile check; the authoritative
+# definitions are the W3C SOSA/SSN ontology (http://www.w3.org/ns/sosa/). sosa: terms are described
+# once, here; synthpkg.ttl may only carry bare owl:Class declarations for the sosa: IRIs its own axioms reference. Add a term here when the
+# generator starts emitting it.
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+sosa:Observation a owl:Class ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA Observation: an act of observing a property of a feature of interest. Minimal declaration for vocabulary closure." .
+
+sosa:Platform a owl:Class ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA Platform: an entity that hosts sensors, here a wearable or lab. Minimal declaration for vocabulary closure." .
+
+sosa:Sensor a owl:Class ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA Sensor: a device or procedure that observes a property. Minimal declaration for vocabulary closure." .
+
+sosa:ObservableProperty a owl:Class ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA ObservableProperty: an observable quality of a feature of interest. Minimal declaration for vocabulary closure." .
+
+sosa:FeatureOfInterest a owl:Class ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA FeatureOfInterest: the thing an observation is about, here the persona. Minimal declaration for vocabulary closure." .
+
+sosa:madeBySensor a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA madeBySensor: relates an Observation to the Sensor that made it. Minimal declaration for vocabulary closure." .
+
+sosa:hasFeatureOfInterest a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA hasFeatureOfInterest: relates an Observation to the FeatureOfInterest it is about. Minimal declaration for vocabulary closure." .
+
+sosa:observedProperty a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA observedProperty: relates an Observation to the ObservableProperty it observes. Minimal declaration for vocabulary closure." .
+
+sosa:isHostedBy a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA isHostedBy: relates a Sensor to the Platform that hosts it. Minimal declaration for vocabulary closure." .
+
+sosa:resultTime a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA resultTime: the instant the result of an Observation became available (xsd:dateTime). Minimal declaration for vocabulary closure." .
+
+sosa:hasSimpleResult a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> ;
+    rdfs:comment "SOSA hasSimpleResult: the result of an Observation as a plain literal. Minimal declaration for vocabulary closure." .

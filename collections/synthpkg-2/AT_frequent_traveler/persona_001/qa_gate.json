@@ -1,0 +1,39 @@
+{
+ "asked": 67,
+ "dropped": [
+  {
+   "domain": "contacts",
+   "qid": "persona_001_qa_17",
+   "reason": "template dropped: ASK estranged/support-group/secret-friend is False on all SynthPKG-60 personas: verifies only trivially",
+   "result_kind": "dropped",
+   "template_id": "t17",
+   "timed_out": false
+  },
+  {
+   "domain": "cross_domain",
+   "qid": "persona_001_qa_32",
+   "reason": "template dropped: returns exactly the same set as t31 on all SynthPKG-60 personas (t32 is a subset of t31 by definition): no information",
+   "result_kind": "dropped",
+   "template_id": "t32",
+   "timed_out": false
+  },
+  {
+   "domain": "cross_domain",
+   "qid": "persona_001_qa_36",
+   "reason": "template dropped: answer empty (both queries agree on nothing) for 57 of the SynthPKG-60 personas: verifies nothing",
+   "result_kind": "dropped",
+   "template_id": "t36",
+   "timed_out": false
+  },
+  {
+   "domain": "finance",
+   "qid": "persona_001_qa_8",
+   "reason": "template dropped: ASK hasLoan is False on all SynthPKG-60 personas: verifies only trivially (generator can emit a loan, none drawn)",
+   "result_kind": "dropped",
+   "template_id": "t08",
+   "timed_out": false
+  }
+ ],
+ "kept": 63,
+ "timeouts": []
+}

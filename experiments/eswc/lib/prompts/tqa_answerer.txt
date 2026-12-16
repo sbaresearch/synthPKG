@@ -1,0 +1,11 @@
+You are answering a question about a person using only their timeline below.
+Each line is "date, event". Use nothing beyond the timeline.
+
+Timeline:
+{timeline}
+
+Question: {question}
+
+Reply with a JSON list of strings containing only the answer values (for example ["Spar"], ["3"] or ["2024-04-09"]).
+Answer with numbers only, no units or currency symbols; dates as YYYY-MM-DD.
+If the timeline does not say, reply with []. Output the JSON list and nothing else.

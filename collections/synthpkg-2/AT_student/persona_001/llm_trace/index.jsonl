@@ -1,0 +1,2 @@
+{"seq": 1, "role": "story", "round": null, "model": "gpt-6.1-sol", "tokens_in": 4338, "tokens_out": 3046, "cached": true, "file": "01_story.json", "error": null}
+{"seq": 2, "role": "portrait", "round": null, "model": "gpt-image-2", "tokens_in": null, "tokens_out": null, "cached": true, "file": "02_portrait.json", "error": null}

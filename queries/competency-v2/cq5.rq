@@ -1,0 +1,33 @@
+# CQ5: Which places does the persona visit, how often, and at what times?
+# Graphs read: observed_pkg (synthpkg:LocationVisit, visitedPlace, schema:startDate).
+# "How often" = number of visits; "at what times" = earliest and latest time of day.
+# synthpkg:visitFrequency is declared but never populated, so frequency is derived.
+# Applicable when: the persona_card gives a home location (llmp:hasHomeLocation).
+#   Decided from the profile only, never from observed_pkg.
+# Truth: observed_pkg (the visits are the ground-truth record).
+# truth_source: records. No hidden truth exists for this CQ, so truth() lists the persona's
+#   individual records (no grouping or aggregation, separate query) to check this answer against.
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?place (COUNT(?v) AS ?visits) (MIN(SUBSTR(STR(?t), 12, 5)) AS ?earliest) (MAX(SUBSTR(STR(?t), 12, 5)) AS ?latest) WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona synthpkg:hasLocationVisit ?v .
+    ?v synthpkg:visitedPlace ?p ;
+       schema:startDate ?t .
+    OPTIONAL { ?p schema:name ?n }
+    OPTIONAL { ?v synthpkg:visitPurpose ?purpose }
+    BIND(COALESCE(?n, ?purpose) AS ?place)
+  }
+}
+GROUP BY ?place
+ORDER BY DESC(?visits) ?place

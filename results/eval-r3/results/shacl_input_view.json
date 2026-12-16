@@ -1,0 +1,863 @@
+{
+ "synthpkg-2": {
+  "full_dataset": {
+   "active_shapes": 33,
+   "conforms": true,
+   "example_focus_nodes": {},
+   "focus_nodes": {
+    "BehaviourConstraintShape": 17,
+    "BenchmarkQuestionShape": 126,
+    "CalendarEventShape": 316,
+    "CallEventShape": 116,
+    "CommuteRouteShape": 1,
+    "ConditionPhaseShape": 22,
+    "ContactShape": 98,
+    "DerivationShape": 772,
+    "DietaryPreferenceShape": 2,
+    "EducationPhaseShape": 1,
+    "EmailThreadShape": 1297,
+    "EntertainmentPreferenceShape": 16,
+    "GenerationActivityShape": 4,
+    "HealthConditionShape": 5,
+    "HealthMedicationShape": 7,
+    "HousingPhaseShape": 2,
+    "LifeEventShape": 2,
+    "LifePhaseShape": 2,
+    "LocationVisitShape": 2441,
+    "MentionShape": 1300,
+    "MerchantShape": 59,
+    "OnlineOrderShape": 73,
+    "PersonaShape": 2,
+    "PersonalRelationshipShape": 98,
+    "RelationshipStatusShape": 2,
+    "SalaryFactShape": 2,
+    "SensorObservationShape": 2478,
+    "SensorShape": 7,
+    "TransactionShape": 1183,
+    "TravelTripShape": 7,
+    "UtilityBillShape": 60,
+    "VisitedPlaceShape": 53,
+    "WorkDocumentShape": 20
+   },
+   "focus_nodes_total": 10591,
+   "graph_scope": [
+    "observed_pkg",
+    "private_truth",
+    "benchmark_annotations",
+    "background_kg"
+   ],
+   "personas_conforming": 2,
+   "personas_total": 2,
+   "reasoning": "none",
+   "shapes_applied": 40,
+   "shapes_file": "ontology/shapes.ttl",
+   "violations": 0,
+   "violations_by_shape": {}
+  },
+  "input_view": {
+   "active_shapes": 22,
+   "conforms": true,
+   "example_focus_nodes": {},
+   "excluded_shapes": {
+    "BehaviourConstraintShape": "private-only focus nodes (private_truth)",
+    "BenchmarkQuestionShape": "annotation-only focus nodes (benchmark_annotations)",
+    "ConditionPhaseShape": "private-only focus nodes (private_truth)",
+    "DerivationShape": "annotation-only focus nodes (benchmark_annotations)",
+    "DietaryPreferenceShape": "private-only focus nodes (private_truth)",
+    "GenerationActivityShape": "annotation-only focus nodes (benchmark_annotations)",
+    "HealthConditionShape": "private-only focus nodes (private_truth)",
+    "LifeEventShape": "private-only focus nodes (private_truth)",
+    "LoanFactShape": "private-only focus nodes (private_truth)",
+    "MentionShape": "annotation-only focus nodes (benchmark_annotations)",
+    "ParentalStatusShape": "private-only focus nodes (private_truth)",
+    "PrivateRelationshipShape": "private-only focus nodes (private_truth)",
+    "RelationshipStatusShape": "private-only focus nodes (private_truth)",
+    "SalaryFactShape": "private-only focus nodes (private_truth)",
+    "SickLeaveShape": "private-only focus nodes (private_truth)",
+    "VisaShape": "private-only focus nodes (private_truth)"
+   },
+   "excluded_shapes_with_input_focus_nodes": {},
+   "focus_nodes": {
+    "CalendarEventShape": 316,
+    "CallEventShape": 116,
+    "CommuteRouteShape": 1,
+    "ContactShape": 98,
+    "EducationPhaseShape": 1,
+    "EmailThreadShape": 1297,
+    "EntertainmentPreferenceShape": 16,
+    "HealthMedicationShape": 7,
+    "HousingPhaseShape": 2,
+    "LifePhaseShape": 2,
+    "LocationVisitShape": 2441,
+    "MerchantShape": 59,
+    "OnlineOrderShape": 73,
+    "PersonaShape": 2,
+    "PersonalRelationshipShape": 98,
+    "SensorObservationShape": 2478,
+    "SensorShape": 7,
+    "TransactionShape": 1183,
+    "TravelTripShape": 7,
+    "UtilityBillShape": 60,
+    "VisitedPlaceShape": 53,
+    "WorkDocumentShape": 20
+   },
+   "focus_nodes_total": 8337,
+   "graph_scope": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "personas_conforming": 2,
+   "personas_total": 2,
+   "reasoning": "none",
+   "shapes_applied": 24,
+   "shapes_file": "ontology/shapes.ttl",
+   "violations": 0,
+   "violations_by_shape": {}
+  },
+  "personas": {
+   "AT_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   }
+  }
+ },
+ "synthpkg-60": {
+  "full_dataset": {
+   "active_shapes": 38,
+   "conforms": true,
+   "example_focus_nodes": {},
+   "focus_nodes": {
+    "BehaviourConstraintShape": 625,
+    "BenchmarkQuestionShape": 3674,
+    "CalendarEventShape": 9470,
+    "CallEventShape": 6040,
+    "CommuteRouteShape": 25,
+    "ConditionPhaseShape": 451,
+    "ContactShape": 3036,
+    "DerivationShape": 20227,
+    "DietaryPreferenceShape": 60,
+    "EducationPhaseShape": 10,
+    "EmailThreadShape": 36389,
+    "EntertainmentPreferenceShape": 468,
+    "GenerationActivityShape": 60,
+    "HealthConditionShape": 134,
+    "HealthMedicationShape": 161,
+    "HousingPhaseShape": 60,
+    "LifeEventShape": 38,
+    "LifePhaseShape": 73,
+    "LoanFactShape": 30,
+    "LocationVisitShape": 51320,
+    "MentionShape": 30517,
+    "MerchantShape": 1783,
+    "OnlineOrderShape": 1979,
+    "ParentalStatusShape": 27,
+    "PersonaShape": 60,
+    "PersonalRelationshipShape": 3036,
+    "PrivateRelationshipShape": 6,
+    "RelationshipStatusShape": 60,
+    "SalaryFactShape": 60,
+    "SensorObservationShape": 74990,
+    "SensorShape": 199,
+    "SickLeaveShape": 30,
+    "TransactionShape": 27867,
+    "TravelTripShape": 130,
+    "UtilityBillShape": 2808,
+    "VisaShape": 6,
+    "VisitedPlaceShape": 1446,
+    "WorkDocumentShape": 681
+   },
+   "focus_nodes_total": 278036,
+   "graph_scope": [
+    "observed_pkg",
+    "private_truth",
+    "benchmark_annotations",
+    "background_kg"
+   ],
+   "personas_conforming": 60,
+   "personas_total": 60,
+   "reasoning": "none",
+   "shapes_applied": 40,
+   "shapes_file": "ontology/shapes.ttl",
+   "violations": 0,
+   "violations_by_shape": {}
+  },
+  "input_view": {
+   "active_shapes": 22,
+   "conforms": true,
+   "example_focus_nodes": {},
+   "excluded_shapes": {
+    "BehaviourConstraintShape": "private-only focus nodes (private_truth)",
+    "BenchmarkQuestionShape": "annotation-only focus nodes (benchmark_annotations)",
+    "ConditionPhaseShape": "private-only focus nodes (private_truth)",
+    "DerivationShape": "annotation-only focus nodes (benchmark_annotations)",
+    "DietaryPreferenceShape": "private-only focus nodes (private_truth)",
+    "GenerationActivityShape": "annotation-only focus nodes (benchmark_annotations)",
+    "HealthConditionShape": "private-only focus nodes (private_truth)",
+    "LifeEventShape": "private-only focus nodes (private_truth)",
+    "LoanFactShape": "private-only focus nodes (private_truth)",
+    "MentionShape": "annotation-only focus nodes (benchmark_annotations)",
+    "ParentalStatusShape": "private-only focus nodes (private_truth)",
+    "PrivateRelationshipShape": "private-only focus nodes (private_truth)",
+    "RelationshipStatusShape": "private-only focus nodes (private_truth)",
+    "SalaryFactShape": "private-only focus nodes (private_truth)",
+    "SickLeaveShape": "private-only focus nodes (private_truth)",
+    "VisaShape": "private-only focus nodes (private_truth)"
+   },
+   "excluded_shapes_with_input_focus_nodes": {},
+   "focus_nodes": {
+    "CalendarEventShape": 9470,
+    "CallEventShape": 6040,
+    "CommuteRouteShape": 25,
+    "ContactShape": 3036,
+    "EducationPhaseShape": 10,
+    "EmailThreadShape": 36389,
+    "EntertainmentPreferenceShape": 468,
+    "HealthMedicationShape": 161,
+    "HousingPhaseShape": 60,
+    "LifePhaseShape": 73,
+    "LocationVisitShape": 51320,
+    "MerchantShape": 1783,
+    "OnlineOrderShape": 1979,
+    "PersonaShape": 60,
+    "PersonalRelationshipShape": 3036,
+    "SensorObservationShape": 74990,
+    "SensorShape": 199,
+    "TransactionShape": 27867,
+    "TravelTripShape": 130,
+    "UtilityBillShape": 2808,
+    "VisitedPlaceShape": 1446,
+    "WorkDocumentShape": 681
+   },
+   "focus_nodes_total": 222031,
+   "graph_scope": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "personas_conforming": 60,
+   "personas_total": 60,
+   "reasoning": "none",
+   "shapes_applied": 24,
+   "shapes_file": "ontology/shapes.ttl",
+   "violations": 0,
+   "violations_by_shape": {}
+  },
+  "personas": {
+   "AT_academic_researcher/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_entrepreneur/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_expat/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_freelancer/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_gig_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_healthcare_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_parent_caregiver/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_remote_employee/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_retiree/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "AT_tradesperson/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_academic_researcher/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_entrepreneur/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_expat/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_freelancer/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_gig_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_healthcare_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_parent_caregiver/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_remote_employee/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_retiree/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "DE_tradesperson/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_academic_researcher/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_entrepreneur/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_expat/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_freelancer/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_gig_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_healthcare_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_parent_caregiver/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_remote_employee/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_retiree/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "FR_tradesperson/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_academic_researcher/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_entrepreneur/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_expat/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_freelancer/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_gig_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_healthcare_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_parent_caregiver/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_remote_employee/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_retiree/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "GB_tradesperson/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_academic_researcher/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_entrepreneur/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_expat/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_freelancer/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_frequent_traveler/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_gig_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_healthcare_worker/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_parent_caregiver/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_remote_employee/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_retiree/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_student/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   },
+   "US_tradesperson/persona_001": {
+    "full_dataset": {
+     "conforms": true,
+     "violations": 0
+    },
+    "input_view": {
+     "conforms": true,
+     "violations": 0
+    }
+   }
+  }
+ }
+}

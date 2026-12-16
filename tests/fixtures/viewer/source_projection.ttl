@@ -1,0 +1,82 @@
+# Hand-curated for the viewer tests; not generator output.
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ns1: <https://w3id.org/synthpkg/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://hl7.org/fhir/code> ns1:emittedBy "health"^^xsd:string .
+
+<https://w3id.org/dpv#hasSensitivityLevel> ns1:emittedBy "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/hasCondition> ns1:emittedBy "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/hasMedication> ns1:emittedBy "health"^^xsd:string .
+
+<http://hl7.org/fhir/medicationName> ns1:emittedBy "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/contact_shared> ns1:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/mystery_tx> ns1:sourceProjection "finance"^^xsd:string .
+
+
+<https://w3id.org/synthpkg/data/AT_student/persona_001_appt_0> ns1:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_001_condition_0> ns1:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_001_medication_0> ns1:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_001_tx_0> ns1:sourceProjection "finance"^^xsd:string .
+
+
+<https://w3id.org/synthpkg/data/AT_student/persona_002_call_0> ns1:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_002_call_1> ns1:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_002_call_2> ns1:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_002_commute_0> ns1:sourceProjection "commute"^^xsd:string .
+
+
+<https://w3id.org/synthpkg/data/AT_student/tx_followup> ns1:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/llm-persona#hasFullName> ns1:emittedBy "contacts"^^xsd:string .
+
+foaf:name ns1:emittedBy "contacts"^^xsd:string .
+
+schema:knows ns1:emittedBy "contacts"^^xsd:string .
+
+ns1:commuteMode ns1:emittedBy "commute"^^xsd:string .
+
+ns1:hasCall ns1:emittedBy "communication"^^xsd:string .
+
+ns1:hasEvent ns1:emittedBy "calendar"^^xsd:string .
+
+ns1:hasLocationVisit ns1:emittedBy "commute"^^xsd:string .
+
+ns1:hasTransaction ns1:emittedBy "finance"^^xsd:string .
+
+ns1:usesDevice ns1:emittedBy "sensors"^^xsd:string .
+
+
+<https://w3id.org/synthpkg/data/AT_student/persona_004_trip_0> ns1:sourceProjection "travel"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_004_refill_0> ns1:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_004_salary_0> ns1:sourceProjection "finance"^^xsd:string .
+
+ns1:hasTrip ns1:emittedBy "travel"^^xsd:string .
+
+ns1:hasMedicationRefill ns1:emittedBy "finance"^^xsd:string .
+
+# persona_005 (plan-viewer-analysis): its contacts and the predicates that mention them (GET /social).
+<https://w3id.org/synthpkg/data/AT_student/persona_005_contact_anna> ns1:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_student/persona_005_contact_ben> ns1:sourceProjection "contacts"^^xsd:string .
+
+ns1:callWith ns1:emittedBy "communication"^^xsd:string .
+
+schema:sender ns1:emittedBy "communication"^^xsd:string .
+
+schema:attendee ns1:emittedBy "calendar"^^xsd:string .
+
+ns1:relContact ns1:emittedBy "network"^^xsd:string .

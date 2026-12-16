@@ -1,0 +1,24 @@
+{
+  "critic": {
+    "provider": "openai",
+    "model": "gpt-5-mini",
+    "json_mode": false
+  },
+  "max_tokens": {
+    "biography": 12000,
+    "critic": 4096,
+    "refinement": 8000,
+    "story": 6000
+  },
+  "writer_refiner": {
+    "provider": "openai",
+    "model": "gpt-5-mini",
+    "reasoning_effort": "low",
+    "json_mode": true
+  },
+  "image": {
+    "provider": "openai",
+    "model": "gpt-image-2",
+    "size": "1024x1024"
+  }
+}

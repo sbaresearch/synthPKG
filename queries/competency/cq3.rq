@@ -1,0 +1,54 @@
+# CQ3 (R3): What activity surrounds a trip — which events, bookings, and
+# transactions fall inside the trip's date range?
+# Source: ontology/competency_questions.md ("CQ3: Trip-bounded cross-domain
+# join").
+# CHANGES vs. markdown (the markdown query returns 0 rows on
+# examples/dataset.nq — verified):
+# 1. FILTER scoping: the markdown puts FILTER(?date >= ?dep ...) inside
+#    UNION branch groups where ?dep/?ret are unbound (SPARQL filters only
+#    see bindings from their own group), so every filtered branch is empty
+#    on any engine. Fix: each branch re-derives the trip window locally
+#    (?person hasTrip ?trip; ?trip travelDeparture/travelReturn), which
+#    joins consistently with the outer pattern on ?trip/?dep/?ret.
+# 2. Booking link: reservations hang off the trip via ?trip synthpkg:hasBooking
+#    ?booking (bookingForTrip runs transaction -> trip and is a separate union
+#    branch); and booking nodes carry schema:startDate, not
+#    schema:orderDate. Fix: use hasBooking and take the booking's
+#    startDate as its date (OPTIONAL, so undated bookings still appear).
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?trip ?dest ?dep ?ret ?item ?type ?date WHERE {
+  GRAPH graph:observed_pkg {
+    ?person synthpkg:hasTrip ?trip .
+    ?trip synthpkg:destination ?dest ;
+          synthpkg:travelDeparture ?dep ;
+          synthpkg:travelReturn ?ret .
+    {
+      ?trip synthpkg:hasBooking ?item .
+      ?item a ?type .
+      OPTIONAL { ?item schema:startDate ?date }
+    } UNION {
+      # booking transactions made outside the trip window (in-window ones
+      # are matched by the transaction branch below)
+      ?trip synthpkg:travelDeparture ?dep ; synthpkg:travelReturn ?ret .
+      ?item synthpkg:bookingForTrip ?trip ; a ?type ; schema:orderDate ?date .
+      FILTER(?date < ?dep || ?date > ?ret)
+    } UNION {
+      ?person synthpkg:hasTrip ?trip .
+      ?trip synthpkg:travelDeparture ?dep ; synthpkg:travelReturn ?ret .
+      ?person synthpkg:hasTransaction ?item .
+      ?item a ?type ; schema:orderDate ?date .
+      FILTER(?date >= ?dep && ?date <= ?ret)
+    } UNION {
+      ?person synthpkg:hasTrip ?trip .
+      ?trip synthpkg:travelDeparture ?dep ; synthpkg:travelReturn ?ret .
+      ?person synthpkg:hasEvent ?item .
+      ?item a ?type ; schema:startDate ?d2 .
+      BIND(xsd:date(SUBSTR(STR(?d2), 1, 10)) AS ?date)
+      FILTER(?date >= ?dep && ?date <= ?ret)
+    }
+  }
+} ORDER BY ?trip ?date

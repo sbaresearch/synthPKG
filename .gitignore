@@ -1,0 +1,77 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Caches (regenerable; large) ---
+/.osm_cache*
+.synthpkg_cache/
+.ab_test/
+/cache
+synthpkg_output/.narrative_cache/
+synthpkg_output/.portrait_cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+mplconfig/
+
+# --- Generator output ---
+synthpkg_output/
+
+# --- Experiment generated corpora + caches (regenerable; large) ---
+experiments/corpus/
+experiments/linkpred_ci_triples/
+
+# --- OS / editor junk ---
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# local secrets
+.env
+!.env.example
+
+# Report build outputs
+docs/reports/**/*.pdf
+docs/reports/**/*.zip
+docs/reports/**/*.bak
+
+# Generated graphs (multi-GB datasets; regenerate with the CLI)
+out/
+
+# LibreOffice / Excel lock files
+.~lock.*#
+~$*.xlsx
+
+# --- Local data and experiment outputs ---
+/eval/
+/results/*
+!/results/eval-r3/
+/out*/
+scratch/
+collections/*
+!collections/synthpkg-2/
+
+# --- Downloaded release archive (scripts/download_core.py --out data) ---
+/data/
+
+# --- Local-only paths ---
+/queries/competency/legacy_14/
+/release/
+docs/figures/*.pdf
+docs/figures/*.aux
+docs/figures/*.log
+
+# --- Downloaded tools (WIDOCO jar; see docs/MAINTENANCE.md) ---
+/tools/

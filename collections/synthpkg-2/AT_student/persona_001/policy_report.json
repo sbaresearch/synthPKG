@@ -1,0 +1,297 @@
+{
+  "behaviour_questions": {
+    "skipped_ambiguous": 0,
+    "skipped_empty": 0,
+    "written": 6
+  },
+  "dropped_activity_tags": [],
+  "enabled": true,
+  "forbidden": {},
+  "intents": [
+    {
+      "domain": "commute",
+      "key": "gym",
+      "realised": 38,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_may_do_1"
+    },
+    {
+      "domain": "commute",
+      "key": "medication_routine",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_do_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "reading",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "concert",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_2"
+    },
+    {
+      "domain": "calendar",
+      "key": "gaming",
+      "realised": 3,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_3"
+    },
+    {
+      "domain": "calendar",
+      "key": "focus_time",
+      "realised": 13,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "learning",
+      "realised": 13,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "learning",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "cinema",
+      "realised": 1,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_2"
+    },
+    {
+      "domain": "calendar",
+      "key": "cinema",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_interest_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "focus_time",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "learning",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_1"
+    }
+  ],
+  "mapped": [
+    {
+      "facet": "goal",
+      "keys": [
+        "focus_time",
+        "learning"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_0",
+      "text": "Finish a defensible dissertation outline linking subscription pricing to film streaming choices."
+    },
+    {
+      "facet": "goal",
+      "keys": [
+        "learning"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_1",
+      "text": "Improve survey design skills before collecting dissertation responses."
+    },
+    {
+      "facet": "goal",
+      "keys": [
+        "cinema"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_2",
+      "text": "Keep shared film evenings with Carina Rausch protected during exam preparation."
+    },
+    {
+      "facet": "need",
+      "keys": [
+        "focus_time"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_0",
+      "text": "A quiet study space where he can read case material without interruptions."
+    },
+    {
+      "facet": "need",
+      "keys": [
+        "learning"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_1",
+      "text": "Clear marking criteria and concrete feedback on draft arguments."
+    },
+    {
+      "facet": "entertainment",
+      "keys": [
+        "podcasts",
+        "streaming"
+      ],
+      "polarity": "likes",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_0",
+      "text": "true crime podcasts"
+    },
+    {
+      "facet": "entertainment",
+      "keys": [
+        "reading"
+      ],
+      "polarity": "likes",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_1",
+      "text": "fantasy novels"
+    },
+    {
+      "facet": "entertainment",
+      "keys": [
+        "concert"
+      ],
+      "polarity": "likes",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_2",
+      "text": "pop music"
+    },
+    {
+      "facet": "entertainment",
+      "keys": [
+        "gaming"
+      ],
+      "polarity": "likes",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_3",
+      "text": "video games"
+    },
+    {
+      "facet": "dietary",
+      "keys": [
+        "healthy_eating"
+      ],
+      "polarity": "prefers",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_dietary",
+      "text": "vegan"
+    },
+    {
+      "facet": "interest",
+      "keys": [
+        "cinema"
+      ],
+      "polarity": "likes",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_interest_0",
+      "text": "Comparing film adaptations with their source material"
+    },
+    {
+      "facet": "must_do",
+      "keys": [
+        "medication_routine"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_do_1",
+      "text": "Keep prescription supplies sufficient through assessment periods."
+    },
+    {
+      "facet": "may_do",
+      "keys": [
+        "gym"
+      ],
+      "polarity": "",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_may_do_1",
+      "text": "Move a gym session when an assessment deadline needs attention."
+    }
+  ],
+  "persona": "persona_001",
+  "unmapped": [
+    {
+      "facet": "interest",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_interest_1",
+      "text": "Discussing character development in anime with friends"
+    },
+    {
+      "facet": "must_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_do_0",
+      "text": "Check assignment rubrics before dividing group tasks."
+    },
+    {
+      "facet": "must_not_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_not_do_0",
+      "text": "Submit uncited passages from source material."
+    },
+    {
+      "facet": "must_not_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_not_do_1",
+      "text": "Commit the group to survey collection before agreeing on its questions."
+    },
+    {
+      "facet": "should_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_should_do_0",
+      "text": "Reserve quiet study space before revision deadlines."
+    },
+    {
+      "facet": "should_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_should_do_1",
+      "text": "Compare ticket conditions before booking."
+    },
+    {
+      "facet": "should_not_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_should_not_do_0",
+      "text": "Start a long anime series immediately before an exam."
+    },
+    {
+      "facet": "should_not_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_should_not_do_1",
+      "text": "Spend the housing payment allocation on entertainment."
+    },
+    {
+      "facet": "may_do",
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_may_do_0",
+      "text": "Buy a film edition after checking the monthly discretionary balance."
+    }
+  ],
+  "unrealised": [
+    {
+      "domain": "commute",
+      "key": "medication_routine",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_constraint_must_do_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "reading",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "concert",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_entertainment_2"
+    },
+    {
+      "domain": "calendar",
+      "key": "learning",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_goal_1"
+    },
+    {
+      "domain": "calendar",
+      "key": "cinema",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_interest_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "focus_time",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_0"
+    },
+    {
+      "domain": "calendar",
+      "key": "learning",
+      "realised": 0,
+      "source": "https://w3id.org/synthpkg/data/AT_student/persona_001_need_1"
+    }
+  ]
+}

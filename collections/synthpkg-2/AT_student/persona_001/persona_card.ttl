@@ -1,0 +1,236 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_001 a foaf:Person,
+        llmp:LLMPersona ;
+    foaf:img data:persona_001_portrait ;
+    schema:image <persona_portrait.png> ;
+    schema:memberOf data:persona_001_project_0 ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge data:persona_001_age ;
+    llmp:hasAutonomyLevel 0.6 ;
+    llmp:hasBackstory "Marcel Schüller's background is Austrian, and Sankt Pölten is the centre of his everyday life. His earlier business studies developed into his current master's in Business Administration, where he is especially interested in how subscription services shape customer choices. He lives in a student hall and shares much of his free time with his partner, Carina Rausch, while keeping his room useful for both study and watching films. Anime discussions with Matheo Rosner and Viktor Hinterleitner give him something enjoyable to return to after demanding assignments. His leisure visit to Innsbruck in November 2024, reached by train, was a welcome break from academic deadlines."@en ;
+    llmp:hasBehaviorDescription "Marcel breaks essays into argument, evidence and citation passes rather than trying to polish everything at once. An anxiety disorder that troubled him during his school years is currently settled, and he continues Sertraline 50mg with attention to his prescription schedule. When assessment instructions are ambiguous, he asks for clarification instead of repeatedly rewriting the same section. He compares entertainment costs against his housing budget, but will spend more on a meaningful shared celebration."@en ;
+    llmp:hasBirthDate "2002-06-19"^^xsd:date ;
+    llmp:hasBirthEvent data:persona_001_birth ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceConsultative ;
+    llmp:hasConfidenceLevel 0.4 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedModerate ;
+    llmp:hasFullName "Marcel Schüller"@en ;
+    llmp:hasGender llmpv:man ;
+    llmp:hasGoal data:persona_001_goal_0,
+        data:persona_001_goal_1,
+        data:persona_001_goal_2 ;
+    llmp:hasHomeLocation data:persona_001_location_home ;
+    llmp:hasInformationSeekingLevel 0.8 ;
+    llmp:hasInterest data:persona_001_entertainment_0,
+        data:persona_001_entertainment_1,
+        data:persona_001_entertainment_2,
+        data:persona_001_entertainment_3,
+        data:persona_001_entertainment_narrative_0,
+        data:persona_001_entertainment_narrative_1,
+        data:persona_001_entertainment_narrative_2,
+        data:persona_001_entertainment_narrative_3,
+        data:persona_001_entertainment_narrative_4,
+        data:persona_001_interest_0,
+        data:persona_001_interest_1 ;
+    llmp:hasLifeEvent data:persona_001_life_event_0 ;
+    llmp:hasNationality data:country_AT ;
+    llmp:hasNeed data:persona_001_need_0,
+        data:persona_001_need_1 ;
+    llmp:hasOccupation data:persona_001_occupation ;
+    llmp:hasPersistenceLevel 0.8 ;
+    llmp:hasPersonalDescription "Marcel tends to tackle demanding reading early and leave lighter administrative tasks for later. His student hall room has a compact study area and a screen set up for films. Migraine sometimes makes bright screens uncomfortable, so he pauses viewing and uses Sumatriptan 100mg when needed. He keeps gym sessions gentle and flexible rather than treating exercise as a competitive pursuit."@en ;
+    llmp:hasPreference data:persona_001_dietary ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Carina Rausch is his partner, and they often choose a film together before settling on an evening's plans. Matheo Rosner brings lively opinions to anime discussions, while Viktor Hinterleitner is a familiar companion for revision. Marcel likes having a shared subject to discuss and is less comfortable with aimless introductions. He is considerate about noise in the student hall and coordinates common-space use with Ralph Geiger."@en ;
+    llmp:hasTraitAssessment data:persona_001_trait_agreeableness,
+        data:persona_001_trait_conscientiousness,
+        data:persona_001_trait_extraversion,
+        data:persona_001_trait_neuroticism,
+        data:persona_001_trait_openness ;
+    llmp:mayDo "Buy a film edition after checking the monthly discretionary balance."@en,
+        "Move a gym session when an assessment deadline needs attention."@en ;
+    llmp:mustDo "Check assignment rubrics before dividing group tasks."@en,
+        "Keep prescription supplies sufficient through assessment periods."@en ;
+    llmp:mustNotDo "Commit the group to survey collection before agreeing on its questions."@en,
+        "Submit uncited passages from source material."@en ;
+    llmp:shouldDo "Compare ticket conditions before booking."@en,
+        "Reserve quiet study space before revision deadlines."@en ;
+    llmp:shouldNotDo "Spend the housing payment allocation on entertainment."@en,
+        "Start a long anime series immediately before an exam."@en ;
+    llmp:usesDecisionCriterion llmpv:costCriterion,
+        llmpv:evidenceCriterion,
+        llmpv:feasibilityCriterion .
+
+data:country_AT a schema:Country ;
+    schema:name "AT" .
+
+data:persona_001_age a schema:QuantitativeValue ;
+    schema:value 21 .
+
+data:persona_001_birth a bio:Birth ;
+    bio:date "2002-06-19"^^xsd:date .
+
+data:persona_001_dietary a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.8 ;
+    llmp:preferenceTarget data:topic_vegan_0f0c24 .
+
+data:persona_001_entertainment_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_true_crime_podcasts_1b3f1b .
+
+data:persona_001_entertainment_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_fantasy_novels_f53cf2 .
+
+data:persona_001_entertainment_2 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_pop_music_9eda0e .
+
+data:persona_001_entertainment_3 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_video_games_a9e2c4 .
+
+data:persona_001_entertainment_narrative_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_animated_films__netflix__6a367c .
+
+data:persona_001_entertainment_narrative_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_anime__crunchyroll__e7ddc5 .
+
+data:persona_001_entertainment_narrative_2 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_independent_film__cinema_364f35 .
+
+data:persona_001_entertainment_narrative_3 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_drama_films__amazon_prim_ab51c1 .
+
+data:persona_001_entertainment_narrative_4 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_anime_films__netflix__1f5700 .
+
+data:persona_001_goal_0 a llmp:Goal ;
+    rdfs:label "Finish a defensible dissertation outline linking subscription pricing to film streaming choices."@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 3 .
+
+data:persona_001_goal_1 a llmp:Goal ;
+    rdfs:label "Improve survey design skills before collecting dissertation responses."@en ;
+    llmp:hasGoalType llmpv:learningGoal ;
+    llmp:hasPriority 2 .
+
+data:persona_001_goal_2 a llmp:Goal ;
+    rdfs:label "Keep shared film evenings with Carina Rausch protected during exam preparation."@en ;
+    llmp:hasGoalType llmpv:socialGoal ;
+    llmp:hasPriority 1 .
+
+data:persona_001_interest_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.85 ;
+    llmp:preferenceTarget data:topic_comparing_film_adaptatio_baa2e0 .
+
+data:persona_001_interest_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.9 ;
+    llmp:preferenceTarget data:topic_discussing_character_dev_0c4d96 .
+
+data:persona_001_life_event_0 a bio:Event .
+
+data:persona_001_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Sankt Pölten"@en ;
+    schema:geo data:persona_001_geo_home ;
+    schema:postalCode "3100"^^xsd:string ;
+    schema:streetAddress "Karl Heinrich Waggerl-Gasse 12"@en .
+
+data:persona_001_need_0 a llmp:Need ;
+    rdfs:label "A quiet study space where he can read case material without interruptions."@en ;
+    llmp:hasNeedTrigger "When the student hall common areas become noisy"@en ;
+    llmp:hasNeedType llmpv:functionalNeed ;
+    llmp:hasPriority 2 .
+
+data:persona_001_need_1 a llmp:Need ;
+    rdfs:label "Clear marking criteria and concrete feedback on draft arguments."@en ;
+    llmp:hasNeedTrigger "Before revising an essay or presentation"@en ;
+    llmp:hasNeedType llmpv:informationNeed ;
+    llmp:hasPriority 1 .
+
+data:persona_001_occupation a schema:Occupation ;
+    schema:name "Master Student"@en .
+
+data:persona_001_portrait a foaf:Image ;
+    schema:contentUrl "persona_portrait.png"^^xsd:string ;
+    schema:encodingFormat "image/png"^^xsd:string .
+
+data:persona_001_trait_agreeableness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "He helps group members clarify their arguments without taking over."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_conscientiousness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "He checks citations before circulating a draft."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_extraversion a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "He contributes most readily when a discussion has a clear topic."@en ;
+    llmp:hasTraitIntensity 2 .
+
+data:persona_001_trait_neuroticism a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "Unclear assessment expectations can keep him mentally preoccupied."@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_001_trait_openness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "He enjoys films that challenge his first interpretation."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:topic_animated_films__netflix__6a367c a skos:Concept ;
+    skos:prefLabel "animated films (Netflix)"@en .
+
+data:topic_anime__crunchyroll__e7ddc5 a skos:Concept ;
+    skos:prefLabel "anime (Crunchyroll)"@en .
+
+data:topic_anime_films__netflix__1f5700 a skos:Concept ;
+    skos:prefLabel "anime films (Netflix)"@en .
+
+data:topic_comparing_film_adaptatio_baa2e0 a skos:Concept ;
+    skos:prefLabel "Comparing film adaptations with their source material"@en .
+
+data:topic_discussing_character_dev_0c4d96 a skos:Concept ;
+    skos:prefLabel "Discussing character development in anime with friends"@en .
+
+data:topic_drama_films__amazon_prim_ab51c1 a skos:Concept ;
+    skos:prefLabel "drama films (Amazon Prime Video)"@en .
+
+data:topic_fantasy_novels_f53cf2 a skos:Concept ;
+    skos:prefLabel "fantasy novels"@en .
+
+data:topic_independent_film__cinema_364f35 a skos:Concept ;
+    skos:prefLabel "independent film (Cinema Paradiso)"@en .
+
+data:topic_pop_music_9eda0e a skos:Concept ;
+    skos:prefLabel "pop music"@en .
+
+data:topic_true_crime_podcasts_1b3f1b a skos:Concept ;
+    skos:prefLabel "true crime podcasts"@en .
+
+data:topic_vegan_0f0c24 a skos:Concept ;
+    skos:prefLabel "vegan"@en .
+
+data:topic_video_games_a9e2c4 a skos:Concept ;
+    skos:prefLabel "video games"@en .
+

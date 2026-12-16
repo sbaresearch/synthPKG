@@ -1,0 +1,21 @@
+# CQ2 (R2) — variant "entity": What is everything involving entity X?
+# Parameterized per-entity form — ?entity is bound to the contact, project,
+# organization, or merchant of interest; returns meetings, emails, documents,
+# and transactions in one result set. The BIND target
+# data:persona_001_contact_narrative_0 (persona namespace AT_frequent_traveler) is the markdown's example and exists
+# in examples/dataset.nq.
+# Source: ontology/competency_questions.md ("CQ2: Everything involving
+# entity X (cross-domain)", second block).
+PREFIX data: <https://w3id.org/synthpkg/data/AT_frequent_traveler/>
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?item ?type ?label ?date WHERE {
+  GRAPH graph:observed_pkg {
+    BIND(data:persona_001_contact_narrative_0 AS ?entity)
+    ?item synthpkg:involvesEntity ?entity ; a ?type .
+    OPTIONAL { ?item schema:name ?label }
+    OPTIONAL { ?item schema:startDate|schema:dateCreated|schema:orderDate|schema:dateModified ?date }
+  }
+} ORDER BY ?date

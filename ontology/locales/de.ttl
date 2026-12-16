@@ -1,0 +1,552 @@
+# World facts for SynthPKG locale DE.
+#
+# Generated from privpkg/config/locales/de.yaml by
+# scripts/emit_locale_facts.py -- regenerate rather than editing by hand.
+# Only assertions about the world appear here; sampling parameters
+# (probabilities, salary bands, name pools) remain in the YAML.
+
+@prefix loc: <https://w3id.org/synthpkg/locale/> .
+@prefix pkgc: <https://w3id.org/synthpkg/config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:DE a pkgc:Locale ;
+    rdfs:label "SynthPKG locale DE"@en ;
+    schema:containsPlace loc:DE_city_Berlin,
+        loc:DE_city_Bremen,
+        loc:DE_city_Cologne,
+        loc:DE_city_Dortmund,
+        loc:DE_city_Dresden,
+        loc:DE_city_Düsseldorf,
+        loc:DE_city_Essen,
+        loc:DE_city_Frankfurt,
+        loc:DE_city_Hamburg,
+        loc:DE_city_Leipzig,
+        loc:DE_city_Munich,
+        loc:DE_city_Stuttgart ;
+    schema:currency "EUR"^^xsd:string ;
+    pkgc:countryCode "DE"^^xsd:string .
+
+loc:DE_holiday_1--Weihnachtstag a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "1. Weihnachtstag" ;
+    pkgc:recursOnDay 25 ;
+    pkgc:recursOnMonth 12 .
+
+loc:DE_holiday_2--Weihnachtstag a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "2. Weihnachtstag" ;
+    pkgc:recursOnDay 26 ;
+    pkgc:recursOnMonth 12 .
+
+loc:DE_holiday_Christi-Himmelfahrt a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Christi Himmelfahrt" ;
+    pkgc:easterOffsetDays 39 .
+
+loc:DE_holiday_Karfreitag a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Karfreitag" ;
+    pkgc:easterOffsetDays -2 .
+
+loc:DE_holiday_Neujahr a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Neujahr" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 1 .
+
+loc:DE_holiday_Ostermontag a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Ostermontag" ;
+    pkgc:easterOffsetDays 1 .
+
+loc:DE_holiday_Pfingstmontag a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Pfingstmontag" ;
+    pkgc:easterOffsetDays 50 .
+
+loc:DE_holiday_Tag-der-Arbeit a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Tag der Arbeit" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 5 .
+
+loc:DE_holiday_Tag-der-deutschen-Einheit a pkgc:PublicHoliday ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Tag der deutschen Einheit" ;
+    pkgc:recursOnDay 3 ;
+    pkgc:recursOnMonth 10 .
+
+loc:DE_org_ a schema:Organization ;
+    schema:name "" ;
+    pkgc:employerType "none"^^xsd:string .
+
+loc:DE_org_A-T--Kearney-Deutschland a schema:Organization ;
+    schema:name "A.T. Kearney Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_ARD---ZDF a schema:Organization ;
+    schema:name "ARD / ZDF" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_Accenture-Deutschland a schema:Organization ;
+    schema:name "Accenture Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_Allianz a schema:Organization ;
+    schema:name "Allianz" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Axel-Springer a schema:Organization ;
+    schema:name "Axel Springer" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_B--Braun-Melsungen a schema:Organization ;
+    schema:name "B. Braun Melsungen" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_BCG-Germany a schema:Organization ;
+    schema:name "BCG Germany" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_Bayer-AG a schema:Organization ;
+    schema:name "Bayer AG" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Bayerisches-Kultusministerium a schema:Organization ;
+    schema:name "Bayerisches Kultusministerium" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:DE_org_Beiersdorf a schema:Organization ;
+    schema:name "Beiersdorf" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_BerlinHamburgMunichFrankfurtCologneStuttgartDüsseldorfLeipzigDortmundEssenDresdenBremen a schema:Organization ;
+    schema:name "{'Berlin': {'electricity': 'Vattenfall', 'water': 'Berliner Wasserbetriebe'}, 'Hamburg': {'electricity': 'Hamburger Energiewerke', 'water': 'Hamburg Wasser'}, 'Munich': {'electricity': 'SWM Stadtwerke München', 'water': 'SWM Stadtwerke München'}, 'Frankfurt': {'electricity': 'Mainova', 'water': 'Mainova'}, 'Cologne': {'electricity': 'RheinEnergie', 'water': 'RheinEnergie'}, 'Stuttgart': {'electricity': 'EnBW', 'water': 'EnBW'}, 'Düsseldorf': {'electricity': 'Stadtwerke Düsseldorf', 'water': 'Stadtwerke Düsseldorf'}, 'Leipzig': {'electricity': 'Stadtwerke Leipzig', 'water': 'Leipziger Wasserwerke'}, 'Dortmund': {'electricity': 'DEW21', 'water': 'DEW21'}, 'Essen': {'electricity': 'Stadtwerke Essen', 'water': 'Stadtwerke Essen'}, 'Dresden': {'electricity': 'SachsenEnergie', 'water': 'SachsenEnergie'}, 'Bremen': {'electricity': 'swb', 'water': 'swb'}}" ;
+    pkgc:utilityService "by_city"^^xsd:string .
+
+loc:DE_org_Berliner-Schulen a schema:Organization ;
+    schema:name "Berliner Schulen" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:DE_org_Bertelsmann a schema:Organization ;
+    schema:name "Bertelsmann" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_Bilfinger-SE a schema:Organization ;
+    schema:name "Bilfinger SE" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:DE_org_Boehringer-Ingelheim a schema:Organization ;
+    schema:name "Boehringer Ingelheim" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Bosch a schema:Organization ;
+    schema:name "Bosch" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Celonis a schema:Organization ;
+    schema:name "Celonis" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Charité-Berlin a schema:Organization ;
+    schema:name "Charité Berlin" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Comdirect a schema:Organization ;
+    schema:name "Comdirect" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Commerzbank a schema:Organization ;
+    schema:name "Commerzbank" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_DHL-Paket a schema:Organization ;
+    schema:name "DHL Paket" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:DE_org_DZ-Bank a schema:Organization ;
+    schema:name "DZ Bank" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_DeepL a schema:Organization ;
+    schema:name "DeepL" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_DekaBank a schema:Organization ;
+    schema:name "DekaBank" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Delft-University-of-Technology a schema:Organization ;
+    schema:name "Delft University of Technology" .
+
+loc:DE_org_Deloitte-Deutschland a schema:Organization ;
+    schema:name "Deloitte Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_Deutsche-Bank a schema:Organization ;
+    schema:name "Deutsche Bank" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Deutsche-Telekom a schema:Organization ;
+    schema:name "Deutsche Telekom" ;
+    pkgc:employerType "tech_company"^^xsd:string ;
+    pkgc:utilityService "internet"^^xsd:string .
+
+loc:DE_org_Diakonissenkrankenhaus-Stuttgart a schema:Organization ;
+    schema:name "Diakonissenkrankenhaus Stuttgart" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_EPFL-Lausanne a schema:Organization ;
+    schema:name "EPFL Lausanne" .
+
+loc:DE_org_ETH-Zurich a schema:Organization ;
+    schema:name "ETH Zurich" .
+
+loc:DE_org_EY-Deutschland a schema:Organization ;
+    schema:name "EY Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_Flink-DE a schema:Organization ;
+    schema:name "Flink DE" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:DE_org_Freie-Universität-Berlin a schema:Organization ;
+    schema:name "Freie Universität Berlin" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Fresenius a schema:Organization ;
+    schema:name "Fresenius" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Funke-Mediengruppe a schema:Organization ;
+    schema:name "Funke Mediengruppe" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_GLS-Germany a schema:Organization ;
+    schema:name "GLS Germany" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:DE_org_Goethe-Universität-Frankfurt a schema:Organization ;
+    schema:name "Goethe-Universität Frankfurt" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Goldbeck-GmbH a schema:Organization ;
+    schema:name "Goldbeck GmbH" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:DE_org_Grünenthal a schema:Organization ;
+    schema:name "Grünenthal" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_HU-Berlin a schema:Organization ;
+    schema:name "HU Berlin" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Hamburger-Bildungsbehörde a schema:Organization ;
+    schema:name "Hamburger Bildungsbehörde" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:DE_org_Heidelberg-University a schema:Organization ;
+    schema:name "Heidelberg University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Helios-Klinikum-Berlin-Buch a schema:Organization ;
+    schema:name "Helios Klinikum Berlin-Buch" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Heraeus-Medical a schema:Organization ;
+    schema:name "Heraeus Medical" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Hochtief-AG a schema:Organization ;
+    schema:name "Hochtief AG" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:DE_org_Horváth---Partners a schema:Organization ;
+    schema:name "Horváth & Partners" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_ING-Deutschland a schema:Organization ;
+    schema:name "ING Deutschland" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_KPMG-Deutschland a schema:Organization ;
+    schema:name "KPMG Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_KU-Leuven a schema:Organization ;
+    schema:name "KU Leuven" .
+
+loc:DE_org_LMU-Munich a schema:Organization ;
+    schema:name "LMU Munich" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Landesbank-Baden-Württemberg a schema:Organization ;
+    schema:name "Landesbank Baden-Württemberg" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Lieferando--Just-Eat- a schema:Organization ;
+    schema:name "Lieferando (Just Eat)" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:DE_org_McKinsey---Company-Deutschland a schema:Organization ;
+    schema:name "McKinsey & Company Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_Merck-KGaA a schema:Organization ;
+    schema:name "Merck KGaA" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Munich-Re a schema:Organization ;
+    schema:name "Munich Re" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_NRW-Schulen a schema:Organization ;
+    schema:name "NRW Schulen" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:DE_org_Personio a schema:Organization ;
+    schema:name "Personio" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Politecnico-di-Milano a schema:Organization ;
+    schema:name "Politecnico di Milano" .
+
+loc:DE_org_ProSiebenSat-1-Media a schema:Organization ;
+    schema:name "ProSiebenSat.1 Media" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_PwC-Deutschland a schema:Organization ;
+    schema:name "PwC Deutschland" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_RTL-Group a schema:Organization ;
+    schema:name "RTL Group" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_Ratiopharm a schema:Organization ;
+    schema:name "Ratiopharm" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Rocket-Internet a schema:Organization ;
+    schema:name "Rocket Internet" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Roland-Berger a schema:Organization ;
+    schema:name "Roland Berger" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:DE_org_SAP a schema:Organization ;
+    schema:name "SAP" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_STRABAG-SE a schema:Organization ;
+    schema:name "STRABAG SE" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:DE_org_Self-employed a schema:Organization ;
+    schema:name "Self-employed" ;
+    pkgc:employerType "self_employed"^^xsd:string .
+
+loc:DE_org_Siemens a schema:Organization ;
+    schema:name "Siemens" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Sparkasse-Berlin a schema:Organization ;
+    schema:name "Sparkasse Berlin" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:DE_org_Spiegel-Verlag a schema:Organization ;
+    schema:name "Spiegel-Verlag" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_Stada-Arzneimittel a schema:Organization ;
+    schema:name "Stada Arzneimittel" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:DE_org_Stadtwerke--city- a schema:Organization ;
+    schema:name "Stadtwerke {city}" ;
+    pkgc:utilityService "electricity"^^xsd:string,
+        "water"^^xsd:string .
+
+loc:DE_org_Süddeutsche-Zeitung a schema:Organization ;
+    schema:name "Süddeutsche Zeitung" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_TU-Berlin a schema:Organization ;
+    schema:name "TU Berlin" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_TU-Munich a schema:Organization ;
+    schema:name "TU Munich" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_TeamViewer a schema:Organization ;
+    schema:name "TeamViewer" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Universität-Hamburg a schema:Organization ;
+    schema:name "Universität Hamburg" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Universität-Köln a schema:Organization ;
+    schema:name "Universität Köln" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Universität-Stuttgart a schema:Organization ;
+    schema:name "Universität Stuttgart" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:DE_org_Universität-Wien a schema:Organization ;
+    schema:name "Universität Wien" .
+
+loc:DE_org_Universitätsklinikum-Frankfurt a schema:Organization ;
+    schema:name "Universitätsklinikum Frankfurt" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Universitätsklinikum-Freiburg a schema:Organization ;
+    schema:name "Universitätsklinikum Freiburg" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Universitätsklinikum-Hamburg a schema:Organization ;
+    schema:name "Universitätsklinikum Hamburg" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Universitätsklinikum-Köln a schema:Organization ;
+    schema:name "Universitätsklinikum Köln" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Universitätsklinikum-Leipzig a schema:Organization ;
+    schema:name "Universitätsklinikum Leipzig" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Universitätsklinikum-München a schema:Organization ;
+    schema:name "Universitätsklinikum München" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Vinci-Deutschland a schema:Organization ;
+    schema:name "Vinci Deutschland" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:DE_org_Vivantes-Netzwerk-für-Gesundheit a schema:Organization ;
+    schema:name "Vivantes Netzwerk für Gesundheit" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:DE_org_Wolt-DE a schema:Organization ;
+    schema:name "Wolt DE" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:DE_org_Zalando a schema:Organization ;
+    schema:name "Zalando" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:DE_org_Zeit-Verlag a schema:Organization ;
+    schema:name "Zeit-Verlag" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_dpa--Deutsche-Presse-Agentur- a schema:Organization ;
+    schema:name "dpa (Deutsche Presse-Agentur)" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:DE_org_electricity a schema:Organization ;
+    schema:name "['electricity']" ;
+    pkgc:utilityService "satellite_inherits"^^xsd:string .
+
+loc:DE_org_rentalshared- a schema:Organization ;
+    schema:name "{'rental': 'Hausverwaltung – Miete', 'shared': 'WG-Miete', 'student_hall': 'Studierendenwerk – Wohnheim'}" ;
+    pkgc:utilityService "rent_payees"^^xsd:string .
+
+loc:DE_party_AfD a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "AfD" .
+
+loc:DE_party_CDU-CSU a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "CDU/CSU" .
+
+loc:DE_party_Die-Linke a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Die Linke" .
+
+loc:DE_party_FDP a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "FDP" .
+
+loc:DE_party_Grüne a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Grüne" .
+
+loc:DE_party_SPD a schema:PoliticalParty ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "SPD" .
+
+loc:DE_town_regional a schema:City ;
+    schema:containedInPlace loc:DE_city_Berlin,
+        loc:DE_city_Cologne,
+        loc:DE_city_Düsseldorf,
+        loc:DE_city_Frankfurt,
+        loc:DE_city_Hamburg,
+        loc:DE_city_Munich,
+        loc:DE_city_Stuttgart ;
+    schema:name "regional" .
+
+loc:DE_town_suburban a schema:City ;
+    schema:containedInPlace loc:DE_city_Berlin,
+        loc:DE_city_Cologne,
+        loc:DE_city_Düsseldorf,
+        loc:DE_city_Frankfurt,
+        loc:DE_city_Hamburg,
+        loc:DE_city_Munich,
+        loc:DE_city_Stuttgart ;
+    schema:name "suburban" .
+
+loc:DE_city_Bremen a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Bremen" .
+
+loc:DE_city_Dortmund a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Dortmund" .
+
+loc:DE_city_Dresden a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Dresden" .
+
+loc:DE_city_Essen a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Essen" .
+
+loc:DE_city_Leipzig a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Leipzig" .
+
+loc:DE_city_Berlin a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Berlin" .
+
+loc:DE_city_Cologne a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Cologne" .
+
+loc:DE_city_Düsseldorf a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Düsseldorf" .
+
+loc:DE_city_Frankfurt a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Frankfurt" .
+
+loc:DE_city_Hamburg a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Hamburg" .
+
+loc:DE_city_Munich a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Munich" .
+
+loc:DE_city_Stuttgart a schema:City ;
+    schema:addressCountry "DE"^^xsd:string ;
+    schema:name "Stuttgart" .
+

@@ -1,0 +1,13 @@
+# (d) Medication refills that fall within a trip interval (the persona refilled while away).
+# A refill is a pharmacy transaction linked by synthpkg:hasMedicationRefill with synthpkg:refillDate;
+# synthpkg:Trip is a subclass of schema:Trip. Reads: observed_pkg + background_kg.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <https://schema.org/>
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+SELECT DISTINCT ?refill ?trip WHERE {
+  ?trip a schema:Trip ; schema:startDate ?ts ; schema:endDate ?te .
+  ?person synthpkg:hasMedicationRefill ?refill .
+  ?refill synthpkg:refillDate ?rd .
+  FILTER (STRDT(SUBSTR(STR(?rd), 1, 10), xsd:date) >= STRDT(SUBSTR(STR(?ts), 1, 10), xsd:date) &&
+          STRDT(SUBSTR(STR(?rd), 1, 10), xsd:date) <= STRDT(SUBSTR(STR(?te), 1, 10), xsd:date))
+}

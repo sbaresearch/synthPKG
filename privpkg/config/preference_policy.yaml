@@ -1,0 +1,326 @@
+# Closed activity vocabulary for the preference policy.
+# lexicon entries are lower-case regex fragments matched as
+#   \b<entry>\w{0,2}\b   (so "walk\w*" also matches "walking", "rest" never matches "restaurant")
+# evidence: [class, predicate, regex] patterns counted in the observed graph.
+enabled: true
+# Texts containing one of these whole words map to no activity (privacy rules are never behaviour).
+privacy_exclusion: "data|privacy|private|password|share|account|security|confidential"
+activities:
+  concert:
+    lexicon: ["classical music", "jazz", "rock music", "pop music", "indie music", "world music", "hip-hop", "concert", "opera", "country music", "ambient music", "lo-fi music"]
+    merchant_categories: [music]
+    event_title: "Concert evening"
+    cadence_per_week: 0.25
+    time_window: [19, 22]
+    days: any
+    with_role: friend
+    evidence:
+      - [schema:Event, schema:name, "^Concert evening"]
+      - [schema:Order, synthpkg:orderCategory, "^(music)$"]
+  cinema:
+    lexicon: ["films", "cinema", "movie"]
+    merchant_categories: [streaming]
+    event_title: "Cinema night"
+    cadence_per_week: 0.25
+    time_window: [19, 22]
+    days: weekend
+    with_role: friend
+    evidence:
+      - [schema:Event, schema:name, "^Cinema night"]
+      - [schema:Order, synthpkg:orderCategory, "^(streaming)$"]
+  streaming:
+    lexicon: ["streaming series", "documentary series", "youtube", "netflix", "true crime", "news tv", "news programs", "travel documentaries"]
+    merchant_categories: [streaming, subscriptions]
+    cadence_per_week: 0
+    time_window: [19, 23]
+    days: any
+    evidence:
+      - [schema:Order, synthpkg:orderCategory, "^(streaming|subscriptions)$"]
+  reading:
+    lexicon: ["books", "novels", "non-fiction", "biography", "audiobook", "book club", "travel blogs"]
+    place_types: [library]
+    merchant_categories: [books, newspapers]
+    event_title: "Book club"
+    cadence_per_week: 0.25
+    time_window: [18, 21]
+    days: weekday
+    with_role: friend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(library)$"]
+      - [schema:Event, schema:name, "^Book club"]
+      - [schema:Order, synthpkg:orderCategory, "^(books|newspapers)$"]
+  podcasts:
+    lexicon: ["podcast"]
+    merchant_categories: [subscriptions]
+    cadence_per_week: 0
+    time_window: [7, 9]
+    days: any
+    evidence:
+      - [schema:Order, synthpkg:orderCategory, "^(subscriptions)$"]
+  gaming:
+    lexicon: ["gaming", "video games", "board games"]
+    merchant_categories: [gaming, toys]
+    event_title: "Board game night"
+    cadence_per_week: 0.25
+    time_window: [19, 23]
+    days: weekend
+    with_role: friend
+    evidence:
+      - [schema:Event, schema:name, "^Board game night"]
+      - [schema:Order, synthpkg:orderCategory, "^(gaming|toys)$"]
+  museum:
+    lexicon: ["museum", "exhibition", "gallery"]
+    event_title: "Museum visit"
+    cadence_per_week: 0.25
+    time_window: [10, 17]
+    days: weekend
+    with_role: partner
+    evidence:
+      - [schema:Event, schema:name, "^Museum visit"]
+  gardening:
+    lexicon: ["gardening", "garden", "planting"]
+    place_types: [park]
+    merchant_categories: [garden]
+    event_title: "Community gardening"
+    cadence_per_week: 0.5
+    time_window: [9, 12]
+    days: weekend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(park)$"]
+      - [schema:Event, schema:name, "^Community gardening"]
+      - [schema:Order, synthpkg:orderCategory, "^(garden)$"]
+  cooking:
+    lexicon: ["home cooking", "cooking shows", "cooking"]
+    place_types: [supermarket]
+    merchant_categories: [household]
+    cadence_per_week: 1
+    time_window: [16, 19]
+    days: any
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(supermarket)$"]
+      - [schema:Order, synthpkg:orderCategory, "^(household)$"]
+  hiking:
+    lexicon: ["hiking", "outdoor"]
+    place_types: [park]
+    merchant_categories: [accessories, outdoor]
+    event_title: "Hiking trip"
+    cadence_per_week: 0.25
+    time_window: [8, 12]
+    days: weekend
+    with_role: friend
+    metric: steps
+    direction: 1
+    monthly_delta: 300
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(park)$"]
+      - [schema:Event, schema:name, "^Hiking trip"]
+      - [schema:Order, synthpkg:orderCategory, "^(accessories|outdoor)$"]
+  cycling:
+    lexicon: ["cycling", "bike"]
+    place_types: [park]
+    merchant_categories: [accessories]
+    cadence_per_week: 1
+    time_window: [7, 9]
+    days: any
+    metric: steps
+    direction: 1
+    monthly_delta: 200
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(park)$"]
+      - [schema:Order, synthpkg:orderCategory, "^(accessories)$"]
+  walking:
+    lexicon: ["walk\\w*", "running", "jogging"]
+    place_types: [park]
+    cadence_per_week: 3
+    time_window: [7, 9]
+    days: any
+    metric: steps
+    direction: 1
+    monthly_delta: 400
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(park)$"]
+  gym:
+    lexicon: ["gym", "fitness", "workout", "sport", "stay healthy and fit"]
+    place_types: [gym]
+    merchant_categories: [fitness]
+    cadence_per_week: 2
+    time_window: [17, 20]
+    days: weekday
+    metric: steps
+    direction: 1
+    monthly_delta: 300
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(gym)$"]
+      - [schema:Order, synthpkg:orderCategory, "^(fitness)$"]
+  yoga:
+    lexicon: ["yoga", "pilates", "meditation"]
+    place_types: [gym]
+    event_title: "Yoga class"
+    cadence_per_week: 1
+    time_window: [18, 20]
+    days: weekday
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(gym)$"]
+      - [schema:Event, schema:name, "^Yoga class"]
+  football:
+    lexicon: ["football", "sport podcasts"]
+    event_title: "Football match"
+    cadence_per_week: 0.25
+    time_window: [15, 18]
+    days: weekend
+    with_role: friend
+    evidence:
+      - [schema:Event, schema:name, "^Football match"]
+  photography:
+    lexicon: ["photography", "camera"]
+    place_types: [park]
+    merchant_categories: [electronics]
+    cadence_per_week: 0.5
+    time_window: [9, 12]
+    days: weekend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(park)$"]
+      - [schema:Order, synthpkg:orderCategory, "^(electronics)$"]
+  chess:
+    lexicon: ["chess"]
+    place_types: [community_centre]
+    event_title: "Chess club evening"
+    cadence_per_week: 0.5
+    time_window: [18, 21]
+    days: weekday
+    with_role: friend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(community_centre)$"]
+      - [schema:Event, schema:name, "^Chess club evening"]
+  language:
+    lexicon: ["language learning", "language"]
+    merchant_categories: [education]
+    event_title: "Language class"
+    cadence_per_week: 1
+    time_window: [18, 20]
+    days: weekday
+    evidence:
+      - [schema:Event, schema:name, "^Language class"]
+      - [schema:Order, synthpkg:orderCategory, "^(education)$"]
+  learning:
+    lexicon: ["learn new", "lectures", "course", "workshop", "ted talks"]
+    place_types: [library]
+    merchant_categories: [education, books]
+    event_title: "Workshop"
+    cadence_per_week: 0.25
+    time_window: [9, 12]
+    days: weekday
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(library)$"]
+      - [schema:Event, schema:name, "^Workshop"]
+      - [schema:Order, synthpkg:orderCategory, "^(education|books)$"]
+  diy:
+    lexicon: ["diy", "repairs", "home improvement"]
+    merchant_categories: [hardware, tools]
+    cadence_per_week: 0
+    time_window: [10, 16]
+    days: weekend
+    evidence:
+      - [schema:Order, synthpkg:orderCategory, "^(hardware|tools)$"]
+  tech:
+    lexicon: ["open-source", "technology news", "tech podcasts", "software"]
+    merchant_categories: [electronics, software]
+    cadence_per_week: 0
+    time_window: [19, 23]
+    days: any
+    evidence:
+      - [schema:Order, synthpkg:orderCategory, "^(electronics|software)$"]
+  networking:
+    lexicon: ["networking", "professional network", "conferences"]
+    event_title: "Networking meetup"
+    cadence_per_week: 0.25
+    time_window: [18, 21]
+    days: weekday
+    with_role: colleague
+    evidence:
+      - [schema:Event, schema:name, "^Networking meetup"]
+  family_time:
+    lexicon: ["family", "close friends", "children", "parenting", "grandchildren"]
+    merchant_categories: [toys]
+    event_title: "Family dinner"
+    cadence_per_week: 1
+    time_window: [18, 21]
+    days: any
+    with_role: family
+    evidence:
+      - [schema:Event, schema:name, "^Family dinner"]
+      - [schema:Order, synthpkg:orderCategory, "^(toys)$"]
+  church_service:
+    lexicon: ["church", "worship", "religious"]
+    place_types: [church]
+    event_title: "Sunday service"
+    cadence_per_week: 1
+    time_window: [9, 12]
+    days: weekend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(church)$"]
+      - [schema:Event, schema:name, "^Sunday service"]
+  community:
+    lexicon: ["belonging", "settle in", "feel at home", "local clubs", "volunteer", "communit(?:y|ies)"]
+    place_types: [community_centre]
+    event_title: "Community meetup"
+    cadence_per_week: 0.5
+    time_window: [18, 21]
+    days: any
+    with_role: friend
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(community_centre)$"]
+      - [schema:Event, schema:name, "^Community meetup"]
+  healthy_eating:
+    lexicon: ["vegan", "vegetarian", "gluten-free", "low-sodium", "diabetic", "halal", "kosher"]
+    place_types: [supermarket]
+    merchant_categories: [health, health_food, organic_food, specialty_food]
+    cadence_per_week: 0
+    time_window: [16, 19]
+    days: any
+    metric: weight_kg
+    direction: -1
+    monthly_delta: -0.3
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(supermarket)$"]
+      - [schema:Order, synthpkg:orderCategory, "^(health|health_food|organic_food|specialty_food)$"]
+  sleep_hygiene:
+    lexicon: ["sleep", "rest", "burnout", "overwork", "balance between work"]
+    cadence_per_week: 0
+    time_window: [21, 23]
+    days: any
+    metric: sleep_hours
+    direction: 1
+    monthly_delta: 0.1
+  medication_routine:
+    lexicon: ["medication", "prescription", "refill"]
+    place_types: [pharmacy]
+    cadence_per_week: 0
+    time_window: [8, 12]
+    days: weekday
+    domain: health
+    evidence:
+      - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(pharmacy)$"]
+      - [schema:MedicalClinic, schema:startDate, "."]
+  health_checkup:
+    lexicon: ["medical appointments", "check-up", "checkup", "health services", "simple to reach"]
+    cadence_per_week: 0
+    time_window: [8, 12]
+    days: weekday
+    with_role: doctor
+    domain: health
+    evidence:
+      - [schema:MedicalClinic, schema:startDate, "."]
+  focus_time:
+    lexicon: ["concentrate", "uninterrupted", "quiet time", "focus"]
+    event_title: "Focus block"
+    cadence_per_week: 2
+    time_window: [8, 11]
+    days: weekday
+    evidence:
+      - [schema:Event, schema:name, "^Focus block"]
+  saving:
+    lexicon: ["savings", "expenses", "budget", "cash flow", "steady.*income", "overspend"]
+    cadence_per_week: 0
+    time_window: [0, 24]
+    days: any

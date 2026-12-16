@@ -1,0 +1,373 @@
+@prefix pkgc:    <https://w3id.org/synthpkg/config/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:  <https://schema.org/> .
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
+
+pkgc: a owl:Ontology ;
+    rdfs:label "SynthPKG instantiation vocabulary"@en ;
+    dcterms:title "SynthPKG instantiation vocabulary"@en ;
+    dcterms:description """Describes what one SynthPKG instantiation declares:
+its domains, its disclosure policy, its archetypes, its locales, and the
+counterfactual operators applied to a dataset. Deliberately does NOT model
+sampling distributions --- those parameterise a process rather than asserting
+anything about a world, and belong in configuration. Derived
+competency-question-first; see config_competency_questions.md."""@en ;
+    dcterms:created "2026-09-17"^^xsd:date ;
+    owl:versionInfo "1.0" ;
+    owl:versionIRI <https://w3id.org/synthpkg/config/1.0> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    owl:imports <https://w3id.org/synthpkg/> ;
+    rdfs:seeAlso <https://w3id.org/synthpkg/> ;
+    .
+
+# ---------------------------------------------------------------------------
+# CCQ1 — what does this instantiation emit?
+# ---------------------------------------------------------------------------
+
+# Local declarations for reused external terms referenced in axioms below,
+# for the same reason the core module carries them: an untyped target is an
+# Important OOPS! pitfall (P34/P35) and leaves a reasoner nothing to work with.
+prov:Activity a owl:Class .
+prov:Entity a owl:Class .
+dpv:Concept a owl:Class .
+schema:Organization a owl:Class .
+schema:Event a owl:Class .
+skos:Concept a owl:Class .
+
+pkgc:Instantiation a owl:Class ;
+    rdfs:label "Instantiation"@en ;
+    rdfs:comment "One configured instance of the generation method: a domain set, a disclosure policy, archetypes and locales. Identified by the configuration hash recorded on the generating activity."@en ;
+    rdfs:subClassOf prov:Entity ;
+    .
+
+pkgc:Domain a owl:Class ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "A personal-data domain emitted by exactly one projection."@en ;
+    rdfs:subClassOf skos:Concept ;
+    .
+
+pkgc:declaresDomain a owl:ObjectProperty ;
+    rdfs:label "declares domain"@en ;
+    rdfs:comment "Relates an instantiation to a domain it emits. The ten domains of the released instantiation are an instantiation choice, not a property of the method."@en ;
+    rdfs:domain pkgc:Instantiation ;
+    rdfs:range pkgc:Domain ;
+    .
+
+pkgc:projectionModule a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "projection module"@en ;
+    rdfs:comment "Import path of the pure projection that emits this domain."@en ;
+    rdfs:domain pkgc:Domain ;
+    rdfs:range xsd:string ;
+    .
+
+pkgc:consumesBackboneField a owl:DatatypeProperty ;
+    rdfs:label "consumes backbone field"@en ;
+    rdfs:comment "A shared backbone field this domain reads. Makes the cross-domain dependency structure queryable rather than documented in prose."@en ;
+    rdfs:domain pkgc:Domain ;
+    rdfs:range xsd:string ;
+    .
+
+# ---------------------------------------------------------------------------
+# CCQ2, CCQ3 — what is withheld, and at what granularity
+# ---------------------------------------------------------------------------
+
+pkgc:DisclosurePolicy a owl:Class ;
+    rdfs:label "Disclosure policy"@en ;
+    rdfs:comment "The rule set governing what reaches the observed graph. The observed graph is the view exposed to an application ecosystem under this policy; a persona's complete PKG is the union of the observed and private-truth graphs."@en ;
+    rdfs:subClassOf odrl:Policy ;
+    .
+
+pkgc:governedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "governed by"@en ;
+    rdfs:domain pkgc:Instantiation ;
+    rdfs:range pkgc:DisclosurePolicy ;
+ ;
+    rdfs:comment "Relates an instantiation to the disclosure policy it enforces."@en .
+
+pkgc:withholdsPredicate a owl:ObjectProperty ;
+    rdfs:label "withholds predicate"@en ;
+    rdfs:comment "A predicate emitted only into private truth. Enforced on every generated dataset, not merely intended."@en ;
+    rdfs:domain pkgc:DisclosurePolicy ;
+    rdfs:range owl:Thing ;
+    skos:note "The object is a property IRI used as an individual (OWL 2 DL punning). The range is owl:Thing because rdf:Property is reserved vocabulary that OWL 2 DL does not allow as a class; shapes-config.ttl requires an IRI."@en ;
+    .
+
+pkgc:protects a owl:ObjectProperty ;
+    rdfs:label "protects"@en ;
+    rdfs:comment "The sensitive-target category a withheld predicate family protects."@en ;
+    rdfs:domain pkgc:DisclosurePolicy ;
+    rdfs:range synthpkg:SensitiveTargetCategory ;
+    .
+
+pkgc:GeneralisationRule a owl:Class ;
+    rdfs:label "Generalisation rule"@en ;
+    rdfs:comment "A fact that is exposed, but at reduced granularity — the home address surfacing as a city rather than a street. Distinct from withholding: the resource exists in the observed view."@en ;
+    .
+
+pkgc:generalises a owl:ObjectProperty ;
+    rdfs:label "generalises"@en ;
+    rdfs:domain pkgc:DisclosurePolicy ;
+    rdfs:range pkgc:GeneralisationRule ;
+ ;
+    rdfs:comment "Relates a disclosure policy to a generalisation rule it applies. Distinct from withholding: the fact is still exposed, only at coarser granularity."@en .
+
+pkgc:generalisedPredicate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "generalised predicate"@en ;
+    rdfs:domain pkgc:GeneralisationRule ;
+    rdfs:range owl:Thing ;
+    skos:note "The object is a property IRI used as an individual (OWL 2 DL punning); range owl:Thing because rdf:Property is reserved vocabulary in OWL 2 DL. shapes-config.ttl requires an IRI."@en ;
+    rdfs:comment "The predicate whose granularity a generalisation rule reduces — the exact home address, in the released instantiation."@en .
+
+pkgc:exposedAs a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "exposed as"@en ;
+    rdfs:comment "The predicate that carries the reduced-granularity form in the observed graph."@en ;
+    rdfs:domain pkgc:GeneralisationRule ;
+    rdfs:range owl:Thing ;
+    skos:note "The object is a property IRI used as an individual (OWL 2 DL punning); range owl:Thing because rdf:Property is reserved vocabulary in OWL 2 DL. shapes-config.ttl requires an IRI."@en ;
+    .
+
+pkgc:sensitivityLevel a owl:ObjectProperty ;
+    rdfs:label "sensitivity level"@en ;
+    rdfs:comment "DPV sensitivity attached to the withheld form."@en ;
+    rdfs:domain pkgc:GeneralisationRule ;
+    rdfs:range dpv:Concept ;
+    .
+
+# ---------------------------------------------------------------------------
+# CCQ4 — archetypes and the dimensions they vary
+# ---------------------------------------------------------------------------
+
+pkgc:Archetype a owl:Class ;
+    rdfs:label "Archetype"@en ;
+    rdfs:comment "A point in the behavioural parameter space the projections consume. Not a taxonomy of people: a coverage design over generator-relevant variation."@en ;
+    rdfs:subClassOf skos:Concept ;
+    .
+
+pkgc:declaresArchetype a owl:ObjectProperty ;
+    rdfs:label "declares archetype"@en ;
+    rdfs:domain pkgc:Instantiation ;
+    rdfs:range pkgc:Archetype ;
+ ;
+    rdfs:comment "Relates an instantiation to an archetype it can generate."@en .
+
+pkgc:BehaviouralDimension a owl:Class ;
+    rdfs:label "Behavioural dimension"@en ;
+    rdfs:comment "An axis along which archetypes differ and which at least one projection reads — work mode, travel frequency, employer type, privacy profile, confidential project, commute geography."@en ;
+    rdfs:subClassOf skos:Concept ;
+    .
+
+pkgc:variesAlong a owl:ObjectProperty ;
+    rdfs:label "varies along"@en ;
+    rdfs:domain pkgc:Archetype ;
+    rdfs:range pkgc:BehaviouralDimension ;
+ ;
+    rdfs:comment "Relates an archetype to a behavioural dimension it is defined along."@en .
+
+pkgc:dimensionValue a owl:DatatypeProperty ;
+    rdfs:label "dimension value"@en ;
+    rdfs:domain pkgc:Archetype ;
+    rdfs:range xsd:string ;
+ ;
+    rdfs:comment "The value an archetype takes on one behavioural dimension, as a dimension=value literal."@en .
+
+# ---------------------------------------------------------------------------
+# CCQ5 — locales and the world facts they supply
+# ---------------------------------------------------------------------------
+
+pkgc:Locale a owl:Class ;
+    rdfs:label "Locale"@en ;
+    rdfs:comment "A configured locale. Its world facts — holidays, cities, employers, parties — are published as RDF; its sampling parameters remain configuration."@en ;
+    .
+
+pkgc:declaresLocale a owl:ObjectProperty ;
+    rdfs:label "declares locale"@en ;
+    rdfs:domain pkgc:Instantiation ;
+    rdfs:range pkgc:Locale ;
+ ;
+    rdfs:comment "Relates an instantiation to a locale it can generate for."@en .
+
+pkgc:suppliesFacts a owl:ObjectProperty ;
+    rdfs:label "supplies facts"@en ;
+    rdfs:comment "The RDF document carrying this locale's world facts."@en ;
+    rdfs:domain pkgc:Locale ;
+    rdfs:range owl:Thing ;
+    .
+
+pkgc:countryCode a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "country code"@en ;
+    rdfs:domain pkgc:Locale ;
+    rdfs:range xsd:string ;
+ ;
+    rdfs:comment "ISO 3166-1 alpha-2 code of a locale."@en .
+
+pkgc:PublicHoliday a owl:Class ;
+    rdfs:label "Public holiday"@en ;
+    rdfs:comment "A statutory holiday of a locale — a fact about the world, not a generator parameter, which is why it is published as RDF."@en ;
+    rdfs:subClassOf schema:Event ;
+    .
+
+# The shape of a recurring holiday: either a fixed calendar day, or an offset
+# from Easter Sunday. Both are needed because the two kinds cannot be
+# expressed in one another — an Easter-relative holiday has no fixed date, and
+# schema.org has no term for either. Emitted by scripts/emit_locale_facts.py
+# into ontology/locales/*.ttl.
+
+pkgc:recursOnMonth a owl:DatatypeProperty ;
+    rdfs:label "recurs on month"@en ;
+    rdfs:domain pkgc:PublicHoliday ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Calendar month (1-12) of a fixed-date holiday."@en ;
+    .
+
+pkgc:recursOnDay a owl:DatatypeProperty ;
+    rdfs:label "recurs on day"@en ;
+    rdfs:domain pkgc:PublicHoliday ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Day of the month of a fixed-date holiday."@en ;
+    .
+
+pkgc:easterOffsetDays a owl:DatatypeProperty ;
+    rdfs:label "Easter offset days"@en ;
+    rdfs:domain pkgc:PublicHoliday ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Offset in days from Easter Sunday, for a movable holiday (Easter Monday 1, Ascension 39, Whit Monday 50). Present instead of recursOnMonth/recursOnDay, never alongside them."@en ;
+    .
+
+pkgc:employerType a owl:DatatypeProperty ;
+    rdfs:label "employer type"@en ;
+    rdfs:domain schema:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Sector key of a named employer in a locale (university, tech_company, hospital, ...). Archetypes select an employer by this key, which is why the key and not just the name is published."@en ;
+    .
+
+pkgc:utilityService a owl:DatatypeProperty ;
+    rdfs:label "utility service"@en ;
+    rdfs:domain schema:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Kind of utility a named provider supplies in a locale (electricity, internet, mobile, ...)."@en ;
+    .
+
+# ---------------------------------------------------------------------------
+# CCQ9 — what fixes each parameter, and what merely chose it
+# ---------------------------------------------------------------------------
+# The vocabulary deliberately does not model sampling distributions: a
+# distribution parameterises a process rather than asserting anything about a
+# world. Where a parameter *came from* is a different matter, and it is an
+# assertion: this value is what it is because a named source reports it, or
+# because someone chose it. A synthetic benchmark stands on that distinction,
+# so it is stated in RDF rather than in YAML comments.
+
+pkgc:ParameterGroup a owl:Class ;
+    rdfs:label "Parameter group"@en ;
+    rdfs:comment "A group of generation parameters with one provenance story, identified by its path in the configuration."@en ;
+    rdfs:subClassOf prov:Entity ;
+    .
+
+pkgc:CalibrationSource a owl:Class ;
+    rdfs:label "Calibration source"@en ;
+    rdfs:comment "A published source that fixes the value of a parameter group: a population survey, a clinical guideline, a paper."@en ;
+    rdfs:subClassOf prov:Entity ;
+    .
+
+pkgc:parameterPath a owl:DatatypeProperty ;
+    rdfs:label "parameter path"@en ;
+    rdfs:domain pkgc:ParameterGroup ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Dotted path of the group in generation.yaml (for example health.comorbidity_or). Must resolve; tests/test_calibration_register.py loads the YAML and follows it."@en ;
+    .
+
+pkgc:calibrationStatus a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "calibration status"@en ;
+    rdfs:domain pkgc:ParameterGroup ;
+    rdfs:range xsd:string ;
+    rdfs:comment """One of: calibrated (a cited source fixes the value), derived (follows from a calibrated value or a modelling identity), design-choice (set so the benchmark works; claims no population match), unverified (population-shaped and plausible, but no source is recorded). The last value is the useful one: it marks what a reviewer should ask about instead of letting an uncited number pass as a calibrated one."""@en ;
+    .
+
+pkgc:calibratedBy a owl:ObjectProperty ;
+    rdfs:label "calibrated by"@en ;
+    rdfs:domain pkgc:ParameterGroup ;
+    rdfs:range pkgc:CalibrationSource ;
+    rdfs:comment "The source a parameter group's values come from. A group may name more than one."@en ;
+    .
+
+pkgc:calibrationRegister a owl:ObjectProperty ;
+    rdfs:label "calibration register"@en ;
+    rdfs:domain pkgc:Instantiation ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "The published register of parameter groups and their sources for this instantiation, so a dataset carries a resolvable pointer to where its numbers came from."@en ;
+    .
+
+# ---------------------------------------------------------------------------
+# CCQ6, CCQ7 — provenance and counterfactual condition
+# ---------------------------------------------------------------------------
+
+pkgc:wasConfiguredBy a owl:ObjectProperty ;
+    rdfs:label "was configured by"@en ;
+    rdfs:comment "Links the generating PROV activity to the instantiation description, so the configHash literal already recorded resolves to something."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range pkgc:Instantiation ;
+    .
+
+pkgc:ViolationOperator a owl:Class ;
+    rdfs:subClassOf pkgc:OperatorCondition ;
+    rdfs:label "Compositional violation operator"@en ;
+    rdfs:comment "An operator that removes one shared structure while preserving local validity and record volume."@en ;
+    .
+
+pkgc:appliedOperator a owl:ObjectProperty ;
+    rdfs:label "applied operator"@en ;
+    rdfs:comment "Recorded in the annotations graph only: in the observed graph it would reveal which arm a consumer holds."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range pkgc:ViolationOperator ;
+    .
+
+pkgc:severs a owl:DatatypeProperty ;
+    rdfs:label "severs"@en ;
+    rdfs:comment "The shared structure this operator removes."@en ;
+    rdfs:domain pkgc:ViolationOperator ;
+    rdfs:range xsd:string ;
+    .
+
+# The "intact" counterparts exist so that a dataset can record its condition
+# with a CONSTANT property signature. Emitting appliedOperator only in ablated
+# arms would itself distinguish the arms -- the leak the operators are designed
+# to avoid, and caught by tests/test_operator_invariance.py.
+pkgc:OperatorCondition a owl:Class ;
+    rdfs:label "Operator condition"@en ;
+    rdfs:comment "The state of one shared structure in a dataset: severed by an operator, or intact."@en ;
+    .
+
+pkgc:BackboneIntact a pkgc:OperatorCondition ;
+    rdfs:label "backbone intact"@en ;
+    rdfs:comment "The shared event backbone was used: every domain drew its dates from one skeleton. The counterpart of pkgc:BackboneOperator, and asserted just as explicitly — a predicate present only in ablated arms would itself distinguish them."@en .
+
+pkgc:RegistryIntact a pkgc:OperatorCondition ;
+    rdfs:label "registry intact"@en ;
+    rdfs:comment "The shared entity registry was used: one canonical IRI per recurring entity across all domains."@en .
+
+pkgc:IdentifiersIntact a pkgc:OperatorCondition ;
+    rdfs:label "identifiers intact"@en ;
+    rdfs:comment "Identifiers were not split: a contact has one IRI rather than one per domain."@en .
+
+pkgc:BackboneOperator a pkgc:ViolationOperator ;
+    rdfs:label "backbone-severing operator"@en ;
+    pkgc:severs "shared event backbone" ;
+    rdfs:comment "Severs the shared event backbone. Each domain receives decoy dates of the same size, so record volume is preserved and the graph stays locally valid."@en .
+
+pkgc:RegistryOperator a pkgc:ViolationOperator ;
+    rdfs:label "registry-splitting operator"@en ;
+    pkgc:severs "shared entity registry" ;
+    rdfs:comment "Severs the shared entity registry. Each domain draws its own names, with counts matched exactly."@en .
+
+pkgc:IdentifierOperator a pkgc:ViolationOperator ;
+    rdfs:label "identifier-splitting operator"@en ;
+    pkgc:severs "cross-domain identifiers" ;
+    rdfs:comment "Splits each recurring entity's identifier per domain while keeping the names identical. Mention resolution over the text collapses; nothing else changes."@en .

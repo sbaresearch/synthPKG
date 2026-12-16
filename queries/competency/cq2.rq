@@ -1,0 +1,21 @@
+# CQ2 (R2): What is everything involving entity X — which meetings, emails,
+# documents, and transactions involve a given contact, organization, project,
+# or merchant?
+# Primary variant: generic form — enumerate all (entity, item) involvement
+# pairs, resolved to the entity's human-readable name.
+# Parameterized per-entity variant: cq2_entity.rq. IRI-based join variant
+# (no label matching): cq2_identifier_join.rq.
+# Source: ontology/competency_questions.md ("CQ2: Everything involving
+# entity X (cross-domain)").
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?entity ?name ?item ?type WHERE {
+  GRAPH graph:observed_pkg {
+    ?item synthpkg:involvesEntity ?entity ;
+          a ?type .
+    ?entity foaf:name|schema:name ?name .
+  }
+} ORDER BY ?entity ?type

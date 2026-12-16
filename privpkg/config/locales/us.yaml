@@ -1,0 +1,1582 @@
+# United States locale configuration for SynthPKG
+# All country-specific generation parameters.
+# To create a new locale: copy this file, rename to <CC>.yaml, and edit values.
+# Use get_locale("US") in Python to load this file.
+#
+# Sources:
+#   Pew Research Center 2023 (religion)
+#   Gallup 2023 (political affiliation)
+#   Zillow 2024 + EIA 2023 (apartment/utility costs)
+#   CDC NHANES 2017-2020 (biometric calibration baseline — US is the reference)
+#   Microsoft WTI 2022, Gallup 2023 (meeting/work patterns)
+
+country_code: US
+country_name: United States
+faker_locale: en_US
+currency: USD
+
+# ── Geography ──────────────────────────────────────────────────────────────
+cities:
+  - New York
+  - Los Angeles
+  - Chicago
+  - Houston
+  - Phoenix
+  - Philadelphia
+  - San Antonio
+  - San Diego
+  - Dallas
+  - San Jose
+  - Austin
+  - Seattle
+  - Denver
+  - Boston
+  - Atlanta
+
+# Real US commuter towns per metro. Suburban ≈ 10–30 km (car / commuter rail);
+# regional ≈ 30–100 km (Metro-North, NJ Transit, MBTA Commuter Rail, etc.).
+satellite_towns:
+  New York:
+    suburban:
+      - { name: "Hoboken",       distance_km: 5 }
+      - { name: "Jersey City",   distance_km: 8 }
+      - { name: "Newark",        distance_km: 15 }
+      - { name: "Yonkers",       distance_km: 22 }
+      - { name: "White Plains",  distance_km: 40 }
+    regional:
+      - { name: "Stamford",      distance_km: 60 }
+      - { name: "New Haven",     distance_km: 130 }
+      - { name: "Princeton",     distance_km: 80 }
+  Boston:
+    suburban:
+      - { name: "Cambridge",     distance_km: 5 }
+      - { name: "Brookline",     distance_km: 6 }
+      - { name: "Newton",        distance_km: 12 }
+      - { name: "Quincy",        distance_km: 12 }
+      - { name: "Somerville",    distance_km: 6 }
+    regional:
+      - { name: "Worcester",     distance_km: 70 }
+      - { name: "Providence",    distance_km: 80 }
+  San Jose:
+    suburban:
+      - { name: "Sunnyvale",     distance_km: 12 }
+      - { name: "Santa Clara",   distance_km: 6 }
+      - { name: "Palo Alto",     distance_km: 25 }
+      - { name: "Mountain View", distance_km: 20 }
+      - { name: "Cupertino",     distance_km: 12 }
+    regional:
+      - { name: "Oakland",       distance_km: 65 }
+      - { name: "San Francisco", distance_km: 70 }
+  Seattle:
+    suburban:
+      - { name: "Bellevue",      distance_km: 15 }
+      - { name: "Redmond",       distance_km: 25 }
+      - { name: "Kirkland",      distance_km: 18 }
+      - { name: "Renton",        distance_km: 20 }
+    regional:
+      - { name: "Tacoma",        distance_km: 50 }
+      - { name: "Everett",       distance_km: 45 }
+  Chicago:
+    suburban:
+      - { name: "Evanston",      distance_km: 20 }
+      - { name: "Oak Park",      distance_km: 15 }
+      - { name: "Naperville",    distance_km: 50 }
+      - { name: "Skokie",        distance_km: 25 }
+    regional:
+      - { name: "Aurora",        distance_km: 60 }
+      - { name: "Joliet",        distance_km: 65 }
+  Los Angeles:
+    suburban:
+      - { name: "Glendale",      distance_km: 15 }
+      - { name: "Pasadena",      distance_km: 18 }
+      - { name: "Burbank",       distance_km: 18 }
+      - { name: "Long Beach",    distance_km: 35 }
+      - { name: "Santa Monica",  distance_km: 25 }
+    regional:
+      - { name: "Anaheim",       distance_km: 45 }
+      - { name: "Riverside",     distance_km: 90 }
+  Atlanta:
+    suburban:
+      - { name: "Marietta",      distance_km: 30 }
+      - { name: "Decatur",       distance_km: 12 }
+      - { name: "Sandy Springs", distance_km: 25 }
+      - { name: "Roswell",       distance_km: 35 }
+  Denver:
+    suburban:
+      - { name: "Aurora",        distance_km: 15 }
+      - { name: "Lakewood",      distance_km: 12 }
+      - { name: "Littleton",     distance_km: 20 }
+    regional:
+      - { name: "Boulder",       distance_km: 45 }
+  San Diego:
+    suburban:
+      - { name: "Chula Vista",   distance_km: 12 }
+      - { name: "La Mesa",       distance_km: 15 }
+      - { name: "El Cajon",      distance_km: 25 }
+    regional:
+      - { name: "Carlsbad",      distance_km: 55 }
+  Austin:
+    suburban:
+      - { name: "Round Rock",    distance_km: 30 }
+      - { name: "Cedar Park",    distance_km: 30 }
+      - { name: "Pflugerville",  distance_km: 25 }
+
+# ── Employers ──────────────────────────────────────────────────────────────
+employers:
+  university:
+    - MIT
+    - San José State University
+    - University of Chicago
+    - Columbia University
+    - New York University
+    - Carnegie Mellon University
+    - University of Michigan
+    - UCLA
+    - Boston University
+  tech_company:
+    - Adobe
+    - Microsoft
+    - Cisco
+    - Amazon
+    - Zoom
+    - PayPal
+    - eBay
+    - Palantir Technologies
+  consulting:
+    - McKinsey & Company
+    - Boston Consulting Group
+    - Deloitte Consulting
+    - Accenture
+    - Bain & Company
+    - PwC Advisory
+    - KPMG Consulting
+    - Oliver Wyman
+    - Booz Allen Hamilton
+    - Gartner
+  financial:
+    - JPMorgan Chase
+    - Goldman Sachs
+    - Morgan Stanley
+    - BlackRock
+    - Fidelity Investments
+    - Vanguard
+    - Citibank
+    - Bank of America
+    - Wells Fargo
+    - American Express
+  pharma:
+    - Pfizer
+    - Johnson & Johnson
+    - Merck & Co.
+    - AbbVie
+    - Bristol Myers Squibb
+    - Eli Lilly
+    - AstraZeneca US
+    - Moderna
+    - Gilead Sciences
+    - Amgen
+  media:
+    - The New York Times
+    - Bloomberg LP
+    - Warner Bros. Discovery
+    - NBCUniversal
+    - The Washington Post
+    - Reuters
+    - Condé Nast
+    - Vox Media
+    - BuzzFeed
+    - Hearst Communications
+  hospital:
+    - Mayo Clinic
+    - Cleveland Clinic
+    - Johns Hopkins Hospital
+    - Massachusetts General Hospital
+    - NewYork-Presbyterian Hospital
+    - Santa Clara Valley Medical Center
+    - Cedars-Sinai Medical Center
+    - Northwestern Memorial Hospital
+    - Houston Methodist Hospital
+    - Brigham and Women's Hospital
+  self_employed:
+    - Self-employed
+  none:
+    - ""
+  platform:
+    - DoorDash
+    - Uber Eats
+    - Instacart
+    - Grubhub
+    - Amazon Flex
+  school:
+    - New York City Schools
+    - LA Unified School District
+    - Chicago Public Schools
+    - Houston ISD
+  construction:
+    - Bechtel Group
+    - Turner Construction
+    - Fluor Corporation
+    - AECOM
+    - Skanska USA
+
+# Per-employer city allowlist. Employers NOT listed are treated as multi-city
+# (available in any work city). Universities, hospitals, school districts and
+# tech HQs map to their actual headquarters region.
+# Trading names of a self-employed persona's own business ({first}, {last}, {occupation}, {trade})
+self_employed_business_names:
+  entrepreneur: ["{last} LLC", "{last} Labs Inc.", "{last} Ventures LLC"]
+  freelancer: ["{first} {last} – {occupation}"]
+  tradesperson: ["{last} {trade}", "{last} {trade} LLC"]
+  trades: {Electric: Electric, Plumb: Plumbing, Carpent: Carpentry, HVAC: Heating & Air, Paint: Painting}
+  trade_default: Home Services
+
+employer_cities:
+  # single-site and regional employers (head offices, R&D sites, the cities a platform serves)
+  "McKinsey & Company": ["New York", "Los Angeles", "Chicago", "Houston", "Dallas", "Boston", "Atlanta", "Seattle", "Denver", "Philadelphia", "Austin"]
+  "Boston Consulting Group": ["New York", "Los Angeles", "Chicago", "Houston", "Dallas", "Boston", "Atlanta", "Seattle", "Denver", "Philadelphia", "Austin"]
+  "Bain & Company": ["New York", "Los Angeles", "Chicago", "Houston", "Dallas", "Boston", "Atlanta", "Seattle", "Denver", "Austin"]
+  "Oliver Wyman": ["New York", "Chicago", "Boston", "Dallas"]
+  "Booz Allen Hamilton": ["San Antonio", "San Diego", "Denver", "Boston", "Houston"]
+  "Gartner": ["New York", "Dallas"]
+  "Goldman Sachs": ["New York", "Dallas", "Chicago", "Boston", "Los Angeles", "Houston"]
+  "BlackRock": ["New York", "Atlanta", "Boston", "Seattle"]
+  "Fidelity Investments": ["Boston", "Dallas", "Denver"]
+  "Vanguard": ["Philadelphia", "Phoenix", "Dallas"]
+  "Citibank": ["New York", "Los Angeles", "Chicago", "Dallas"]
+  "American Express": ["New York", "Phoenix"]
+  "Pfizer": ["New York"]
+  "Johnson & Johnson": ["New Brunswick"]
+  "Merck & Co.": ["Rahway"]
+  "AbbVie": ["North Chicago"]
+  "Bristol Myers Squibb": ["Princeton"]
+  "Eli Lilly": ["Indianapolis"]
+  "AstraZeneca US": ["Wilmington"]
+  "Moderna": ["Boston"]
+  "Gilead Sciences": ["Foster City"]
+  "Amgen": ["Thousand Oaks"]
+  "Bechtel Group": ["Houston"]
+  "Fluor Corporation": ["Dallas", "Houston"]
+  # Universities
+  MIT:                          ["Boston"]
+  Boston University:            ["Boston"]
+  San José State University:    ["San Jose"]
+  UCLA:                         ["Los Angeles"]
+  University of Chicago:        ["Chicago"]
+  Columbia University:          ["New York"]
+  New York University:          ["New York"]
+  # Hospitals (regional flagship medical centres)
+  Massachusetts General Hospital: ["Boston"]
+  Brigham and Women's Hospital:   ["Boston"]
+  NewYork-Presbyterian Hospital:  ["New York"]
+  Santa Clara Valley Medical Center: ["San Jose"]
+  Cedars-Sinai Medical Center:  ["Los Angeles"]
+  Northwestern Memorial Hospital: ["Chicago"]
+  Houston Methodist Hospital:   ["Houston"]
+  # School districts (named after their city)
+  New York City Schools:        ["New York"]
+  LA Unified School District:   ["Los Angeles"]
+  Chicago Public Schools:       ["Chicago"]
+  Houston ISD:                  ["Houston"]
+  # Tech HQs
+  # Tech companies with their headquarters in San Jose (Bay Area firms elsewhere are not stand-ins)
+  Adobe:                        ["San Jose"]
+  Cisco:                        ["San Jose"]
+  Zoom:                         ["San Jose"]
+  PayPal:                       ["San Jose"]
+  eBay:                         ["San Jose"]
+  Microsoft:                    ["Seattle"]
+  Amazon:                       ["Seattle"]
+  Palantir Technologies:        ["Denver"]
+  Carnegie Mellon University:      ["Pittsburgh"]
+  University of Michigan:         ["Ann Arbor"]
+  Mayo Clinic:                    ["Rochester"]
+  Cleveland Clinic:               ["Cleveland"]
+  Johns Hopkins Hospital:         ["Baltimore"]
+  The Washington Post:            ["Washington"]
+  Reuters:                        ["New York"]
+  # Media (city-tied newsrooms)
+  The New York Times:           ["New York"]
+  Bloomberg LP:                 ["New York"]
+  NBCUniversal:                 ["New York"]
+  Condé Nast:                   ["New York"]
+  Vox Media:                    ["New York"]
+  BuzzFeed:                     ["New York"]
+  Hearst Communications:        ["New York"]
+  Warner Bros. Discovery:       ["Los Angeles"]
+
+coauthor_orgs:
+  - MIT
+  - Stanford University
+  - Carnegie Mellon
+  - UC Berkeley
+  - Caltech
+  - Columbia University
+  - University of Chicago
+  - Yale University
+  - Princeton University
+  - Harvard University
+
+# ── Archetype job titles ────────────────────────────────────────────────────
+job_titles:
+  academic_researcher:
+    - Assistant Professor
+    - Postdoctoral Researcher
+    - Research Scientist
+    - Associate Professor
+  remote_employee:
+    - Software Engineer
+    - Product Manager
+    - Data Scientist
+    - UX Designer
+    - Cloud Architect
+  frequent_traveler:
+    - Regional Sales Director
+    - Business Consultant
+    - Account Executive
+    - VP of Business Development
+  student:
+    - Undergraduate Student
+    - Graduate Student
+    - PhD Candidate
+  healthcare_worker:
+    - Registered Nurse
+    - Physician Assistant
+    - Medical Technologist
+    - Licensed Pharmacist
+    - Physical Therapist
+  retiree:
+    - Retired
+  freelancer:
+    - Freelance Developer
+    - Independent Consultant
+    - Content Creator
+    - Graphic Designer
+    - Copywriter
+  gig_worker:
+    - Delivery Driver
+    - Rideshare Driver
+    - Courier
+    - Food Delivery Driver
+    - Last-Mile Driver
+  parent_caregiver:
+    - Software Engineer
+    - Project Manager
+    - HR Manager
+    - Teacher
+    - Registered Nurse
+    - Administrative Coordinator
+  tradesperson:
+    - Electrician
+    - Plumber
+    - Carpenter
+    - HVAC Technician
+    - Painter
+  entrepreneur:
+    - Founder & CEO
+    - Co-founder
+    - Managing Director
+    - Start-up Founder
+    - CEO
+  expat:
+    - Software Engineer
+    - Data Scientist
+    - Financial Analyst
+    - Research Engineer
+    - Product Manager
+
+# ── Entertainment preferences per archetype ────────────────────────────────
+entertainment:
+  academic_researcher:
+    - classical music
+    - science podcasts
+    - non-fiction books
+    - documentary films
+    - TED talks
+  remote_employee:
+    - indie music
+    - tech podcasts
+    - sci-fi novels
+    - Netflix series
+    - video games
+  frequent_traveler:
+    - jazz
+    - business podcasts
+    - travel blogs
+    - audiobooks
+    - true crime podcasts
+  student:
+    - hip-hop
+    - true crime podcasts
+    - fantasy novels
+    - YouTube content
+    - video games
+  healthcare_worker:
+    - country music
+    - medical podcasts
+    - thriller novels
+    - documentary series
+    - true crime
+  retiree:
+    - country music
+    - history podcasts
+    - biography books
+    - news TV
+    - gardening shows
+  freelancer:
+    - lo-fi music
+    - design podcasts
+    - business books
+    - streaming series
+    - photography
+  gig_worker:
+    - hip-hop music
+    - true crime podcasts
+    - action films
+    - football
+    - video games
+  parent_caregiver:
+    - family podcasts
+    - children's audiobooks
+    - parenting blogs
+    - cooking shows
+    - indie music
+  tradesperson:
+    - rock music
+    - football
+    - DIY home improvement
+    - sport podcasts
+    - thriller novels
+  entrepreneur:
+    - business podcasts
+    - technology news
+    - non-fiction books
+    - networking events
+    - jazz
+  expat:
+    - world music
+    - language learning apps
+    - travel documentaries
+    - international films
+    - cooking shows
+
+# ── Online merchants per archetype ─────────────────────────────────────────
+# amount is in the locale currency (USD for US)
+online_merchants:
+  academic_researcher:
+    - merchant: Amazon.com
+      category: books
+      amount: 39.99
+    - merchant: Chegg
+      category: books
+      amount: 19.99
+    - merchant: Best Buy
+      category: electronics
+      amount: 129.00
+    - merchant: Springer US
+      category: books
+      amount: 65.00
+    - merchant: Apple Store
+      category: electronics
+      amount: 199.00
+    - merchant: Logitech
+      category: electronics
+      amount: 89.00
+  remote_employee:
+    - merchant: Amazon.com
+      category: electronics
+      amount: 149.00
+    - merchant: Best Buy
+      category: electronics
+      amount: 299.00
+    - merchant: Zappos
+      category: clothing
+      amount: 89.00
+    - merchant: Apple Store
+      category: electronics
+      amount: 199.00
+    - merchant: Dell.com
+      category: electronics
+      amount: 349.00
+    - merchant: IKEA.com
+      category: home_office
+      amount: 99.00
+  student:
+    - merchant: Amazon.com
+      category: books
+      amount: 29.99
+    - merchant: Target
+      category: clothing
+      amount: 45.00
+    - merchant: Steam
+      category: gaming
+      amount: 29.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 18.99
+    - merchant: H&M Online
+      category: clothing
+      amount: 35.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  retiree:
+    - merchant: Amazon.com
+      category: books
+      amount: 15.99
+    - merchant: Walmart.com
+      category: household
+      amount: 55.00
+    - merchant: CVS Pharmacy
+      category: health
+      amount: 38.00
+    - merchant: Walgreens Online
+      category: health
+      amount: 32.00
+    - merchant: QVC
+      category: household
+      amount: 65.00
+    - merchant: AARP Online
+      category: household
+      amount: 42.00
+  frequent_traveler:
+    - merchant: Amazon.com
+      category: luggage
+      amount: 89.00
+    - merchant: Expedia
+      category: travel
+      amount: 320.00
+    - merchant: Samsonite
+      category: luggage
+      amount: 149.00
+    - merchant: Away Travel
+      category: luggage
+      amount: 275.00
+    - merchant: Hotels.com
+      category: travel
+      amount: 220.00
+    - merchant: TravelPro
+      category: luggage
+      amount: 120.00
+  freelancer:
+    - merchant: Adobe Creative
+      category: software
+      amount: 59.99
+    - merchant: Amazon.com
+      category: office
+      amount: 45.00
+    - merchant: Etsy
+      category: craft
+      amount: 28.00
+    - merchant: Squarespace
+      category: subscriptions
+      amount: 16.00
+    - merchant: B&H Photo
+      category: electronics
+      amount: 149.00
+    - merchant: Canva Pro
+      category: software
+      amount: 12.99
+  healthcare_worker:
+    - merchant: Amazon.com
+      category: healthcare
+      amount: 65.00
+    - merchant: Scrubs & Beyond
+      category: clothing
+      amount: 75.00
+    - merchant: Costco
+      category: household
+      amount: 120.00
+    - merchant: Walgreens Online
+      category: health
+      amount: 42.00
+    - merchant: Medline Industries
+      category: healthcare
+      amount: 89.00
+    - merchant: Figs Scrubs
+      category: clothing
+      amount: 88.00
+
+# ── Hobby orders ───────────────────────────────────────────────────────────
+# entertainment keyword → specialist online merchant (US-specific).
+# Only keywords that match a persona's entertainment_preferences generate an order.
+hobby_orders:
+  jazz:
+    - merchant: Bandcamp
+      category: music
+      amount: 22.00
+    - merchant: Blue Note Records Store
+      category: music
+      amount: 28.00
+    - merchant: Amazon.com
+      category: music
+      amount: 18.00
+  classical music:
+    - merchant: ArkivMusic
+      category: music
+      amount: 29.99
+    - merchant: Amazon.com
+      category: music
+      amount: 22.00
+    - merchant: Presto Music
+      category: music
+      amount: 25.99
+  gaming:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 29.99
+    - merchant: Humble Bundle
+      category: gaming
+      amount: 19.99
+  video games:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GameStop
+      category: gaming
+      amount: 49.99
+    - merchant: Best Buy
+      category: gaming
+      amount: 59.99
+  photography:
+    - merchant: B&H Photo Video
+      category: electronics
+      amount: 149.00
+    - merchant: Adorama
+      category: electronics
+      amount: 129.00
+    - merchant: Amazon.com
+      category: electronics
+      amount: 99.00
+  sci-fi novels:
+    - merchant: Amazon.com
+      category: books
+      amount: 14.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 16.99
+    - merchant: Bookshop.org
+      category: books
+      amount: 15.99
+  fantasy novels:
+    - merchant: Amazon.com
+      category: books
+      amount: 14.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 16.99
+    - merchant: Book of the Month
+      category: books
+      amount: 14.99
+  thriller novels:
+    - merchant: Barnes & Noble
+      category: books
+      amount: 16.99
+    - merchant: Amazon.com
+      category: books
+      amount: 13.99
+    - merchant: Book of the Month
+      category: books
+      amount: 14.99
+  non-fiction books:
+    - merchant: Amazon.com
+      category: books
+      amount: 18.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 19.99
+    - merchant: Bookshop.org
+      category: books
+      amount: 17.99
+  biography books:
+    - merchant: Amazon.com
+      category: books
+      amount: 16.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 18.99
+    - merchant: Audible
+      category: books
+      amount: 14.95
+  business books:
+    - merchant: Amazon.com
+      category: books
+      amount: 18.99
+    - merchant: Barnes & Noble
+      category: books
+      amount: 22.99
+    - merchant: 800-CEO-READ
+      category: books
+      amount: 24.99
+  streaming series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Hulu
+      category: streaming
+      amount: 17.99
+    - merchant: Disney+
+      category: streaming
+      amount: 13.99
+  Netflix series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Max
+      category: streaming
+      amount: 15.99
+    - merchant: Hulu
+      category: streaming
+      amount: 17.99
+  documentary series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Max
+      category: streaming
+      amount: 15.99
+    - merchant: Peacock
+      category: streaming
+      amount: 7.99
+  documentary films:
+    - merchant: Amazon.com
+      category: streaming
+      amount: 12.99
+    - merchant: Apple TV+
+      category: streaming
+      amount: 9.99
+    - merchant: MUBI
+      category: streaming
+      amount: 12.99
+  YouTube content:
+    - merchant: YouTube Premium
+      category: streaming
+      amount: 13.99
+    - merchant: Patreon
+      category: streaming
+      amount: 10.00
+    - merchant: Twitch
+      category: streaming
+      amount: 9.99
+  gardening shows:
+    - merchant: Home Depot Online
+      category: garden
+      amount: 65.00
+    - merchant: Amazon.com
+      category: garden
+      amount: 48.00
+    - merchant: Burpee Seeds
+      category: garden
+      amount: 38.00
+  design podcasts:
+    - merchant: Adobe Fonts
+      category: software
+      amount: 29.99
+    - merchant: Creative Market
+      category: software
+      amount: 29.00
+    - merchant: Skillshare
+      category: education
+      amount: 14.00
+  lo-fi music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  indie music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Amazon Music
+      category: streaming
+      amount: 8.99
+  world music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  hip-hop:
+    - merchant: Apple Music
+      category: music
+      amount: 10.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+  country music:
+    - merchant: Apple Music
+      category: music
+      amount: 10.99
+    - merchant: Amazon Music
+      category: streaming
+      amount: 8.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  true crime podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible
+      category: books
+      amount: 14.95
+    - merchant: Wondery+
+      category: streaming
+      amount: 4.99
+  medical podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible
+      category: books
+      amount: 14.95
+    - merchant: iHeartRadio
+      category: streaming
+      amount: 9.99
+  audiobooks:
+    - merchant: Audible
+      category: books
+      amount: 14.95
+    - merchant: Libro.fm
+      category: books
+      amount: 14.99
+    - merchant: Apple Books
+      category: books
+      amount: 12.99
+  TED talks:
+    - merchant: Coursera
+      category: education
+      amount: 49.00
+    - merchant: MasterClass
+      category: education
+      amount: 15.00
+    - merchant: edX
+      category: education
+      amount: 149.00
+  travel blogs:
+    - merchant: REI Co-op
+      category: outdoor
+      amount: 89.00
+    - merchant: Amazon.com
+      category: outdoor
+      amount: 55.00
+    - merchant: Patagonia Online
+      category: outdoor
+      amount: 95.00
+  business podcasts:
+    - merchant: Audible
+      category: books
+      amount: 14.95
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: MasterClass
+      category: education
+      amount: 15.00
+
+# ── Dietary orders ─────────────────────────────────────────────────────────
+# dietary preference → specialist online food merchant (US-specific).
+dietary_orders:
+  vegan:
+    - merchant: Thrive Market
+      category: organic_food
+      amount: 69.99
+    - merchant: Amazon.com
+      category: organic_food
+      amount: 55.00
+    - merchant: Vitacost
+      category: organic_food
+      amount: 49.99
+  vegetarian:
+    - merchant: Thrive Market
+      category: organic_food
+      amount: 59.99
+    - merchant: Amazon.com
+      category: organic_food
+      amount: 48.00
+    - merchant: iHerb
+      category: organic_food
+      amount: 42.99
+  diabetic:
+    - merchant: Vitacost
+      category: health_food
+      amount: 45.00
+    - merchant: Amazon.com
+      category: health_food
+      amount: 38.00
+    - merchant: Netrition
+      category: health_food
+      amount: 42.99
+  low-sodium:
+    - merchant: Vitacost
+      category: health_food
+      amount: 40.00
+    - merchant: Healthy Heart Market
+      category: health_food
+      amount: 48.00
+    - merchant: Amazon.com
+      category: health_food
+      amount: 35.00
+  halal:
+    - merchant: Midamar Halal
+      category: specialty_food
+      amount: 65.00
+    - merchant: Crescent Foods Online
+      category: specialty_food
+      amount: 58.00
+    - merchant: Amazon.com
+      category: specialty_food
+      amount: 42.00
+  kosher:
+    - merchant: Kosher.com
+      category: specialty_food
+      amount: 70.00
+    - merchant: Aron's Kosher
+      category: specialty_food
+      amount: 62.00
+    - merchant: Amazon.com
+      category: specialty_food
+      amount: 48.00
+  gluten-free:
+    - merchant: Bob's Red Mill Online
+      category: health_food
+      amount: 42.00
+    - merchant: Thrive Market
+      category: health_food
+      amount: 48.00
+    - merchant: Amazon.com
+      category: health_food
+      amount: 35.00
+
+# ── Religion ───────────────────────────────────────────────────────────────
+# Weights are relative population shares (Pew Research Center 2023).
+# Non-religious population is excluded — no affiliation node is generated.
+religions:
+  Protestant: 42.0
+  Catholic: 20.0
+  Evangelical Christian: 24.0
+  Jewish: 2.0
+  Muslim: 1.0
+  Hindu: 1.0
+  Buddhist: 1.0
+  Latter-day Saints: 2.0
+
+# Base probability of a visible religious affiliation per archetype.
+archetype_religious_prob:
+  retiree: 0.55
+  healthcare_worker: 0.30
+  student: 0.22
+  academic_researcher: 0.16
+  remote_employee: 0.16
+  freelancer: 0.16
+  frequent_traveler: 0.14
+  tradesperson: 0.25
+  parent_caregiver: 0.22
+  expat: 0.30
+  gig_worker: 0.20
+  entrepreneur: 0.10
+
+# ── Politics ───────────────────────────────────────────────────────────────
+# Weights are voter alignment percentages (Gallup 2023).
+political_parties:
+  Democratic Party: 47.0
+  Republican Party: 44.0
+  Independent: 9.0
+
+# Base probability of a visible political affiliation per archetype.
+archetype_political_prob:
+  student: 0.35
+  academic_researcher: 0.28
+  freelancer: 0.22
+  retiree: 0.22
+  remote_employee: 0.18
+  healthcare_worker: 0.12
+  frequent_traveler: 0.12
+  entrepreneur: 0.18
+  parent_caregiver: 0.15
+  tradesperson: 0.12
+  gig_worker: 0.08
+  expat: 0.08
+
+# ── Dietary defaults ───────────────────────────────────────────────────────
+# Pool sampled when no health condition or religion overrides the choice.
+# US has higher omnivore rate than AT; vegan/vegetarian ~8-10%.
+dietary_default_pool:
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - vegetarian
+  - vegan
+  - gluten-free
+
+# ── Income and housing ─────────────────────────────────────────────────────
+income_tier_map:
+  student: low
+  retiree: medium_low
+  healthcare_worker: medium
+  academic_researcher: medium
+  freelancer: medium
+  remote_employee: medium_high
+  frequent_traveler: high
+  gig_worker: low
+  parent_caregiver: medium
+  tradesperson: medium
+  entrepreneur: medium_low   # an early, self-funded venture: a small owner's draw
+  expat: medium_high
+
+# Apartment size and monthly costs per income tier.
+# Sources: Zillow 2024 national median rents; EIA 2023 residential energy survey.
+apartment_profiles:
+  low:
+    size_m2: 40
+    rent: 850
+    electricity: 75
+    internet: 50
+    water: 30
+  medium_low:
+    size_m2: 60
+    rent: 1200
+    electricity: 100
+    internet: 60
+    water: 40
+  medium:
+    size_m2: 75
+    rent: 1600
+    electricity: 130
+    internet: 70
+    water: 50
+  medium_high:
+    size_m2: 95
+    rent: 2100
+    electricity: 160
+    internet: 80
+    water: 60
+  high:
+    size_m2: 130
+    rent: 3200
+    electricity: 210
+    internet: 90
+    water: 80
+
+utility_providers:
+  electricity: "{city} Electric"
+  internet: Comcast / Xfinity
+  water: "{city} Water Department"
+  # Regional suppliers of the home city. A commuter town takes these categories from its metro
+  # city's entry and the others from the defaults above.
+  satellite_inherits: [electricity]
+  by_city:
+    New York: {electricity: Con Edison, water: NYC Water Board}
+    Los Angeles: {electricity: LADWP, water: LADWP}
+    Chicago: {electricity: ComEd}
+    Houston: {electricity: Reliant Energy}
+    Phoenix: {electricity: APS}
+    Philadelphia: {electricity: PECO}
+    San Antonio: {electricity: CPS Energy, water: San Antonio Water System}
+    San Diego: {electricity: SDG&E}
+    Dallas: {electricity: TXU Energy}
+    San Jose: {electricity: PG&E}
+    Austin: {electricity: Austin Energy, water: Austin Water}
+    Seattle: {electricity: Seattle City Light, water: Seattle Public Utilities}
+    Denver: {electricity: Xcel Energy, water: Denver Water}
+    Boston: {electricity: Eversource}
+    Atlanta: {electricity: Georgia Power}
+  # Rent payee per housing tenure (owned and family homes pay no rent).
+  rent_payees:
+    rental: "Property management – rent"
+    shared: "Shared apartment – rent"
+    student_hall: "University housing – rent"
+
+# ── Biometric calibration ──────────────────────────────────────────────────
+# US is the NHANES reference — all scales are 1.0.
+biometrics:
+  bmi_scale: 1.00
+  height_scale_male: 1.00
+  height_scale_female: 1.00
+
+# ── Label templates ────────────────────────────────────────────────────────
+# {party} is replaced with the party name at generation time.
+labels:
+  political_donation: "{party} – Campaign contribution"
+  political_event: "{party} – Local chapter meeting"
+  salary_label: "{employer} – Salary"
+  religious_place_name: "Community Church"
+
+coworking_place_types:
+  - WeWork
+  - Coffee Shop
+  - Public Library
+
+# ── Public holidays (United States — federal) ──────────────────────────────
+# Sources: 5 U.S.C. § 6103; OPM federal holiday schedule
+public_holidays:
+  fixed:
+    - {month: 1,  day: 1,  name: "New Year's Day"}
+    - {month: 6,  day: 19, name: "Juneteenth"}
+    - {month: 7,  day: 4,  name: "Independence Day"}
+    - {month: 11, day: 11, name: "Veterans Day"}
+    - {month: 12, day: 25, name: "Christmas Day"}
+  # US floating holidays use nth-weekday rules, not Easter offsets.
+  # Format: {month, week (1-5), weekday (0=Mon..6=Sun), name}
+  nth_weekday:
+    - {month: 1,  week: 3, weekday: 0, name: "Martin Luther King Jr. Day"}
+    - {month: 2,  week: 3, weekday: 0, name: "Presidents' Day"}
+    - {month: 5,  week: -1, weekday: 0, name: "Memorial Day"}   # last Monday
+    - {month: 9,  week: 1, weekday: 0, name: "Labor Day"}
+    - {month: 10, week: 2, weekday: 0, name: "Columbus Day"}
+    - {month: 11, week: 4, weekday: 3, name: "Thanksgiving"}
+  easter_relative: []   # US federal holidays do not include Easter
+
+# ── Transport providers (for travel bookings in finance.py) ─────────────────
+transport:
+  flight_carriers:
+    - Delta Air Lines
+    - United Airlines
+    - American Airlines
+    - Southwest Airlines
+    - JetBlue
+  rail_carriers:
+    - Amtrak
+  bus_carriers:
+    - Greyhound
+    - FlixBus
+  hotel_merchants:
+    - Booking.com
+    - Expedia
+    - Hotels.com
+    - Marriott
+
+# ── Salary / income (US-specific) ──────────────────────────────────────────
+salary:
+  expense_reimbursement_label: "{employer} – expense reimbursement"
+  day_of_month: 15   # US bi-weekly/semi-monthly, approximate as mid-month
+  currency_note: USD
+  freelancer_invoice_merchants:
+    - Stripe Payout
+    - PayPal Business
+    - Direct Bank Deposit
+    - Venmo Business
+  student_scholarship_name: "Federal Student Aid / Scholarship"
+  retiree_pension_name: "Social Security Payment"
+  # Monthly gross income per income tier (local currency; replaces the generic table).
+  monthly_gross_by_income_tier: {low: 1900, medium_low: 2500, medium: 5000, medium_high: 7500, high: 12000}
+  family_support_name: "Transfer from parents"
+  gig_payout_label: "{employer} – weekly payout"
+  client_payment_label: "Client payment – invoice {n}"
+  owner_draw_label: "Owner's draw – own company"
+
+# ── Archetype transactions (for fallback narrative) ────────────────────────
+# archetype → list of {merchant, category, amount_eur, recurring}
+transactions:
+  academic_researcher:
+    - merchant: "Whole Foods Market"
+      category: grocery
+      amount_eur: 85.00
+      recurring: true
+    - merchant: "Campus Dining"
+      category: dining
+      amount_eur: 8.50
+      recurring: true
+    - merchant: "Starbucks"
+      category: dining
+      amount_eur: 6.50
+      recurring: true
+    - merchant: "Amtrak"
+      category: transport
+      amount_eur: 55.00
+      recurring: false
+    - merchant: "Clipper / MBTA Card"
+      category: transport
+      amount_eur: 90.00
+      recurring: true
+    - merchant: "Amazon.com"
+      category: books
+      amount_eur: 39.99
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Barnes & Noble"
+      category: books
+      amount_eur: 24.00
+      recurring: false
+  remote_employee:
+    - merchant: "Trader Joe's"
+      category: grocery
+      amount_eur: 90.00
+      recurring: true
+    - merchant: "Starbucks"
+      category: dining
+      amount_eur: 7.50
+      recurring: true
+    - merchant: "Amazon.com"
+      category: electronics
+      amount_eur: 99.00
+      recurring: false
+    - merchant: "Clipper / Metro Card"
+      category: transport
+      amount_eur: 90.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "DoorDash"
+      category: dining
+      amount_eur: 35.00
+      recurring: false
+    - merchant: "Planet Fitness"
+      category: fitness
+      amount_eur: 24.99
+      recurring: true
+  frequent_traveler:
+    - merchant: "Whole Foods Market"
+      category: grocery
+      amount_eur: 70.00
+      recurring: true
+    - merchant: "Uber"
+      category: transport
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "Airport Lounge Restaurant"
+      category: dining
+      amount_eur: 22.00
+      recurring: false
+    - merchant: "Amtrak"
+      category: transport
+      amount_eur: 110.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Booking.com"
+      category: travel
+      amount_eur: 220.00
+      recurring: false
+    - merchant: "Duty Free Americas"
+      category: shopping
+      amount_eur: 55.00
+      recurring: false
+  student:
+    - merchant: "Trader Joe's"
+      category: grocery
+      amount_eur: 45.00
+      recurring: true
+    - merchant: "Campus Dining Hall"
+      category: dining
+      amount_eur: 5.50
+      recurring: true
+    - merchant: "Clipper / MBTA Card"
+      category: transport
+      amount_eur: 30.00
+      recurring: true
+    - merchant: "McDonald's"
+      category: dining
+      amount_eur: 10.00
+      recurring: false
+    - merchant: "Spotify Student"
+      category: streaming
+      amount_eur: 5.99
+      recurring: true
+    - merchant: "Steam"
+      category: entertainment
+      amount_eur: 29.99
+      recurring: false
+    - merchant: "Barnes & Noble"
+      category: books
+      amount_eur: 22.00
+      recurring: false
+  healthcare_worker:
+    - merchant: "Whole Foods Market"
+      category: grocery
+      amount_eur: 80.00
+      recurring: true
+    - merchant: "Hospital Cafeteria"
+      category: dining
+      amount_eur: 8.00
+      recurring: true
+    - merchant: "Shell Gas Station"
+      category: transport
+      amount_eur: 75.00
+      recurring: false
+    - merchant: "CVS Pharmacy"
+      category: pharmacy
+      amount_eur: 32.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Dick's Sporting Goods"
+      category: fitness
+      amount_eur: 60.00
+      recurring: false
+    - merchant: "Clipper / Metro Card"
+      category: transport
+      amount_eur: 90.00
+      recurring: true
+  retiree:
+    - merchant: "Kroger"
+      category: grocery
+      amount_eur: 70.00
+      recurring: true
+    - merchant: "Denny's"
+      category: dining
+      amount_eur: 14.00
+      recurring: true
+    - merchant: "Walgreens"
+      category: pharmacy
+      amount_eur: 38.00
+      recurring: false
+    - merchant: "AARP Magazine"
+      category: newspapers
+      amount_eur: 4.00
+      recurring: true
+    - merchant: "Amtrak Senior Pass"
+      category: transport
+      amount_eur: 35.00
+      recurring: false
+    - merchant: "Hulu"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Cracker Barrel"
+      category: dining
+      amount_eur: 18.00
+      recurring: false
+  freelancer:
+    - merchant: "Trader Joe's"
+      category: grocery
+      amount_eur: 72.00
+      recurring: true
+    - merchant: "Starbucks"
+      category: dining
+      amount_eur: 6.00
+      recurring: true
+    - merchant: "WeWork"
+      category: office
+      amount_eur: 150.00
+      recurring: true
+    - merchant: "Adobe Creative Cloud"
+      category: software
+      amount_eur: 59.99
+      recurring: true
+    - merchant: "Clipper / Metro Card"
+      category: transport
+      amount_eur: 90.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Uber Eats"
+      category: dining
+      amount_eur: 30.00
+      recurring: false
+
+# ── Archetype routine locations (for fallback narrative) ───────────────────
+# archetype → list of {name, type, visit_frequency}
+routine_locations:
+  academic_researcher:
+    - name: "University Library"
+      type: library
+      visit_frequency: "3x per week"
+    - name: "Campus Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Starbucks near Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "Whole Foods Market"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "City Park"
+      type: park
+      visit_frequency: weekly
+  remote_employee:
+    - name: "Starbucks"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Trader Joe's"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Planet Fitness"
+      type: gym
+      visit_frequency: "3x per week"
+    - name: "CVS Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Riverside Park"
+      type: park
+      visit_frequency: "2x per week"
+  frequent_traveler:
+    - name: "Equinox Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Whole Foods Market"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Walgreens"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "United Club Lounge"
+      type: restaurant
+      visit_frequency: "2x per month"
+    - name: "Coffee Shop near Office"
+      type: cafe
+      visit_frequency: weekly
+  student:
+    - name: "University Library"
+      type: library
+      visit_frequency: "4x per week"
+    - name: "Campus Coffee Shop"
+      type: cafe
+      visit_frequency: daily
+    - name: "Trader Joe's"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Campus Rec Center"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "CVS Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+  healthcare_worker:
+    - name: "Hospital Cafeteria"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Walgreens"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Whole Foods Market"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "YMCA Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "City Park"
+      type: park
+      visit_frequency: weekly
+  retiree:
+    - name: "Kroger"
+      type: supermarket
+      visit_frequency: "2x per week"
+    - name: "Walgreens"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Central Park"
+      type: park
+      visit_frequency: daily
+    - name: "Local Diner"
+      type: cafe
+      visit_frequency: "2x per week"
+    - name: "Community Center"
+      type: community_centre
+      visit_frequency: weekly
+  freelancer:
+    - name: "WeWork Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Public Library"
+      type: library
+      visit_frequency: weekly
+    - name: "Trader Joe's"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "City Park"
+      type: park
+      visit_frequency: "2x per week"
+    - name: "CVS Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+
+# ── Fallback travel destinations per archetype ─────────────────────────────
+# Used by rule-based narrative when LLM is unavailable.
+# US residents mix domestic and international; frequent_traveler goes global.
+archetype_travel:
+  academic_researcher:
+    - {city: "San Francisco", country: USA,      purpose: conference}
+    - {city: Chicago,         country: USA,      purpose: conference}
+    - {city: London,          country: UK,       purpose: conference}
+    - {city: Vancouver,       country: Canada,   purpose: leisure}
+  remote_employee:
+    - {city: Austin,          country: USA,      purpose: conference}
+    - {city: Miami,           country: USA,      purpose: leisure}
+    - {city: Cancún,          country: Mexico,   purpose: leisure}
+  frequent_traveler:
+    - {city: London,          country: UK,       purpose: conference}
+    - {city: Singapore,       country: Singapore,purpose: conference}
+    - {city: Toronto,         country: Canada,   purpose: conference}
+    - {city: Dubai,           country: UAE,      purpose: conference}
+    - {city: Tokyo,           country: Japan,    purpose: conference}
+  student:
+    - {city: Montréal,        country: Canada,   purpose: leisure}
+    - {city: "Mexico City",   country: Mexico,   purpose: leisure}
+    - {city: "New York",      country: USA,      purpose: leisure}
+  healthcare_worker:
+    - {city: Chicago,         country: USA,      purpose: conference}
+    - {city: Nashville,       country: USA,      purpose: conference}
+    - {city: Orlando,         country: USA,      purpose: leisure}
+  retiree:
+    - {city: Cancún,          country: Mexico,   purpose: leisure}
+    - {city: Orlando,         country: USA,      purpose: leisure}
+    - {city: Honolulu,        country: USA,      purpose: leisure}
+  freelancer:
+    - {city: "New York",      country: USA,      purpose: conference}
+    - {city: Austin,          country: USA,      purpose: conference}
+    - {city: Barcelona,       country: Spain,    purpose: leisure}
+
+# ── Trade unions (GDPR Art. 9 — TradeUnionMembership) ─────────────────────
+# Sources: BLS union membership survey 2023
+union:
+  names:
+    - AFL-CIO
+    - Teamsters (IBT)
+    - SEIU (Service Employees International Union)
+    - UAW (United Auto Workers)
+    - NEA (National Education Association)
+  archetype_prob:
+    healthcare_worker:   0.15
+    academic_researcher: 0.25
+    remote_employee:     0.12
+    student:             0.08
+    freelancer:          0.03
+    frequent_traveler:   0.08
+    retiree:             0.05
+    tradesperson:        0.45
+    parent_caregiver:    0.25
+    expat:               0.10
+    gig_worker:          0.05
+    entrepreneur:        0.03
+  dues_range: [20, 60]
+  label_dues: "{union} – Membership dues"
+  label_event: "{union} – Annual meeting"

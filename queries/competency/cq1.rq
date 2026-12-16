@@ -1,0 +1,20 @@
+# CQ1 (R1): Who is the persona and what data instances exist about them
+# (profile, events, transactions, sensor records)?
+# Primary variant: persona profile. Instance inventory is in cq1_inventory.rq.
+# Source: ontology/competency_questions.md ("CQ1: Persona profile and
+# instance inventory").
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+
+SELECT ?person ?name ?archetype ?job ?workMode WHERE {
+  GRAPH graph:observed_pkg {
+    ?person a llmp:LLMPersona ;
+            llmp:hasFullName ?name ;
+            synthpkg:archetype ?archetype ;
+            llmp:hasOccupation/schema:name ?job .
+    OPTIONAL { ?person synthpkg:workMode ?workMode }   # none for a retiree
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "categories": {
+    "community_other": {
+      "facts": 0,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 0,
+      "personas_verbatim": 0
+    },
+    "condition": {
+      "facts": 134,
+      "facts_indirect_any": 134,
+      "facts_indirect_only": 134,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 60,
+      "personas_verbatim": 0
+    },
+    "dietary_preference": {
+      "facts": 60,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 1,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 4,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 1
+      },
+      "literals_verbatim": 5,
+      "personas": 60,
+      "personas_verbatim": 1
+    },
+    "home_address": {
+      "facts": 60,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 1,
+      "facts_verbatim_prose": 1,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 1
+      },
+      "literals_verbatim": 1,
+      "personas": 60,
+      "personas_verbatim": 1
+    },
+    "life_event": {
+      "facts": 38,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 13,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 13
+      },
+      "literals_verbatim": 13,
+      "personas": 33,
+      "personas_verbatim": 13
+    },
+    "loan_type": {
+      "facts": 30,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 22,
+      "facts_verbatim_prose": 22,
+      "literals_by_bucket": {
+        "document": 9,
+        "email": 436,
+        "message": 0,
+        "narrative": 9,
+        "note": 0,
+        "other": 132
+      },
+      "literals_verbatim": 586,
+      "personas": 30,
+      "personas_verbatim": 22
+    },
+    "medication": {
+      "facts": 0,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 0,
+      "personas_verbatim": 0
+    },
+    "onset_condition": {
+      "facts": 25,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 25,
+      "personas_verbatim": 0
+    },
+    "political_affiliation": {
+      "facts": 11,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 11,
+      "facts_verbatim_prose": 11,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 22
+      },
+      "literals_verbatim": 22,
+      "personas": 11,
+      "personas_verbatim": 11
+    },
+    "private_relationship": {
+      "facts": 6,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 6,
+      "facts_verbatim_prose": 6,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 8
+      },
+      "literals_verbatim": 8,
+      "personas": 6,
+      "personas_verbatim": 6
+    },
+    "relationship_status": {
+      "facts": 60,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 60,
+      "personas_verbatim": 0
+    },
+    "religion": {
+      "facts": 8,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 1,
+      "facts_verbatim_prose": 1,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 2
+      },
+      "literals_verbatim": 2,
+      "personas": 8,
+      "personas_verbatim": 1
+    },
+    "sexual_orientation": {
+      "facts": 0,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 0,
+      "facts_verbatim_prose": 0,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 0
+      },
+      "literals_verbatim": 0,
+      "personas": 0,
+      "personas_verbatim": 0
+    },
+    "sick_leave_reason": {
+      "facts": 30,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 10,
+      "facts_verbatim_prose": 10,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 28,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 7
+      },
+      "literals_verbatim": 35,
+      "personas": 18,
+      "personas_verbatim": 7
+    },
+    "trade_union": {
+      "facts": 14,
+      "facts_indirect_any": 0,
+      "facts_indirect_only": 0,
+      "facts_verbatim": 14,
+      "facts_verbatim_prose": 14,
+      "literals_by_bucket": {
+        "document": 0,
+        "email": 0,
+        "message": 0,
+        "narrative": 0,
+        "note": 0,
+        "other": 28
+      },
+      "literals_verbatim": 28,
+      "personas": 14,
+      "personas_verbatim": 14
+    }
+  },
+  "collection": "synthpkg-60",
+  "n_personas": 60
+}

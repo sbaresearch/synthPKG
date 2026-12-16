@@ -1,0 +1,19 @@
+# List prices in USD per million tokens (standard tier, short context). Single source of prices.
+# verified: true = read from the provider pricing page on `retrieved`; false = unverified placeholder
+# (retrieved: null), which cost metrics must treat as n/a.
+prices:
+  gpt-5-mini:
+    {input_per_m: 0.25, output_per_m: 2.00, source: "https://developers.openai.com/api/docs/pricing", retrieved: "2026-10-23", verified: true}
+  gpt-4o:
+    {input_per_m: 2.50, output_per_m: 10.00, source: "https://developers.openai.com/api/docs/pricing", retrieved: "2026-10-23", verified: true}
+  gpt-6-astra:
+    {input_per_m: 10.00, output_per_m: 50.00, source: "https://developers.openai.com/api/docs/pricing", retrieved: "2026-10-23", verified: true}
+  claude-haiku-5-5:  # up to 100K-token prompts; $0.50 / $2.50 beyond
+    {input_per_m: 0.10, output_per_m: 0.50, source: "https://platform.claude.com/docs/en/about-claude/pricing", retrieved: "2026-10-23", verified: true}
+  claude-opus-5-5:  # Azure rate matched this list price on the full-experimentv1 invoice 2026-10-28..30 (within 7%)
+    {input_per_m: 4.00, output_per_m: 20.00, source: "https://platform.claude.com/docs/en/about-claude/pricing", retrieved: "2026-10-23", verified: true}
+  # Azure Global Standard deployments, confirmed against the Azure invoice for full-experimentv1 (2026-10-28..31), see its cost/reconciliation.md.
+  gpt-6.1-sol:  # list price; invoice-consistent within 3% (gap = Azure cached-input discount, not tracked in ledgers)
+    {input_per_m: 2.00, output_per_m: 10.00, source: "https://www.azurespeed.com/AzureAiModelPricing/Models/openai-gpt-6-1-sol + Azure invoice 2026-10-28..30", retrieved: "2026-11-02", verified: true}
+  DeepSeek-V4-Pro:  # effective invoice rate, 0.83x the 1.74/3.48 list price on all three billing days; output split assumes the same factor (output volume negligible in the run)
+    {input_per_m: 1.45, output_per_m: 2.89, source: "Azure invoice 2026-10-28..31 for full-experimentv1 (list 1.74/3.48 at https://futureagi.com/llm-cost-calculator/azure-ai-foundry/deepseek-v4-pro)", retrieved: "2026-11-02", verified: true}

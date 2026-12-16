@@ -1,0 +1,544 @@
+# World facts for SynthPKG locale AT.
+#
+# Generated from privpkg/config/locales/at.yaml by
+# scripts/emit_locale_facts.py -- regenerate rather than editing by hand.
+# Only assertions about the world appear here; sampling parameters
+# (probabilities, salary bands, name pools) remain in the YAML.
+
+@prefix loc: <https://w3id.org/synthpkg/locale/> .
+@prefix pkgc: <https://w3id.org/synthpkg/config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:AT a pkgc:Locale ;
+    rdfs:label "SynthPKG locale AT"@en ;
+    schema:containsPlace loc:AT_city_Dornbirn,
+        loc:AT_city_Graz,
+        loc:AT_city_Innsbruck,
+        loc:AT_city_Klagenfurt,
+        loc:AT_city_Linz,
+        loc:AT_city_Salzburg,
+        loc:AT_city_Sankt-Pölten,
+        loc:AT_city_Vienna,
+        loc:AT_city_Villach,
+        loc:AT_city_Wels ;
+    schema:currency "EUR"^^xsd:string ;
+    pkgc:countryCode "AT"^^xsd:string .
+
+loc:AT_holiday_Allerheiligen a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Allerheiligen" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 11 .
+
+loc:AT_holiday_Christi-Himmelfahrt a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Christi Himmelfahrt" ;
+    pkgc:easterOffsetDays 39 .
+
+loc:AT_holiday_Christtag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Christtag" ;
+    pkgc:recursOnDay 25 ;
+    pkgc:recursOnMonth 12 .
+
+loc:AT_holiday_Fronleichnam a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Fronleichnam" ;
+    pkgc:easterOffsetDays 60 .
+
+loc:AT_holiday_Heilige-Drei-Könige a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Heilige Drei Könige" ;
+    pkgc:recursOnDay 6 ;
+    pkgc:recursOnMonth 1 .
+
+loc:AT_holiday_Mariä-Empfängnis a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Mariä Empfängnis" ;
+    pkgc:recursOnDay 8 ;
+    pkgc:recursOnMonth 12 .
+
+loc:AT_holiday_Mariä-Himmelfahrt a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Mariä Himmelfahrt" ;
+    pkgc:recursOnDay 15 ;
+    pkgc:recursOnMonth 8 .
+
+loc:AT_holiday_Nationalfeiertag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Nationalfeiertag" ;
+    pkgc:recursOnDay 26 ;
+    pkgc:recursOnMonth 10 .
+
+loc:AT_holiday_Neujahr a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Neujahr" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 1 .
+
+loc:AT_holiday_Ostermontag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Ostermontag" ;
+    pkgc:easterOffsetDays 1 .
+
+loc:AT_holiday_Pfingstmontag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Pfingstmontag" ;
+    pkgc:easterOffsetDays 50 .
+
+loc:AT_holiday_Staatsfeiertag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Staatsfeiertag" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 5 .
+
+loc:AT_holiday_Stefanitag a pkgc:PublicHoliday ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Stefanitag" ;
+    pkgc:recursOnDay 26 ;
+    pkgc:recursOnMonth 12 .
+
+loc:AT_org_ a schema:Organization ;
+    schema:name "" ;
+    pkgc:employerType "none"^^xsd:string .
+
+loc:AT_org_A-T--Kearney-Wien a schema:Organization ;
+    schema:name "A.T. Kearney Wien" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_A1-Telekom a schema:Organization ;
+    schema:name "A1 Telekom" ;
+    pkgc:utilityService "internet"^^xsd:string .
+
+loc:AT_org_AKH-Wien a schema:Organization ;
+    schema:name "AKH Wien" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_APA--Austria-Presse-Agentur- a schema:Organization ;
+    schema:name "APA (Austria Presse Agentur)" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Accenture-Austria a schema:Organization ;
+    schema:name "Accenture Austria" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Allianz-Österreich a schema:Organization ;
+    schema:name "Allianz Österreich" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_AstraZeneca-Austria a schema:Organization ;
+    schema:name "AstraZeneca Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_BCG-Vienna a schema:Organization ;
+    schema:name "BCG Vienna" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Bank-Austria--UniCredit- a schema:Organization ;
+    schema:name "Bank Austria (UniCredit)" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Bawag-PSK a schema:Organization ;
+    schema:name "Bawag PSK" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Bayer-Austria a schema:Organization ;
+    schema:name "Bayer Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Bitmovin a schema:Organization ;
+    schema:name "Bitmovin" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Bittorrent-Austria a schema:Organization ;
+    schema:name "Bittorrent Austria" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Boehringer-Ingelheim-Vienna a schema:Organization ;
+    schema:name "Boehringer Ingelheim Vienna" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Bolt-Food-AT a schema:Organization ;
+    schema:name "Bolt Food AT" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_Crate-io a schema:Organization ;
+    schema:name "Crate.io" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Czech-Technical-University a schema:Organization ;
+    schema:name "Czech Technical University" .
+
+loc:AT_org_DHL-Express a schema:Organization ;
+    schema:name "DHL Express" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_Deloitte-Austria a schema:Organization ;
+    schema:name "Deloitte Austria" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Der-Standard a schema:Organization ;
+    schema:name "Der Standard" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Dynatrace a schema:Organization ;
+    schema:name "Dynatrace" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_EPFL-Lausanne a schema:Organization ;
+    schema:name "EPFL Lausanne" .
+
+loc:AT_org_ETH-Zurich a schema:Organization ;
+    schema:name "ETH Zurich" .
+
+loc:AT_org_EVN a schema:Organization ;
+    schema:name "EVN" ;
+    pkgc:utilityService "electricity"^^xsd:string .
+
+loc:AT_org_EY-Österreich a schema:Organization ;
+    schema:name "EY Österreich" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Erste-Group a schema:Organization ;
+    schema:name "Erste Group" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Evangelisches-Krankenhaus-Wien a schema:Organization ;
+    schema:name "Evangelisches Krankenhaus Wien" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_FH-Joanneum a schema:Organization ;
+    schema:name "FH Joanneum" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_FH-Technikum-Wien a schema:Organization ;
+    schema:name "FH Technikum Wien" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_Fabasoft a schema:Organization ;
+    schema:name "Fabasoft" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Fresenius-Kabi-Austria a schema:Organization ;
+    schema:name "Fresenius Kabi Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_GLS-Austria a schema:Organization ;
+    schema:name "GLS Austria" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_Generali-Österreich a schema:Organization ;
+    schema:name "Generali Österreich" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Gentics-Software a schema:Organization ;
+    schema:name "Gentics Software" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Graz-University-of-Technology a schema:Organization ;
+    schema:name "Graz University of Technology" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_Hanusch-Krankenhaus a schema:Organization ;
+    schema:name "Hanusch-Krankenhaus" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Hermes-Austria a schema:Organization ;
+    schema:name "Hermes Austria" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_Heute-Mediengruppe a schema:Organization ;
+    schema:name "Heute Mediengruppe" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Horvath---Partners-Wien a schema:Organization ;
+    schema:name "Horvath & Partners Wien" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_JKU-Linz a schema:Organization ;
+    schema:name "JKU Linz" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_KPMG-Austria a schema:Organization ;
+    schema:name "KPMG Austria" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_KU-Leuven a schema:Organization ;
+    schema:name "KU Leuven" .
+
+loc:AT_org_Kapsch-TrafficCom a schema:Organization ;
+    schema:name "Kapsch TrafficCom" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Kleine-Zeitung a schema:Organization ;
+    schema:name "Kleine Zeitung" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Klinikum-Innsbruck a schema:Organization ;
+    schema:name "Klinikum Innsbruck" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Krankenhaus-Nord a schema:Organization ;
+    schema:name "Krankenhaus Nord" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Kurier-Medienhaus a schema:Organization ;
+    schema:name "Kurier Medienhaus" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_LKH-Graz a schema:Organization ;
+    schema:name "LKH Graz" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Landesklinikum-St--Pölten a schema:Organization ;
+    schema:name "Landesklinikum St. Pölten" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_MSD-Österreich a schema:Organization ;
+    schema:name "MSD Österreich" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_McKinsey---Company-Wien a schema:Organization ;
+    schema:name "McKinsey & Company Wien" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Mediaprint a schema:Organization ;
+    schema:name "Mediaprint" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Mjam a schema:Organization ;
+    schema:name "Mjam" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_Novartis-Austria a schema:Organization ;
+    schema:name "Novartis Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_ORF a schema:Organization ;
+    schema:name "ORF" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_OeKB a schema:Organization ;
+    schema:name "OeKB" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Pfizer-Austria a schema:Organization ;
+    schema:name "Pfizer Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Politecnico-di-Milano a schema:Organization ;
+    schema:name "Politecnico di Milano" .
+
+loc:AT_org_PwC-Österreich a schema:Organization ;
+    schema:name "PwC Österreich" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Raiffeisen-Bank-International a schema:Organization ;
+    schema:name "Raiffeisen Bank International" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Red-Bull-Media-House a schema:Organization ;
+    schema:name "Red Bull Media House" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_Roche-Austria a schema:Organization ;
+    schema:name "Roche Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Roland-Berger-Wien a schema:Organization ;
+    schema:name "Roland Berger Wien" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:AT_org_Runtastic--adidas- a schema:Organization ;
+    schema:name "Runtastic (adidas)" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_Russmedia a schema:Organization ;
+    schema:name "Russmedia" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_SMZ-Ost a schema:Organization ;
+    schema:name "SMZ Ost" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Salzburg-University-Hospital a schema:Organization ;
+    schema:name "Salzburg University Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Sandoz-Austria a schema:Organization ;
+    schema:name "Sandoz Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Self-employed a schema:Organization ;
+    schema:name "Self-employed" ;
+    pkgc:employerType "self_employed"^^xsd:string .
+
+loc:AT_org_Styria-Media-Group a schema:Organization ;
+    schema:name "Styria Media Group" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:AT_org_TTTech-Auto a schema:Organization ;
+    schema:name "TTTech Auto" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_TU-Berlin a schema:Organization ;
+    schema:name "TU Berlin" .
+
+loc:AT_org_TU-Munich a schema:Organization ;
+    schema:name "TU Munich" .
+
+loc:AT_org_TU-Wien a schema:Organization ;
+    schema:name "TU Wien" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_Takeda-Austria a schema:Organization ;
+    schema:name "Takeda Austria" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:AT_org_Tricentis a schema:Organization ;
+    schema:name "Tricentis" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:AT_org_UNIQA-Insurance a schema:Organization ;
+    schema:name "UNIQA Insurance" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Uber-Eats-AT a schema:Organization ;
+    schema:name "Uber Eats AT" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_University-of-Amsterdam a schema:Organization ;
+    schema:name "University of Amsterdam" .
+
+loc:AT_org_University-of-Graz a schema:Organization ;
+    schema:name "University of Graz" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_University-of-Innsbruck a schema:Organization ;
+    schema:name "University of Innsbruck" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_University-of-Salzburg a schema:Organization ;
+    schema:name "University of Salzburg" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_University-of-Vienna a schema:Organization ;
+    schema:name "University of Vienna" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_Vienna-Insurance-Group a schema:Organization ;
+    schema:name "Vienna Insurance Group" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Vienna-University-of-Economics a schema:Organization ;
+    schema:name "Vienna University of Economics" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:AT_org_ViennaGrazSalzburgLinzWelsInnsbruckKlagenfurtVillach-Dornbirn a schema:Organization ;
+    schema:name "{'Vienna': {'electricity': 'Wien Energie', 'water': 'Wiener Wasser'}, 'Graz': {'electricity': 'Energie Steiermark', 'water': 'Holding Graz Wasserwirtschaft'}, 'Salzburg': {'electricity': 'Salzburg AG', 'water': 'Salzburg AG'}, 'Linz': {'electricity': 'Linz AG', 'water': 'Linz AG'}, 'Wels': {'electricity': 'eww ag', 'water': 'eww ag'}, 'Innsbruck': {'electricity': 'TIWAG', 'water': 'IKB Innsbrucker Kommunalbetriebe'}, 'Klagenfurt': {'electricity': 'Kelag', 'water': 'Stadtwerke Klagenfurt'}, 'Villach': {'electricity': 'Kelag', 'water': 'Wasserversorgung Villach'}, 'Sankt Pölten': {'electricity': 'EVN', 'water': 'Stadtwerke St. Pölten'}, 'Dornbirn': {'electricity': 'VKW', 'water': 'Stadtwerke Dornbirn'}}" ;
+    pkgc:utilityService "by_city"^^xsd:string .
+
+loc:AT_org_Volksbank-Wien a schema:Organization ;
+    schema:name "Volksbank Wien" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:AT_org_Wasserversorgung--city- a schema:Organization ;
+    schema:name "Wasserversorgung {city}" ;
+    pkgc:utilityService "water"^^xsd:string .
+
+loc:AT_org_Wiener-Gesundheitsverbund a schema:Organization ;
+    schema:name "Wiener Gesundheitsverbund" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:AT_org_Wolt-AT a schema:Organization ;
+    schema:name "Wolt AT" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:AT_org_electricity a schema:Organization ;
+    schema:name "['electricity']" ;
+    pkgc:utilityService "satellite_inherits"^^xsd:string .
+
+loc:AT_org_rentalshared- a schema:Organization ;
+    schema:name "{'rental': 'Hausverwaltung – Miete', 'shared': 'WG-Miete', 'student_hall': 'Studentenheim – Miete'}" ;
+    pkgc:utilityService "rent_payees"^^xsd:string .
+
+loc:AT_party_FPÖ a schema:PoliticalParty ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "FPÖ" .
+
+loc:AT_party_Grüne a schema:PoliticalParty ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Grüne" .
+
+loc:AT_party_NEOS a schema:PoliticalParty ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "NEOS" .
+
+loc:AT_party_SPÖ a schema:PoliticalParty ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "SPÖ" .
+
+loc:AT_party_ÖVP a schema:PoliticalParty ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "ÖVP" .
+
+loc:AT_town_regional a schema:City ;
+    schema:containedInPlace loc:AT_city_Graz,
+        loc:AT_city_Innsbruck,
+        loc:AT_city_Klagenfurt,
+        loc:AT_city_Linz,
+        loc:AT_city_Salzburg,
+        loc:AT_city_Vienna ;
+    schema:name "regional" .
+
+loc:AT_town_suburban a schema:City ;
+    schema:containedInPlace loc:AT_city_Graz,
+        loc:AT_city_Innsbruck,
+        loc:AT_city_Klagenfurt,
+        loc:AT_city_Linz,
+        loc:AT_city_Salzburg,
+        loc:AT_city_Vienna ;
+    schema:name "suburban" .
+
+loc:AT_city_Dornbirn a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Dornbirn" .
+
+loc:AT_city_Sankt-Pölten a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Sankt Pölten" .
+
+loc:AT_city_Villach a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Villach" .
+
+loc:AT_city_Wels a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Wels" .
+
+loc:AT_city_Graz a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Graz" .
+
+loc:AT_city_Innsbruck a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Innsbruck" .
+
+loc:AT_city_Klagenfurt a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Klagenfurt" .
+
+loc:AT_city_Linz a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Linz" .
+
+loc:AT_city_Salzburg a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Salzburg" .
+
+loc:AT_city_Vienna a schema:City ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:name "Vienna" .
+

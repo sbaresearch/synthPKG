@@ -1,0 +1,27 @@
+# CQ4 (R4): Which sensor and lab observations of the persona exist, and how do
+# they join with health signals (appointments, refills)?
+# Every observation names its subject with sosa:hasFeatureOfInterest, so wearable,
+# scale, blood-pressure cuff and laboratory results are all returned.
+# The OPTIONAL joins medical appointments (event -> person via
+# schema:attendee) in the same calendar month as the observation.
+# Source: ontology/competency_questions.md ("CQ4: Sensor observations joined
+# with health signals").
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX schema: <https://schema.org/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?obs ?property ?value ?time ?appt ?spec WHERE {
+  GRAPH graph:observed_pkg {
+    ?obs sosa:hasFeatureOfInterest ?person ;
+         sosa:observedProperty ?property ;
+         sosa:hasSimpleResult ?value ;
+         sosa:resultTime ?time .
+    OPTIONAL {
+      ?appt schema:attendee ?person ;
+            schema:medicalSpecialty ?spec ;
+            schema:startDate ?ad .
+      FILTER(SUBSTR(STR(?time), 1, 7) = SUBSTR(STR(?ad), 1, 7))
+    }
+  }
+} LIMIT 100

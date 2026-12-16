@@ -1,0 +1,32 @@
+{
+ "fhir:Condition": [
+  "private_truth"
+ ],
+ "fhir:Medication": [
+  "observed_pkg"
+ ],
+ "fhir:MedicationKnowledge": [
+  "background_kg"
+ ],
+ "inst:persona": [
+  "observed_pkg",
+  "private_truth"
+ ],
+ "skos:Concept": [
+  "observed_pkg",
+  "private_truth",
+  "background_kg"
+ ],
+ "synthpkg:BenchmarkQuestion": [
+  "benchmark_annotations"
+ ],
+ "synthpkg:HousingPhase": [
+  "observed_pkg"
+ ],
+ "synthpkg:Transaction": [
+  "observed_pkg"
+ ],
+ "synthpkg:Trip": [
+  "observed_pkg"
+ ]
+}

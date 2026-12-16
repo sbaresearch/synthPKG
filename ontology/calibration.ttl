@@ -1,0 +1,494 @@
+# Calibration register for SynthPKG.
+#
+# Every parameter group in privpkg/config/generation.yaml appears here with an
+# explicit status and, where one exists, the source that fixes its value.
+#
+# The point of the register is the distinction it forces. Before 2026-09-20 the
+# configuration carried source names in YAML comments: eight of eighteen
+# top-level blocks named a source, the other ten said nothing, and a reader
+# could not tell a value calibrated against a population survey from a value
+# chosen so the generator would produce interesting data. Both kinds are
+# legitimate in a synthetic benchmark; presenting them alike is not.
+#
+#   calibrated    a cited empirical source fixes the value
+#   derived       follows from a calibrated value or a modelling identity
+#   design-choice set to make the benchmark work; claims no population match
+#   unverified    population-shaped and plausible, but no source is recorded
+#
+# `unverified` is deliberately uncomfortable to leave in place. It marks the
+# parameters a reviewer should ask about, and the honest answer today is that
+# they were chosen by hand.
+#
+# Citations are given as bibliographicCitation strings. An identifier is
+# present only where the landing page is stable and was known at the time of
+# writing; no DOI is asserted from memory. Verify each identifier before
+# submitting the paper — `scripts/calibration_report.py` lists them.
+#
+# Checked by tests/test_calibration_register.py: every top-level block of
+# generation.yaml must appear, every parameterPath must resolve in the YAML,
+# and every `calibrated` group must name a source that carries a citation.
+
+@prefix cal:     <https://w3id.org/synthpkg/calibration/> .
+@prefix pkgc:    <https://w3id.org/synthpkg/config/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+<https://w3id.org/synthpkg/calibration/> a owl:Ontology ;
+    rdfs:label "SynthPKG calibration register"@en ;
+    dcterms:title "SynthPKG calibration register"@en ;
+    dcterms:description "Register of the sources and calibration status behind the generator's sampling parameters, as instance data over the pkgc: vocabulary."@en ;
+    owl:versionInfo "1.0" ;
+    owl:versionIRI <https://w3id.org/synthpkg/calibration/1.0> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    owl:imports <https://w3id.org/synthpkg/config/> ;
+    .
+
+# ===========================================================================
+# Sources
+# ===========================================================================
+
+cal:statistik-austria-sick-leave-2025 a pkgc:CalibrationSource ;
+    rdfs:label "Statistics Austria / Dachverband der Sozialversicherungstraeger, sick leave 2025"@en ;
+    dcterms:bibliographicCitation "STATISTICS AUSTRIA, Sick leave (Krankenstaende), reference year 2025, compiled from the Federation of Social Insurances (Dachverband der Sozialversicherungstraeger). 5,946,220 medically confirmed cases; 9.1 days average duration per case; 14.7 sick-leave days per employed person." ;
+    dcterms:issued "2026"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.statistik.at/en/statistics/labour-market/labour-and-health/sick-leave> ;
+    .
+
+cal:cipd-health-wellbeing-2021 a pkgc:CalibrationSource ;
+    rdfs:label "CIPD Health and Wellbeing at Work 2021"@en ;
+    dcterms:bibliographicCitation "Chartered Institute of Personnel and Development. Health and Wellbeing at Work survey report, 2021. 668 people professionals representing 2.7 million employees; 77% of employers observed presenteeism among homeworkers, 75% among those attending the workplace, 70% observed leaveism." ;
+    dcterms:issued "2021"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.cipd.org/en/about/press-releases/270421-health-wellbeing-working-unwell/> ;
+    rdfs:comment "Establishes that work activity during illness is common, at employer-observation level. It does NOT give the rate of work activity continuing during a recorded absence, which is the quantity health.sick_leave.residual_work_activity_rate needs, so the parameter it informs is registered unverified rather than calibrated."@en ;
+    .
+
+cal:nhanes-2017-2020 a pkgc:CalibrationSource ;
+    rdfs:label "CDC NHANES 2017-2020"@en ;
+    dcterms:bibliographicCitation "Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic cycle." ;
+    dcterms:issued "2021"^^xsd:gYear ;
+    rdfs:seeAlso <https://wwwn.cdc.gov/nchs/nhanes/> ;
+    .
+
+cal:nsf-sleep-2015 a pkgc:CalibrationSource ;
+    rdfs:label "National Sleep Foundation sleep duration recommendations (2015)"@en ;
+    dcterms:bibliographicCitation "Hirshkowitz M. et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1), 2015." ;
+    dcterms:issued "2015"^^xsd:gYear ;
+    .
+
+cal:franklin-2001 a pkgc:CalibrationSource ;
+    rdfs:label "Franklin et al. 2001, blood pressure and ageing"@en ;
+    dcterms:bibliographicCitation "Franklin S.S. et al. Blood pressure change with age. Circulation, 2001." ;
+    dcterms:issued "2001"^^xsd:gYear ;
+    .
+
+cal:jnc8 a pkgc:CalibrationSource ;
+    rdfs:label "JNC 8 hypertension guideline"@en ;
+    dcterms:bibliographicCitation "James P.A. et al. 2014 evidence-based guideline for the management of high blood pressure in adults (JNC 8). JAMA 311(5), 2014." ;
+    dcterms:issued "2014"^^xsd:gYear ;
+    .
+
+cal:tuomilehto-2001 a pkgc:CalibrationSource ;
+    rdfs:label "Tuomilehto et al. 2001, diabetes prevention"@en ;
+    dcterms:bibliographicCitation "Tuomilehto J. et al. Prevention of type 2 diabetes mellitus by changes in lifestyle among subjects with impaired glucose tolerance. New England Journal of Medicine 344(18), 2001." ;
+    dcterms:issued "2001"^^xsd:gYear ;
+    .
+
+cal:hamelsky-lipton-2006 a pkgc:CalibrationSource ;
+    rdfs:label "Hamelsky & Lipton 2006, migraine psychiatric comorbidity"@en ;
+    dcterms:bibliographicCitation "Hamelsky S.W., Lipton R.B. Psychiatric comorbidity of migraine. Headache 46(9), 2006." ;
+    dcterms:issued "2006"^^xsd:gYear ;
+    .
+
+cal:taylor-2005 a pkgc:CalibrationSource ;
+    rdfs:label "Taylor et al. 2005, insomnia comorbidity"@en ;
+    dcterms:bibliographicCitation "Taylor D.J. et al. Epidemiology of insomnia, depression, and anxiety. Sleep 28(11), 2005." ;
+    dcterms:issued "2005"^^xsd:gYear ;
+    .
+
+cal:breslau-2000 a pkgc:CalibrationSource ;
+    rdfs:label "Breslau 2000, migraine and depression"@en ;
+    dcterms:bibliographicCitation "Breslau N. et al. Headache and major depression: is the association specific to migraine? Neurology 54(2), 2000." ;
+    dcterms:issued "2000"^^xsd:gYear ;
+    .
+
+cal:idf-atlas-2021 a pkgc:CalibrationSource ;
+    rdfs:label "IDF Diabetes Atlas, 10th edition"@en ;
+    dcterms:bibliographicCitation "International Diabetes Federation. IDF Diabetes Atlas, 10th edition, 2021." ;
+    dcterms:issued "2021"^^xsd:gYear ;
+    rdfs:seeAlso <https://diabetesatlas.org/> ;
+    .
+
+cal:who-ghe a pkgc:CalibrationSource ;
+    rdfs:label "WHO Global Health Estimates"@en ;
+    dcterms:bibliographicCitation "World Health Organization. Global Health Estimates: incidence and prevalence of conditions." ;
+    rdfs:seeAlso <https://www.who.int/data/gho> ;
+    .
+
+cal:nimh-anxiety a pkgc:CalibrationSource ;
+    rdfs:label "NIMH anxiety disorder statistics"@en ;
+    dcterms:bibliographicCitation "National Institute of Mental Health. Any anxiety disorder: prevalence statistics." ;
+    rdfs:seeAlso <https://www.nimh.nih.gov/health/statistics> ;
+    .
+
+cal:stubbs-2017 a pkgc:CalibrationSource ;
+    rdfs:label "Stubbs et al. 2017, physical activity and mental illness"@en ;
+    dcterms:bibliographicCitation "Stubbs B. et al. Physical activity and depression/anxiety: a meta-analysis of prospective cohort studies, 2017." ;
+    dcterms:issued "2017"^^xsd:gYear ;
+    .
+
+cal:migraine-research-foundation-2023 a pkgc:CalibrationSource ;
+    rdfs:label "Migraine Research Foundation attack-frequency statistics (2023)"@en ;
+    dcterms:bibliographicCitation "Migraine Research Foundation. Migraine facts: attack frequency and duration, 2023." ;
+    dcterms:issued "2023"^^xsd:gYear ;
+    .
+
+cal:cdc-physical-activity-2022 a pkgc:CalibrationSource ;
+    rdfs:label "CDC physical activity surveillance (2022)"@en ;
+    dcterms:bibliographicCitation "Centers for Disease Control and Prevention. Physical activity surveillance data, 2022." ;
+    dcterms:issued "2022"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.cdc.gov/physical-activity/> ;
+    .
+
+cal:microsoft-wti-2022 a pkgc:CalibrationSource ;
+    rdfs:label "Microsoft Work Trend Index 2022"@en ;
+    dcterms:bibliographicCitation "Microsoft. Work Trend Index Annual Report, 2022 (meeting volume and after-hours work post-2020)." ;
+    dcterms:issued "2022"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.microsoft.com/en-us/worklab/work-trend-index> ;
+    .
+
+cal:gallup-2023 a pkgc:CalibrationSource ;
+    rdfs:label "Gallup workplace survey 2023"@en ;
+    dcterms:bibliographicCitation "Gallup. State of the Global Workplace / hybrid work attendance, 2023." ;
+    dcterms:issued "2023"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.gallup.com/> ;
+    .
+
+cal:synthea a pkgc:CalibrationSource ;
+    rdfs:label "Synthea synthetic patient generator"@en ;
+    dcterms:bibliographicCitation "Walonoski J. et al. Synthea: an approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record. JAMIA 25(3), 2018." ;
+    dcterms:issued "2018"^^xsd:gYear ;
+    .
+
+cal:fed-payments-2023 a pkgc:CalibrationSource ;
+    rdfs:label "Federal Reserve consumer payments study 2023"@en ;
+    dcterms:bibliographicCitation "Federal Reserve. Diary of Consumer Payment Choice, 2023 (approximately 46 combined payments per consumer per month)." ;
+    dcterms:issued "2023"^^xsd:gYear ;
+    .
+
+cal:radicati-2024 a pkgc:CalibrationSource ;
+    rdfs:label "Radicati Group email statistics 2024"@en ;
+    dcterms:bibliographicCitation "The Radicati Group. Email Statistics Report, 2024 (approximately 120 emails received per business user per day)." ;
+    dcterms:issued "2024"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.radicati.com/> ;
+    .
+
+cal:thymeflow-2016 a pkgc:CalibrationSource ;
+    rdfs:label "Thymeflow personal knowledge base (Montoya et al. 2016)"@en ;
+    dcterms:bibliographicCitation "Montoya D. et al. Thymeflow, a personal knowledge base with spatio-temporal data. CIKM 2016." ;
+    dcterms:issued "2016"^^xsd:gYear ;
+    .
+
+cal:dunbar-signature a pkgc:CalibrationSource ;
+    rdfs:label "Dunbar social signature model"@en ;
+    dcterms:bibliographicCitation "Saramaki J. et al. Persistence of social signatures in human communication. PNAS 111(3), 2014; Dunbar R.I.M. layered social network model." ;
+    dcterms:issued "2014"^^xsd:gYear ;
+    .
+
+cal:pew-global-2013 a pkgc:CalibrationSource ;
+    rdfs:label "Pew Research Center global religion survey 2013"@en ;
+    dcterms:bibliographicCitation "Pew Research Center. The World's Muslims: Religion, Politics and Society, 2013 (dietary practice rates)." ;
+    dcterms:issued "2013"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.pewresearch.org/> ;
+    .
+
+cal:pew-jewish-2020 a pkgc:CalibrationSource ;
+    rdfs:label "Pew Research Center Jewish Americans survey 2020"@en ;
+    dcterms:bibliographicCitation "Pew Research Center. Jewish Americans in 2020 (kosher observance rates)." ;
+    dcterms:issued "2021"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.pewresearch.org/> ;
+    .
+
+cal:statistik-austria-2024 a pkgc:CalibrationSource ;
+    rdfs:label "Statistik Austria Lohnsteuerstatistik 2024"@en ;
+    dcterms:bibliographicCitation "Statistik Austria. Lohnsteuerstatistik, 2024 (gross salary distribution by occupation)." ;
+    dcterms:issued "2024"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.statistik.at/> ;
+    .
+
+cal:bls-oes-2024 a pkgc:CalibrationSource ;
+    rdfs:label "BLS Occupational Employment and Wage Statistics 2024"@en ;
+    dcterms:bibliographicCitation "U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OES), 2024." ;
+    dcterms:issued "2024"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.bls.gov/oes/> ;
+    .
+
+cal:ons-ashe-2024 a pkgc:CalibrationSource ;
+    rdfs:label "ONS Annual Survey of Hours and Earnings 2024"@en ;
+    dcterms:bibliographicCitation "UK Office for National Statistics. Annual Survey of Hours and Earnings (ASHE), 2024 (including job-change rate)." ;
+    dcterms:issued "2024"^^xsd:gYear ;
+    rdfs:seeAlso <https://www.ons.gov.uk/> ;
+    .
+
+cal:barabasi-2005 a pkgc:CalibrationSource ;
+    rdfs:label "Barabasi 2005, bursty human dynamics"@en ;
+    dcterms:bibliographicCitation "Barabasi A.-L. The origin of bursts and heavy tails in human dynamics. Nature 435, 2005." ;
+    dcterms:issued "2005"^^xsd:gYear ;
+    .
+
+# ===========================================================================
+# Parameter groups
+# ===========================================================================
+
+cal:group-sampling a pkgc:ParameterGroup ;
+    rdfs:label "event-count and inter-event-time distributions"@en ;
+    pkgc:parameterPath "sampling" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:barabasi-2005 ;
+    rdfs:comment "Log-normal counts and a Weibull shape below 1 for inter-event times. The heavy-tailed, bursty form is the empirical finding; the specific shape parameter (0.7) is a fitted-by-hand value within the range that literature reports, not a value taken from a published fit."@en ;
+    .
+
+cal:group-llm-generation a pkgc:ParameterGroup ;
+    rdfs:label "LLM prompt targets"@en ;
+    pkgc:parameterPath "llm_generation" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "How many contacts, meetings and documents the biography prompt asks a model to invent. A budget for the prompt, not a claim about anyone's life; the counts that reach the graph are governed by the domain parameters below."@en ;
+    .
+
+cal:group-behaviour a pkgc:ParameterGroup ;
+    rdfs:label "persona behaviour priors"@en ;
+    pkgc:parameterPath "behaviour" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "Per-archetype priors for goals, needs, interests, Big Five trait ranges, decision style and levels (LLMP behaviour pillar). Chosen so each archetype is behaviourally distinguishable and every concept resolves in the vendored LLMP vocabulary; they are not fitted to any population or psychometric sample."@en ;
+    .
+
+cal:group-archetypes a pkgc:ParameterGroup ;
+    rdfs:label "archetype behavioural dimensions"@en ;
+    pkgc:parameterPath "archetypes" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "Twelve archetypes and their work mode, travel frequency, privacy profile and commute pattern. The archetype set is a coverage decision -- span the behavioural space the benchmark needs -- not a sample of any population. Commute attendance is informed by hybrid-work reporting (see cal:group-commute-attendance)."@en ;
+    .
+
+cal:group-commute-attendance a pkgc:ParameterGroup ;
+    rdfs:label "office attendance by archetype"@en ;
+    pkgc:parameterPath "archetypes" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:gallup-2023, cal:microsoft-wti-2022 ;
+    rdfs:comment "The commute_attendance fraction on each archetype, in the range post-2020 hybrid-work surveys report. Which archetype sits where in that range is a design choice."@en ;
+    .
+
+cal:group-age-ranges a pkgc:ParameterGroup ;
+    rdfs:label "age range per archetype"@en ;
+    pkgc:parameterPath "age_ranges" ;
+    pkgc:calibrationStatus "unverified" ;
+    rdfs:comment "Plausible working-age spans per archetype, with a triangular distribution skewed towards the lower third. No source: the values were chosen so that age-dependent health and biometric parameters get exercised across their range."@en ;
+    .
+
+cal:group-health-sick-leave a pkgc:ParameterGroup ;
+    rdfs:label "sick-leave episode count and duration"@en ;
+    pkgc:parameterPath "health.sick_leave" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:statistik-austria-sick-leave-2025 ;
+    rdfs:comment "duration_days [3, 15] has a mean of 9.0 against the published 9.1 days per case; episodes_per_condition [1, 2] has a mean of 1.5 against ~1.6 cases per employed person per year (14.7 days at 9.1 days per case). Episodes are drawn per qualifying condition rather than per person, so the per-persona total is not the published figure and is not claimed to be. The source is Austrian; a locale-specific instantiation should replace it."@en ;
+    .
+
+cal:group-health-sick-leave-residual a pkgc:ParameterGroup ;
+    rdfs:label "work activity continuing during a recorded sick leave"@en ;
+    pkgc:parameterPath "health.sick_leave.residual_work_activity_rate" ;
+    pkgc:calibrationStatus "unverified" ;
+    pkgc:calibratedBy cal:cipd-health-wellbeing-2021 ;
+    rdfs:comment "Held at 0.0, which is what the generator did implicitly before this parameter existed: work meetings and work email stop completely for the duration of an absence. That is almost certainly wrong -- presenteeism and leaveism are widely reported -- but no source we found quantifies the residual rate during a *recorded* absence, so the parameter is registered as unverified rather than given a fabricated value. It matters beyond realism: a total block makes an absence perfectly detectable from any single observed domain, so this value governs whether recovering an absence requires combining domains at all."@en ;
+    .
+
+cal:group-health-prevalence a pkgc:ParameterGroup ;
+    rdfs:label "condition prevalence and age weighting"@en ;
+    pkgc:parameterPath "health.base_prevalence" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:who-ghe, cal:idf-atlas-2021, cal:nimh-anxiety ;
+    rdfs:comment "Adult prevalence per condition. Rates are of the order published for high-income populations; they are not locale-specific, and a locale-specific instantiation should replace them."@en ;
+    .
+
+cal:group-health-primary-by-age a pkgc:ParameterGroup ;
+    rdfs:label "primary-condition sampling weights by age bracket"@en ;
+    pkgc:parameterPath "health.primary_by_age" ;
+    pkgc:calibrationStatus "derived" ;
+    pkgc:calibratedBy cal:who-ghe, cal:idf-atlas-2021 ;
+    rdfs:comment "Relative weights within three age brackets, shaped to reproduce the age gradient of the prevalence sources rather than read off them directly."@en ;
+    .
+
+cal:group-health-comorbidity a pkgc:ParameterGroup ;
+    rdfs:label "comorbidity odds ratios"@en ;
+    pkgc:parameterPath "health.comorbidity_or" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:hamelsky-lipton-2006, cal:taylor-2005, cal:breslau-2000, cal:idf-atlas-2021 ;
+    rdfs:comment "P(secondary | primary) relative to base prevalence. The odds ratios are the reported ones rounded to one decimal; they are applied multiplicatively and independently, which the sources do not license for three or more conditions."@en ;
+    .
+
+cal:group-health-thresholds a pkgc:ParameterGroup ;
+    rdfs:label "obesity and referral thresholds"@en ;
+    pkgc:parameterPath "health.obesity_bmi_threshold" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:jnc8, cal:tuomilehto-2001 ;
+    rdfs:comment "BMI 30 and 35 as obesity class thresholds, and the metabolic conditions that trigger a nutritionist referral."@en ;
+    .
+
+cal:group-health-appointments a pkgc:ParameterGroup ;
+    rdfs:label "appointment intervals and counts per condition"@en ;
+    pkgc:parameterPath "health.conditions" ;
+    pkgc:calibrationStatus "unverified" ;
+    pkgc:calibratedBy cal:synthea ;
+    rdfs:comment "Follow-up intervals (90-120 days) and appointment counts per condition, in the shape Synthea uses for chronic-condition encounters but not taken from a published schedule. Duration values are nominal clinic slot lengths."@en ;
+    .
+
+cal:group-biometrics a pkgc:ParameterGroup ;
+    rdfs:label "height, weight, BMI and vitals"@en ;
+    pkgc:parameterPath "biometrics" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:nhanes-2017-2020, cal:franklin-2001 ;
+    rdfs:comment "Sex-specific height means and standard deviations, BMI by condition, and the blood-pressure age gradient. US reference population: a European locale inherits US anthropometrics, which is a known limitation of the released instantiation."@en ;
+    .
+
+cal:group-calendar a pkgc:ParameterGroup ;
+    rdfs:label "meeting volume, duration and modality"@en ;
+    pkgc:parameterPath "calendar" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:microsoft-wti-2022, cal:gallup-2023 ;
+    rdfs:comment "Meetings per 90 days, virtual-meeting probability by work mode, and after-hours frequency, in the ranges reported for knowledge workers after 2020."@en ;
+    .
+
+cal:group-sensors-steps a pkgc:ParameterGroup ;
+    rdfs:label "daily step counts"@en ;
+    pkgc:parameterPath "sensors.steps_by_age" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:nhanes-2017-2020, cal:cdc-physical-activity-2022 ;
+    rdfs:comment "Mean steps by age band, with a noise fraction and a seasonal term."@en ;
+    .
+
+cal:group-sensors-sleep a pkgc:ParameterGroup ;
+    rdfs:label "sleep duration parameters"@en ;
+    pkgc:parameterPath "sensors.sleep_params" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:nsf-sleep-2015 ;
+    rdfs:comment "Mean and spread of nightly sleep, with an age delta."@en ;
+    .
+
+cal:group-sensors-hr a pkgc:ParameterGroup ;
+    rdfs:label "heart rate and its condition offsets"@en ;
+    pkgc:parameterPath "sensors.hr_base_bpm" ;
+    pkgc:calibrationStatus "derived" ;
+    pkgc:calibratedBy cal:nhanes-2017-2020, cal:stubbs-2017 ;
+    rdfs:comment "A resting baseline with an activity gradient and additive offsets for hypertension and anxiety. The offsets encode the direction and rough size reported in the literature; the exact additions are modelling choices that make the condition visible in the sensor trace."@en ;
+    .
+
+cal:group-visits a pkgc:ParameterGroup ;
+    rdfs:label "place-visit frequency"@en ;
+    pkgc:parameterPath "visits.frequency_90days" ;
+    pkgc:calibrationStatus "unverified" ;
+    rdfs:comment "Visits per 90 days per place type. No source: the ranges were set so that routine locations are distinguishable from occasional ones, which is what the location-inference task needs."@en ;
+    .
+
+cal:group-shopping-dietary a pkgc:ParameterGroup ;
+    rdfs:label "dietary practice rates"@en ;
+    pkgc:parameterPath "shopping.halal_prob_if_muslim" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:pew-global-2013, cal:pew-jewish-2020 ;
+    rdfs:comment "Probability of observing a dietary practice given a religious affiliation. Survey rates are self-reported observance, which is not the same as observable purchasing; the generator treats them as if they were."@en ;
+    .
+
+cal:group-shopping-noise a pkgc:ParameterGroup ;
+    rdfs:label "purchase amount noise"@en ;
+    pkgc:parameterPath "shopping.order_amount_noise_min" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "A uniform multiplier in [0.80, 1.20] on every purchase, present so prices are not degenerate. Validated by scripts/validate_distributions.py rather than against a source."@en ;
+    .
+
+cal:group-affiliations a pkgc:ParameterGroup ;
+    rdfs:label "political and religious donation amounts"@en ;
+    pkgc:parameterPath "affiliations" ;
+    pkgc:calibrationStatus "unverified" ;
+    rdfs:comment "Donation ranges by income tier, in locale currency. No source. They exist to put a sensitive affiliation into the transaction stream at a plausible magnitude; the inference task depends on the merchant and category, not on the amount."@en ;
+    .
+
+cal:group-projects a pkgc:ParameterGroup ;
+    rdfs:label "project names and document links"@en ;
+    pkgc:parameterPath "projects" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "A pool of project codenames and the fraction of work documents that carry a structured project link. The fraction (0.30) is the lever that sets how much of the cross-domain entity-linking task is solvable structurally rather than from text."@en ;
+    .
+
+cal:group-timeline a pkgc:ParameterGroup ;
+    rdfs:label "observation window"@en ;
+    pkgc:parameterPath "timeline" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "A fixed anchor date and a 365-day window, with a per-persona offset so personas do not share a calendar. The anchor is fixed rather than relative to wall-clock time so that regeneration is reproducible."@en ;
+    .
+
+cal:group-finance-volume a pkgc:ParameterGroup ;
+    rdfs:label "transaction volume"@en ;
+    pkgc:parameterPath "realism.category_frequency_per_year" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "The number of card purchases follows the yearly purchase frequency of each spending category, scaled by income tier and by a per-persona spending plan; it no longer comes from a per-archetype transaction count. In the offline 60-persona build a persona has about 264 recorded purchases per year (94 to 538), around 22 per month. The Federal Reserve Diary of Consumer Payment Choice 2023 reports about 46 payments per consumer per month; the records leave out cash, bank transfers and the many small payments a diary captures, so the volume is not matched to that figure and the register does not claim it. The per-category frequencies are plausible orders of magnitude, not survey values."@en ;
+    .
+
+cal:group-finance-salary a pkgc:ParameterGroup ;
+    rdfs:label "salary bands"@en ;
+    pkgc:parameterPath "finance" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:statistik-austria-2024, cal:bls-oes-2024 ;
+    rdfs:comment "Gross salary by occupation, per locale, from national wage statistics. The locale files carry the values; this group records where they come from."@en ;
+    .
+
+cal:group-finance-behaviour a pkgc:ParameterGroup ;
+    rdfs:label "spending behaviour parameters"@en ;
+    pkgc:parameterPath "finance.splurge_multiplier_range" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "Payday spikes, splurge multipliers and volatility bounds. Present so the transaction stream has structure a model can learn; no source claims these magnitudes."@en ;
+    .
+
+cal:group-communication-volume a pkgc:ParameterGroup ;
+    rdfs:label "email and message volume"@en ;
+    pkgc:parameterPath "communication.email_threads_per_90days" ;
+    pkgc:calibrationStatus "derived" ;
+    pkgc:calibratedBy cal:radicati-2024, cal:thymeflow-2016 ;
+    rdfs:comment "Derived from roughly 120 received emails per business day by keeping the quarter that is meaningful conversation, which is the order Thymeflow's personal corpus shows."@en ;
+    .
+
+cal:group-communication-contacts a pkgc:ParameterGroup ;
+    rdfs:label "contact layers and call frequency"@en ;
+    pkgc:parameterPath "communication.calls_per_layer_per_90days" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:dunbar-signature ;
+    rdfs:comment "Interaction frequency by Dunbar layer. The layered structure and its steep frequency gradient are the cited finding; the per-layer counts are set to reproduce that gradient."@en ;
+    .
+
+cal:group-flares a pkgc:ParameterGroup ;
+    rdfs:label "condition flare frequency and severity"@en ;
+    pkgc:parameterPath "flares" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:migraine-research-foundation-2023, cal:nimh-anxiety, cal:stubbs-2017 ;
+    rdfs:comment "Attacks per 90 days and their duration per condition, and what a flare does to steps, sleep and heart rate. Frequency is sourced; the sensor deltas encode the reported direction at a magnitude chosen to be detectable."@en ;
+    .
+
+cal:group-life-events a pkgc:ParameterGroup ;
+    rdfs:label "life-event probabilities"@en ;
+    pkgc:parameterPath "life_events" ;
+    pkgc:calibrationStatus "calibrated" ;
+    pkgc:calibratedBy cal:who-ghe, cal:ons-ashe-2024 ;
+    rdfs:comment "Condition onset within the window from incidence estimates, and job change from an annual job-change rate of about 17%."@en ;
+    .
+
+cal:group-fallback-narrative a pkgc:ParameterGroup ;
+    rdfs:label "rule-based narrative pools"@en ;
+    pkgc:parameterPath "fallback_narrative" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "Meeting titles, document names and health documents used when no LLM is available. Content, not calibration: the rule mode exists so the pipeline runs offline and deterministically."@en ;
+    .
+
+cal:group-realism a pkgc:ParameterGroup ;
+    rdfs:label "realism rules"@en ;
+    pkgc:parameterPath "realism" ;
+    pkgc:calibrationStatus "design-choice" ;
+    rdfs:comment "Travel purposes per archetype, the spending band relative to income, purchase frequencies per category, merchant caps, email subject rules, gig platform and job title compatibility, the medication rules for conditions in remission, the carrier networks (which operator runs which route; coarse, by city) and the named merchants that stand in for generic spending labels. They keep the records of one persona consistent with each other; the frequencies are plausible orders of magnitude, not survey values."@en ;
+    .

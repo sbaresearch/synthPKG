@@ -1,0 +1,67 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{cCFE3F5}{HTML}{CFE3F5}
+\definecolor{cF6D2CF}{HTML}{F6D2CF}
+\definecolor{cD3EBCF}{HTML}{D3EBCF}
+\definecolor{cF8EBB8}{HTML}{F8EBB8}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  cls/.style={draw,rounded corners=2pt,align=center,inner sep=2pt,minimum height=6mm,minimum width=17mm},
+  ext/.style={cls,dashed,draw=black!55,fill=white},
+  pill/.style={font=\fontsize{7.5}{8.5}\selectfont\itshape,inner sep=1pt,fill=white},
+  sub/.style={-{Triangle[open,length=2mm,width=1.8mm]},thick},
+  prop/.style={-{Latex[length=1.6mm]},thick,draw=black!75},
+  typ/.style={-{Latex[length=1.6mm]},thick,dotted,draw=black!75}]
+\node[ext] (schema_Trip) at (2.76,0.00) {schema:Trip};
+\node[ext] (schema_Order) at (0.00,0.00) {schema:Order};
+\node[ext] (foaf_Person) at (5.52,0.00) {foaf:Person};
+\node[ext] (bio_Event) at (8.28,0.00) {bio:Event};
+\node[cls,fill=cCFE3F5] (synthpkg_Transaction) at (0.00,-1.43) {\textbf{Transaction}};
+\node[cls,fill=cCFE3F5] (synthpkg_Trip) at (2.76,-1.43) {\textbf{Trip}};
+\node[cls,fill=cCFE3F5] (synthpkg_HousingPhase) at (8.28,-1.43) {\textbf{HousingPhase}};
+\node[cls,fill=cCFE3F5] (fhir_Medication) at (0.00,-2.86) {fhir:Medication};
+\node[cls,fill=cD3EBCF] (fhir_MedicationKnowledge) at (0.00,-4.29) {fhir:MedicationKnowledge};
+\node[ext] (schema_LodgingReservation) at (2.76,-2.86) {schema:LodgingReservation};
+\node[cls,path picture={\fill[cCFE3F5] ($(path picture bounding box.south west)!0.000!(path picture bounding box.south east)$) rectangle ($(path picture bounding box.north west)!0.500!(path picture bounding box.north east)$);\fill[cF6D2CF] ($(path picture bounding box.south west)!0.500!(path picture bounding box.south east)$) rectangle ($(path picture bounding box.north west)!1.000!(path picture bounding box.north east)$);},rounded corners=0pt] (inst_persona) at (5.52,-2.86) {\textit{persona (instance)}};
+\node[ext] (llmp_LLMPersona) at (5.52,-4.29) {llmp:LLMPersona};
+\node[ext] (llmp_PreferenceStatement) at (11.27,-2.86) {llmp:PreferenceStatement};
+\node[cls,fill=cF6D2CF] (fhir_Condition) at (2.99,-4.29) {fhir:Condition};
+\node[cls,path picture={\fill[cCFE3F5] ($(path picture bounding box.south west)!0.000!(path picture bounding box.south east)$) rectangle ($(path picture bounding box.north west)!0.333!(path picture bounding box.north east)$);\fill[cF6D2CF] ($(path picture bounding box.south west)!0.333!(path picture bounding box.south east)$) rectangle ($(path picture bounding box.north west)!0.667!(path picture bounding box.north east)$);\fill[cD3EBCF] ($(path picture bounding box.south west)!0.667!(path picture bounding box.south east)$) rectangle ($(path picture bounding box.north west)!1.000!(path picture bounding box.north east)$);}] (skos_Concept) at (0.00,-5.72) {skos:Concept (condition)};
+\node[cls,fill=cF8EBB8] (synthpkg_BenchmarkQuestion) at (8.28,-4.29) {\textbf{BenchmarkQuestion}};
+\node[ext] (prov_Entity) at (10.92,-4.39) {prov:Entity};
+\draw[sub] (synthpkg_Trip) -- (schema_Trip);
+\draw[sub] (synthpkg_Transaction) -- (schema_Order);
+\draw[sub] (synthpkg_HousingPhase) -- (bio_Event);
+\draw[sub] (synthpkg_BenchmarkQuestion) -- (prov_Entity);
+\draw[typ] (inst_persona) -- node[pill,pos=0.5]{rdf:type} (foaf_Person);
+\draw[typ] (inst_persona) -- node[pill,pos=0.5]{rdf:type} (llmp_LLMPersona);
+\draw[prop] (inst_persona) -- node[pill,pos=0.88]{hasTransaction} (synthpkg_Transaction);
+\draw[prop] (inst_persona) -- node[pill,pos=0.3]{hasTrip} (synthpkg_Trip);
+\draw[prop] (synthpkg_Trip) -- node[pill,pos=0.68]{hasBooking} (schema_LodgingReservation);
+\draw[prop] (inst_persona) -- node[pill,pos=0.5]{llmp:hasResidenceEvent} (synthpkg_HousingPhase);
+\draw[prop] (inst_persona) -- node[pill,pos=0.5]{llmp:hasInterest} (llmp_PreferenceStatement);
+\draw[prop] (inst_persona) -- node[pill,pos=0.62]{hasCondition} (fhir_Condition);
+\draw[prop] (fhir_Medication) -- node[pill,pos=0.5]{medicationConcept} (fhir_MedicationKnowledge);
+\draw[prop] (fhir_MedicationKnowledge) -- node[pill,pos=0.5,above=3.4mm]{indicatesCondition} (skos_Concept);
+\draw[prop] (synthpkg_Transaction) -- node[pill,pos=0.5]{refillsFor} (fhir_Medication);
+\draw[prop] (synthpkg_BenchmarkQuestion) -- node[pill,pos=0.5]{forPersona} (inst_persona);
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont\bfseries] at (-0.9,-5.24) {Fill = named graph:};
+\node[draw,minimum width=4mm,minimum height=3mm,fill=cCFE3F5] at (2.10,-5.24) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (2.35,-5.24) {observed\_pkg};
+\node[draw,minimum width=4mm,minimum height=3mm,fill=cF6D2CF] at (4.59,-5.24) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (4.84,-5.24) {private\_truth};
+\node[draw,minimum width=4mm,minimum height=3mm,fill=cD3EBCF] at (7.25,-5.24) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (7.50,-5.24) {background\_kg};
+\node[draw,minimum width=4mm,minimum height=3mm,fill=cF8EBB8] at (9.91,-5.24) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (10.16,-5.24) {benchmark\_annotations};
+\node[draw,minimum width=4mm,minimum height=3mm,path picture={\fill[cCFE3F5] (path picture bounding box.south west) rectangle (path picture bounding box.center |- path picture bounding box.north); \fill[cF6D2CF] (path picture bounding box.center |- path picture bounding box.south) rectangle (path picture bounding box.north east);}] at (13.93,-5.24) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (14.18,-5.24) {several graphs};
+\draw[sub] (-0.90,-5.74) -- (-0.30,-5.74); \node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (-0.20,-5.74) {rdfs:subClassOf};
+\draw[prop] (1.85,-5.74) -- (2.45,-5.74); \node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (2.55,-5.74) {object property};
+\draw[typ] (4.60,-5.74) -- (5.20,-5.74); \node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (5.30,-5.74) {rdf:type};
+\node[ext,minimum width=4mm,minimum height=3mm] at (7.55,-5.74) {};
+\node[anchor=west,font=\fontsize{7.5}{8.5}\selectfont] at (7.85,-5.74) {reused term};
+\end{tikzpicture}
+\end{document}

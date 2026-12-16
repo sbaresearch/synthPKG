@@ -1,0 +1,575 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_frequent_traveler/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_001 a foaf:Person,
+        llmp:LLMPersona ;
+    foaf:img data:persona_001_portrait ;
+    schema:memberOf data:persona_001_project_0 ;
+    llmp:hasAffiliation data:org_fresenius_kabi_austria ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge data:persona_001_age ;
+    llmp:hasAutonomyLevel 0.7 ;
+    llmp:hasBackstory "Fridolin Buchinger comes from Austria and has built his professional life in Graz. His work path centres on commercial account development, with practical learning through client discussions and proposal preparation rather than a stated academic credential. He works as a Business Development Manager at Fresenius Kabi Austria, dividing his working time between home and the office and using public transport to reach work. He shares a rented home with his partner, Chris Tiefenbacher, where conference paperwork sometimes occupies the table before departure. Running and tennis give his free time a different rhythm from presentations and account planning."@en ;
+    llmp:hasBehaviorDescription "He reserves uninterrupted time for client briefs before opening the pipeline discussion to colleagues. Receipt handling is immediate enough that expense reports rarely require reconstructing a whole journey. His October conference visit to London by flight made him particularly careful to finish presentation revisions before departure. He returns to running and tennis after demanding work periods without trying to compensate with an excessively hard session."@en ;
+    llmp:hasBirthDate "1981-01-08"^^xsd:date ;
+    llmp:hasBirthEvent data:persona_001_birth ;
+    llmp:hasCareerPosition data:persona_001_employment_1 ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceConsultative ;
+    llmp:hasConfidenceLevel 0.5 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedModerate ;
+    llmp:hasFullName "Fridolin Buchinger"@en ;
+    llmp:hasGender llmpv:man ;
+    llmp:hasGoal data:persona_001_goal_0,
+        data:persona_001_goal_1,
+        data:persona_001_goal_2 ;
+    llmp:hasHomeLocation data:persona_001_location_home ;
+    llmp:hasInformationSeekingLevel 0.8 ;
+    llmp:hasInterest data:persona_001_interest_0,
+        data:persona_001_interest_1 ;
+    llmp:hasNationality data:country_AT ;
+    llmp:hasNeed data:persona_001_need_0,
+        data:persona_001_need_1 ;
+    llmp:hasOccupation data:persona_001_occupation ;
+    llmp:hasPersistenceLevel 0.8 ;
+    llmp:hasPersonalDescription "At home, Fridolin likes to unpack promptly so that work travel does not spill into every evening with Chris. His migraines have been quiet, and he keeps Sumatriptan 100mg available only if needed. He manages hypertension with Amlodipine 5mg and brings home measurements to Dr. Igor Danninger. Anxiety still makes uncertain arrangements harder to leave alone, and Sertraline 50mg supports his daily steadiness."@en ;
+    llmp:hasRelationshipEvent data:persona_001_relstatus_0 ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Chris Tiefenbacher is his partner and the person he discusses household spending with. Emanuel Neumann is a colleague he can speak candidly with about a difficult client conversation. Carlo Siller shares his interest in tennis, and arranging a court gives them an easy reason to catch up. Fridolin contributes readily in conversation but does not feel obliged to keep every pause filled."@en ;
+    llmp:hasTraitAssessment data:persona_001_trait_agreeableness,
+        data:persona_001_trait_conscientiousness,
+        data:persona_001_trait_extraversion,
+        data:persona_001_trait_neuroticism,
+        data:persona_001_trait_openness ;
+    llmp:mayDo "Pay more for a booking that protects an important presentation schedule"@en ;
+    llmp:mustDo "Confirm prescription supply before departure"@en,
+        "Reconcile conference receipts before the reimbursement deadline"@en ;
+    llmp:mustNotDo "Promise a client delivery terms that have not been confirmed"@en ;
+    llmp:shouldDo "Check court availability before inviting Carlo"@en,
+        "Reserve proposal-writing time before a client presentation"@en ;
+    llmp:shouldNotDo "Fill the evening before departure with unfinished work"@en ;
+    llmp:usesDecisionCriterion llmpv:costCriterion,
+        llmpv:feasibilityCriterion,
+        llmpv:trustCriterion ;
+    synthpkg:archetype "frequent_traveler" ;
+    synthpkg:bodyMassIndex 32.4 ;
+    synthpkg:hasCondition data:persona_001_condition_0,
+        data:persona_001_condition_1,
+        data:persona_001_condition_2 ;
+    synthpkg:hasDietaryPreference data:persona_001_dietary ;
+    synthpkg:hasDocument data:persona_001_doc_0,
+        data:persona_001_doc_1,
+        data:persona_001_doc_2,
+        data:persona_001_doc_3,
+        data:persona_001_doc_4,
+        data:persona_001_doc_5,
+        data:persona_001_doc_6,
+        data:persona_001_doc_7,
+        data:persona_001_work_doc_4,
+        data:persona_001_work_doc_5 ;
+    synthpkg:hasPrivateLifeEvent data:persona_001_life_event_0 ;
+    synthpkg:hasSalaryIncome data:persona_001_salary_fact ;
+    synthpkg:heightCm 184 ;
+    synthpkg:weightKg 109.6 ;
+    synthpkg:workMode "hybrid" .
+
+data:persona_001_constraint_may_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Pay more for a booking that protects an important presentation schedule"@en ;
+    synthpkg:constraintKind "may_do"^^xsd:string .
+
+data:persona_001_constraint_must_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Reconcile conference receipts before the reimbursement deadline"@en ;
+    synthpkg:constraintKind "must_do"^^xsd:string .
+
+data:persona_001_constraint_must_do_1 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Confirm prescription supply before departure"@en ;
+    synthpkg:constraintKind "must_do"^^xsd:string .
+
+data:persona_001_constraint_must_not_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Promise a client delivery terms that have not been confirmed"@en ;
+    synthpkg:constraintKind "must_not_do"^^xsd:string .
+
+data:persona_001_constraint_should_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Reserve proposal-writing time before a client presentation"@en ;
+    synthpkg:constraintKind "should_do"^^xsd:string .
+
+data:persona_001_constraint_should_do_1 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Check court availability before inviting Carlo"@en ;
+    synthpkg:constraintKind "should_do"^^xsd:string .
+
+data:persona_001_constraint_should_not_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Fill the evening before departure with unfinished work"@en ;
+    synthpkg:constraintKind "should_not_do"^^xsd:string .
+
+data:persona_001_event_meeting_62 synthpkg:motivatedBy data:persona_001_goal_0 .
+
+data:persona_001_event_meeting_70 synthpkg:motivatedBy data:persona_001_goal_0 .
+
+data:persona_001_order_3 synthpkg:motivatedBy data:persona_001_goal_1 .
+
+data:persona_001_order_7 synthpkg:motivatedBy data:persona_001_dietary .
+
+data:persona_001_portrait_activity a prov:Activity ;
+    prov:generated data:persona_001_portrait ;
+    synthpkg:ablationFlag "none"^^xsd:string ;
+    synthpkg:configHash "b438629d65d6a2a1"^^xsd:string ;
+    synthpkg:generationSeed 336468057 ;
+    synthpkg:generatorVersion "synthpkg 1.0"^^xsd:string ;
+    synthpkg:narrativeMode "oneshot"^^xsd:string ;
+    synthpkg:portraitBackend "photo"^^xsd:string ;
+    synthpkg:portraitModel "gpt-image-2"^^xsd:string .
+
+data:persona_001_visit_14_0 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_1 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_10 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_11 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_12 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_13 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_14 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_15 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_16 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_17 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_18 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_19 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_2 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_20 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_21 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_22 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_23 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_24 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_25 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_26 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_27 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_28 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_29 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_3 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_30 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_31 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_32 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_33 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_34 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_35 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_36 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_37 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_38 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_39 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_4 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_40 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_41 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_42 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_43 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_44 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_45 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_46 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_47 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_48 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_49 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_5 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_50 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_51 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_52 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_53 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_54 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_55 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_56 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_57 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_58 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_59 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_6 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_60 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_61 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_62 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_63 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_64 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_65 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_66 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_67 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_68 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_7 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_8 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:persona_001_visit_14_9 synthpkg:motivatedBy data:persona_001_goal_2 .
+
+data:country_AT a schema:Country ;
+    schema:name "AT" .
+
+data:org_fresenius_kabi_austria a foaf:Organization,
+        schema:Organization ;
+    schema:name "Fresenius Kabi Austria"@en .
+
+data:persona_001_age a schema:QuantitativeValue ;
+    schema:value 42 .
+
+data:persona_001_birth a bio:Birth ;
+    bio:date "1981-01-08"^^xsd:date .
+
+data:persona_001_condition_0 a fhir:Condition ;
+    rdfs:label "Migraine"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "73583000" ] ;
+                        fhir:display [ fhir:v "Migraine" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "remission"^^xsd:string ;
+    synthpkg:diagnosisDate "2021-12-01"^^xsd:date ;
+    synthpkg:hasConditionPhase data:persona_001_condphase_0_0,
+        data:persona_001_condphase_0_1,
+        data:persona_001_condphase_0_2,
+        data:persona_001_condphase_0_3,
+        data:persona_001_condphase_0_4,
+        data:persona_001_condphase_0_5 ;
+    synthpkg:onsetDate "2021-12-01"^^xsd:date ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_condition_1 a fhir:Condition ;
+    rdfs:label "Hypertension"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "38341003" ] ;
+                        fhir:display [ fhir:v "Hypertension" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2019-10-21"^^xsd:date ;
+    synthpkg:onsetDate "2019-10-21"^^xsd:date ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_condition_2 a fhir:Condition ;
+    rdfs:label "Anxiety Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "48694002" ] ;
+                        fhir:display [ fhir:v "Anxiety Disorder" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2016-11-13"^^xsd:date ;
+    synthpkg:hasConditionPhase data:persona_001_condphase_2_0,
+        data:persona_001_condphase_2_1,
+        data:persona_001_condphase_2_2,
+        data:persona_001_condphase_2_3,
+        data:persona_001_condphase_2_4 ;
+    synthpkg:onsetDate "2016-11-13"^^xsd:date ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy data:persona_001_contact_doctor .
+
+data:persona_001_condphase_0_0 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-04-27"^^xsd:date ;
+    schema:startDate "2021-12-01"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_condphase_0_1 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-08-19"^^xsd:date ;
+    schema:startDate "2024-04-27"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_001_condphase_0_2 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-09-02"^^xsd:date ;
+    schema:startDate "2024-08-19"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_condphase_0_3 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-11-18"^^xsd:date ;
+    schema:startDate "2024-09-02"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_001_condphase_0_4 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-12-07"^^xsd:date ;
+    schema:startDate "2024-11-18"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_condphase_0_5 a synthpkg:ConditionPhase ;
+    schema:endDate "2025-01-23"^^xsd:date ;
+    schema:startDate "2024-12-07"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_001_condphase_2_0 a synthpkg:ConditionPhase ;
+    schema:endDate "2023-06-27"^^xsd:date ;
+    schema:startDate "2016-11-13"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_condphase_2_1 a synthpkg:ConditionPhase ;
+    schema:endDate "2023-11-11"^^xsd:date ;
+    schema:startDate "2023-06-27"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_001_condphase_2_2 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-02-03"^^xsd:date ;
+    schema:startDate "2023-11-11"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_condphase_2_3 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-10-25"^^xsd:date ;
+    schema:startDate "2024-02-03"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_001_condphase_2_4 a synthpkg:ConditionPhase ;
+    schema:endDate "2025-01-23"^^xsd:date ;
+    schema:startDate "2024-10-25"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_001_doc_0 a schema:DigitalDocument ;
+    schema:about "Conference expenses, receipts and reimbursement totals"@en ;
+    schema:dateModified "2024-03-27"^^xsd:date ;
+    schema:name "quarterly_expense_report.xlsx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_doc_1 a schema:DigitalDocument ;
+    schema:about data:persona_001_project_0,
+        "Client purchasing priorities and presentation agenda"@en ;
+    schema:dateModified "2024-10-07"^^xsd:date ;
+    schema:name "client_brief_distribution.docx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_001_project_0 .
+
+data:persona_001_doc_2 a schema:DigitalDocument ;
+    schema:about "Account coverage and commercial opportunities"@en ;
+    schema:dateModified "2024-04-21"^^xsd:date ;
+    schema:name "territory_plan_austria.xlsx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_doc_3 a schema:DigitalDocument ;
+    schema:about "Proposal questions and agreed follow-up actions"@en ;
+    schema:dateModified "2024-08-10"^^xsd:date ;
+    schema:name "deal_notes_follow_up.docx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_doc_4 a schema:DigitalDocument ;
+    schema:about "Confirmed transport and business hotel reservations"@en ;
+    schema:dateModified "2024-04-13"^^xsd:date ;
+    schema:name "conference_travel_itineraries.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_doc_5 a schema:DigitalDocument ;
+    schema:about "Quarterly business development results and pipeline risks"@en ;
+    schema:dateModified "2024-07-14"^^xsd:date ;
+    schema:name "qbr_slides.pptx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_doc_6 a schema:DigitalDocument ;
+    schema:about data:persona_001_project_0,
+        "Rent, household bills and shared spending"@en ;
+    schema:dateModified "2024-02-28"^^xsd:date ;
+    schema:name "rental_budget.xlsx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_001_project_0 ;
+    synthpkg:isConfidential true .
+
+data:persona_001_doc_7 a schema:DigitalDocument ;
+    schema:about "Current prescriptions and instructions for use"@en ;
+    schema:dateModified "2024-07-26"^^xsd:date ;
+    schema:name "prescription_summary.pdf"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+data:persona_001_geo_home a schema:GeoCoordinates ;
+    schema:latitude 47.118228 ;
+    schema:longitude 15.426558 ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_interest_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.88 ;
+    llmp:preferenceTarget data:topic_running_at_a_sustainable_a9265e .
+
+data:persona_001_interest_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.91 ;
+    llmp:preferenceTarget data:topic_tennis_serve_technique_a_dd5fcb .
+
+data:persona_001_life_event_0 a synthpkg:LifeEvent ;
+    dpv:hasPersonalDataCategory dpv:HealthData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:lifeEventDate "2024-09-15"^^xsd:date ;
+    synthpkg:lifeEventType "condition_onset"^^xsd:string ;
+    synthpkg:onsetCondition "insomnia"^^xsd:string .
+
+data:persona_001_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Graz"@en ;
+    schema:geo data:persona_001_geo_home ;
+    schema:postalCode "8045"^^xsd:string ;
+    schema:streetAddress "Strasserhofweg 67"@en ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_need_0 a llmp:Need ;
+    rdfs:label "A complete receipt trail for conference reimbursement"@en ;
+    llmp:hasNeedTrigger "When submitting an expense report"@en ;
+    llmp:hasNeedType llmpv:functionalNeed ;
+    llmp:hasPriority 2 .
+
+data:persona_001_need_1 a llmp:Need ;
+    rdfs:label "Clear prescription supply instructions before departure"@en ;
+    llmp:hasNeedTrigger "When preparing for a conference trip"@en ;
+    llmp:hasNeedType llmpv:informationNeed ;
+    llmp:hasPriority 1 .
+
+data:persona_001_occupation a schema:Occupation ;
+    schema:name "Business Development Manager"@en .
+
+data:persona_001_relstatus_0 a synthpkg:RelationshipStatus ;
+    schema:startDate "2024-01-01"^^xsd:date ;
+    synthpkg:relationshipStatusValue "partnered"^^xsd:string .
+
+data:persona_001_salary_fact a synthpkg:SalaryFact ;
+    schema:price 73696.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_trait_agreeableness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "He negotiates tennis bookings around his friend's availability."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_conscientiousness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "He attaches receipts before closing an expense claim."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_extraversion a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "He is comfortable presenting but leaves space for client questions."@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_001_trait_neuroticism a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "Unclear departure arrangements can occupy his attention until they are resolved."@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_001_trait_openness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "He tests different presentation approaches when a client needs a clearer explanation."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_work_doc_4 a schema:DigitalDocument ;
+    schema:about "business travel itinerary schedule logistics"@en ;
+    schema:dateModified "2024-12-14"^^xsd:date ;
+    schema:name "itinerary.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_001_work_doc_5 a schema:DigitalDocument ;
+    schema:about data:persona_001_project_0,
+        "client meeting preparation agenda talking points"@en ;
+    schema:dateModified "2024-05-12"^^xsd:date ;
+    schema:name "meeting_prep.docx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_001_project_0 .
+
+data:topic_running_at_a_sustainable_a9265e a skos:Concept ;
+    skos:prefLabel "Running at a sustainable pace"@en .
+
+data:topic_tennis_serve_technique_a_dd5fcb a skos:Concept ;
+    skos:prefLabel "Tennis serve technique and match play"@en .
+
+data:topic_vegetarian_35a14b a skos:Concept ;
+    skos:prefLabel "vegetarian"@en .
+
+data:persona_001_dietary a synthpkg:DietaryPreference ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.8 ;
+    llmp:preferenceTarget data:topic_vegetarian_35a14b .
+
+data:persona_001_goal_1 a llmp:Goal ;
+    rdfs:label "Improve tennis serve placement without rushing the second serve"@en ;
+    llmp:hasGoalType llmpv:learningGoal ;
+    llmp:hasPriority 2 .
+
+data:persona_001_portrait a foaf:Image ;
+    schema:contentUrl "persona_portrait.png"^^xsd:string ;
+    schema:encodingFormat "image/png"^^xsd:string .
+
+data:persona_001_goal_0 a llmp:Goal ;
+    rdfs:label "Improve conversion of qualified client opportunities through clearer follow-up proposals"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 3 .
+
+data:persona_001_project_0 a schema:Project ;
+    schema:name "Lumen Contract"@en .
+
+data:persona_001_goal_2 a llmp:Goal ;
+    rdfs:label "Keep running sessions manageable around conference commitments"@en ;
+    llmp:hasGoalType llmpv:secondaryGoal ;
+    llmp:hasPriority 1 .
+

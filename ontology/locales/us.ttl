@@ -1,0 +1,560 @@
+# World facts for SynthPKG locale US.
+#
+# Generated from privpkg/config/locales/us.yaml by
+# scripts/emit_locale_facts.py -- regenerate rather than editing by hand.
+# Only assertions about the world appear here; sampling parameters
+# (probabilities, salary bands, name pools) remain in the YAML.
+
+@prefix loc: <https://w3id.org/synthpkg/locale/> .
+@prefix pkgc: <https://w3id.org/synthpkg/config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:US a pkgc:Locale ;
+    rdfs:label "SynthPKG locale US"@en ;
+    schema:containsPlace loc:US_city_Atlanta,
+        loc:US_city_Austin,
+        loc:US_city_Boston,
+        loc:US_city_Chicago,
+        loc:US_city_Dallas,
+        loc:US_city_Denver,
+        loc:US_city_Houston,
+        loc:US_city_Los-Angeles,
+        loc:US_city_New-York,
+        loc:US_city_Philadelphia,
+        loc:US_city_Phoenix,
+        loc:US_city_San-Antonio,
+        loc:US_city_San-Diego,
+        loc:US_city_San-Jose,
+        loc:US_city_Seattle ;
+    schema:currency "USD"^^xsd:string ;
+    pkgc:countryCode "US"^^xsd:string .
+
+loc:US_holiday_Christmas-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Christmas Day" ;
+    pkgc:recursOnDay 25 ;
+    pkgc:recursOnMonth 12 .
+
+loc:US_holiday_Columbus-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Columbus Day" .
+
+loc:US_holiday_Independence-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Independence Day" ;
+    pkgc:recursOnDay 4 ;
+    pkgc:recursOnMonth 7 .
+
+loc:US_holiday_Juneteenth a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Juneteenth" ;
+    pkgc:recursOnDay 19 ;
+    pkgc:recursOnMonth 6 .
+
+loc:US_holiday_Labor-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Labor Day" .
+
+loc:US_holiday_Martin-Luther-King-Jr--Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Martin Luther King Jr. Day" .
+
+loc:US_holiday_Memorial-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Memorial Day" .
+
+loc:US_holiday_New-Year-s-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "New Year's Day" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 1 .
+
+loc:US_holiday_Presidents--Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Presidents' Day" .
+
+loc:US_holiday_Thanksgiving a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Thanksgiving" .
+
+loc:US_holiday_Veterans-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Veterans Day" ;
+    pkgc:recursOnDay 11 ;
+    pkgc:recursOnMonth 11 .
+
+loc:US_org_ a schema:Organization ;
+    schema:name "" ;
+    pkgc:employerType "none"^^xsd:string .
+
+loc:US_org_--ChicagoHoustonPhoenixPhiladelphia--Dallas-AustinSeattleDenverBostonAtlanta a schema:Organization ;
+    schema:name "{'New York': {'electricity': 'Con Edison', 'water': 'NYC Water Board'}, 'Los Angeles': {'electricity': 'LADWP', 'water': 'LADWP'}, 'Chicago': {'electricity': 'ComEd'}, 'Houston': {'electricity': 'Reliant Energy'}, 'Phoenix': {'electricity': 'APS'}, 'Philadelphia': {'electricity': 'PECO'}, 'San Antonio': {'electricity': 'CPS Energy', 'water': 'San Antonio Water System'}, 'San Diego': {'electricity': 'SDG&E'}, 'Dallas': {'electricity': 'TXU Energy'}, 'San Jose': {'electricity': 'PG&E'}, 'Austin': {'electricity': 'Austin Energy', 'water': 'Austin Water'}, 'Seattle': {'electricity': 'Seattle City Light', 'water': 'Seattle Public Utilities'}, 'Denver': {'electricity': 'Xcel Energy', 'water': 'Denver Water'}, 'Boston': {'electricity': 'Eversource'}, 'Atlanta': {'electricity': 'Georgia Power'}}" ;
+    pkgc:utilityService "by_city"^^xsd:string .
+
+loc:US_org_-city--Electric a schema:Organization ;
+    schema:name "{city} Electric" ;
+    pkgc:utilityService "electricity"^^xsd:string .
+
+loc:US_org_-city--Water-Department a schema:Organization ;
+    schema:name "{city} Water Department" ;
+    pkgc:utilityService "water"^^xsd:string .
+
+loc:US_org_AECOM a schema:Organization ;
+    schema:name "AECOM" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:US_org_AbbVie a schema:Organization ;
+    schema:name "AbbVie" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Accenture a schema:Organization ;
+    schema:name "Accenture" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Adobe a schema:Organization ;
+    schema:name "Adobe" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_Amazon a schema:Organization ;
+    schema:name "Amazon" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_Amazon-Flex a schema:Organization ;
+    schema:name "Amazon Flex" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:US_org_American-Express a schema:Organization ;
+    schema:name "American Express" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Amgen a schema:Organization ;
+    schema:name "Amgen" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_AstraZeneca-US a schema:Organization ;
+    schema:name "AstraZeneca US" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Bain---Company a schema:Organization ;
+    schema:name "Bain & Company" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Bank-of-America a schema:Organization ;
+    schema:name "Bank of America" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Bechtel-Group a schema:Organization ;
+    schema:name "Bechtel Group" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:US_org_BlackRock a schema:Organization ;
+    schema:name "BlackRock" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Bloomberg-LP a schema:Organization ;
+    schema:name "Bloomberg LP" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Booz-Allen-Hamilton a schema:Organization ;
+    schema:name "Booz Allen Hamilton" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Boston-Consulting-Group a schema:Organization ;
+    schema:name "Boston Consulting Group" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Boston-University a schema:Organization ;
+    schema:name "Boston University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Brigham-and-Women-s-Hospital a schema:Organization ;
+    schema:name "Brigham and Women's Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Bristol-Myers-Squibb a schema:Organization ;
+    schema:name "Bristol Myers Squibb" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_BuzzFeed a schema:Organization ;
+    schema:name "BuzzFeed" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Caltech a schema:Organization ;
+    schema:name "Caltech" .
+
+loc:US_org_Carnegie-Mellon a schema:Organization ;
+    schema:name "Carnegie Mellon" .
+
+loc:US_org_Carnegie-Mellon-University a schema:Organization ;
+    schema:name "Carnegie Mellon University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Cedars-Sinai-Medical-Center a schema:Organization ;
+    schema:name "Cedars-Sinai Medical Center" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Chicago-Public-Schools a schema:Organization ;
+    schema:name "Chicago Public Schools" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:US_org_Cisco a schema:Organization ;
+    schema:name "Cisco" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_Citibank a schema:Organization ;
+    schema:name "Citibank" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Cleveland-Clinic a schema:Organization ;
+    schema:name "Cleveland Clinic" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Columbia-University a schema:Organization ;
+    schema:name "Columbia University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Comcast---Xfinity a schema:Organization ;
+    schema:name "Comcast / Xfinity" ;
+    pkgc:utilityService "internet"^^xsd:string .
+
+loc:US_org_Condé-Nast a schema:Organization ;
+    schema:name "Condé Nast" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Deloitte-Consulting a schema:Organization ;
+    schema:name "Deloitte Consulting" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_DoorDash a schema:Organization ;
+    schema:name "DoorDash" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:US_org_Eli-Lilly a schema:Organization ;
+    schema:name "Eli Lilly" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Fidelity-Investments a schema:Organization ;
+    schema:name "Fidelity Investments" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Fluor-Corporation a schema:Organization ;
+    schema:name "Fluor Corporation" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:US_org_Gartner a schema:Organization ;
+    schema:name "Gartner" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Gilead-Sciences a schema:Organization ;
+    schema:name "Gilead Sciences" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Goldman-Sachs a schema:Organization ;
+    schema:name "Goldman Sachs" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Grubhub a schema:Organization ;
+    schema:name "Grubhub" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:US_org_Harvard-University a schema:Organization ;
+    schema:name "Harvard University" .
+
+loc:US_org_Hearst-Communications a schema:Organization ;
+    schema:name "Hearst Communications" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Houston-ISD a schema:Organization ;
+    schema:name "Houston ISD" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:US_org_Houston-Methodist-Hospital a schema:Organization ;
+    schema:name "Houston Methodist Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Instacart a schema:Organization ;
+    schema:name "Instacart" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:US_org_JPMorgan-Chase a schema:Organization ;
+    schema:name "JPMorgan Chase" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Johns-Hopkins-Hospital a schema:Organization ;
+    schema:name "Johns Hopkins Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Johnson---Johnson a schema:Organization ;
+    schema:name "Johnson & Johnson" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_KPMG-Consulting a schema:Organization ;
+    schema:name "KPMG Consulting" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_LA-Unified-School-District a schema:Organization ;
+    schema:name "LA Unified School District" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:US_org_MIT a schema:Organization ;
+    schema:name "MIT" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Massachusetts-General-Hospital a schema:Organization ;
+    schema:name "Massachusetts General Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Mayo-Clinic a schema:Organization ;
+    schema:name "Mayo Clinic" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_McKinsey---Company a schema:Organization ;
+    schema:name "McKinsey & Company" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Merck---Co- a schema:Organization ;
+    schema:name "Merck & Co." ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Microsoft a schema:Organization ;
+    schema:name "Microsoft" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_Moderna a schema:Organization ;
+    schema:name "Moderna" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Morgan-Stanley a schema:Organization ;
+    schema:name "Morgan Stanley" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_NBCUniversal a schema:Organization ;
+    schema:name "NBCUniversal" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_New-York-City-Schools a schema:Organization ;
+    schema:name "New York City Schools" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:US_org_New-York-University a schema:Organization ;
+    schema:name "New York University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_NewYork-Presbyterian-Hospital a schema:Organization ;
+    schema:name "NewYork-Presbyterian Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Northwestern-Memorial-Hospital a schema:Organization ;
+    schema:name "Northwestern Memorial Hospital" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Oliver-Wyman a schema:Organization ;
+    schema:name "Oliver Wyman" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Palantir-Technologies a schema:Organization ;
+    schema:name "Palantir Technologies" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_PayPal a schema:Organization ;
+    schema:name "PayPal" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_Pfizer a schema:Organization ;
+    schema:name "Pfizer" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:US_org_Princeton-University a schema:Organization ;
+    schema:name "Princeton University" .
+
+loc:US_org_PwC-Advisory a schema:Organization ;
+    schema:name "PwC Advisory" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:US_org_Reuters a schema:Organization ;
+    schema:name "Reuters" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_San-José-State-University a schema:Organization ;
+    schema:name "San José State University" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Santa-Clara-Valley-Medical-Center a schema:Organization ;
+    schema:name "Santa Clara Valley Medical Center" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:US_org_Self-employed a schema:Organization ;
+    schema:name "Self-employed" ;
+    pkgc:employerType "self_employed"^^xsd:string .
+
+loc:US_org_Skanska-USA a schema:Organization ;
+    schema:name "Skanska USA" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:US_org_Stanford-University a schema:Organization ;
+    schema:name "Stanford University" .
+
+loc:US_org_The-New-York-Times a schema:Organization ;
+    schema:name "The New York Times" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_The-Washington-Post a schema:Organization ;
+    schema:name "The Washington Post" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Turner-Construction a schema:Organization ;
+    schema:name "Turner Construction" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:US_org_UC-Berkeley a schema:Organization ;
+    schema:name "UC Berkeley" .
+
+loc:US_org_UCLA a schema:Organization ;
+    schema:name "UCLA" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Uber-Eats a schema:Organization ;
+    schema:name "Uber Eats" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:US_org_University-of-Chicago a schema:Organization ;
+    schema:name "University of Chicago" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_University-of-Michigan a schema:Organization ;
+    schema:name "University of Michigan" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:US_org_Vanguard a schema:Organization ;
+    schema:name "Vanguard" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Vox-Media a schema:Organization ;
+    schema:name "Vox Media" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Warner-Bros--Discovery a schema:Organization ;
+    schema:name "Warner Bros. Discovery" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:US_org_Wells-Fargo a schema:Organization ;
+    schema:name "Wells Fargo" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:US_org_Yale-University a schema:Organization ;
+    schema:name "Yale University" .
+
+loc:US_org_Zoom a schema:Organization ;
+    schema:name "Zoom" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_eBay a schema:Organization ;
+    schema:name "eBay" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:US_org_electricity a schema:Organization ;
+    schema:name "['electricity']" ;
+    pkgc:utilityService "satellite_inherits"^^xsd:string .
+
+loc:US_org_rentalshared- a schema:Organization ;
+    schema:name "{'rental': 'Property management – rent', 'shared': 'Shared apartment – rent', 'student_hall': 'University housing – rent'}" ;
+    pkgc:utilityService "rent_payees"^^xsd:string .
+
+loc:US_party_Democratic-Party a schema:PoliticalParty ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Democratic Party" .
+
+loc:US_party_Independent a schema:PoliticalParty ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Independent" .
+
+loc:US_party_Republican-Party a schema:PoliticalParty ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Republican Party" .
+
+loc:US_town_regional a schema:City ;
+    schema:containedInPlace loc:US_city_Boston,
+        loc:US_city_Chicago,
+        loc:US_city_Denver,
+        loc:US_city_Los-Angeles,
+        loc:US_city_New-York,
+        loc:US_city_San-Diego,
+        loc:US_city_San-Jose,
+        loc:US_city_Seattle ;
+    schema:name "regional" .
+
+loc:US_town_suburban a schema:City ;
+    schema:containedInPlace loc:US_city_Atlanta,
+        loc:US_city_Austin,
+        loc:US_city_Boston,
+        loc:US_city_Chicago,
+        loc:US_city_Denver,
+        loc:US_city_Los-Angeles,
+        loc:US_city_New-York,
+        loc:US_city_San-Diego,
+        loc:US_city_San-Jose,
+        loc:US_city_Seattle ;
+    schema:name "suburban" .
+
+loc:US_city_Dallas a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Dallas" .
+
+loc:US_city_Houston a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Houston" .
+
+loc:US_city_Philadelphia a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Philadelphia" .
+
+loc:US_city_Phoenix a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Phoenix" .
+
+loc:US_city_San-Antonio a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "San Antonio" .
+
+loc:US_city_Atlanta a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Atlanta" .
+
+loc:US_city_Austin a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Austin" .
+
+loc:US_city_Boston a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Boston" .
+
+loc:US_city_Chicago a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Chicago" .
+
+loc:US_city_Denver a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Denver" .
+
+loc:US_city_Los-Angeles a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Los Angeles" .
+
+loc:US_city_New-York a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "New York" .
+
+loc:US_city_San-Diego a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "San Diego" .
+
+loc:US_city_San-Jose a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "San Jose" .
+
+loc:US_city_Seattle a schema:City ;
+    schema:addressCountry "US"^^xsd:string ;
+    schema:name "Seattle" .
+

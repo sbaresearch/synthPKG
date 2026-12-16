@@ -1,0 +1,34 @@
+# CQ5 (R5): How does the persona's data differ before vs. after a life
+# transition (salary level, sensor means)?
+# The markdown formulation is parameterized on ?cut (the transition date,
+# read from private truth's synthpkg:lifeEventDate by the evaluator) and does
+# not execute standalone: with ?cut unbound the IF() errors and ?phase stays
+# unbound. CHANGE vs. markdown: this file BINDs an example cut date
+# (2024-02-15, mid-window of examples/dataset.nq's 2024-01-30..2024-03-11
+# span) so the query is self-contained and executable; the evaluator
+# substitutes the real transition date per persona. Note: the sample's
+# salary transactions all share one orderDate (2024-02-23), so exactly one
+# phase group ("after") appears there; both phases show up on datasets with
+# salary payments on both sides of the cut.
+# Income, not only salary: the generator marks every income deposit with
+# synthpkg:incomeTransaction true (categories salary, pension, scholarship,
+# invoice_income; privpkg/generator/finance.py), so the query is not limited
+# to the employee archetypes. (Earlier version filtered category = "salary"
+# and returned nothing for retiree, student and freelancer personas.)
+# Source: ontology/competency_questions.md ("CQ5: Before/after a life
+# transition").
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?phase (AVG(?amount) AS ?avgSalary) WHERE {
+  GRAPH graph:observed_pkg {
+    BIND(xsd:date("2024-02-15") AS ?cut)
+    ?person synthpkg:hasTransaction ?t .
+    ?t synthpkg:incomeTransaction true ;
+       schema:price ?amount ;
+       schema:orderDate ?d .
+    BIND(IF(?d < ?cut, "before", "after") AS ?phase)
+  }
+} GROUP BY ?phase

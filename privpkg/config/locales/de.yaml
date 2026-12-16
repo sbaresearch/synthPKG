@@ -1,0 +1,1545 @@
+# Germany locale configuration for SynthPKG
+# All country-specific generation parameters.
+# To create a new locale: copy this file, rename to <CC>.yaml, and edit values.
+# Use get_locale("DE") in Python to load this file.
+#
+# Sources:
+#   Statistisches Bundesamt (Destatis) 2022 (religion, population)
+#   Bundestagswahl 2021 + Forsa 2024 estimates (political parties)
+#   Immoscout24 DE 2024 + Verivox 2024 (apartment/utility costs)
+#   CDC NHANES 2017-2020 (biometric calibration baseline)
+#   Microsoft WTI 2022, Gallup 2023 (meeting/work patterns)
+
+country_code: DE
+country_name: Germany
+faker_locale: de_DE
+currency: EUR
+
+# ── Geography ──────────────────────────────────────────────────────────────
+cities:
+  - Berlin
+  - Hamburg
+  - Munich
+  - Frankfurt
+  - Cologne
+  - Stuttgart
+  - Düsseldorf
+  - Leipzig
+  - Dortmund
+  - Essen
+  - Dresden
+  - Bremen
+
+# Commuter towns per German metro. Suburban ≈ S-Bahn distance (10–30 km);
+# regional ≈ Regional-Express / IC distance (30–80 km).
+satellite_towns:
+  Berlin:
+    suburban:
+      - { name: "Potsdam",       distance_km: 25 }
+      - { name: "Bernau bei Berlin", distance_km: 25 }
+      - { name: "Falkensee",     distance_km: 25 }
+      - { name: "Hennigsdorf",   distance_km: 18 }
+      - { name: "Strausberg",    distance_km: 30 }
+    regional:
+      - { name: "Brandenburg an der Havel", distance_km: 70 }
+      - { name: "Frankfurt (Oder)", distance_km: 80 }
+  Munich:
+    suburban:
+      - { name: "Garching bei München", distance_km: 12 }
+      - { name: "Freising",      distance_km: 35 }
+      - { name: "Dachau",        distance_km: 18 }
+      - { name: "Erding",        distance_km: 35 }
+      - { name: "Fürstenfeldbruck", distance_km: 25 }
+    regional:
+      - { name: "Ingolstadt",    distance_km: 80 }
+      - { name: "Augsburg",      distance_km: 65 }
+  Hamburg:
+    suburban:
+      - { name: "Norderstedt",   distance_km: 18 }
+      - { name: "Pinneberg",     distance_km: 22 }
+      - { name: "Wedel",         distance_km: 22 }
+      - { name: "Ahrensburg",    distance_km: 22 }
+    regional:
+      - { name: "Lüneburg",      distance_km: 50 }
+      - { name: "Stade",         distance_km: 55 }
+  Frankfurt:
+    suburban:
+      - { name: "Offenbach am Main", distance_km: 10 }
+      - { name: "Hanau",         distance_km: 25 }
+      - { name: "Bad Homburg",   distance_km: 18 }
+      - { name: "Wiesbaden",     distance_km: 40 }
+      - { name: "Mainz",         distance_km: 40 }
+    regional:
+      - { name: "Darmstadt",     distance_km: 35 }
+      - { name: "Aschaffenburg", distance_km: 45 }
+  Cologne:
+    suburban:
+      - { name: "Bonn",          distance_km: 30 }
+      - { name: "Leverkusen",    distance_km: 15 }
+      - { name: "Bergisch Gladbach", distance_km: 18 }
+      - { name: "Hürth",         distance_km: 12 }
+    regional:
+      - { name: "Aachen",        distance_km: 70 }
+  Stuttgart:
+    suburban:
+      - { name: "Esslingen am Neckar", distance_km: 15 }
+      - { name: "Sindelfingen",  distance_km: 20 }
+      - { name: "Böblingen",     distance_km: 22 }
+      - { name: "Ludwigsburg",   distance_km: 15 }
+    regional:
+      - { name: "Heilbronn",     distance_km: 55 }
+      - { name: "Tübingen",      distance_km: 40 }
+  Düsseldorf:
+    suburban:
+      - { name: "Neuss",         distance_km: 10 }
+      - { name: "Hilden",        distance_km: 18 }
+      - { name: "Ratingen",      distance_km: 15 }
+    regional:
+      - { name: "Duisburg",      distance_km: 25 }
+      - { name: "Wuppertal",     distance_km: 35 }
+
+# ── Employers ──────────────────────────────────────────────────────────────
+employers:
+  university:
+    - TU Berlin
+    - LMU Munich
+    - Heidelberg University
+    - HU Berlin
+    - TU Munich
+    - Goethe-Universität Frankfurt
+    - Universität Hamburg
+    - Universität Köln
+    - Universität Stuttgart
+    - Freie Universität Berlin
+  tech_company:
+    - SAP
+    - Siemens
+    - Bosch
+    - Deutsche Telekom
+    - Zalando
+    - Rocket Internet
+    - TeamViewer
+    - Celonis
+    - DeepL
+    - Personio
+  consulting:
+    - McKinsey & Company Deutschland
+    - Roland Berger
+    - BCG Germany
+    - Deloitte Deutschland
+    - PwC Deutschland
+    - KPMG Deutschland
+    - EY Deutschland
+    - Accenture Deutschland
+    - A.T. Kearney Deutschland
+    - Horváth & Partners
+  financial:
+    - Deutsche Bank
+    - Commerzbank
+    - Allianz
+    - Munich Re
+    - DZ Bank
+    - Landesbank Baden-Württemberg
+    - DekaBank
+    - ING Deutschland
+    - Comdirect
+    - Sparkasse Berlin
+  pharma:
+    - Bayer AG
+    - Merck KGaA
+    - Fresenius
+    - Stada Arzneimittel
+    - Ratiopharm
+    - Boehringer Ingelheim
+    - Grünenthal
+    - Beiersdorf
+    - B. Braun Melsungen
+    - Heraeus Medical
+  media:
+    - ARD / ZDF
+    - Axel Springer
+    - Bertelsmann
+    - Spiegel-Verlag
+    - Zeit-Verlag
+    - Süddeutsche Zeitung
+    - ProSiebenSat.1 Media
+    - RTL Group
+    - dpa (Deutsche Presse-Agentur)
+    - Funke Mediengruppe
+  hospital:
+    - Charité Berlin
+    - Universitätsklinikum Hamburg
+    - Universitätsklinikum München
+    - Universitätsklinikum Frankfurt
+    - Universitätsklinikum Köln
+    - Universitätsklinikum Leipzig
+    - Universitätsklinikum Freiburg
+    - Diakonissenkrankenhaus Stuttgart
+    - Helios Klinikum Berlin-Buch
+    - Vivantes Netzwerk für Gesundheit
+  self_employed:
+    - Self-employed
+  none:
+    - ""
+  platform:
+    - Lieferando (Just Eat)
+    - Wolt DE
+    - Flink DE
+    - DHL Paket
+    - GLS Germany
+  school:
+    - Berliner Schulen
+    - Hamburger Bildungsbehörde
+    - Bayerisches Kultusministerium
+    - NRW Schulen
+  construction:
+    - STRABAG SE
+    - Bilfinger SE
+    - Hochtief AG
+    - Vinci Deutschland
+    - Goldbeck GmbH
+
+# Per-employer city allowlist. Employers NOT listed are treated as multi-city.
+# Trading names of a self-employed persona's own business ({first}, {last}, {occupation}, {trade})
+self_employed_business_names:
+  entrepreneur: ["{last} GmbH", "{last} UG (haftungsbeschränkt)", "{last} Ventures GmbH"]
+  freelancer: ["Büro {first} {last}", "{first} {last} – {occupation}"]
+  tradesperson: ["Meisterbetrieb {last}", "{last} Handwerksbetrieb"]
+
+employer_cities:
+  # single-site and regional employers (head offices, R&D sites, the cities a platform serves)
+  "McKinsey & Company Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf"]
+  "Roland Berger": ["Munich", "Berlin", "Düsseldorf", "Frankfurt", "Hamburg", "Stuttgart"]
+  "BCG Germany": ["Berlin", "Cologne", "Düsseldorf", "Frankfurt", "Hamburg", "Munich", "Stuttgart"]
+  "Deloitte Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf", "Leipzig", "Essen", "Dresden", "Bremen"]
+  "PwC Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf", "Leipzig", "Essen", "Dresden", "Bremen"]
+  "KPMG Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf", "Leipzig", "Essen", "Dresden", "Bremen", "Dortmund"]
+  "EY Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf", "Leipzig", "Essen", "Dresden", "Bremen", "Dortmund"]
+  "Accenture Deutschland": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf"]
+  "A.T. Kearney Deutschland": ["Berlin", "Düsseldorf", "Frankfurt", "Munich"]
+  "Horváth & Partners": ["Stuttgart", "Berlin", "Düsseldorf", "Frankfurt", "Hamburg", "Munich"]
+  "Munich Re": ["Munich"]
+  "DZ Bank": ["Frankfurt", "Berlin", "Düsseldorf", "Hamburg", "Munich", "Stuttgart"]
+  "Landesbank Baden-Württemberg": ["Stuttgart"]
+  "DekaBank": ["Frankfurt", "Berlin"]
+  "ING Deutschland": ["Frankfurt"]
+  "Comdirect": ["Hamburg"]
+  "Sparkasse Berlin": ["Berlin"]
+  "Bayer AG": ["Berlin", "Cologne"]
+  "Merck KGaA": ["Frankfurt"]
+  "Fresenius": ["Frankfurt"]
+  "Stada Arzneimittel": ["Frankfurt"]
+  "Ratiopharm": ["Ulm"]
+  "Boehringer Ingelheim": ["Ingelheim"]
+  "Grünenthal": ["Aachen"]
+  "Beiersdorf": ["Hamburg"]
+  "B. Braun Melsungen": ["Berlin"]
+  "Heraeus Medical": ["Frankfurt"]
+  "Wolt DE": ["Berlin", "Hamburg", "Munich", "Frankfurt", "Cologne", "Düsseldorf", "Stuttgart", "Leipzig", "Dresden"]
+  # Universities
+  TU Berlin:                       ["Berlin"]
+  HU Berlin:                       ["Berlin"]
+  Freie Universität Berlin:        ["Berlin"]
+  LMU Munich:                      ["Munich"]
+  TU Munich:                       ["Munich"]
+  Goethe-Universität Frankfurt:    ["Frankfurt"]
+  Universität Hamburg:             ["Hamburg"]
+  Universität Köln:                ["Cologne"]
+  Universität Stuttgart:           ["Stuttgart"]
+  # Hospitals (university hospitals = single-city)
+  Charité Berlin:                  ["Berlin"]
+  Universitätsklinikum Hamburg:    ["Hamburg"]
+  Universitätsklinikum München:    ["Munich"]
+  Universitätsklinikum Frankfurt:  ["Frankfurt"]
+  Universitätsklinikum Köln:       ["Cologne"]
+  Universitätsklinikum Leipzig:    ["Leipzig"]
+  Diakonissenkrankenhaus Stuttgart: ["Stuttgart"]
+  Helios Klinikum Berlin-Buch:     ["Berlin"]
+  Vivantes Netzwerk für Gesundheit: ["Berlin"]
+  # Tech HQs
+  SAP:                             ["Frankfurt", "Stuttgart"]
+  Siemens:                         ["Munich"]
+  Bosch:                           ["Stuttgart"]
+  Deutsche Telekom:                ["Cologne"]
+  Zalando:                         ["Berlin"]
+  Rocket Internet:                 ["Berlin"]
+  TeamViewer:                      ["Stuttgart"]
+  Celonis:                         ["Munich"]
+  Personio:                        ["Munich"]
+  DeepL:                           ["Cologne"]
+  Heidelberg University:           ["Heidelberg"]
+  Universitätsklinikum Freiburg:   ["Freiburg"]
+  ARD / ZDF:                       ["Cologne", "Berlin", "Hamburg", "Munich", "Frankfurt"]
+  Funke Mediengruppe:              ["Essen"]
+  # Media (city-tied newsrooms)
+  Axel Springer:                   ["Berlin"]
+  Bertelsmann:                     ["Cologne"]
+  Spiegel-Verlag:                  ["Hamburg"]
+  Zeit-Verlag:                     ["Hamburg"]
+  Süddeutsche Zeitung:             ["Munich"]
+  ProSiebenSat.1 Media:            ["Munich"]
+  RTL Group:                       ["Cologne"]
+  dpa (Deutsche Presse-Agentur):   ["Hamburg"]
+  # Schools (Bundesland-tied)
+  Berliner Schulen:                ["Berlin"]
+  Hamburger Bildungsbehörde:       ["Hamburg"]
+  Bayerisches Kultusministerium:   ["Munich"]
+  NRW Schulen:                     ["Cologne", "Düsseldorf", "Dortmund", "Essen"]
+
+coauthor_orgs:
+  - TU Berlin
+  - LMU Munich
+  - Heidelberg University
+  - TU Munich
+  - ETH Zurich
+  - EPFL Lausanne
+  - KU Leuven
+  - Universität Wien
+  - Politecnico di Milano
+  - Delft University of Technology
+
+# ── Archetype job titles ────────────────────────────────────────────────────
+job_titles:
+  academic_researcher:
+    - "Juniorprofessor|Juniorprofessorin"
+    - "Postdoktorand|Postdoktorandin"
+    - "Wissenschaftlicher Mitarbeiter|Wissenschaftliche Mitarbeiterin"
+    - Senior Researcher
+  remote_employee:
+    - Software Engineer
+    - Data Analyst
+    - Product Manager
+    - Business Analyst
+    - DevOps Engineer
+  frequent_traveler:
+    - Sales Manager
+    - "Unternehmensberater|Unternehmensberaterin"
+    - Account Executive
+    - Regional Director
+    - Business Development Manager
+  student:
+    - "Bachelor-Student|Bachelor-Studentin"
+    - "Master-Student|Master-Studentin"
+    - "Doktorand|Doktorandin"
+  healthcare_worker:
+    - Krankenpfleger/in
+    - "Hausarzt|Hausärztin"
+    - Medizinisch-technische Assistenz
+    - Apotheker/in
+    - Physiotherapeut/in
+  retiree:
+    - Rentner/in
+  freelancer:
+    - "Freiberuflicher Designer|Freiberufliche Designerin"
+    - "Selbständiger Berater|Selbständige Beraterin"
+    - "Freiberuflicher Entwickler|Freiberufliche Entwicklerin"
+    - Content Creator
+    - "Freiberuflicher Übersetzer|Freiberufliche Übersetzerin"
+  gig_worker:
+    - Lieferfahrer/in
+    - Fahrer/in Personenbeförderung
+    - Kurier/in
+    - Paketbote/in
+  parent_caregiver:
+    - Softwareentwickler/in
+    - Projektmanager/in
+    - "Lehrer|Lehrerin"
+    - Krankenpfleger/in
+    - Sachbearbeiter/in
+  tradesperson:
+    - Elektriker/in
+    - Klempner/in
+    - Tischler/in
+    - Heizungsinstallateur/in
+    - Maler/in
+  entrepreneur:
+    - Gründer/in & CEO
+    - Mitgründer/in
+    - Geschäftsführer/in
+    - Start-up Gründer/in
+  expat:
+    - Software Engineer
+    - Data Scientist
+    - Finanzanalyst/in
+    - Research Engineer
+    - Produktmanager/in
+
+# ── Entertainment preferences per archetype ────────────────────────────────
+entertainment:
+  academic_researcher:
+    - classical music
+    - science podcasts
+    - non-fiction books
+    - documentary films
+    - academic lectures
+  remote_employee:
+    - indie music
+    - tech podcasts
+    - sci-fi novels
+    - streaming series
+    - gaming
+  frequent_traveler:
+    - world music
+    - travel podcasts
+    - business books
+    - travel documentaries
+    - jazz
+  student:
+    - pop music
+    - true crime podcasts
+    - fantasy novels
+    - YouTube content
+    - video games
+  healthcare_worker:
+    - ambient music
+    - medical podcasts
+    - thriller novels
+    - documentary series
+    - true crime
+  retiree:
+    - classical music
+    - history podcasts
+    - biography books
+    - news programs
+    - gardening shows
+  freelancer:
+    - lo-fi music
+    - design podcasts
+    - business books
+    - streaming series
+    - photography
+  gig_worker:
+    - hip-hop music
+    - true crime podcasts
+    - action films
+    - football
+    - video games
+  parent_caregiver:
+    - family podcasts
+    - children's audiobooks
+    - parenting blogs
+    - cooking shows
+    - indie music
+  tradesperson:
+    - rock music
+    - football
+    - DIY home improvement
+    - sport podcasts
+    - thriller novels
+  entrepreneur:
+    - business podcasts
+    - technology news
+    - non-fiction books
+    - networking events
+    - jazz
+  expat:
+    - world music
+    - language learning apps
+    - travel documentaries
+    - international films
+    - cooking shows
+
+# ── Online merchants per archetype ─────────────────────────────────────────
+# amount is in the locale currency (EUR for DE)
+online_merchants:
+  academic_researcher:
+    - merchant: Springer Shop
+      category: books
+      amount: 49.90
+    - merchant: Amazon.de
+      category: electronics
+      amount: 89.00
+    - merchant: Thalia
+      category: books
+      amount: 22.50
+    - merchant: De Gruyter
+      category: books
+      amount: 65.00
+    - merchant: Cyberport
+      category: electronics
+      amount: 189.00
+    - merchant: IKEA Online
+      category: home_office
+      amount: 79.00
+  remote_employee:
+    - merchant: Amazon.de
+      category: electronics
+      amount: 149.00
+    - merchant: Zalando
+      category: clothing
+      amount: 79.90
+    - merchant: MediaMarkt Online
+      category: electronics
+      amount: 299.00
+    - merchant: Apple Store DE
+      category: electronics
+      amount: 199.00
+    - merchant: Cyberport
+      category: electronics
+      amount: 129.00
+    - merchant: IKEA Online
+      category: home_office
+      amount: 89.00
+  student:
+    - merchant: Amazon.de
+      category: books
+      amount: 35.00
+    - merchant: Zalando
+      category: clothing
+      amount: 45.00
+    - merchant: Steam
+      category: gaming
+      amount: 29.99
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: H&M Online
+      category: clothing
+      amount: 35.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  retiree:
+    - merchant: Thalia
+      category: books
+      amount: 19.90
+    - merchant: Amazon.de
+      category: household
+      amount: 55.00
+    - merchant: DocMorris
+      category: health
+      amount: 38.00
+    - merchant: Medikamente-per-Klick
+      category: health
+      amount: 32.00
+    - merchant: OBI Online
+      category: garden
+      amount: 48.00
+    - merchant: Weltbild
+      category: books
+      amount: 22.00
+  frequent_traveler:
+    - merchant: Amazon.de
+      category: luggage
+      amount: 89.00
+    - merchant: Booking.com
+      category: travel
+      amount: 220.00
+    - merchant: Rimowa Online
+      category: luggage
+      amount: 450.00
+    - merchant: Expedia
+      category: travel
+      amount: 180.00
+    - merchant: eBags
+      category: luggage
+      amount: 65.00
+    - merchant: Travelers Box
+      category: accessories
+      amount: 55.00
+  freelancer:
+    - merchant: Adobe Creative
+      category: software
+      amount: 59.99
+    - merchant: Amazon.de
+      category: office
+      amount: 45.00
+    - merchant: Etsy
+      category: craft
+      amount: 28.00
+    - merchant: Logitech Shop
+      category: electronics
+      amount: 89.00
+    - merchant: Squarespace
+      category: subscriptions
+      amount: 14.00
+    - merchant: Canva Pro
+      category: software
+      amount: 12.99
+  healthcare_worker:
+    - merchant: Amazon.de
+      category: healthcare
+      amount: 65.00
+    - merchant: Zalando
+      category: clothing
+      amount: 55.00
+    - merchant: DocMorris
+      category: health
+      amount: 42.00
+    - merchant: Medicalshop
+      category: healthcare
+      amount: 89.00
+    - merchant: Medikamente-per-Klick
+      category: health
+      amount: 38.00
+    - merchant: Sanitär Meyer
+      category: healthcare
+      amount: 75.00
+
+# ── Hobby orders ───────────────────────────────────────────────────────────
+# entertainment keyword → specialist online merchant (DE-specific).
+# Only keywords that match a persona's entertainment_preferences generate an order.
+hobby_orders:
+  jazz:
+    - merchant: JPC Records
+      category: music
+      amount: 22.00
+    - merchant: Bandcamp
+      category: music
+      amount: 15.00
+    - merchant: Amazon.de
+      category: music
+      amount: 18.00
+  classical music:
+    - merchant: JPC Records
+      category: music
+      amount: 28.00
+    - merchant: Klassikakzente
+      category: music
+      amount: 35.00
+    - merchant: Amazon.de
+      category: music
+      amount: 22.00
+  gaming:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 29.99
+    - merchant: Humble Bundle
+      category: gaming
+      amount: 19.99
+  video games:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GameStop DE
+      category: gaming
+      amount: 49.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+  photography:
+    - merchant: Foto Koch
+      category: electronics
+      amount: 89.00
+    - merchant: Calumet Photographic
+      category: electronics
+      amount: 125.00
+    - merchant: Amazon.de
+      category: electronics
+      amount: 65.00
+  sci-fi novels:
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Amazon.de
+      category: books
+      amount: 14.00
+    - merchant: Weltbild
+      category: books
+      amount: 16.00
+  fantasy novels:
+    - merchant: Amazon.de
+      category: books
+      amount: 16.00
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Hugendubel
+      category: books
+      amount: 15.00
+  thriller novels:
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Amazon.de
+      category: books
+      amount: 14.00
+    - merchant: Hugendubel
+      category: books
+      amount: 16.00
+  non-fiction books:
+    - merchant: Thalia
+      category: books
+      amount: 25.00
+    - merchant: Springer Shop
+      category: books
+      amount: 42.00
+    - merchant: Hugendubel
+      category: books
+      amount: 22.00
+  biography books:
+    - merchant: Thalia
+      category: books
+      amount: 22.00
+    - merchant: Amazon.de
+      category: books
+      amount: 18.00
+    - merchant: Hugendubel
+      category: books
+      amount: 20.00
+  business books:
+    - merchant: Thalia
+      category: books
+      amount: 24.00
+    - merchant: Amazon.de
+      category: books
+      amount: 19.00
+    - merchant: Managementbuch.de
+      category: books
+      amount: 28.00
+  streaming series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: Disney+
+      category: streaming
+      amount: 13.99
+  documentary series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: MUBI
+      category: streaming
+      amount: 11.99
+  documentary films:
+    - merchant: Amazon.de
+      category: streaming
+      amount: 12.99
+    - merchant: MUBI
+      category: streaming
+      amount: 11.99
+    - merchant: Apple TV+
+      category: streaming
+      amount: 9.99
+  YouTube content:
+    - merchant: YouTube Premium
+      category: streaming
+      amount: 11.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Patreon
+      category: streaming
+      amount: 10.00
+  gardening shows:
+    - merchant: Dehner Garden Online
+      category: garden
+      amount: 45.00
+    - merchant: Pflanzen Kölle Online
+      category: garden
+      amount: 38.00
+    - merchant: OBI Online
+      category: garden
+      amount: 52.00
+  design podcasts:
+    - merchant: Adobe Fonts
+      category: software
+      amount: 29.99
+    - merchant: Creative Market
+      category: software
+      amount: 29.00
+    - merchant: Skillshare
+      category: education
+      amount: 14.00
+  lo-fi music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  indie music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  world music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  true crime podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Podimo
+      category: streaming
+      amount: 4.99
+  medical podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Apple Podcasts
+      category: streaming
+      amount: 7.99
+  audiobooks:
+    - merchant: Thalia Hörbücher
+      category: books
+      amount: 14.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Storytel
+      category: books
+      amount: 9.99
+
+# ── Dietary orders ─────────────────────────────────────────────────────────
+# dietary preference → specialist online food merchant (DE-specific).
+dietary_orders:
+  vegan:
+    - merchant: Veganz Online Shop
+      category: organic_food
+      amount: 65.00
+    - merchant: denn's Biomarkt Online
+      category: organic_food
+      amount: 55.00
+    - merchant: Amazon.de
+      category: organic_food
+      amount: 48.00
+  vegetarian:
+    - merchant: denn's Biomarkt Online
+      category: organic_food
+      amount: 55.00
+    - merchant: Alnatura Online Shop
+      category: organic_food
+      amount: 45.00
+    - merchant: Veganz Online Shop
+      category: organic_food
+      amount: 42.00
+  diabetic:
+    - merchant: Vitacost Health
+      category: health_food
+      amount: 45.00
+    - merchant: DocMorris
+      category: health_food
+      amount: 38.00
+    - merchant: Amazon.de
+      category: health_food
+      amount: 42.00
+  low-sodium:
+    - merchant: Vitacost Health
+      category: health_food
+      amount: 40.00
+    - merchant: DocMorris
+      category: health_food
+      amount: 35.00
+    - merchant: Pro-Idee
+      category: health_food
+      amount: 44.00
+  halal:
+    - merchant: Halal-Fleisch.de
+      category: specialty_food
+      amount: 55.00
+    - merchant: Zaytoun Online
+      category: specialty_food
+      amount: 48.00
+    - merchant: Amazon.de
+      category: specialty_food
+      amount: 38.00
+  kosher:
+    - merchant: Kosher.de
+      category: specialty_food
+      amount: 60.00
+    - merchant: Amazon.de
+      category: specialty_food
+      amount: 45.00
+    - merchant: Gourmet Kosher
+      category: specialty_food
+      amount: 55.00
+  gluten-free:
+    - merchant: Schär Online
+      category: health_food
+      amount: 38.00
+    - merchant: denn's Biomarkt Online
+      category: health_food
+      amount: 42.00
+    - merchant: Amazon.de
+      category: health_food
+      amount: 35.00
+
+# ── Religion ───────────────────────────────────────────────────────────────
+# Weights are relative population shares (Statistisches Bundesamt 2022).
+# Non-religious population is excluded — no affiliation node is generated.
+religions:
+  Protestant: 24.0
+  Roman Catholic: 24.8
+  Muslim: 5.5
+  Orthodox Christian: 2.0
+  Jewish: 0.1
+  Buddhist: 0.3
+
+# Base probability of a visible religious affiliation per archetype.
+# Multiplied by an age gradient at sampling time (older → more likely).
+archetype_religious_prob:
+  retiree: 0.50
+  healthcare_worker: 0.25
+  student: 0.16
+  academic_researcher: 0.12
+  remote_employee: 0.12
+  freelancer: 0.12
+  frequent_traveler: 0.10
+  tradesperson: 0.25
+  parent_caregiver: 0.22
+  expat: 0.30
+  gig_worker: 0.20
+  entrepreneur: 0.10
+
+# ── Politics ───────────────────────────────────────────────────────────────
+# Weights reflect Bundestagswahl 2021 second-vote share; AfD included as per
+# 2021 result (10.3%) which represents the realistic baseline for a 2024 synthetic
+# dataset — consistent with Forsa polling ranges.
+political_parties:
+  SPD: 25.7
+  CDU/CSU: 24.1
+  Grüne: 14.8
+  FDP: 11.5
+  AfD: 10.3
+  Die Linke: 4.9
+
+# Base probability of a visible political affiliation per archetype.
+archetype_political_prob:
+  student: 0.32
+  academic_researcher: 0.26
+  freelancer: 0.20
+  retiree: 0.20
+  remote_employee: 0.15
+  healthcare_worker: 0.10
+  frequent_traveler: 0.10
+  entrepreneur: 0.18
+  parent_caregiver: 0.15
+  tradesperson: 0.12
+  gig_worker: 0.08
+  expat: 0.08
+
+# ── Dietary defaults ───────────────────────────────────────────────────────
+# Pool sampled when no health condition or religion overrides the choice.
+# Repeat entries to adjust frequency (omnivore × 4 ≈ 50% chance).
+# halal and kosher are wired to religious affiliation in code, not here.
+# Germany has a vegetarian rate of ~10% (Statista 2023).
+dietary_default_pool:
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - vegetarian
+  - vegetarian
+  - vegan
+  - gluten-free
+
+# ── Income and housing ─────────────────────────────────────────────────────
+income_tier_map:
+  student: low
+  retiree: medium_low
+  healthcare_worker: medium
+  academic_researcher: medium
+  freelancer: medium
+  remote_employee: medium_high
+  frequent_traveler: high
+  gig_worker: low
+  parent_caregiver: medium
+  tradesperson: medium
+  entrepreneur: medium_low   # an early, self-funded venture: a small owner's draw
+  expat: medium_high
+
+# Apartment size and monthly costs per income tier.
+# Sources: Immoscout24 DE 2024 median rents; Verivox 2024 tariff benchmarks.
+# German city rents are modestly higher than Austrian equivalents on average.
+apartment_profiles:
+  low:
+    size_m2: 35
+    rent: 560
+    electricity: 58
+    internet: 28
+    water: 20
+  medium_low:
+    size_m2: 55
+    rent: 790
+    electricity: 78
+    internet: 32
+    water: 26
+  medium:
+    size_m2: 70
+    rent: 1050
+    electricity: 98
+    internet: 38
+    water: 32
+  medium_high:
+    size_m2: 88
+    rent: 1380
+    electricity: 120
+    internet: 42
+    water: 40
+  high:
+    size_m2: 120
+    rent: 1950
+    electricity: 158
+    internet: 55
+    water: 55
+
+utility_providers:
+  electricity: "Stadtwerke {city}"
+  internet: Deutsche Telekom
+  water: "Stadtwerke {city}"
+  # Regional suppliers of the home city. A commuter town takes these categories from its metro
+  # city's entry and the others from the defaults above.
+  satellite_inherits: [electricity]
+  by_city:
+    Berlin: {electricity: Vattenfall, water: Berliner Wasserbetriebe}
+    Hamburg: {electricity: Hamburger Energiewerke, water: Hamburg Wasser}
+    Munich: {electricity: SWM Stadtwerke München, water: SWM Stadtwerke München}
+    Frankfurt: {electricity: Mainova, water: Mainova}
+    Cologne: {electricity: RheinEnergie, water: RheinEnergie}
+    Stuttgart: {electricity: EnBW, water: EnBW}
+    Düsseldorf: {electricity: Stadtwerke Düsseldorf, water: Stadtwerke Düsseldorf}
+    Leipzig: {electricity: Stadtwerke Leipzig, water: Leipziger Wasserwerke}
+    Dortmund: {electricity: DEW21, water: DEW21}
+    Essen: {electricity: Stadtwerke Essen, water: Stadtwerke Essen}
+    Dresden: {electricity: SachsenEnergie, water: SachsenEnergie}
+    Bremen: {electricity: swb, water: swb}
+  # Rent payee per housing tenure (owned and family homes pay no rent).
+  rent_payees:
+    rental: "Hausverwaltung – Miete"
+    shared: "WG-Miete"
+    student_hall: "Studierendenwerk – Wohnheim"
+
+# ── Biometric calibration ──────────────────────────────────────────────────
+# Relative to NHANES US 2017-2020 baseline (US = 1.00).
+# German adults are ~1.5% taller and ~4-5% lighter than NHANES US baseline
+# (Destatis Mikrozensus 2021 body measures).
+biometrics:
+  bmi_scale: 0.91
+  height_scale_male: 1.018
+  height_scale_female: 1.025
+
+# ── Label templates ────────────────────────────────────────────────────────
+# {party} / {employer} are replaced at generation time.
+labels:
+  political_donation: "{party} – Mitgliedsbeitrag"
+  political_event: "{party} – Ortsgruppentreffen"
+  salary_label: "{employer} – Gehalt"
+  religious_place_name: "Evangelische Kirche"
+
+coworking_place_types:
+  - Co-working Space
+  - Café
+  - Bibliothek
+
+# ── Public holidays (Germany – federal only) ───────────────────────────────
+# Only the 9 public holidays valid across ALL 16 Bundesländer are included.
+# Regional holidays (Fronleichnam, Mariä Himmelfahrt, Reformationstag, etc.)
+# are NOT included to keep the locale country-level rather than state-level.
+# Sources: § 9 Feiertagsgesetz; Bundesministerium des Innern
+public_holidays:
+  fixed:
+    - {month: 1,  day: 1,  name: "Neujahr"}
+    - {month: 5,  day: 1,  name: "Tag der Arbeit"}
+    - {month: 10, day: 3,  name: "Tag der deutschen Einheit"}
+    - {month: 12, day: 25, name: "1. Weihnachtstag"}
+    - {month: 12, day: 26, name: "2. Weihnachtstag"}
+  easter_relative:
+    # offset = days after Easter Sunday (0 = Easter Sunday itself)
+    - {offset: -2, name: "Karfreitag"}
+    - {offset: 1,  name: "Ostermontag"}
+    - {offset: 39, name: "Christi Himmelfahrt"}
+    - {offset: 50, name: "Pfingstmontag"}
+
+# ── Transport providers (for travel bookings in finance.py) ─────────────────
+transport:
+  flight_carriers:
+    - Lufthansa
+    - Eurowings
+    - Condor
+    - Ryanair
+  rail_carriers:
+    - Deutsche Bahn
+    - FlixTrain
+    - Thalys
+  bus_carriers:
+    - FlixBus
+    - BlaBlaCar Bus
+  hotel_merchants:
+    - Booking.com
+    - HRS
+    - hotels.de
+    - Trivago
+
+# ── Salary / income (DE-specific) ──────────────────────────────────────────
+# day_of_month: German standard Gehaltszahlung is typically end of month (25th)
+salary:
+  expense_reimbursement_label: "{employer} – Reisekostenerstattung"
+  day_of_month: 25
+  currency_note: EUR
+  freelancer_invoice_merchants:
+    - Stripe Payout
+    - PayPal Business
+    - SEPA-Überweisung
+  student_scholarship_name: "BAföG"
+  retiree_pension_name: "Deutsche Rentenversicherung"
+  # Monthly gross income per income tier (local currency; replaces the generic table).
+  # Public-sector collective agreements (TVöD, TV-L) pay a Jahressonderzahlung with the November
+  # salary; hospital and university staff are covered by them.
+  extra_payments:
+    salary:
+      - {month: 11, name: "Jahressonderzahlung", share: 0.7, archetypes: [healthcare_worker, academic_researcher]}
+  monthly_gross_by_income_tier: {low: 1250, medium_low: 1900, medium: 3500, medium_high: 5000, high: 7500}
+  family_support_name: "Überweisung Eltern"
+  gig_payout_label: "{employer} – Wochenauszahlung"
+  client_payment_label: "Kundenzahlung – Rechnung {n}"
+  owner_draw_label: "Privatentnahme – eigenes Unternehmen"
+
+# ── Archetype transactions (for fallback narrative) ────────────────────────
+# archetype → list of {merchant, category, amount_eur, recurring}
+transactions:
+  parent_caregiver:
+    - merchant: "Apotheke am Markt"
+      category: pharmacy
+      amount_eur: 17.50
+      recurring: false
+    - merchant: "REWE"
+      category: grocery
+      amount_eur: 87.60
+      recurring: true
+    - merchant: "Kita Elternbeitrag"
+      category: education
+      amount_eur: 135.00
+      recurring: true
+    - merchant: "Kinderarztpraxis Dr. Becker"
+      category: healthcare
+      amount_eur: 30.00
+      recurring: false
+    - merchant: "Ernsting's family"
+      category: clothing
+      amount_eur: 34.99
+      recurring: false
+    - merchant: "Thalia Kinderbücher"
+      category: books
+      amount_eur: 15.99
+      recurring: false
+    - merchant: "Deutschlandticket"
+      category: transport
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "Disney+"
+      category: streaming
+      amount_eur: 11.99
+      recurring: true
+  academic_researcher:
+    - merchant: "Rewe Supermarkt"
+      category: grocery
+      amount_eur: 68.00
+      recurring: true
+    - merchant: "Mensa Uni"
+      category: dining
+      amount_eur: 4.80
+      recurring: true
+    - merchant: "Café am Campus"
+      category: dining
+      amount_eur: 3.80
+      recurring: true
+    - merchant: "Deutsche Bahn Tickets"
+      category: transport
+      amount_eur: 48.00
+      recurring: false
+    - merchant: "BVG Monatskarte"
+      category: transport
+      amount_eur: 86.00
+      recurring: true
+    - merchant: "Springer Shop"
+      category: books
+      amount_eur: 49.90
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Thalia Buchhandlung"
+      category: books
+      amount_eur: 22.00
+      recurring: false
+  remote_employee:
+    - merchant: "Edeka Supermarkt"
+      category: grocery
+      amount_eur: 85.00
+      recurring: true
+    - merchant: "Café am Kudamm"
+      category: dining
+      amount_eur: 5.50
+      recurring: true
+    - merchant: "Amazon.de"
+      category: electronics
+      amount_eur: 89.00
+      recurring: false
+    - merchant: "BVG Monatskarte"
+      category: transport
+      amount_eur: 86.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Lieferando"
+      category: dining
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "McFit"
+      category: fitness
+      amount_eur: 19.99
+      recurring: true
+  frequent_traveler:
+    - merchant: "Rewe Supermarkt"
+      category: grocery
+      amount_eur: 60.00
+      recurring: true
+    - merchant: "Uber"
+      category: transport
+      amount_eur: 24.00
+      recurring: false
+    - merchant: "Flughafenrestaurant"
+      category: dining
+      amount_eur: 18.00
+      recurring: false
+    - merchant: "Deutsche Bahn Tickets"
+      category: transport
+      amount_eur: 95.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Booking.com"
+      category: travel
+      amount_eur: 180.00
+      recurring: false
+    - merchant: "Duty Free"
+      category: shopping
+      amount_eur: 45.00
+      recurring: false
+  student:
+    - merchant: "Aldi Supermarkt"
+      category: grocery
+      amount_eur: 38.00
+      recurring: true
+    - merchant: "Mensa Uni"
+      category: dining
+      amount_eur: 3.60
+      recurring: true
+    - merchant: "Deutschlandticket"
+      category: transport
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "McDonald's"
+      category: dining
+      amount_eur: 9.00
+      recurring: false
+    - merchant: "Spotify Student"
+      category: streaming
+      amount_eur: 5.99
+      recurring: true
+    - merchant: "Steam"
+      category: entertainment
+      amount_eur: 29.99
+      recurring: false
+    - merchant: "Thalia Buchhandlung"
+      category: books
+      amount_eur: 18.00
+      recurring: false
+  healthcare_worker:
+    - merchant: "Rewe Supermarkt"
+      category: grocery
+      amount_eur: 72.00
+      recurring: true
+    - merchant: "Klinik-Kantine"
+      category: dining
+      amount_eur: 5.80
+      recurring: true
+    - merchant: "Aral Tankstelle"
+      category: transport
+      amount_eur: 70.00
+      recurring: false
+    - merchant: "DocMorris"
+      category: pharmacy
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Intersport"
+      category: fitness
+      amount_eur: 55.00
+      recurring: false
+    - merchant: "Deutschlandticket"
+      category: transport
+      amount_eur: 58.00
+      recurring: true
+  retiree:
+    - merchant: "Edeka Supermarkt"
+      category: grocery
+      amount_eur: 65.00
+      recurring: true
+    - merchant: "Café Einstein"
+      category: dining
+      amount_eur: 7.50
+      recurring: true
+    - merchant: "DocMorris"
+      category: pharmacy
+      amount_eur: 32.00
+      recurring: false
+    - merchant: "Zeitungskiosk"
+      category: newspapers
+      amount_eur: 3.50
+      recurring: true
+    - merchant: "Deutsche Bahn Seniorenticket"
+      category: transport
+      amount_eur: 35.00
+      recurring: false
+    - merchant: "ARD Mediathek Plus"
+      category: streaming
+      amount_eur: 6.99
+      recurring: true
+    - merchant: "Lokales Restaurant"
+      category: dining
+      amount_eur: 22.00
+      recurring: false
+  freelancer:
+    - merchant: "Rewe Supermarkt"
+      category: grocery
+      amount_eur: 65.00
+      recurring: true
+    - merchant: "Café am Kollwitzplatz"
+      category: dining
+      amount_eur: 5.00
+      recurring: true
+    - merchant: "WeWork Berlin"
+      category: office
+      amount_eur: 150.00
+      recurring: true
+    - merchant: "Adobe Creative Cloud"
+      category: software
+      amount_eur: 59.99
+      recurring: true
+    - merchant: "Deutschlandticket"
+      category: transport
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Lieferando"
+      category: dining
+      amount_eur: 24.00
+      recurring: false
+
+# ── Archetype routine locations (for fallback narrative) ───────────────────
+# archetype → list of {name, type, visit_frequency}
+routine_locations:
+  academic_researcher:
+    - name: "Universitätsbibliothek"
+      type: library
+      visit_frequency: "3x pro Woche"
+    - name: "Apotheke am Campus"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Café am Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "Rewe Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: weekly
+  remote_employee:
+    - name: "Café in der Mitte"
+      type: cafe
+      visit_frequency: "3x pro Woche"
+    - name: "Edeka Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "McFit"
+      type: gym
+      visit_frequency: "3x pro Woche"
+    - name: "Lokale Apotheke"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Tiergarten"
+      type: park
+      visit_frequency: "2x pro Woche"
+  frequent_traveler:
+    - name: "Holmes Place"
+      type: gym
+      visit_frequency: "2x pro Woche"
+    - name: "Rewe Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Lokale Apotheke"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Airport Lounge"
+      type: restaurant
+      visit_frequency: "2x pro Monat"
+    - name: "Café am Büro"
+      type: cafe
+      visit_frequency: weekly
+  student:
+    - name: "Universitätsbibliothek"
+      type: library
+      visit_frequency: "4x pro Woche"
+    - name: "Campus Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Aldi Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Unisport-Zentrum"
+      type: gym
+      visit_frequency: "2x pro Woche"
+    - name: "Lokale Apotheke"
+      type: pharmacy
+      visit_frequency: monthly
+  healthcare_worker:
+    - name: "Klinik-Kantine"
+      type: cafe
+      visit_frequency: "3x pro Woche"
+    - name: "Apotheke am Krankenhaus"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Rewe Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Fitness First"
+      type: gym
+      visit_frequency: "2x pro Woche"
+    - name: "Volkspark"
+      type: park
+      visit_frequency: weekly
+  retiree:
+    - name: "Edeka Supermarkt"
+      type: supermarket
+      visit_frequency: "2x pro Woche"
+    - name: "Lokale Apotheke"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: daily
+    - name: "Café Konditorei"
+      type: cafe
+      visit_frequency: "2x pro Woche"
+    - name: "Gemeindezentrum"
+      type: community_centre
+      visit_frequency: weekly
+  freelancer:
+    - name: "WeWork Coworking Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Stadtbibliothek"
+      type: library
+      visit_frequency: weekly
+    - name: "Rewe Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Volkspark"
+      type: park
+      visit_frequency: "2x pro Woche"
+    - name: "Lokale Apotheke"
+      type: pharmacy
+      visit_frequency: monthly
+
+# ── Fallback travel destinations per archetype ─────────────────────────────
+# Used by rule-based narrative when LLM is unavailable.
+# Germans primarily travel within Europe; frequent_traveler goes further.
+archetype_travel:
+  academic_researcher:
+    - {city: Amsterdam,    country: Netherlands,    purpose: conference}
+    - {city: Barcelona,    country: Spain,          purpose: leisure}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+  remote_employee:
+    - {city: Vienna,       country: Austria,        purpose: conference}
+    - {city: Prague,       country: "Czech Republic", purpose: leisure}
+    - {city: Budapest,     country: Hungary,        purpose: leisure}
+  frequent_traveler:
+    - {city: London,       country: UK,             purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Paris,        country: France,         purpose: conference}
+    - {city: New York,     country: USA,            purpose: conference}
+    - {city: Dubai,        country: UAE,            purpose: conference}
+  student:
+    - {city: Budapest,     country: Hungary,        purpose: leisure}
+    - {city: Lisbon,       country: Portugal,       purpose: leisure}
+    - {city: Kraków,       country: Poland,         purpose: leisure}
+  healthcare_worker:
+    - {city: Vienna,       country: Austria,        purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Amsterdam,    country: Netherlands,    purpose: conference}
+  retiree:
+    - {city: Mallorca,     country: Spain,          purpose: leisure}
+    - {city: "Lake Garda", country: Italy,          purpose: leisure}
+    - {city: Tenerife,     country: Spain,          purpose: leisure}
+  freelancer:
+    - {city: Amsterdam,    country: Netherlands,    purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Vienna,       country: Austria,        purpose: conference}
+
+# ── Trade unions (GDPR Art. 9 — TradeUnionMembership) ─────────────────────
+# Sources: DGB membership statistics 2023
+union:
+  names:
+    - ver.di (Vereinte Dienstleistungsgewerkschaft)
+    - IG Metall
+    - GEW (Gewerkschaft Erziehung und Wissenschaft)
+    - IG BCE (Bergbau, Chemie, Energie)
+    - DGB (Deutscher Gewerkschaftsbund)
+  archetype_prob:
+    healthcare_worker:   0.55
+    academic_researcher: 0.35
+    remote_employee:     0.25
+    student:             0.12
+    freelancer:          0.05
+    frequent_traveler:   0.12
+    retiree:             0.08
+    tradesperson:        0.45
+    parent_caregiver:    0.25
+    expat:               0.10
+    gig_worker:          0.05
+    entrepreneur:        0.03
+  dues_range: [12, 35]
+  label_dues: "{union} – Mitgliedsbeitrag"
+  label_event: "{union} – Jahreshauptversammlung"

@@ -1,0 +1,20 @@
+{
+  "seq": 2,
+  "role": "portrait",
+  "round": null,
+  "model_spec": {
+    "provider": "openai",
+    "model": "gpt-image-2"
+  },
+  "model_id": "gpt-image-2",
+  "max_tokens": null,
+  "tokens_in": null,
+  "tokens_out": null,
+  "finish_reason": null,
+  "cached": true,
+  "error": null,
+  "system": null,
+  "prompt": "Head-and-shoulders portrait photo of a 42-year-old man, Business Development Manager, from Graz, Austria. Height 184 cm, weight 109.6 kg, BMI 32.4. He suffers from Migraine, Hypertension and Anxiety Disorder. Income tier: medium high. Work mode: hybrid. Travel frequency: high. Personality (1-5): openness 4, conscientiousness 4, extraversion 3, agreeableness 4, neuroticism 3. Enjoys travel podcasts and jazz; follows a vegetarian diet. Realistic photo, natural light, neutral background, looking at the camera, no text, no watermark.",
+  "response": "[image written to persona_portrait.png]",
+  "size": "1024x1024"
+}

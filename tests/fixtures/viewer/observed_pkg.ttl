@@ -1,0 +1,243 @@
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_001 a foaf:Person, llmp:LLMPersona ;
+    foaf:img data:persona_001_portrait ;
+    llmp:hasFullName "Alice Fixture"@en ;
+    synthpkg:hasMedication data:persona_001_medication_0 ;
+    synthpkg:hasTransaction data:persona_001_tx_0 ;
+    synthpkg:hasEvent data:persona_001_appt_0 ;
+    schema:knows data:contact_shared ;
+    synthpkg:usesDevice data:persona_001_gadget ;
+    synthpkg:zzzUnmappedPredicate data:persona_001_mystery .
+
+data:persona_001_medication_0 a fhir:Medication ;
+    fhir:medicationName "Ibuprofen"@en ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_001_tx_0 a synthpkg:Transaction ;
+    schema:amount "12.50"^^xsd:decimal ;
+    synthpkg:hasTransaction data:tx_followup .
+
+data:tx_followup a synthpkg:Transaction ;
+    schema:amount "3.00"^^xsd:decimal .
+
+data:persona_001_appt_0 a schema:Event ;
+    schema:name "Dentist"@en ;
+    schema:attendee data:persona_001 .
+
+data:persona_001_gadget a synthpkg:Wearable, synthpkg:Device ;
+    synthpkg:deviceName "Watch" .
+
+data:persona_001_mystery a synthpkg:Mystery ;
+    synthpkg:hasTransaction data:mystery_tx .
+
+data:mystery_tx a synthpkg:Transaction .
+
+data:persona_002 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Bob Fixture"@en ;
+    schema:knows data:contact_shared ;
+    synthpkg:hasGizmo data:untyped_thing ;
+    synthpkg:hasLocationVisit data:persona_002_commute_0 ;
+    synthpkg:hasCall data:persona_002_call_0, data:persona_002_call_1, data:persona_002_call_2 .
+
+data:persona_002_call_0 a synthpkg:CallEvent .
+data:persona_002_call_1 a synthpkg:CallEvent .
+data:persona_002_call_2 a synthpkg:CallEvent .
+
+data:persona_002_commute_0 a synthpkg:LocationVisit ;
+    synthpkg:commuteMode "bike" .
+
+data:untyped_thing synthpkg:note "no type" .
+
+data:contact_shared a foaf:Person ;
+    foaf:name "Shared Contact"@en ;
+    schema:knows data:persona_001 ;
+    schema:knows data:persona_002 .
+
+# Paging boundary for GET /focus: 51 relations, one page of 50 then 1. Not linked from any persona.
+data:big_hub a synthpkg:Bag ;
+    synthpkg:holds data:big_item_00, data:big_item_01, data:big_item_02, data:big_item_03, data:big_item_04,
+        data:big_item_05, data:big_item_06, data:big_item_07, data:big_item_08, data:big_item_09,
+        data:big_item_10, data:big_item_11, data:big_item_12, data:big_item_13, data:big_item_14,
+        data:big_item_15, data:big_item_16, data:big_item_17, data:big_item_18, data:big_item_19,
+        data:big_item_20, data:big_item_21, data:big_item_22, data:big_item_23, data:big_item_24,
+        data:big_item_25, data:big_item_26, data:big_item_27, data:big_item_28, data:big_item_29,
+        data:big_item_30, data:big_item_31, data:big_item_32, data:big_item_33, data:big_item_34,
+        data:big_item_35, data:big_item_36, data:big_item_37, data:big_item_38, data:big_item_39,
+        data:big_item_40, data:big_item_41, data:big_item_42, data:big_item_43, data:big_item_44,
+        data:big_item_45, data:big_item_46, data:big_item_47, data:big_item_48, data:big_item_49,
+        data:big_item_50 .
+
+# persona_004: profile card facts.
+data:persona_004 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Dana Fixture"@en ;
+    synthpkg:archetype "office_worker"^^xsd:string ;
+    llmp:hasGender llmpv:woman ;
+    schema:birthDate "--08-19"^^xsd:gMonthDay ;
+    llmp:hasHomeLocation data:persona_004_location_home_city .
+
+data:persona_004_location_home_city a schema:Place ;
+    schema:addressLocality "Graz"@en ;
+    schema:addressCountry "AT"^^xsd:string .
+
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# persona_004 dated items: a trip (travel, interval), a refill inside it and a salary (finance, instants).
+# The refill inside the trip is also the SC4 travel-refill clash used in tests.
+data:persona_004 synthpkg:hasTrip data:persona_004_trip_0 ;
+    synthpkg:hasMedicationRefill data:persona_004_refill_0 ;
+    synthpkg:hasTransaction data:persona_004_salary_0 .
+
+data:persona_004_trip_0 a synthpkg:Trip, time:Interval ;
+    schema:name "Lisbon trip"@en ;
+    synthpkg:destination "Lisbon"@en ;
+    synthpkg:travelPurpose "leisure"^^xsd:string ;
+    synthpkg:travelDeparture "2024-06-01"^^xsd:date ;
+    synthpkg:travelReturn "2024-06-10"^^xsd:date ;
+    schema:startDate "2024-06-01"^^xsd:date ;
+    schema:endDate "2024-06-10"^^xsd:date ;
+    time:hasBeginning data:persona_004_trip_0_begin ;
+    time:hasEnd data:persona_004_trip_0_end .
+
+data:persona_004_trip_0_begin a time:Instant ;
+    time:inXSDDateTimeStamp "2024-06-01T00:00:00+00:00"^^xsd:dateTimeStamp .
+
+data:persona_004_trip_0_end a time:Instant ;
+    time:inXSDDateTimeStamp "2024-06-10T00:00:00+00:00"^^xsd:dateTimeStamp .
+
+data:persona_004_refill_0 a synthpkg:Transaction ;
+    schema:name "Pharmacy refill"@en ;
+    synthpkg:transactionCategory "pharmacy"^^xsd:string ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    schema:price "26.97"^^xsd:decimal ;
+    schema:orderDate "2024-06-05"^^xsd:date ;
+    synthpkg:refillDate "2024-06-05"^^xsd:date .
+
+data:persona_004_salary_0 a synthpkg:Transaction ;
+    schema:name "Salary"@en ;
+    synthpkg:transactionCategory "salary"^^xsd:string ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    schema:price "3100.00"^^xsd:decimal ;
+    schema:orderDate "2024-03-01"^^xsd:date .
+
+# persona_004: one SHACL violation (TransactionShape: no schema:priceCurrency). Undated, unlinked, unattributed,
+# so the timeline and the hub counts do not change.
+data:persona_004_tx_bad a synthpkg:Transaction ;
+    synthpkg:transactionCategory "groceries"^^xsd:string .
+
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+
+# persona_005: analysis views fixture (plan-viewer-analysis Tasks 2-7). Weekdays: 06-01 Sat, 06-02 Sun, 06-03 Mon,
+# 06-04 Tue, 06-05 Wed, 06-08 Sat, 06-09 Sun, 04-10 Wed, 06-28 Fri.
+data:persona_005 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Eve Fixture"@en ;
+    schema:knows data:persona_005_contact_anna, data:persona_005_contact_ben ;
+    synthpkg:hasLocationVisit data:persona_005_visit_0, data:persona_005_visit_1, data:persona_005_visit_2, data:persona_005_visit_3 ;
+    synthpkg:hasTrip data:persona_005_trip_0 ;
+    synthpkg:hasTransaction data:persona_005_tx_0, data:persona_005_tx_1, data:persona_005_tx_2, data:persona_005_tx_3, data:persona_005_tx_4 ;
+    synthpkg:hasCall data:persona_005_call_0, data:persona_005_call_1, data:persona_005_call_2 ;
+    synthpkg:hasEvent data:persona_005_event_0, data:persona_005_event_1 ;
+    synthpkg:hasEmailThread data:persona_005_email_0 .
+
+# Map: two placed places, one gym without schema:geo, four visits (one with a time), a three-point commute route.
+data:persona_005_place_cafe a schema:Place ;
+    schema:name "Cafe Eins"@en ;
+    synthpkg:placeType "cafe"^^xsd:string ;
+    schema:geo data:persona_005_geo_cafe .
+data:persona_005_geo_cafe a schema:GeoCoordinates ; schema:latitude 46.6000 ; schema:longitude 13.8500 .
+data:persona_005_place_park a schema:Place ;
+    schema:name "Stadtpark"@en ;
+    synthpkg:placeType "park"^^xsd:string ;
+    schema:geo data:persona_005_geo_park .
+data:persona_005_geo_park a schema:GeoCoordinates ; schema:latitude 46.6200 ; schema:longitude 13.8800 .
+data:persona_005_place_gym a schema:Place ;
+    schema:name "City Sports Club"@en ;
+    synthpkg:placeType "gym"^^xsd:string .
+data:persona_005_visit_0 a synthpkg:LocationVisit ; schema:startDate "2024-06-01"^^xsd:date ;
+    synthpkg:visitPurpose "cafe"^^xsd:string ; synthpkg:visitedPlace data:persona_005_place_cafe .
+data:persona_005_visit_1 a synthpkg:LocationVisit ; schema:startDate "2024-06-02T08:15:00"^^xsd:dateTime ;
+    synthpkg:visitPurpose "leisure"^^xsd:string ; synthpkg:visitedPlace data:persona_005_place_park .
+data:persona_005_visit_2 a synthpkg:LocationVisit ; schema:startDate "2024-06-03"^^xsd:date ;
+    synthpkg:visitPurpose "cafe"^^xsd:string ; synthpkg:visitedPlace data:persona_005_place_cafe .
+data:persona_005_visit_3 a synthpkg:LocationVisit ; schema:startDate "2024-06-04"^^xsd:date ;
+    synthpkg:visitPurpose "gym"^^xsd:string ; synthpkg:visitedPlace data:persona_005_place_gym .
+data:persona_005_commute_route a synthpkg:CommuteRoute ;
+    synthpkg:commuteMode "bike"^^xsd:string ;
+    synthpkg:routeWaypoint data:persona_005_route_wp_02, data:persona_005_route_wp_00, data:persona_005_route_wp_01 .
+data:persona_005_route_wp_00 a schema:GeoCoordinates ; schema:latitude 46.6000 ; schema:longitude 13.8500 ; synthpkg:waypointOrder 0 .
+data:persona_005_route_wp_01 a schema:GeoCoordinates ; schema:latitude 46.6100 ; schema:longitude 13.8650 ; synthpkg:waypointOrder 1 .
+data:persona_005_route_wp_02 a schema:GeoCoordinates ; schema:latitude 46.6200 ; schema:longitude 13.8800 ; synthpkg:waypointOrder 2 .
+
+# Sensors: steps 1000..10000 and sleep 7.0 on 2024-06-01..10; a trip on 06-06..07 (the gym visit above is the gym day).
+data:persona_005_obs_steps_2024-06-01 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 1000 ; sosa:resultTime "2024-06-01T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-01"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-02 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 2000 ; sosa:resultTime "2024-06-02T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-02"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-03 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 3000 ; sosa:resultTime "2024-06-03T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-03"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-04 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 4000 ; sosa:resultTime "2024-06-04T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-04"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-05 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 5000 ; sosa:resultTime "2024-06-05T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-05"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-06 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 6000 ; sosa:resultTime "2024-06-06T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-06"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-07 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 7000 ; sosa:resultTime "2024-06-07T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-07"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-08 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 8000 ; sosa:resultTime "2024-06-08T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-08"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-09 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 9000 ; sosa:resultTime "2024-06-09T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-09"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_steps_2024-06-10 a sosa:Observation ; sosa:observedProperty synthpkg:steps ; sosa:hasSimpleResult 10000 ; sosa:resultTime "2024-06-10T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-10"^^xsd:date ; synthpkg:unit "steps/day"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-01 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-01T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-01"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-02 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-02T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-02"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-03 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-03T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-03"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-04 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-04T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-04"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-05 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-05T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-05"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-06 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-06T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-06"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-07 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-07T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-07"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-08 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-08T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-08"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-09 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-09T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-09"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_obs_sleep_2024-06-10 a sosa:Observation ; sosa:observedProperty synthpkg:sleep ; sosa:hasSimpleResult 7.0 ; sosa:resultTime "2024-06-10T00:00:00"^^xsd:dateTime ; synthpkg:resultDate "2024-06-10"^^xsd:date ; synthpkg:unit "hours"^^xsd:string .
+data:persona_005_trip_0 a synthpkg:Trip ;
+    schema:name "Vienna trip"@en ;
+    synthpkg:destination "Vienna"@en ;
+    schema:startDate "2024-06-06"^^xsd:date ;
+    schema:endDate "2024-06-07"^^xsd:date .
+
+# Rhythm and social: three calls and two events with times, one thread, two contacts (one cross-persona).
+data:persona_005_call_0 a synthpkg:CallEvent ; schema:startDate "2024-06-03T10:00:00"^^xsd:dateTime ; synthpkg:callWith data:persona_005_contact_anna .
+data:persona_005_call_1 a synthpkg:CallEvent ; schema:startDate "2024-06-03T10:30:00"^^xsd:dateTime ; synthpkg:callWith data:persona_005_contact_anna .
+data:persona_005_call_2 a synthpkg:CallEvent ; schema:startDate "2024-06-04T18:00:00"^^xsd:dateTime ; synthpkg:callWith data:persona_005_contact_ben .
+data:persona_005_event_0 a schema:Event ; schema:name "Team sync"@en ; schema:startDate "2024-06-03T09:00:00"^^xsd:dateTime ;
+    schema:organizer data:persona_005 ; schema:attendee data:persona_005_contact_anna .
+data:persona_005_event_1 a schema:Event ; schema:name "Dinner"@en ; schema:startDate "2024-06-08T19:00:00"^^xsd:dateTime ;
+    schema:attendee data:persona_005_contact_ben .
+data:persona_005_email_0 a sioc:Thread ; schema:name "Hello"@en ; schema:dateCreated "2024-06-05"^^xsd:date ;
+    schema:sender data:persona_005_contact_ben ; schema:recipient data:persona_005 .
+data:persona_005_contact_anna a foaf:Person ; foaf:name "Anna Berg"@en ;
+    synthpkg:contactLayer "close" ; synthpkg:contactRole "colleague" ; synthpkg:interactionWeight "0.6" .
+data:persona_005_contact_ben a foaf:Person ; foaf:name "Ben Kurz"@en ;
+    synthpkg:contactLayer "acquaintance" ; synthpkg:contactRole "neighbor" ; synthpkg:crossPersonaLink true .
+data:persona_005_rel_anna a synthpkg:PersonalRelationship ;
+    synthpkg:relPerson data:persona_005 ; synthpkg:relContact data:persona_005_contact_anna ;
+    synthpkg:relationshipType "colleague"^^xsd:string .
+
+# Finance: five transactions (sports x2 with one merchant, grocery x2, one salary income); 2024-05 has none.
+data:persona_005_merchant_sportx a synthpkg:Merchant ; schema:name "SportX"@en .
+data:persona_005_tx_0 a synthpkg:Transaction ; schema:name "SportX"@en ; schema:orderDate "2024-04-10"^^xsd:date ;
+    schema:price 50.0 ; schema:priceCurrency "EUR"^^xsd:string ; synthpkg:transactionCategory "sports"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_005_merchant_sportx .
+data:persona_005_tx_1 a synthpkg:Transaction ; schema:name "SportX"@en ; schema:orderDate "2024-06-09"^^xsd:date ;
+    schema:price 30.0 ; schema:priceCurrency "EUR"^^xsd:string ; synthpkg:transactionCategory "sports"^^xsd:string ;
+    synthpkg:involvesEntity data:persona_005_merchant_sportx .
+data:persona_005_tx_2 a synthpkg:Transaction ; schema:name "Billa"@en ; schema:orderDate "2024-06-02"^^xsd:date ;
+    schema:price 20.0 ; schema:priceCurrency "EUR"^^xsd:string ; synthpkg:transactionCategory "grocery"^^xsd:string .
+data:persona_005_tx_3 a synthpkg:Transaction ; schema:name "Billa"@en ; schema:orderDate "2024-06-05"^^xsd:date ;
+    schema:price 10.0 ; schema:priceCurrency "EUR"^^xsd:string ; synthpkg:transactionCategory "grocery"^^xsd:string .
+data:persona_005_tx_4 a synthpkg:Transaction ; schema:name "Salary"@en ; schema:orderDate "2024-06-28"^^xsd:date ;
+    schema:price 2000.0 ; schema:priceCurrency "EUR"^^xsd:string ; synthpkg:transactionCategory "salary"^^xsd:string ;
+    synthpkg:incomeTransaction true .
+
+data:persona_001_portrait a foaf:Image ;
+    schema:contentUrl "persona_portrait.svg"^^xsd:string ;
+    schema:encodingFormat "image/svg+xml"^^xsd:string .

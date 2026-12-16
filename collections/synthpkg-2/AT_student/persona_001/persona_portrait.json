@@ -1,0 +1,10 @@
+{
+  "backend": "photo",
+  "cache_key": "6c5f3a70d4040608",
+  "from_cache": true,
+  "model": "gpt-image-2",
+  "prompt": "Head-and-shoulders portrait photo of a 21-year-old man, Master Student, from Sankt P\u00f6lten, Austria. Height 182 cm, weight 74.3 kg, BMI 22.4. He suffers from Migraine and Anxiety Disorder. Income tier: low. Work mode: onsite. Travel frequency: low. Personality (1-5): openness 4, conscientiousness 4, extraversion 2, agreeableness 4, neuroticism 3. Enjoys true crime podcasts, fantasy novels and pop music; follows a vegan diet. Realistic photo, natural light, neutral background, looking at the camera, no text, no watermark.",
+  "prompt_version": "55f372e0",
+  "request_id": null,
+  "size": "1024x1024"
+}

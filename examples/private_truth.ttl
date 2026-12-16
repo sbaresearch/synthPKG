@@ -1,0 +1,760 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_tradesperson/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> a foaf:Person,
+        llmp:LLMPersona ;
+    schema:memberOf <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> ;
+    llmp:hasAffiliation <https://w3id.org/synthpkg/data/AT_frequent_traveler/org_generali__sterreich> ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_age> ;
+    llmp:hasAutonomyLevel 0.8 ;
+    llmp:hasBackstory "Aged 50, this frequent traveler works as Regional Director in Salzburg, shaped by years of balancing work with everyday responsibilities. He was diagnosed with type 2 diabetes mellitus in 2020 and takes Metformin 500mg. He was diagnosed with hypertension in 2016 and takes Amlodipine 5mg. He was diagnosed with depressive disorder in 2015 and takes Escitalopram 10mg."@en ;
+    llmp:hasBehaviorDescription "Weighs options against personal priorities before committing and tends to stay consistent once decided."@en ;
+    llmp:hasBirthDate "1973-11-23"^^xsd:date ;
+    llmp:hasBirthEvent <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birth> ;
+    llmp:hasCareerPosition <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_employment_1> ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceGroupDecision ;
+    llmp:hasCommunity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_affiliation_union> ;
+    llmp:hasConfidenceLevel 0.8 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedModerate ;
+    llmp:hasFullName "Clemens Widhalm"@en ;
+    llmp:hasGender llmpv:man ;
+    llmp:hasGoal <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> ;
+    llmp:hasHomeLocation <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_home> ;
+    llmp:hasInformationSeekingLevel 0.78 ;
+    llmp:hasInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0> ;
+    llmp:hasNationality <https://w3id.org/synthpkg/data/AT_frequent_traveler/country_AT> ;
+    llmp:hasNeed <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_2> ;
+    llmp:hasOccupation <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_occupation> ;
+    llmp:hasPersistenceLevel 0.81 ;
+    llmp:hasPersonalDescription "Based in Salzburg, this frequent traveler is comfortable with the day-to-day demands of the work as Regional Director."@en ;
+    llmp:hasRelationshipEvent <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_relstatus_0> ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Maintains a circle of colleagues and friends in Salzburg, mostly through work and shared interests."@en ;
+    llmp:hasTraitAssessment <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_agreeableness>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_conscientiousness>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_extraversion>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_neuroticism>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_openness> ;
+    llmp:mayDo "extend trips for leisure"@en ;
+    llmp:mustDo "carry valid travel documents"@en ;
+    llmp:mustNotDo "leave devices unattended"@en ;
+    llmp:shouldDo "check in online ahead of travel"@en ;
+    llmp:shouldNotDo "use public wifi for banking"@en ;
+    llmp:usesDecisionCriterion llmpv:costCriterion,
+        llmpv:safetyCriterion,
+        llmpv:speedCriterion ;
+    synthpkg:archetype "frequent_traveler" ;
+    synthpkg:bodyMassIndex 28.7 ;
+    synthpkg:hasCondition <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_2> ;
+    synthpkg:hasDietaryPreference <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_dietary> ;
+    synthpkg:hasDocument <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_2>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_3>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_4>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_5>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_2>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_4>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_5>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_6> ;
+    synthpkg:hasLoan <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_loan_0> ;
+    synthpkg:hasPrivateLifeEvent <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_life_event_0> ;
+    synthpkg:hasSalaryIncome <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_salary_fact> ;
+    synthpkg:hasSickLeave <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sickleave_2_0> ;
+    synthpkg:heightCm 179 ;
+    synthpkg:weightKg 91.8 ;
+    synthpkg:workMode "hybrid" .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_may_do_0> a synthpkg:BehaviourConstraint ;
+    rdfs:label "extend trips for leisure"@en ;
+    synthpkg:constraintKind "may_do"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_0> a synthpkg:BehaviourConstraint ;
+    rdfs:label "carry valid travel documents"@en ;
+    synthpkg:constraintKind "must_do"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_not_do_0> a synthpkg:BehaviourConstraint ;
+    rdfs:label "leave devices unattended"@en ;
+    synthpkg:constraintKind "must_not_do"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_do_0> a synthpkg:BehaviourConstraint ;
+    rdfs:label "check in online ahead of travel"@en ;
+    synthpkg:constraintKind "should_do"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_not_do_0> a synthpkg:BehaviourConstraint ;
+    rdfs:label "use public wifi for banking"@en ;
+    synthpkg:constraintKind "should_not_do"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_order_0> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_dietary> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_0> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_1> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_2> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_3> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_4> synthpkg:motivatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> .
+
+data:persona_002 a foaf:Person,
+        llmp:LLMPersona ;
+    llmp:hasAffiliation data:org_meisterbetrieb_gasser ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge data:persona_002_age ;
+    llmp:hasAutonomyLevel 0.69 ;
+    llmp:hasBackstory "Aged 35, this tradesperson works as Tiler in Salzburg, shaped by years of balancing work with everyday responsibilities. He was diagnosed with migraine in 2019 and takes Sumatriptan 100mg."@en ;
+    llmp:hasBehaviorDescription "Makes everyday decisions guided by habit and a few firm priorities, adjusting when circumstances change."@en ;
+    llmp:hasBirthDate "1988-04-19"^^xsd:date ;
+    llmp:hasBirthEvent data:persona_002_birth ;
+    llmp:hasCareerPosition data:persona_002_employment_1 ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceConsultative ;
+    llmp:hasCommunity data:persona_002_affiliation_union ;
+    llmp:hasConfidenceLevel 0.51 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedSlow ;
+    llmp:hasFullName "Stefan Gasser"@en ;
+    llmp:hasGender llmpv:man ;
+    llmp:hasGoal data:persona_002_goal_0,
+        data:persona_002_goal_1,
+        data:persona_002_goal_2,
+        data:persona_002_goal_3 ;
+    llmp:hasHomeLocation data:persona_002_location_home ;
+    llmp:hasInformationSeekingLevel 0.68 ;
+    llmp:hasInterest data:persona_002_interest_0 ;
+    llmp:hasNationality data:country_AT ;
+    llmp:hasNeed data:persona_002_need_0,
+        data:persona_002_need_1,
+        data:persona_002_need_2 ;
+    llmp:hasOccupation data:persona_002_occupation ;
+    llmp:hasPersistenceLevel 0.77 ;
+    llmp:hasPersonalDescription "As a Tiler, this 35-year-old tradesperson approaches daily life with a practical mindset."@en ;
+    llmp:hasRelationshipEvent data:persona_002_relstatus_0 ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Maintains a circle of colleagues and friends in Salzburg, mostly through work and shared interests."@en ;
+    llmp:hasTraitAssessment data:persona_002_trait_agreeableness,
+        data:persona_002_trait_conscientiousness,
+        data:persona_002_trait_extraversion,
+        data:persona_002_trait_neuroticism,
+        data:persona_002_trait_openness ;
+    llmp:mayDo "try new tools after checking reviews"@en ;
+    llmp:mustDo "protect confidential personal data"@en ;
+    llmp:mustNotDo "share health details with strangers"@en ;
+    llmp:shouldDo "review privacy settings regularly"@en ;
+    llmp:shouldNotDo "ignore security warnings"@en ;
+    llmp:usesDecisionCriterion llmpv:costCriterion,
+        llmpv:trustCriterion ;
+    synthpkg:archetype "tradesperson" ;
+    synthpkg:bodyMassIndex 22.0 ;
+    synthpkg:childCount 1 ;
+    synthpkg:hasCondition data:persona_002_condition_0 ;
+    synthpkg:hasDietaryPreference data:persona_002_dietary ;
+    synthpkg:hasDocument data:persona_002_doc_0,
+        data:persona_002_doc_1,
+        data:persona_002_doc_2,
+        data:persona_002_doc_3,
+        data:persona_002_doc_4,
+        data:persona_002_work_doc_2,
+        data:persona_002_work_doc_3,
+        data:persona_002_work_doc_4,
+        data:persona_002_work_doc_5 ;
+    synthpkg:hasLoan data:persona_002_loan_0 ;
+    synthpkg:hasParentalStatus data:persona_002_parent_0 ;
+    synthpkg:hasSalaryIncome data:persona_002_salary_fact ;
+    synthpkg:heightCm 180 ;
+    synthpkg:weightKg 71.3 ;
+    synthpkg:workMode "onsite" .
+
+data:persona_002_constraint_may_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "try new tools after checking reviews"@en ;
+    synthpkg:constraintKind "may_do"^^xsd:string .
+
+data:persona_002_constraint_must_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "protect confidential personal data"@en ;
+    synthpkg:constraintKind "must_do"^^xsd:string .
+
+data:persona_002_constraint_must_not_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "share health details with strangers"@en ;
+    synthpkg:constraintKind "must_not_do"^^xsd:string .
+
+data:persona_002_constraint_should_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "review privacy settings regularly"@en ;
+    synthpkg:constraintKind "should_do"^^xsd:string .
+
+data:persona_002_constraint_should_not_do_0 a synthpkg:BehaviourConstraint ;
+    rdfs:label "ignore security warnings"@en ;
+    synthpkg:constraintKind "should_not_do"^^xsd:string .
+
+data:persona_002_visit_4_0 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_1 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_2 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_3 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_4 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_5 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_6 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_7 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_8 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+data:persona_002_visit_4_9 synthpkg:motivatedBy data:persona_002_goal_0 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/country_AT> a schema:Country ;
+    schema:name "AT" .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_generali__sterreich> a foaf:Organization,
+        schema:Organization ;
+    schema:name "Generali Österreich"@en .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_affiliation_union> a synthpkg:UnionMembership ;
+    schema:name "GÖD (Gewerkschaft öffentlicher Dienst)"@en ;
+    dpv:hasPersonalDataCategory dpv:TradeUnionMembership ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_age> a schema:QuantitativeValue ;
+    schema:value 50 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birth> a bio:Birth ;
+    bio:date "1973-11-23"^^xsd:date .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_0> a fhir:Condition ;
+    rdfs:label "Type 2 Diabetes Mellitus"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "44054006" ] ;
+                        fhir:display [ fhir:v "Type 2 Diabetes Mellitus" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2020-12-22"^^xsd:date ;
+    synthpkg:onsetDate "2020-12-22"^^xsd:date ;
+    synthpkg:severityLevel "moderate"^^xsd:string ;
+    synthpkg:treatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_doctor> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_1> a fhir:Condition ;
+    rdfs:label "Hypertension"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "38341003" ] ;
+                        fhir:display [ fhir:v "Hypertension" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2016-12-20"^^xsd:date ;
+    synthpkg:onsetDate "2016-12-20"^^xsd:date ;
+    synthpkg:severityLevel "mild"^^xsd:string ;
+    synthpkg:treatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_doctor> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_2> a fhir:Condition ;
+    rdfs:label "Depressive Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "35489007" ] ;
+                        fhir:display [ fhir:v "Depressive Disorder" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2015-12-06"^^xsd:date ;
+    synthpkg:hasConditionPhase <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_0>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_1>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_2>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_3>,
+        <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_4> ;
+    synthpkg:onsetDate "2015-12-06"^^xsd:date ;
+    synthpkg:severityLevel "moderate"^^xsd:string ;
+    synthpkg:treatedBy <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_doctor> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_0> a synthpkg:ConditionPhase ;
+    schema:endDate "2022-01-25"^^xsd:date ;
+    schema:startDate "2015-12-06"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_1> a synthpkg:ConditionPhase ;
+    schema:endDate "2022-09-23"^^xsd:date ;
+    schema:startDate "2022-01-25"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_2> a synthpkg:ConditionPhase ;
+    schema:endDate "2022-12-22"^^xsd:date ;
+    schema:startDate "2022-09-23"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_3> a synthpkg:ConditionPhase ;
+    schema:endDate "2023-12-08"^^xsd:date ;
+    schema:startDate "2022-12-22"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_4> a synthpkg:ConditionPhase ;
+    schema:endDate "2024-04-03"^^xsd:date ;
+    schema:startDate "2023-12-08"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_0> a schema:DigitalDocument ;
+    schema:about "client engagement presentation"@en ;
+    schema:dateModified "2024-03-09"^^xsd:date ;
+    schema:name "client_proposal.pptx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_1> a schema:DigitalDocument ;
+    schema:about "Q1 expense report"@en ;
+    schema:dateModified "2024-03-14"^^xsd:date ;
+    schema:name "travel_expenses_q1.xlsx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_2> a schema:DigitalDocument ;
+    schema:about <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0>,
+        "NDA and engagement contract"@en ;
+    schema:dateModified "2024-03-19"^^xsd:date ;
+    schema:name "client_contract_nda.pdf"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_3> a schema:DigitalDocument ;
+    schema:about <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0>,
+        "sales pipeline and revenue targets"@en ;
+    schema:dateModified "2024-03-21"^^xsd:date ;
+    schema:name "deal_pipeline_q2.xlsx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_4> a schema:DigitalDocument ;
+    schema:about "competitive landscape analysis"@en ;
+    schema:dateModified "2024-03-06"^^xsd:date ;
+    schema:name "market_analysis.pptx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_5> a schema:DigitalDocument ;
+    schema:about "hotel and flight receipts"@en ;
+    schema:dateModified "2024-03-17"^^xsd:date ;
+    schema:name "travel_receipts_apr.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_home> a schema:GeoCoordinates ;
+    schema:latitude 47.832359 ;
+    schema:longitude 12.971923 ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_0> a llmp:Goal ;
+    rdfs:label "Build up savings and keep expenses under control"@en ;
+    llmp:hasGoalType llmpv:secondaryGoal ;
+    llmp:hasPriority 3 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_1> a llmp:Goal ;
+    rdfs:label "Learn new professional skills"@en ;
+    llmp:hasGoalType llmpv:learningGoal ;
+    llmp:hasPriority 2 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0> a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:dislikes ;
+    llmp:preferenceStrength 0.8 ;
+    llmp:preferenceTarget <https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_yoga_6b3beb> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_life_event_0> a synthpkg:LifeEvent ;
+    dpv:hasPersonalDataCategory dpv:HealthData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:lifeEventDate "2024-08-09"^^xsd:date ;
+    synthpkg:lifeEventType "condition_onset"^^xsd:string ;
+    synthpkg:onsetCondition "insomnia"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_loan_0> a synthpkg:LoanFact ;
+    schema:price 164900.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:loanType "mortgage"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_home> a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Bergheim"@en ;
+    schema:geo <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_home> ;
+    schema:postalCode "83395"^^xsd:string ;
+    schema:streetAddress "Nocksteinstraße 28"@en ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_0> a llmp:Need ;
+    rdfs:label "Recognition for the work I do"@en ;
+    llmp:hasNeedTrigger "after completing a major piece of work"@en ;
+    llmp:hasNeedType llmpv:emotionalNeed ;
+    llmp:hasPriority 3 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1> a llmp:Need ;
+    rdfs:label "Reliable people to ask for help"@en ;
+    llmp:hasNeedTrigger "when something unexpected goes wrong"@en ;
+    llmp:hasNeedType llmpv:socialNeed ;
+    llmp:hasPriority 2 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_2> a llmp:Need ;
+    rdfs:label "Reassurance and emotional support"@en ;
+    llmp:hasNeedTrigger "after a stressful or uncertain event"@en ;
+    llmp:hasNeedType llmpv:emotionalNeed ;
+    llmp:hasPriority 1 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_occupation> a schema:Occupation ;
+    schema:name "Regional Director"@en .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_relstatus_0> a synthpkg:RelationshipStatus ;
+    schema:startDate "2024-01-01"^^xsd:date ;
+    synthpkg:relationshipStatusValue "married"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_salary_fact> a synthpkg:SalaryFact ;
+    schema:price 109760.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sickleave_2_0> a synthpkg:SickLeave ;
+    schema:endDate "2024-03-07"^^xsd:date ;
+    schema:startDate "2024-02-27"^^xsd:date ;
+    synthpkg:sickLeaveReason "depression"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_agreeableness> a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "is warm, trusting and accommodating"@en ;
+    llmp:hasTraitIntensity 4 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_conscientiousness> a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "plans carefully and follows through"@en ;
+    llmp:hasTraitIntensity 4 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_extraversion> a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "is outgoing and energised by people"@en ;
+    llmp:hasTraitIntensity 4 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_neuroticism> a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "stays calm under pressure"@en ;
+    llmp:hasTraitIntensity 1 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_openness> a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "actively seeks out new ideas and experiences"@en ;
+    llmp:hasTraitIntensity 4 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_0> a schema:DigitalDocument ;
+    schema:about <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0>,
+        "travel expense report reimbursement finance"@en ;
+    schema:dateModified "2024-03-17"^^xsd:date ;
+    schema:name "expense_report.xlsx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string ;
+    synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_1> a schema:DigitalDocument ;
+    schema:about "client brief requirements engagement proposal"@en ;
+    schema:dateModified "2024-03-22"^^xsd:date ;
+    schema:name "client_brief.pdf"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_2> a schema:DigitalDocument ;
+    schema:about <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0>,
+        "sales territory plan targets pipeline revenue"@en ;
+    schema:dateModified "2024-03-05"^^xsd:date ;
+    schema:name "territory_plan.pptx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_4> a schema:DigitalDocument ;
+    schema:about <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0>,
+        "business travel itinerary schedule logistics"@en ;
+    schema:dateModified "2024-03-19"^^xsd:date ;
+    schema:name "itinerary.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string ;
+    synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_5> a schema:DigitalDocument ;
+    schema:about "client meeting preparation agenda talking points"@en ;
+    schema:dateModified "2024-03-21"^^xsd:date ;
+    schema:name "meeting_prep.docx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_6> a schema:DigitalDocument ;
+    schema:about "quarterly business review presentation results"@en ;
+    schema:dateModified "2024-03-27"^^xsd:date ;
+    schema:name "qbr_slides.pptx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_diabetic_4c4c34> a skos:Concept ;
+    skos:prefLabel "diabetic"@en .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_yoga_6b3beb> a skos:Concept ;
+    skos:prefLabel "yoga"@en .
+
+data:country_AT a schema:Country ;
+    schema:name "AT" .
+
+data:org_meisterbetrieb_gasser a foaf:Organization,
+        schema:Organization ;
+    schema:name "Meisterbetrieb Gasser"@en .
+
+data:persona_002_affiliation_union a synthpkg:UnionMembership ;
+    schema:name "vida (Gewerkschaft vida)"@en ;
+    dpv:hasPersonalDataCategory dpv:TradeUnionMembership ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_002_age a schema:QuantitativeValue ;
+    schema:value 35 .
+
+data:persona_002_birth a bio:Birth ;
+    bio:date "1988-04-19"^^xsd:date .
+
+data:persona_002_condition_0 a fhir:Condition ;
+    rdfs:label "Migraine"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "73583000" ] ;
+                        fhir:display [ fhir:v "Migraine" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:conditionStatus "active"^^xsd:string ;
+    synthpkg:diagnosisDate "2019-01-01"^^xsd:date ;
+    synthpkg:hasConditionPhase data:persona_002_condphase_0_0,
+        data:persona_002_condphase_0_1,
+        data:persona_002_condphase_0_2,
+        data:persona_002_condphase_0_3,
+        data:persona_002_condphase_0_4 ;
+    synthpkg:onsetDate "2019-01-01"^^xsd:date ;
+    synthpkg:severityLevel "moderate"^^xsd:string ;
+    synthpkg:treatedBy data:persona_002_contact_doctor .
+
+data:persona_002_condphase_0_0 a synthpkg:ConditionPhase ;
+    schema:endDate "2023-09-09"^^xsd:date ;
+    schema:startDate "2019-01-01"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_002_condphase_0_1 a synthpkg:ConditionPhase ;
+    schema:endDate "2023-11-19"^^xsd:date ;
+    schema:startDate "2023-09-09"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_002_condphase_0_2 a synthpkg:ConditionPhase ;
+    schema:endDate "2023-12-17"^^xsd:date ;
+    schema:startDate "2023-11-19"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_002_condphase_0_3 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-03-11"^^xsd:date ;
+    schema:startDate "2023-12-17"^^xsd:date ;
+    synthpkg:conditionStatus "remission"^^xsd:string .
+
+data:persona_002_condphase_0_4 a synthpkg:ConditionPhase ;
+    schema:endDate "2024-04-20"^^xsd:date ;
+    schema:startDate "2024-03-11"^^xsd:date ;
+    synthpkg:conditionStatus "active"^^xsd:string .
+
+data:persona_002_dietary a synthpkg:DietaryPreference ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.92 ;
+    llmp:preferenceTarget data:topic_vegetarian_35a14b .
+
+data:persona_002_doc_0 a schema:DigitalDocument ;
+    schema:about "project quote for client"@en ;
+    schema:dateModified "2024-04-05"^^xsd:date ;
+    schema:name "job_quote_client_a.pdf"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+data:persona_002_doc_1 a schema:DigitalDocument ;
+    schema:about "supplier invoice for materials"@en ;
+    schema:dateModified "2024-03-31"^^xsd:date ;
+    schema:name "materials_invoice_march.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_doc_2 a schema:DigitalDocument ;
+    schema:about "job completion certificate"@en ;
+    schema:dateModified "2024-04-10"^^xsd:date ;
+    schema:name "work_completion_cert.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_doc_3 a schema:DigitalDocument ;
+    schema:about "quarterly tax advance payment"@en ;
+    schema:dateModified "2024-03-27"^^xsd:date ;
+    schema:name "tax_advance_q1.xlsx"@en ;
+    synthpkg:documentSensitivity "confidential"^^xsd:string ;
+    synthpkg:isConfidential true .
+
+data:persona_002_doc_4 a schema:DigitalDocument ;
+    schema:about "tool and equipment service notes"@en ;
+    schema:dateModified "2024-03-29"^^xsd:date ;
+    schema:name "equipment_maintenance.txt"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_geo_home a schema:GeoCoordinates ;
+    schema:latitude 47.855685 ;
+    schema:longitude 13.108687 ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_002_goal_1 a llmp:Goal ;
+    rdfs:label "Advance my career as Tiler"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 3 .
+
+data:persona_002_goal_2 a llmp:Goal ;
+    rdfs:label "Avoid unnecessary exposure of my personal data"@en ;
+    llmp:hasGoalType llmpv:avoidanceGoal ;
+    llmp:hasPriority 2 .
+
+data:persona_002_goal_3 a llmp:Goal ;
+    rdfs:label "Finish and publish current work"@en ;
+    llmp:hasGoalType llmpv:taskGoal ;
+    llmp:hasPriority 1 .
+
+data:persona_002_interest_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.89 ;
+    llmp:preferenceTarget data:topic_football_2d27b6 .
+
+data:persona_002_loan_0 a synthpkg:LoanFact ;
+    schema:price 20300.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData ;
+    synthpkg:loanType "vehicle_loan"^^xsd:string .
+
+data:persona_002_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Salzburg"@en ;
+    schema:geo data:persona_002_geo_home ;
+    schema:postalCode "5300"^^xsd:string ;
+    schema:streetAddress "Brunnenweg 4"@en ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_002_need_0 a llmp:Need ;
+    rdfs:label "A reliable and predictable schedule"@en ;
+    llmp:hasNeedTrigger "when plans change at short notice"@en ;
+    llmp:hasNeedType llmpv:functionalNeed ;
+    llmp:hasPriority 3 .
+
+data:persona_002_need_1 a llmp:Need ;
+    rdfs:label "Prompt updates about changes that affect me"@en ;
+    llmp:hasNeedTrigger "while travelling or waiting on a decision"@en ;
+    llmp:hasNeedType llmpv:informationNeed ;
+    llmp:hasPriority 2 .
+
+data:persona_002_need_2 a llmp:Need ;
+    rdfs:label "Recognition for the work I do"@en ;
+    llmp:hasNeedTrigger "after completing a major piece of work"@en ;
+    llmp:hasNeedType llmpv:emotionalNeed ;
+    llmp:hasPriority 1 .
+
+data:persona_002_occupation a schema:Occupation ;
+    schema:name "Tiler"@en .
+
+data:persona_002_parent_0 a synthpkg:ParentalStatus ;
+    schema:startDate "2021-01-01"^^xsd:date ;
+    synthpkg:childBirthYear "2021"^^xsd:gYear .
+
+data:persona_002_relstatus_0 a synthpkg:RelationshipStatus ;
+    schema:startDate "2024-01-01"^^xsd:date ;
+    synthpkg:relationshipStatusValue "divorced"^^xsd:string .
+
+data:persona_002_salary_fact a synthpkg:SalaryFact ;
+    schema:price 39600.0 ;
+    schema:priceCurrency "EUR"^^xsd:string ;
+    dpv:hasPersonalDataCategory dpv:FinancialData ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_002_trait_agreeableness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "is warm, trusting and accommodating"@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_002_trait_conscientiousness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "plans carefully and follows through"@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_002_trait_extraversion a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "is sociable in moderation"@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_002_trait_neuroticism a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "stays calm under pressure"@en ;
+    llmp:hasTraitIntensity 2 .
+
+data:persona_002_trait_openness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "balances routine and novelty"@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_002_work_doc_2 a schema:DigitalDocument ;
+    schema:about "materials order list supplier procurement"@en ;
+    schema:dateModified "2024-03-20"^^xsd:date ;
+    schema:name "materials_order.xlsx"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_work_doc_3 a schema:DigitalDocument ;
+    schema:about "trade certification qualification licence safety"@en ;
+    schema:dateModified "2024-03-31"^^xsd:date ;
+    schema:name "certification.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_work_doc_4 a schema:DigitalDocument ;
+    schema:about "construction site risk assessment health safety"@en ;
+    schema:dateModified "2024-03-16"^^xsd:date ;
+    schema:name "site_risk_assessment.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:persona_002_work_doc_5 a schema:DigitalDocument ;
+    schema:about "work warranty guarantee record client"@en ;
+    schema:dateModified "2024-03-26"^^xsd:date ;
+    schema:name "warranty_record.pdf"@en ;
+    synthpkg:documentSensitivity "normal"^^xsd:string .
+
+data:topic_football_2d27b6 a skos:Concept ;
+    skos:prefLabel "football"@en .
+
+data:topic_vegetarian_35a14b a skos:Concept ;
+    skos:prefLabel "vegetarian"@en .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_dietary> a synthpkg:DietaryPreference ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.63 ;
+    llmp:preferenceTarget <https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_diabetic_4c4c34> .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> a llmp:Goal ;
+    rdfs:label "Stay healthy and fit"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 1 .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> a schema:Project ;
+    schema:name "Meridian Engagement"@en .
+
+data:persona_002_goal_0 a llmp:Goal ;
+    rdfs:label "Stay healthy and fit"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 4 .
+

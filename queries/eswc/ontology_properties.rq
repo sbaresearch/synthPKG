@@ -1,0 +1,6 @@
+# (a) Participants and places of events via the generic schema.org properties.
+# synthpkg:callWith is rdfs:subPropertyOf schema:participant and synthpkg:visitedPlace is
+# rdfs:subPropertyOf schema:location; the generator asserts only the specific properties.
+# Neither schema property is private-only. Reads: observed_pkg + background_kg.
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?event ?x WHERE { ?event (schema:participant|schema:location) ?x . }

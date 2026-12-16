@@ -1,0 +1,208 @@
+{
+  "persona_001": {
+    "behaviour_questions": {
+      "skipped_ambiguous": 0,
+      "skipped_empty": 0,
+      "written": 5
+    },
+    "dropped_activity_tags": [],
+    "enabled": true,
+    "forbidden": {},
+    "intents": [
+      {
+        "domain": "commute",
+        "key": "medication_routine",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_1"
+      },
+      {
+        "domain": "calendar",
+        "key": "concert",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_1"
+      },
+      {
+        "domain": "calendar",
+        "key": "focus_time",
+        "realised": 2,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_0"
+      },
+      {
+        "domain": "calendar",
+        "key": "learning",
+        "realised": 1,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_1"
+      },
+      {
+        "domain": "commute",
+        "key": "walking",
+        "realised": 69,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2"
+      },
+      {
+        "domain": "commute",
+        "key": "walking",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0"
+      },
+      {
+        "domain": "commute",
+        "key": "medication_routine",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1"
+      }
+    ],
+    "mapped": [
+      {
+        "facet": "goal",
+        "keys": [
+          "focus_time"
+        ],
+        "polarity": "",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_0",
+        "text": "Improve conversion of qualified client opportunities through clearer follow-up proposals"
+      },
+      {
+        "facet": "goal",
+        "keys": [
+          "learning"
+        ],
+        "polarity": "",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_1",
+        "text": "Improve tennis serve placement without rushing the second serve"
+      },
+      {
+        "facet": "goal",
+        "keys": [
+          "walking"
+        ],
+        "polarity": "",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2",
+        "text": "Keep running sessions manageable around conference commitments"
+      },
+      {
+        "facet": "need",
+        "keys": [
+          "medication_routine"
+        ],
+        "polarity": "",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1",
+        "text": "Clear prescription supply instructions before departure"
+      },
+      {
+        "facet": "entertainment",
+        "keys": [
+          "podcasts"
+        ],
+        "polarity": "likes",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_0",
+        "text": "travel podcasts"
+      },
+      {
+        "facet": "entertainment",
+        "keys": [
+          "concert"
+        ],
+        "polarity": "likes",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_1",
+        "text": "jazz"
+      },
+      {
+        "facet": "dietary",
+        "keys": [
+          "healthy_eating"
+        ],
+        "polarity": "prefers",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_dietary",
+        "text": "vegetarian"
+      },
+      {
+        "facet": "interest",
+        "keys": [
+          "walking"
+        ],
+        "polarity": "likes",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0",
+        "text": "Running at a sustainable pace"
+      },
+      {
+        "facet": "must_do",
+        "keys": [
+          "medication_routine"
+        ],
+        "polarity": "",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_1",
+        "text": "Confirm prescription supply before departure"
+      }
+    ],
+    "persona": "persona_001",
+    "unmapped": [
+      {
+        "facet": "need",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_0",
+        "text": "A complete receipt trail for conference reimbursement"
+      },
+      {
+        "facet": "interest",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_1",
+        "text": "Tennis serve technique and match play"
+      },
+      {
+        "facet": "must_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_0",
+        "text": "Reconcile conference receipts before the reimbursement deadline"
+      },
+      {
+        "facet": "must_not_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_not_do_0",
+        "text": "Promise a client delivery terms that have not been confirmed"
+      },
+      {
+        "facet": "should_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_do_0",
+        "text": "Reserve proposal-writing time before a client presentation"
+      },
+      {
+        "facet": "should_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_do_1",
+        "text": "Check court availability before inviting Carlo"
+      },
+      {
+        "facet": "should_not_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_not_do_0",
+        "text": "Fill the evening before departure with unfinished work"
+      },
+      {
+        "facet": "may_do",
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_may_do_0",
+        "text": "Pay more for a booking that protects an important presentation schedule"
+      }
+    ],
+    "unrealised": [
+      {
+        "domain": "commute",
+        "key": "medication_routine",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_1"
+      },
+      {
+        "domain": "calendar",
+        "key": "concert",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_1"
+      },
+      {
+        "domain": "commute",
+        "key": "walking",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0"
+      },
+      {
+        "domain": "commute",
+        "key": "medication_routine",
+        "realised": 0,
+        "source": "https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1"
+      }
+    ]
+  }
+}

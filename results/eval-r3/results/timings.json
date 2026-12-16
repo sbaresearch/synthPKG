@@ -1,0 +1,29 @@
+{
+ "core_llm": {
+  "wall_s": 545,
+  "personas": 60,
+  "jobs": 12,
+  "source": "last full Core writer-LLM run (data-freeze-3, run 1: 60 groups in 12 parallel jobs, 59 built + 1 re-run later); later builds regenerate only changed stories"
+ },
+ "core_rebuild": {
+  "wall_s": 2799.7,
+  "personas": 60,
+  "source": "synthpkg-60: manifest started 2026-12-04T13:11:29.638467+00:00 .. coherence audit written 2026-12-04T13:58:09.311478+00:00"
+ },
+ "alias_rebuild": {
+  "wall_s": 2696.9,
+  "personas": 60,
+  "source": "synthpkg-60-alias: manifest started 2026-12-04T13:59:37.627467+00:00 .. coherence audit written 2026-12-04T14:44:34.563143+00:00"
+ },
+ "mini_rebuild": {
+  "wall_s": 175.8,
+  "personas": 2,
+  "source": "synthpkg-2: manifest started 2026-12-04T13:08:28.444439+00:00 .. coherence audit written 2026-12-04T13:11:24.277958+00:00"
+ },
+ "checks_s_per_persona": {
+  "synthpkg-2": 27.6,
+  "synthpkg-60-alias": 27.1,
+  "synthpkg-60": 26.8,
+  "note": "single-process semantic_quality suite, mean over 2 synthpkg-2, 60 synthpkg-60-alias, 60 synthpkg-60 personas"
+ }
+}

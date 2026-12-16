@@ -1,0 +1,1487 @@
+# France locale configuration for SynthPKG
+# All country-specific generation parameters.
+# To create a new locale: copy this file, rename to <CC>.yaml, and edit values.
+# Use get_locale("FR") in Python to load this file.
+#
+# Sources:
+#   IFOP 2021 (religion)
+#   Élections législatives 2024 (political parties)
+#   SeLoger / PAP 2024 (apartment/rental costs)
+#   INSEE 2022 (biometric/population data)
+#   INSEE Enquête Budget des Ménages 2022 (transactions)
+
+country_code: FR
+country_name: France
+faker_locale: fr_FR
+currency: EUR
+
+# ── Geography ──────────────────────────────────────────────────────────────
+cities:
+  - Paris
+  - Lyon
+  - Marseille
+  - Toulouse
+  - Nice
+  - Nantes
+  - Strasbourg
+  - Montpellier
+  - Bordeaux
+  - Lille
+
+# Commuter towns per French metro. Suburban ≈ RER / Métro extension;
+# regional ≈ Transilien / TER (Évry, Cergy, Versailles → Paris belt).
+satellite_towns:
+  Paris:
+    suburban:
+      - { name: "Versailles",            distance_km: 20 }
+      - { name: "Boulogne-Billancourt",  distance_km: 8 }
+      - { name: "Nanterre",              distance_km: 10 }
+      - { name: "Saint-Denis",           distance_km: 9 }
+      - { name: "Créteil",               distance_km: 12 }
+      - { name: "Montreuil",             distance_km: 7 }
+      - { name: "Argenteuil",            distance_km: 12 }
+    regional:
+      - { name: "Évry-Courcouronnes",    distance_km: 30 }
+      - { name: "Cergy",                 distance_km: 30 }
+      - { name: "Melun",                 distance_km: 50 }
+      - { name: "Mantes-la-Jolie",       distance_km: 55 }
+      - { name: "Chartres",              distance_km: 90 }
+  Lyon:
+    suburban:
+      - { name: "Villeurbanne",          distance_km: 5 }
+      - { name: "Vénissieux",            distance_km: 8 }
+      - { name: "Bron",                  distance_km: 7 }
+      - { name: "Caluire-et-Cuire",      distance_km: 6 }
+      - { name: "Saint-Priest",          distance_km: 12 }
+    regional:
+      - { name: "Saint-Étienne",         distance_km: 60 }
+      - { name: "Vienne",                distance_km: 30 }
+  Marseille:
+    suburban:
+      - { name: "Aubagne",               distance_km: 18 }
+      - { name: "Vitrolles",             distance_km: 25 }
+      - { name: "Allauch",               distance_km: 12 }
+    regional:
+      - { name: "Aix-en-Provence",       distance_km: 30 }
+      - { name: "Salon-de-Provence",     distance_km: 55 }
+  Bordeaux:
+    suburban:
+      - { name: "Mérignac",              distance_km: 8 }
+      - { name: "Pessac",                distance_km: 7 }
+      - { name: "Talence",               distance_km: 5 }
+      - { name: "Villenave-d'Ornon",     distance_km: 10 }
+    regional:
+      - { name: "Arcachon",              distance_km: 65 }
+  Lille:
+    suburban:
+      - { name: "Roubaix",               distance_km: 10 }
+      - { name: "Tourcoing",             distance_km: 12 }
+      - { name: "Villeneuve-d'Ascq",     distance_km: 10 }
+      - { name: "Wattignies",            distance_km: 8 }
+    regional:
+      - { name: "Valenciennes",          distance_km: 50 }
+  Toulouse:
+    suburban:
+      - { name: "Blagnac",               distance_km: 8 }
+      - { name: "Colomiers",             distance_km: 10 }
+      - { name: "Tournefeuille",         distance_km: 12 }
+      - { name: "Cugnaux",               distance_km: 12 }
+    regional:
+      - { name: "Montauban",             distance_km: 55 }
+  Strasbourg:
+    suburban:
+      - { name: "Schiltigheim",          distance_km: 5 }
+      - { name: "Illkirch-Graffenstaden", distance_km: 8 }
+      - { name: "Hoenheim",              distance_km: 7 }
+    regional:
+      - { name: "Haguenau",              distance_km: 35 }
+      - { name: "Sélestat",              distance_km: 45 }
+  Nantes:
+    suburban:
+      - { name: "Saint-Herblain",        distance_km: 7 }
+      - { name: "Rezé",                  distance_km: 7 }
+      - { name: "Vertou",                distance_km: 10 }
+    regional:
+      - { name: "Saint-Nazaire",         distance_km: 60 }
+  Montpellier:
+    suburban:
+      - { name: "Lattes",                distance_km: 7 }
+      - { name: "Castelnau-le-Lez",      distance_km: 6 }
+      - { name: "Pérols",                distance_km: 10 }
+
+# ── Employers ──────────────────────────────────────────────────────────────
+employers:
+  university:
+    - Sorbonne Université
+    - École Polytechnique
+    - Université Paris-Saclay
+    - Sciences Po Paris
+    - CentraleSupélec
+    - INSA Lyon
+    - Université de Strasbourg
+    - Université Claude Bernard Lyon 1
+    - ENPC (École des Ponts ParisTech)
+    - Université Aix-Marseille
+  tech_company:
+    - Dassault Systèmes
+    - OVHcloud
+    - Criteo
+    - Doctolib
+    - BlaBlaCar
+    - Contentsquare
+    - Mirakl
+    - Talend
+    - Soitec
+    - Ledger
+  consulting:
+    - McKinsey & Company Paris
+    - Deloitte France
+    - PwC France
+    - KPMG France
+    - BCG Paris
+    - Roland Berger Paris
+    - Accenture France
+    - EY France
+    - Capgemini Invent
+    - Wavestone
+  financial:
+    - BNP Paribas
+    - Société Générale
+    - Crédit Agricole
+    - Natixis
+    - Crédit Mutuel
+    - La Banque Postale
+    - AXA France
+    - Generali France
+    - Amundi Asset Management
+    - Covéa
+  pharma:
+    - Sanofi
+    - Pierre Fabre
+    - Ipsen
+    - Servier
+    - Biomérieux
+    - Guerbet
+    - Boiron
+    - Stallergenes Greer
+    - Mayoly Spindler
+    - Théa Pharmaceutical
+  media:
+    - Le Monde
+    - Le Figaro
+    - France Télévisions
+    - Radio France
+    - Groupe Canal+
+    - Libération
+    - L'Équipe
+    - Prisma Media
+    - Bayard Presse
+    - Groupe Reworld Media
+  hospital:
+    - AP-HP (Assistance Publique – Hôpitaux de Paris)
+    - Hospices Civils de Lyon (HCL)
+    - AP-HM Hôpitaux de Marseille
+    - CHU de Toulouse
+    - CHU de Bordeaux
+    - CHU de Nantes
+    - CHU de Strasbourg
+    - CHU de Montpellier
+    - CHU de Lille
+    - CHU de Nice
+  self_employed:
+    - Indépendant(e)
+  none:
+    - ""
+  platform:
+    - Uber Eats France
+    - Deliveroo France
+    - Just Eat France
+    - Stuart France
+    - Amazon Flex France
+  school:
+    - Académie de Paris
+    - Éducation Nationale Lyon
+    - Académie de Bordeaux
+    - Académie de Marseille
+  construction:
+    - Vinci Construction
+    - Bouygues Construction
+    - Eiffage Génie Civil
+    - Spie batignolles
+    - GTM Construction
+
+# Per-employer city allowlist. Employers NOT listed are treated as multi-city.
+# Trading names of a self-employed persona's own business ({first}, {last}, {occupation}, {trade})
+self_employed_business_names:
+  entrepreneur: ["{last} SAS", "{last} & Associés", "Studio {last} SAS"]
+  freelancer: ["{first} {last} EI"]
+  tradesperson: ["Entreprise {last}", "SARL {last}"]
+
+employer_cities:
+  # single-site and regional employers (head offices, R&D sites, the cities a platform serves)
+  "McKinsey & Company Paris": ["Paris"]
+  "BCG Paris": ["Paris"]
+  "Roland Berger Paris": ["Paris"]
+  "Capgemini Invent": ["Paris", "Lyon", "Toulouse"]
+  "Wavestone": ["Paris", "Lyon", "Marseille", "Nantes"]
+  "Natixis": ["Paris"]
+  "Amundi Asset Management": ["Paris"]
+  "Covéa": ["Paris"]
+  "Sanofi": ["Paris", "Lyon", "Montpellier"]
+  "Pierre Fabre": ["Toulouse"]
+  "Ipsen": ["Paris"]
+  "Servier": ["Paris"]
+  "Biomérieux": ["Lyon"]
+  "Guerbet": ["Paris"]
+  "Boiron": ["Lyon"]
+  "Stallergenes Greer": ["Paris"]
+  "Mayoly Spindler": ["Paris"]
+  "Théa Pharmaceutical": ["Clermont-Ferrand"]
+  # Universities (mostly single-city)
+  Sorbonne Université:                 ["Paris"]
+  École Polytechnique:                 ["Paris"]
+  Université Paris-Saclay:             ["Paris"]
+  Sciences Po Paris:                   ["Paris"]
+  CentraleSupélec:                     ["Paris"]
+  ENPC (École des Ponts ParisTech):    ["Paris"]
+  INSA Lyon:                           ["Lyon"]
+  Université Claude Bernard Lyon 1:    ["Lyon"]
+  Université de Strasbourg:            ["Strasbourg"]
+  Université Aix-Marseille:            ["Marseille"]
+  # Hospitals (CHU = single-city regional teaching hospital)
+  AP-HP (Assistance Publique – Hôpitaux de Paris): ["Paris"]
+  Hospices Civils de Lyon (HCL):       ["Lyon"]
+  AP-HM Hôpitaux de Marseille:         ["Marseille"]
+  CHU de Toulouse:                     ["Toulouse"]
+  CHU de Bordeaux:                     ["Bordeaux"]
+  # Tech HQs (mostly Paris)
+  Dassault Systèmes:                   ["Paris"]
+  Criteo:                              ["Paris"]
+  Doctolib:                            ["Paris"]
+  BlaBlaCar:                           ["Paris"]
+  Contentsquare:                       ["Paris"]
+  Mirakl:                              ["Paris"]
+  Ledger:                              ["Paris"]
+  OVHcloud:                            ["Lille"]
+  CHU de Nantes:                       ["Nantes"]
+  CHU de Strasbourg:                   ["Strasbourg"]
+  CHU de Montpellier:                  ["Montpellier"]
+  CHU de Lille:                        ["Lille"]
+  CHU de Nice:                         ["Nice"]
+  Talend:                              ["Paris"]
+  Soitec:                              ["Grenoble"]
+  Libération:                          ["Paris"]
+  L'Équipe:                            ["Paris"]
+  Prisma Media:                        ["Paris"]
+  Bayard Presse:                       ["Paris"]
+  Groupe Reworld Media:                ["Paris"]
+  # Media (Paris-centric newsrooms)
+  Le Monde:                            ["Paris"]
+  Le Figaro:                           ["Paris"]
+  France Télévisions:                  ["Paris"]
+  Radio France:                        ["Paris"]
+  Groupe Canal+:                       ["Paris"]
+  # Schools (académies)
+  Académie de Paris:                   ["Paris"]
+  Éducation Nationale Lyon:            ["Lyon"]
+  Académie de Bordeaux:                ["Bordeaux"]
+  Académie de Marseille:               ["Marseille"]
+
+coauthor_orgs:
+  - Sorbonne Université
+  - École Polytechnique
+  - CNRS
+  - INRIA
+  - ETH Zurich
+  - KU Leuven
+  - TU Munich
+  - University of Amsterdam
+  - Politecnico di Milano
+  - Universitat Pompeu Fabra
+
+# ── Archetype job titles ────────────────────────────────────────────────────
+job_titles:
+  academic_researcher:
+    - Maître de conférences
+    - "Chercheur postdoctoral|Chercheuse postdoctorale"
+    - "Chargé de recherche|Chargée de recherche"
+    - "Directeur de recherche|Directrice de recherche"
+  remote_employee:
+    - "Développeur logiciel|Développeuse logiciel"
+    - Analyste de données
+    - "Chef de produit|Cheffe de produit"
+    - Analyste métier
+    - "Ingénieur DevOps|Ingénieure DevOps"
+  frequent_traveler:
+    - "Directeur commercial|Directrice commerciale"
+    - "Consultant|Consultante"
+    - "Chargé de compte|Chargée de compte"
+    - "Directeur régional|Directrice régionale"
+    - Responsable développement commercial
+  student:
+    - Étudiant(e) en licence
+    - Étudiant(e) en master
+    - Doctorant(e)
+  healthcare_worker:
+    - "Infirmier diplômé d'État|Infirmière diplômée d'État"
+    - Médecin généraliste
+    - "Technicien de laboratoire médical|Technicienne de laboratoire médical"
+    - "Pharmacien|Pharmacienne"
+    - Kinésithérapeute
+  retiree:
+    - Retraité(e)
+  freelancer:
+    - Designer freelance
+    - Consultant(e) indépendant(e)
+    - "Développeur freelance|Développeuse freelance"
+    - "Créateur de contenu|Créatrice de contenu"
+    - "Traducteur freelance|Traductrice freelance"
+  gig_worker:
+    - Livreur/se
+    - "Chauffeur VTC|Chauffeuse VTC"
+    - Coursier/ère
+    - "Chauffeur-livreur|Chauffeuse-livreuse"
+  parent_caregiver:
+    - "Ingénieur logiciel|Ingénieure logiciel"
+    - "Chef de projet|Cheffe de projet"
+    - Responsable RH
+    - "Enseignant|Enseignante"
+    - Infirmier/ère
+  tradesperson:
+    - "Électricien|Électricienne"
+    - Plombier/ère
+    - Charpentier/ère
+    - Chauffagiste
+    - Peintre en bâtiment
+  entrepreneur:
+    - "Fondateur|Fondatrice"
+    - Cofondateur/rice
+    - "Directeur général|Directrice générale"
+    - "Chef d'entreprise|Cheffe d'entreprise"
+  expat:
+    - "Ingénieur logiciel|Ingénieure logiciel"
+    - Data Scientist
+    - "Analyste financier|Analyste financière"
+    - Research Engineer
+    - "Chef de produit|Cheffe de produit"
+
+# ── Entertainment preferences per archetype ────────────────────────────────
+entertainment:
+  academic_researcher:
+    - classical music
+    - science podcasts
+    - non-fiction books
+    - documentary films
+    - academic lectures
+  remote_employee:
+    - indie music
+    - tech podcasts
+    - sci-fi novels
+    - streaming series
+    - gaming
+  frequent_traveler:
+    - world music
+    - travel podcasts
+    - business books
+    - travel documentaries
+    - jazz
+  student:
+    - pop music
+    - true crime podcasts
+    - fantasy novels
+    - YouTube content
+    - video games
+  healthcare_worker:
+    - ambient music
+    - medical podcasts
+    - thriller novels
+    - documentary series
+    - true crime
+  retiree:
+    - classical music
+    - history podcasts
+    - biography books
+    - news programs
+    - gardening shows
+  freelancer:
+    - lo-fi music
+    - design podcasts
+    - business books
+    - streaming series
+    - photography
+  gig_worker:
+    - hip-hop music
+    - true crime podcasts
+    - action films
+    - football
+    - video games
+  parent_caregiver:
+    - family podcasts
+    - children's audiobooks
+    - parenting blogs
+    - cooking shows
+    - indie music
+  tradesperson:
+    - rock music
+    - football
+    - DIY home improvement
+    - sport podcasts
+    - thriller novels
+  entrepreneur:
+    - business podcasts
+    - technology news
+    - non-fiction books
+    - networking events
+    - jazz
+  expat:
+    - world music
+    - language learning apps
+    - travel documentaries
+    - international films
+    - cooking shows
+
+# ── Online merchants per archetype ─────────────────────────────────────────
+# amount is in the locale currency (EUR for FR)
+online_merchants:
+  academic_researcher:
+    - merchant: Springer Shop
+      category: books
+      amount: 44.90
+    - merchant: Amazon.fr
+      category: electronics
+      amount: 82.00
+    - merchant: Fnac.com
+      category: books
+      amount: 19.90
+    - merchant: De Gruyter
+      category: books
+      amount: 58.00
+    - merchant: Cdiscount
+      category: electronics
+      amount: 165.00
+    - merchant: IKEA France Online
+      category: home_office
+      amount: 72.00
+  remote_employee:
+    - merchant: Amazon.fr
+      category: electronics
+      amount: 139.00
+    - merchant: Zalando FR
+      category: clothing
+      amount: 72.00
+    - merchant: Fnac.com
+      category: electronics
+      amount: 249.00
+    - merchant: Apple Store FR
+      category: electronics
+      amount: 189.00
+    - merchant: Darty Online
+      category: electronics
+      amount: 199.00
+    - merchant: IKEA France Online
+      category: home_office
+      amount: 82.00
+  student:
+    - merchant: Amazon.fr
+      category: books
+      amount: 30.00
+    - merchant: Zalando FR
+      category: clothing
+      amount: 40.00
+    - merchant: Steam
+      category: gaming
+      amount: 24.99
+    - merchant: Fnac.com
+      category: books
+      amount: 15.90
+    - merchant: H&M France Online
+      category: clothing
+      amount: 32.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  retiree:
+    - merchant: Fnac.com
+      category: books
+      amount: 18.90
+    - merchant: Amazon.fr
+      category: household
+      amount: 50.00
+    - merchant: Pharmacie Lafayette Online
+      category: health
+      amount: 36.00
+    - merchant: Docmorris FR
+      category: health
+      amount: 30.00
+    - merchant: Leroy Merlin Online
+      category: garden
+      amount: 44.00
+    - merchant: La Fnac Livre
+      category: books
+      amount: 20.00
+  frequent_traveler:
+    - merchant: Amazon.fr
+      category: luggage
+      amount: 82.00
+    - merchant: Booking.com
+      category: travel
+      amount: 200.00
+    - merchant: Samsonite FR
+      category: luggage
+      amount: 390.00
+    - merchant: Expedia FR
+      category: travel
+      amount: 170.00
+    - merchant: Air France Shop
+      category: travel
+      amount: 55.00
+    - merchant: Décathlon Online
+      category: accessories
+      amount: 48.00
+  freelancer:
+    - merchant: Adobe Creative Cloud
+      category: software
+      amount: 59.99
+    - merchant: Amazon.fr
+      category: office
+      amount: 42.00
+    - merchant: Etsy FR
+      category: craft
+      amount: 26.00
+    - merchant: Logitech FR Shop
+      category: electronics
+      amount: 82.00
+    - merchant: Squarespace
+      category: subscriptions
+      amount: 13.00
+    - merchant: Canva Pro
+      category: software
+      amount: 11.99
+  healthcare_worker:
+    - merchant: Amazon.fr
+      category: healthcare
+      amount: 60.00
+    - merchant: Zalando FR
+      category: clothing
+      amount: 50.00
+    - merchant: Médical Clinic Online
+      category: healthcare
+      amount: 82.00
+    - merchant: Pharmacie Lafayette Online
+      category: health
+      amount: 40.00
+    - merchant: Docmorris FR
+      category: health
+      amount: 36.00
+    - merchant: Direct Médical
+      category: healthcare
+      amount: 70.00
+
+# ── Hobby orders ───────────────────────────────────────────────────────────
+hobby_orders:
+  jazz:
+    - merchant: Fnac.com
+      category: music
+      amount: 20.00
+    - merchant: Bandcamp
+      category: music
+      amount: 14.00
+    - merchant: HMV France / Boulanger
+      category: music
+      amount: 17.00
+  classical music:
+    - merchant: Fnac.com
+      category: music
+      amount: 26.00
+    - merchant: Amazon.fr
+      category: music
+      amount: 20.00
+    - merchant: Harmonia Mundi Boutique
+      category: music
+      amount: 32.00
+  gaming:
+    - merchant: Steam
+      category: gaming
+      amount: 34.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+    - merchant: Humble Bundle
+      category: gaming
+      amount: 16.99
+  video games:
+    - merchant: Steam
+      category: gaming
+      amount: 34.99
+    - merchant: Micromania Online
+      category: gaming
+      amount: 44.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+  photography:
+    - merchant: Miss Numérique
+      category: electronics
+      amount: 90.00
+    - merchant: FNAC Photo
+      category: electronics
+      amount: 75.00
+    - merchant: Amazon.fr
+      category: electronics
+      amount: 62.00
+  sci-fi novels:
+    - merchant: Fnac.com
+      category: books
+      amount: 15.90
+    - merchant: Amazon.fr
+      category: books
+      amount: 12.99
+    - merchant: Decitre Online
+      category: books
+      amount: 14.00
+  fantasy novels:
+    - merchant: Amazon.fr
+      category: books
+      amount: 13.99
+    - merchant: Fnac.com
+      category: books
+      amount: 15.90
+    - merchant: Cultura Online
+      category: books
+      amount: 14.50
+  thriller novels:
+    - merchant: Fnac.com
+      category: books
+      amount: 15.90
+    - merchant: Amazon.fr
+      category: books
+      amount: 12.99
+    - merchant: Decitre Online
+      category: books
+      amount: 14.00
+  non-fiction books:
+    - merchant: Fnac.com
+      category: books
+      amount: 22.90
+    - merchant: Springer Shop
+      category: books
+      amount: 40.00
+    - merchant: Librairie Eyrolles Online
+      category: books
+      amount: 24.00
+  biography books:
+    - merchant: Fnac.com
+      category: books
+      amount: 20.90
+    - merchant: Amazon.fr
+      category: books
+      amount: 16.99
+    - merchant: Cultura Online
+      category: books
+      amount: 19.00
+  business books:
+    - merchant: Fnac.com
+      category: books
+      amount: 22.90
+    - merchant: Amazon.fr
+      category: books
+      amount: 18.99
+    - merchant: Librairie Eyrolles Online
+      category: books
+      amount: 25.00
+  streaming series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 6.99
+    - merchant: Disney+
+      category: streaming
+      amount: 11.99
+  documentary series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 6.99
+    - merchant: MUBI
+      category: streaming
+      amount: 9.99
+  documentary films:
+    - merchant: Amazon.fr
+      category: streaming
+      amount: 10.99
+    - merchant: MUBI
+      category: streaming
+      amount: 9.99
+    - merchant: Apple TV+
+      category: streaming
+      amount: 8.99
+  YouTube content:
+    - merchant: YouTube Premium
+      category: streaming
+      amount: 11.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Patreon
+      category: streaming
+      amount: 8.00
+  gardening shows:
+    - merchant: Leroy Merlin Online
+      category: garden
+      amount: 44.00
+    - merchant: Jardiland Online
+      category: garden
+      amount: 34.00
+    - merchant: Truffaut Online
+      category: garden
+      amount: 38.00
+  design podcasts:
+    - merchant: Adobe Fonts
+      category: software
+      amount: 27.99
+    - merchant: Creative Market
+      category: software
+      amount: 26.00
+    - merchant: Skillshare
+      category: education
+      amount: 13.00
+  lo-fi music:
+    - merchant: Bandcamp
+      category: music
+      amount: 11.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  indie music:
+    - merchant: Bandcamp
+      category: music
+      amount: 11.00
+    - merchant: Fnac.com
+      category: music
+      amount: 16.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  world music:
+    - merchant: Bandcamp
+      category: music
+      amount: 11.00
+    - merchant: Fnac.com
+      category: music
+      amount: 18.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  true crime podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible FR
+      category: books
+      amount: 9.95
+    - merchant: Podimo FR
+      category: streaming
+      amount: 4.99
+  medical podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible FR
+      category: books
+      amount: 9.95
+    - merchant: Apple Podcasts
+      category: streaming
+      amount: 6.99
+  audiobooks:
+    - merchant: Audible FR
+      category: books
+      amount: 9.95
+    - merchant: Storytel FR
+      category: books
+      amount: 9.99
+    - merchant: Libro.fm
+      category: books
+      amount: 12.99
+
+# ── Dietary orders ─────────────────────────────────────────────────────────
+dietary_orders:
+  vegan:
+    - merchant: La Fourche
+      category: organic_food
+      amount: 62.00
+    - merchant: Greenweez
+      category: organic_food
+      amount: 55.00
+    - merchant: Amazon.fr
+      category: organic_food
+      amount: 44.00
+  vegetarian:
+    - merchant: La Fourche
+      category: organic_food
+      amount: 52.00
+    - merchant: Naturalia Online
+      category: organic_food
+      amount: 48.00
+    - merchant: Greenweez
+      category: organic_food
+      amount: 42.00
+  diabetic:
+    - merchant: Pharmacie Lafayette Online
+      category: health_food
+      amount: 42.00
+    - merchant: Docmorris FR
+      category: health_food
+      amount: 36.00
+    - merchant: Amazon.fr
+      category: health_food
+      amount: 40.00
+  low-sodium:
+    - merchant: Greenweez
+      category: health_food
+      amount: 38.00
+    - merchant: Naturalia Online
+      category: health_food
+      amount: 40.00
+    - merchant: Amazon.fr
+      category: health_food
+      amount: 32.00
+  halal:
+    - merchant: AlHalal.com
+      category: specialty_food
+      amount: 52.00
+    - merchant: Carrefour Halal Online
+      category: specialty_food
+      amount: 45.00
+    - merchant: Amazon.fr
+      category: specialty_food
+      amount: 36.00
+  kosher:
+    - merchant: Espace Kacher Online
+      category: specialty_food
+      amount: 58.00
+    - merchant: Amazon.fr
+      category: specialty_food
+      amount: 42.00
+    - merchant: KosherWorld FR
+      category: specialty_food
+      amount: 52.00
+  gluten-free:
+    - merchant: Greenweez
+      category: health_food
+      amount: 36.00
+    - merchant: Naturalia Online
+      category: health_food
+      amount: 40.00
+    - merchant: Amazon.fr
+      category: health_food
+      amount: 32.00
+
+# ── Religion ───────────────────────────────────────────────────────────────
+# Weights are relative population shares (IFOP 2021 survey).
+# Non-religious population is excluded — no affiliation node is generated.
+religions:
+  Catholic: 51.1
+  Muslim: 10.0
+  Protestant: 3.1
+  Jewish: 0.8
+  Buddhist: 0.5
+  Orthodox Christian: 1.2
+  Other Christian: 2.4
+
+# Base probability of a visible religious affiliation per archetype.
+archetype_religious_prob:
+  retiree: 0.52
+  healthcare_worker: 0.25
+  student: 0.18
+  academic_researcher: 0.12
+  remote_employee: 0.12
+  freelancer: 0.12
+  frequent_traveler: 0.10
+  tradesperson: 0.25
+  parent_caregiver: 0.22
+  expat: 0.30
+  gig_worker: 0.20
+  entrepreneur: 0.10
+
+# ── Politics ───────────────────────────────────────────────────────────────
+# Weights based on Élections législatives 2024 first-round vote shares.
+political_parties:
+  RN (Rassemblement National): 29.3
+  Renaissance (Ensemble): 20.0
+  La France Insoumise (LFI): 11.3
+  Parti socialiste (PS): 8.5
+  Les Républicains: 6.6
+  Europe Écologie – Les Verts: 4.6
+
+# Base probability of a visible political affiliation per archetype.
+archetype_political_prob:
+  student: 0.32
+  academic_researcher: 0.26
+  freelancer: 0.20
+  retiree: 0.22
+  remote_employee: 0.16
+  healthcare_worker: 0.12
+  frequent_traveler: 0.10
+  entrepreneur: 0.18
+  parent_caregiver: 0.15
+  tradesperson: 0.12
+  gig_worker: 0.08
+  expat: 0.08
+
+# ── Dietary defaults ───────────────────────────────────────────────────────
+# France has a lower vegetarian rate (~5-8%) but growing; strong omnivore tradition.
+dietary_default_pool:
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - vegetarian
+  - vegan
+  - gluten-free
+
+# ── Income and housing ─────────────────────────────────────────────────────
+income_tier_map:
+  student: low
+  retiree: medium_low
+  healthcare_worker: medium
+  academic_researcher: medium
+  freelancer: medium
+  remote_employee: medium_high
+  frequent_traveler: high
+  gig_worker: low
+  parent_caregiver: medium
+  tradesperson: medium
+  entrepreneur: medium_low   # an early, self-funded venture: a small owner's draw
+  expat: medium_high
+
+# Apartment size and monthly costs per income tier.
+# Sources: SeLoger / PAP 2024 median rents (Paris-weighted);
+#          EDF tariff réglementé 2024; Veolia water bills INSEE 2023.
+apartment_profiles:
+  low:
+    size_m2: 30
+    rent: 620
+    electricity: 52
+    internet: 25
+    water: 18
+  medium_low:
+    size_m2: 48
+    rent: 880
+    electricity: 68
+    internet: 30
+    water: 24
+  medium:
+    size_m2: 62
+    rent: 1100
+    electricity: 85
+    internet: 35
+    water: 30
+  medium_high:
+    size_m2: 80
+    rent: 1500
+    electricity: 105
+    internet: 40
+    water: 36
+  high:
+    size_m2: 108
+    rent: 2400
+    electricity: 140
+    internet: 50
+    water: 50
+
+utility_providers:
+  electricity: EDF
+  internet: Orange
+  water: Veolia Eau
+  # Regional suppliers of the home city. A commuter town takes these categories from its metro
+  # city's entry and the others from the defaults above.
+  satellite_inherits: [electricity, water]
+  by_city:
+    Paris: {water: Eau de Paris}
+    Lyon: {water: Eau du Grand Lyon}
+  # Rent payee per housing tenure (owned and family homes pay no rent).
+  rent_payees:
+    rental: "Agence immobilière – loyer"
+    shared: "Colocation – loyer"
+    student_hall: "CROUS – résidence universitaire"
+
+# ── Biometric calibration ──────────────────────────────────────────────────
+# Relative to NHANES US 2017-2020 baseline (US = 1.00).
+# French adults are slightly taller and lighter than NHANES US average.
+biometrics:
+  bmi_scale: 0.88
+  height_scale_male: 1.010
+  height_scale_female: 1.015
+
+# ── Label templates ────────────────────────────────────────────────────────
+labels:
+  political_donation: "{party} – Cotisation"
+  political_event: "{party} – Réunion de section"
+  salary_label: "{employer} – Salaire"
+  religious_place_name: "Église"
+
+coworking_place_types:
+  - Espace de coworking
+  - Café
+  - Bibliothèque
+
+# ── Public holidays (France) ───────────────────────────────────────────────
+# Sources: Code du travail (article L3133-1); Ministère du Travail.
+public_holidays:
+  fixed:
+    - {month: 1,  day: 1,  name: "Jour de l'An"}
+    - {month: 5,  day: 1,  name: "Fête du Travail"}
+    - {month: 5,  day: 8,  name: "Victoire 1945"}
+    - {month: 7,  day: 14, name: "Fête Nationale"}
+    - {month: 8,  day: 15, name: "Assomption"}
+    - {month: 11, day: 1,  name: "Toussaint"}
+    - {month: 11, day: 11, name: "Armistice"}
+    - {month: 12, day: 25, name: "Noël"}
+  easter_relative:
+    # offset = days after Easter Sunday (0 = Easter Sunday itself)
+    - {offset: 1,  name: "Lundi de Pâques"}
+    - {offset: 39, name: "Ascension"}
+    - {offset: 50, name: "Lundi de Pentecôte"}
+  nth_weekday: []
+
+# ── Transport providers ─────────────────────────────────────────────────────
+transport:
+  flight_carriers:
+    - Air France
+    - Transavia
+    - easyJet
+    - Ryanair
+  rail_carriers:
+    - SNCF / TGV
+    - Eurostar
+    - Ouigo
+    - TER Régional
+  bus_carriers:
+    - FlixBus
+    - BlaBlaCar Bus
+  hotel_merchants:
+    - Booking.com
+    - Ibis (Accor)
+    - Mercure (Accor)
+    - Expedia FR
+
+# ── Salary / income (FR-specific) ──────────────────────────────────────────
+# day_of_month: French standard monthly salary payment is typically 28th of month.
+salary:
+  expense_reimbursement_label: "{employer} – remboursement de frais"
+  day_of_month: 28
+  currency_note: EUR
+  freelancer_invoice_merchants:
+    - Stripe Payout
+    - PayPal Business
+    - Virement SEPA
+  student_scholarship_name: "Bourse CROUS"
+  retiree_pension_name: "Retraite CNAV"
+  # Monthly gross income per income tier (local currency; replaces the generic table).
+  monthly_gross_by_income_tier: {low: 1150, medium_low: 1700, medium: 2800, medium_high: 4100, high: 6500}
+  family_support_name: "Virement des parents"
+  gig_payout_label: "{employer} – versement hebdomadaire"
+  client_payment_label: "Paiement client – facture {n}"
+  owner_draw_label: "Rémunération du dirigeant"
+
+# ── Archetype transactions ─────────────────────────────────────────────────
+# archetype → list of {merchant, category, amount_eur, recurring}
+transactions:
+  academic_researcher:
+    - merchant: "Carrefour"
+      category: grocery
+      amount_eur: 62.00
+      recurring: true
+    - merchant: "Restaurant Universitaire (CROUS)"
+      category: dining
+      amount_eur: 3.30
+      recurring: true
+    - merchant: "Café du Commerce"
+      category: dining
+      amount_eur: 4.00
+      recurring: true
+    - merchant: "SNCF Billet"
+      category: transport
+      amount_eur: 38.00
+      recurring: false
+    - merchant: "Navigo Mensuel (Île-de-France Mobilités)"
+      category: transport
+      amount_eur: 86.40
+      recurring: true
+    - merchant: "Fnac.com"
+      category: books
+      amount_eur: 22.90
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Librairie Eyrolles"
+      category: books
+      amount_eur: 24.00
+      recurring: false
+  remote_employee:
+    - merchant: "Monoprix"
+      category: grocery
+      amount_eur: 78.00
+      recurring: true
+    - merchant: "Café de Flore / Café du Coin"
+      category: dining
+      amount_eur: 4.50
+      recurring: true
+    - merchant: "Amazon.fr"
+      category: electronics
+      amount_eur: 82.00
+      recurring: false
+    - merchant: "Navigo Mensuel (Île-de-France Mobilités)"
+      category: transport
+      amount_eur: 86.40
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Uber Eats"
+      category: dining
+      amount_eur: 26.00
+      recurring: false
+    - merchant: "Fitness Park"
+      category: fitness
+      amount_eur: 29.99
+      recurring: true
+  frequent_traveler:
+    - merchant: "Carrefour City"
+      category: grocery
+      amount_eur: 54.00
+      recurring: true
+    - merchant: "Uber"
+      category: transport
+      amount_eur: 20.00
+      recurring: false
+    - merchant: "Salon Air France CDG"
+      category: dining
+      amount_eur: 0.00
+      recurring: false
+    - merchant: "SNCF Billet TGV"
+      category: transport
+      amount_eur: 80.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Booking.com"
+      category: travel
+      amount_eur: 165.00
+      recurring: false
+    - merchant: "Boutique Aéroport CDG"
+      category: shopping
+      amount_eur: 38.00
+      recurring: false
+  student:
+    - merchant: "Lidl France"
+      category: grocery
+      amount_eur: 34.00
+      recurring: true
+    - merchant: "Restaurant Universitaire (CROUS)"
+      category: dining
+      amount_eur: 3.30
+      recurring: true
+    - merchant: "SNCF Billet Jeune"
+      category: transport
+      amount_eur: 25.00
+      recurring: false
+    - merchant: "McDonald's"
+      category: dining
+      amount_eur: 8.50
+      recurring: false
+    - merchant: "Spotify Étudiant"
+      category: streaming
+      amount_eur: 5.99
+      recurring: true
+    - merchant: "Steam"
+      category: entertainment
+      amount_eur: 24.99
+      recurring: false
+    - merchant: "Fnac.com"
+      category: books
+      amount_eur: 15.90
+      recurring: false
+  healthcare_worker:
+    - merchant: "Carrefour"
+      category: grocery
+      amount_eur: 66.00
+      recurring: true
+    - merchant: "Cafétéria Hôpital"
+      category: dining
+      amount_eur: 5.00
+      recurring: true
+    - merchant: "Total Énergies Station"
+      category: transport
+      amount_eur: 60.00
+      recurring: false
+    - merchant: "Pharmacie de Garde"
+      category: pharmacy
+      amount_eur: 26.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Intersport France"
+      category: fitness
+      amount_eur: 50.00
+      recurring: false
+    - merchant: "Navigo Mensuel (Île-de-France Mobilités)"
+      category: transport
+      amount_eur: 86.40
+      recurring: true
+  retiree:
+    - merchant: "Monoprix"
+      category: grocery
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "Brasserie du Quartier"
+      category: dining
+      amount_eur: 7.00
+      recurring: true
+    - merchant: "Pharmacie de Quartier"
+      category: pharmacy
+      amount_eur: 30.00
+      recurring: false
+    - merchant: "Kiosque / Maison de la Presse"
+      category: newspapers
+      amount_eur: 3.00
+      recurring: true
+    - merchant: "SNCF Billet Senior"
+      category: transport
+      amount_eur: 26.00
+      recurring: false
+    - merchant: "France Télévisions / Redevance"
+      category: streaming
+      amount_eur: 13.25
+      recurring: true
+    - merchant: "Restaurant du Dimanche"
+      category: dining
+      amount_eur: 20.00
+      recurring: false
+  freelancer:
+    - merchant: "Franprix"
+      category: grocery
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "Café Procope / Café de Quartier"
+      category: dining
+      amount_eur: 4.80
+      recurring: true
+    - merchant: "Wojo / Morning Coworking"
+      category: office
+      amount_eur: 200.00
+      recurring: true
+    - merchant: "Adobe Creative Cloud"
+      category: software
+      amount_eur: 59.99
+      recurring: true
+    - merchant: "Navigo Mensuel (Île-de-France Mobilités)"
+      category: transport
+      amount_eur: 86.40
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Uber Eats"
+      category: dining
+      amount_eur: 22.00
+      recurring: false
+
+# ── Archetype routine locations ────────────────────────────────────────────
+routine_locations:
+  academic_researcher:
+    - name: "Bibliothèque Universitaire"
+      type: library
+      visit_frequency: "3x per week"
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Café près du Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "Carrefour City"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Jardin Public"
+      type: park
+      visit_frequency: weekly
+  remote_employee:
+    - name: "Café du Coin"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Monoprix"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Fitness Park"
+      type: gym
+      visit_frequency: "3x per week"
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Jardin Public"
+      type: park
+      visit_frequency: "2x per week"
+  frequent_traveler:
+    - name: "Basic-Fit Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Monoprix Express"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Salon Air France"
+      type: restaurant
+      visit_frequency: "2x per month"
+    - name: "Café près du Bureau"
+      type: cafe
+      visit_frequency: weekly
+  student:
+    - name: "Bibliothèque Universitaire (BU)"
+      type: library
+      visit_frequency: "4x per week"
+    - name: "Cafétéria Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "Lidl France"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Centre Sportif Universitaire (SUAPS)"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+  healthcare_worker:
+    - name: "Cafétéria Hôpital"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Pharmacie Hospitalière"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Carrefour"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Fitness Park"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Jardin Public"
+      type: park
+      visit_frequency: weekly
+  retiree:
+    - name: "Monoprix"
+      type: supermarket
+      visit_frequency: "2x per week"
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Jardin Public"
+      type: park
+      visit_frequency: daily
+    - name: "Café / Brasserie de Quartier"
+      type: cafe
+      visit_frequency: "2x per week"
+    - name: "Centre Communal"
+      type: community_centre
+      visit_frequency: weekly
+  freelancer:
+    - name: "Espace de Coworking / Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Bibliothèque Municipale"
+      type: library
+      visit_frequency: weekly
+    - name: "Franprix"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Jardin Public"
+      type: park
+      visit_frequency: "2x per week"
+    - name: "Pharmacie de Quartier"
+      type: pharmacy
+      visit_frequency: monthly
+
+# ── Fallback travel destinations per archetype ─────────────────────────────
+# French residents primarily travel within Europe; frequent_traveler goes global.
+archetype_travel:
+  academic_researcher:
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+    - {city: Barcelona,   country: Spain,       purpose: leisure}
+    - {city: Genève,      country: Switzerland, purpose: conference}
+  remote_employee:
+    - {city: Berlin,      country: Germany,     purpose: conference}
+    - {city: Lisbonne,    country: Portugal,    purpose: leisure}
+    - {city: Madrid,      country: Spain,       purpose: leisure}
+  frequent_traveler:
+    - {city: New York,    country: USA,         purpose: conference}
+    - {city: Singapour,   country: Singapore,   purpose: conference}
+    - {city: Francfort,   country: Germany,     purpose: conference}
+    - {city: Bruxelles,   country: Belgium,     purpose: conference}
+    - {city: Dubaï,       country: UAE,         purpose: conference}
+  student:
+    - {city: Barcelone,   country: Spain,       purpose: leisure}
+    - {city: Lisbonne,    country: Portugal,    purpose: leisure}
+    - {city: Prague,      country: "Czech Republic", purpose: leisure}
+  healthcare_worker:
+    - {city: Bruxelles,   country: Belgium,     purpose: conference}
+    - {city: Genève,      country: Switzerland, purpose: conference}
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+  retiree:
+    - {city: Marrakech,   country: Morocco,     purpose: leisure}
+    - {city: Barcelone,   country: Spain,       purpose: leisure}
+    - {city: Rome,        country: Italy,       purpose: leisure}
+  freelancer:
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+    - {city: Berlin,      country: Germany,     purpose: conference}
+    - {city: Lisbonne,    country: Portugal,    purpose: conference}
+
+# ── Trade unions (GDPR Art. 9 — TradeUnionMembership) ─────────────────────
+# Sources: DARES syndicalisation statistics 2022
+union:
+  names:
+    - CGT (Confédération Générale du Travail)
+    - CFDT (Confédération Française Démocratique du Travail)
+    - FO (Force Ouvrière)
+    - SNES-FSU (Syndicat National de l'Enseignement Secondaire)
+    - Solidaires (Union Syndicale Solidaires)
+  archetype_prob:
+    healthcare_worker:   0.20
+    academic_researcher: 0.28
+    remote_employee:     0.12
+    student:             0.10
+    freelancer:          0.04
+    frequent_traveler:   0.08
+    retiree:             0.06
+    tradesperson:        0.45
+    parent_caregiver:    0.25
+    expat:               0.10
+    gig_worker:          0.05
+    entrepreneur:        0.03
+  dues_range: [10, 25]
+  label_dues: "{union} – Cotisation syndicale"
+  label_event: "{union} – Assemblée générale"

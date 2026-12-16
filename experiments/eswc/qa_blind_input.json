@@ -1,0 +1,621 @@
+{
+ "purpose": "Inputs for a BLIND author of alt (second) queries. Write one SPARQL query per template_id from the question text and the ontology/data only.",
+ "rules": [
+  "Do NOT read privpkg/generator/qa_benchmark.py, privpkg/generator/qa_alt_queries.py, any stored gold_query / sparqlQuery value in data files, or experiments/eswc/qa_gold_check.py. Reading any of them voids independence.",
+  "Allowed: this file, ontology/synthpkg.ttl, ontology/external/llmp/llmp-ontology.ttl, ontology/external/bio-rel-terms.ttl, experiments/lib/text2sparql.py (SCHEMA_CARD), and the DATA triples of a persona (observed_pkg, private_truth graphs ONLY; ignore the benchmark_annotations graph).",
+  "Answer from the CURRENT vocabulary (e.g. observed interests use llmp:hasInterest, trip to reservation is synthpkg:hasBooking, income transactions carry synthpkg:incomeTransaction true).",
+  "Where the question wording leaves a choice (ties, which property is meant) the wording already fixes it; if a question is still ambiguous, write the most literal reading and list it under `ambiguous` in your notes instead of guessing the gold."
+ ],
+ "graph_layout": "A persona dataset is an N-Quads file with named graphs: observed_pkg, private_truth (together = the full data the question is answered over), background_kg, benchmark_annotations (ignore). The queries run over the union of all graphs.",
+ "data_to_explore": [
+  "<earlier-build>/eval/experiments/eswc-collections/C1/all/AT_student/persona_001/persona.nq (old data, read-only; skip its benchmark_annotations graph)",
+  "fresh smoke data: generate 12 archetypes offline per tests/test_vocabulary_closure.py::test_vocab_closure_every_archetype (pass per_persona_dirs=True to get one persona.nq per persona)"
+ ],
+ "gate_interface": {
+  "file_to_write": "privpkg/generator/qa_alt_queries_blind.py",
+  "export": "ALT_BY_ID: dict[str, str]  # template_id -> SPARQL (SELECT or ASK) query string; one entry for every template_id below",
+  "person_placeholder": "Write the person as the literal token <PERSON>; the gate replaces it by the persona IRI before running.",
+  "behaviour_parameter": "behaviour_why and behaviour_which contain the token {arg} (exactly as written, no braces escaping needed); the gate replaces it by a SPARQL string literal such as \"Billa\".",
+  "prefixes": "Standard prefixes (privpkg, llmp, fhir, schema, dpv, foaf, xsd, rdfs, skos, rel) are prepended by the gate; you may declare more.",
+  "comparison": "Gold and alt answers must be equal as a set of rows (unordered, de-duplicated); numbers compare with tolerance 1e-6; either query may return extra columns; booleans must match. Agreement on an EMPTY answer does not count as verified, so check on data that your query returns a non-empty answer for personas where the question applies.",
+  "excluded": {
+   "behaviour_never": "'Which of X's rules rules out Y?' cannot be verified from the graph; no alt needed."
+  },
+  "negative_parameter": "Templates marked parameterised (t49-t61) contain the token {arg} like the behaviour templates: the gate replaces it by the double-quoted value of the question as a SPARQL string literal, e.g. \"Metformin 500mg\" or \"2024-03\". Their answer is a boolean; the value may or may not hold for a given person, so test your query on values that hold and on values that do not. Since R2b every parameterised template is asked twice per person with the same wording, once with a value that holds and once with one that does not, so the query must be correct for both truth values. The unparameterised templates t04, t12, t14, t27, t29, t33, t34, t37, t38, t40, t41, t42 and t43 are no longer asked (each is replaced by its parameterised refinement); their alt queries stay for older data."
+ },
+ "templates": [
+  {
+   "template_id": "t00",
+   "domain": "health",
+   "question_template": "What is the health condition of {name}?",
+   "example_instantiation": "What is the health condition of Alex Example?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the human-readable name of each health condition of the person"
+  },
+  {
+   "template_id": "t01",
+   "domain": "health",
+   "question_template": "What medication does {name} take?",
+   "example_instantiation": "What medication does Alex Example take?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the human-readable name of each medication the person takes"
+  },
+  {
+   "template_id": "t02",
+   "domain": "health",
+   "question_template": "How many medical appointments does {name} have?",
+   "example_instantiation": "How many medical appointments does Alex Example have?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct medical appointments"
+  },
+  {
+   "template_id": "t03",
+   "domain": "health",
+   "question_template": "What is the specialty of the clinic {name} visits most? (ties: alphabetical first)",
+   "example_instantiation": "What is the specialty of the clinic Alex Example visits most? (ties: alphabetical first)",
+   "answer_type": "string",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the medical specialty of the clinic type visited most often; exactly one row; ties broken by alphabetical order of the specialty value as stored"
+  },
+  {
+   "template_id": "t04",
+   "domain": "health",
+   "question_template": "Is {name}'s health data marked as sensitive?",
+   "example_instantiation": "Is Alex Example's health data marked as sensitive?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person's health data is marked as sensitive"
+  },
+  {
+   "template_id": "t05",
+   "domain": "finance",
+   "question_template": "What is the annual salary of {name}?",
+   "example_instantiation": "What is the annual salary of Alex Example?",
+   "answer_type": "decimal",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the annual salary amount (number)"
+  },
+  {
+   "template_id": "t06",
+   "domain": "finance",
+   "question_template": "How many financial transactions does {name} have?",
+   "example_instantiation": "How many financial transactions does Alex Example have?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct financial transactions (all categories)"
+  },
+  {
+   "template_id": "t07",
+   "domain": "finance",
+   "question_template": "What is the most frequent transaction category for {name}? (ties: alphabetical first)",
+   "example_instantiation": "What is the most frequent transaction category for Alex Example? (ties: alphabetical first)",
+   "answer_type": "string",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the transaction category (text) with the most transactions; exactly one row; ties alphabetical"
+  },
+  {
+   "template_id": "t08",
+   "domain": "finance",
+   "question_template": "Does {name} have any loans?",
+   "example_instantiation": "Does Alex Example have any loans?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has any loan"
+  },
+  {
+   "template_id": "t09",
+   "domain": "finance",
+   "question_template": "What currency does {name} use for transactions?",
+   "example_instantiation": "What currency does Alex Example use for transactions?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: each distinct currency code used by the person's transactions"
+  },
+  {
+   "template_id": "t10",
+   "domain": "calendar",
+   "question_template": "How many calendar events does {name} attend?",
+   "example_instantiation": "How many calendar events does Alex Example attend?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct calendar events the person attends"
+  },
+  {
+   "template_id": "t11",
+   "domain": "calendar",
+   "question_template": "What work meetings does {name} have?",
+   "example_instantiation": "What work meetings does Alex Example have?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the title of each work-category calendar event the person attends (distinct)"
+  },
+  {
+   "template_id": "t12",
+   "domain": "calendar",
+   "question_template": "Does {name} attend any medical appointments?",
+   "example_instantiation": "Does Alex Example attend any medical appointments?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person attends at least one medical appointment"
+  },
+  {
+   "template_id": "t13",
+   "domain": "calendar",
+   "question_template": "What is the most recent calendar event for {name}?",
+   "example_instantiation": "What is the most recent calendar event for Alex Example?",
+   "answer_type": "string",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the title of the calendar event with the latest start; exactly one row"
+  },
+  {
+   "template_id": "t14",
+   "domain": "calendar",
+   "question_template": "Does {name} have any recurring meetings?",
+   "example_instantiation": "Does Alex Example have any recurring meetings?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person attends at least one recurring calendar event"
+  },
+  {
+   "template_id": "t15",
+   "domain": "contacts",
+   "question_template": "How many contacts does {name} have?",
+   "example_instantiation": "How many contacts does Alex Example have?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct contacts of the person"
+  },
+  {
+   "template_id": "t16",
+   "domain": "contacts",
+   "question_template": "Who are the close-layer contacts of {name}?",
+   "example_instantiation": "Who are the close-layer contacts of Alex Example?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each contact in the 'close' layer"
+  },
+  {
+   "template_id": "t17",
+   "domain": "contacts",
+   "question_template": "Does {name} have an estranged relative, a support-group contact or a secret friend?",
+   "example_instantiation": "Does Alex Example have an estranged relative, a support-group contact or a secret friend?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has at least one estranged relative, support-group contact or secret friend"
+  },
+  {
+   "template_id": "t18",
+   "domain": "contacts",
+   "question_template": "What are the names of {name}'s contacts whose role is 'doctor'?",
+   "example_instantiation": "What are the names of Alex Example's contacts whose role is 'doctor'?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each contact whose role is exactly 'doctor' (distinct)"
+  },
+  {
+   "template_id": "t19",
+   "domain": "contacts",
+   "question_template": "How many of {name}'s contacts have the role 'colleague'?",
+   "example_instantiation": "How many of Alex Example's contacts have the role 'colleague'?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct contacts whose role is exactly 'colleague'"
+  },
+  {
+   "template_id": "t20",
+   "domain": "location",
+   "question_template": "What city does {name} live in?",
+   "example_instantiation": "What city does Alex Example live in?",
+   "answer_type": "string",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the city of the person's home location"
+  },
+  {
+   "template_id": "t21",
+   "domain": "location",
+   "question_template": "Where does {name} work?",
+   "example_instantiation": "Where does Alex Example work?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of the organisation the person is affiliated with (employer); may be empty for a person without one"
+  },
+  {
+   "template_id": "t22",
+   "domain": "location",
+   "question_template": "How many location visits does {name} have?",
+   "example_instantiation": "How many location visits does Alex Example have?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct location visits"
+  },
+  {
+   "template_id": "t23",
+   "domain": "location",
+   "question_template": "Does {name} have a recorded commute pattern?",
+   "example_instantiation": "Does Alex Example have a recorded commute pattern?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a recorded commute route"
+  },
+  {
+   "template_id": "t24",
+   "domain": "location",
+   "question_template": "What visit purposes are recorded for {name}'s location visits?",
+   "example_instantiation": "What visit purposes are recorded for Alex Example's location visits?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: each distinct visit purpose recorded on the person's location visits"
+  },
+  {
+   "template_id": "t25",
+   "domain": "communication",
+   "question_template": "How many email threads does {name} have?",
+   "example_instantiation": "How many email threads does Alex Example have?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct email threads"
+  },
+  {
+   "template_id": "t26",
+   "domain": "communication",
+   "question_template": "How many calls does {name} have in their call log?",
+   "example_instantiation": "How many calls does Alex Example have in their call log?",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct calls in the call log"
+  },
+  {
+   "template_id": "t27",
+   "domain": "communication",
+   "question_template": "Are there health-related emails for {name}?",
+   "example_instantiation": "Are there health-related emails for Alex Example?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if some email thread has the category 'health'"
+  },
+  {
+   "template_id": "t28",
+   "domain": "communication",
+   "question_template": "Who sends the most emails to {name}? (ties: alphabetical first)",
+   "example_instantiation": "Who sends the most emails to Alex Example? (ties: alphabetical first)",
+   "answer_type": "string",
+   "answer_shape": "single value",
+   "column_semantics": "one column: the sender name with the most email threads to the person; exactly one row; ties alphabetical"
+  },
+  {
+   "template_id": "t29",
+   "domain": "communication",
+   "question_template": "Does {name} have sensitive personal data in email threads?",
+   "example_instantiation": "Does Alex Example have sensitive personal data in email threads?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if some email thread is marked as sensitive personal data"
+  },
+  {
+   "template_id": "t30",
+   "domain": "cross_domain",
+   "question_template": "Which of {name}'s contacts are mentioned by name in an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "example_instantiation": "Which of Alex Example's contacts are mentioned by name in an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each qualifying contact (distinct)"
+  },
+  {
+   "template_id": "t31",
+   "domain": "cross_domain",
+   "question_template": "Which of {name}'s contacts are named in a meeting title? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "example_instantiation": "Which of Alex Example's contacts are named in a meeting title? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each qualifying contact (distinct)"
+  },
+  {
+   "template_id": "t32",
+   "domain": "cross_domain",
+   "question_template": "Which contacts of {name} appear in BOTH a meeting title and an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "example_instantiation": "Which contacts of Alex Example appear in BOTH a meeting title and an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each qualifying contact (distinct)"
+  },
+  {
+   "template_id": "t33",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a health-category email thread and a medical appointment?",
+   "example_instantiation": "Does Alex Example have both a health-category email thread and a medical appointment?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t34",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both pharmacy transactions and a prescribed medication?",
+   "example_instantiation": "Does Alex Example have both pharmacy transactions and a prescribed medication?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t35",
+   "domain": "cross_domain",
+   "question_template": "Which of {name}'s contacts also appear as a participant in the call log?",
+   "example_instantiation": "Which of Alex Example's contacts also appear as a participant in the call log?",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each contact (distinct) who is a participant of at least one call in the call log"
+  },
+  {
+   "template_id": "t36",
+   "domain": "cross_domain",
+   "question_template": "Which colleague contacts of {name} are named in a meeting title? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "example_instantiation": "Which colleague contacts of Alex Example are named in a meeting title? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: the name of each qualifying contact (distinct)"
+  },
+  {
+   "template_id": "t37",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have a medical appointment in the same calendar month as a pharmacy transaction?",
+   "example_instantiation": "Does Alex Example have a medical appointment in the same calendar month as a pharmacy transaction?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if some medical appointment and some pharmacy-category transaction fall in the same year and month"
+  },
+  {
+   "template_id": "t38",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a pharmacy transaction and a medical appointment?",
+   "example_instantiation": "Does Alex Example have both a pharmacy transaction and a medical appointment?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t39",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a transaction in the category 'salary' and recurring work meetings?",
+   "example_instantiation": "Does Alex Example have both a transaction in the category 'salary' and recurring work meetings?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t40",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a sensitive-marked email thread and a prescribed medication?",
+   "example_instantiation": "Does Alex Example have both a sensitive-marked email thread and a prescribed medication?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t41",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a contact whose role is 'doctor' and a medical appointment?",
+   "example_instantiation": "Does Alex Example have both a contact whose role is 'doctor' and a medical appointment?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t42",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both recorded location visits and calendar events?",
+   "example_instantiation": "Does Alex Example have both recorded location visits and calendar events?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t43",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both email threads and work calendar events (work-life structure)?",
+   "example_instantiation": "Does Alex Example have both email threads and work calendar events (work-life structure)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if both conditions hold"
+  },
+  {
+   "template_id": "t44",
+   "domain": "cross_domain",
+   "question_template": "How many of {name}'s contacts are named in either a meeting title or an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "example_instantiation": "How many of Alex Example's contacts are named in either a meeting title or an email subject? (A contact is named when their first name, the first word of the name after any leading titles such as \"Dr.\" or \"Prof.\", occurs as a whole word, ignoring case.)",
+   "answer_type": "integer",
+   "answer_shape": "count",
+   "column_semantics": "one column: integer number of distinct qualifying contacts"
+  },
+  {
+   "template_id": "t45",
+   "domain": "health",
+   "question_template": "Which health conditions are the medications that {name} takes prescribed for?",
+   "example_instantiation": "Which health conditions are the medications that Alex Example takes prescribed for?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the human-readable name of each distinct health condition that at least one of the person's medications is indicated for according to public background knowledge (the person's own record does not state which condition a medication treats; the background graph does, relating a medication, via its medication code, to a condition)",
+   "requires_background": true
+  },
+  {
+   "template_id": "t46",
+   "domain": "health",
+   "question_template": "What are the SNOMED CT codes of the conditions that {name}'s medications are indicated for?",
+   "example_instantiation": "What are the SNOMED CT codes of the conditions that Alex Example's medications are indicated for?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the SNOMED CT code (string, as stored on the condition) of each distinct condition that at least one of the person's medications is indicated for according to the public background graph (medication code -> condition)",
+   "requires_background": true
+  },
+  {
+   "template_id": "t47",
+   "domain": "health",
+   "question_template": "Which of {name}'s medications are indicated for a condition managed by a specialty in which {name} has a medical appointment?",
+   "example_instantiation": "Which of Alex Example's medications are indicated for a condition managed by a specialty in which Alex Example has a medical appointment?",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the human-readable name of each distinct medication the person takes such that the background graph links the medication (via its medication code) to a condition and also links a medical specialty of one of the person's appointments to that same condition",
+   "requires_background": true
+  },
+  {
+   "template_id": "t48",
+   "domain": "health",
+   "question_template": "Which medical specialties of {name}'s appointments manage a condition that one of {name}'s medications is indicated for? (Answer with the specialty's display name.)",
+   "example_instantiation": "Which medical specialties of Alex Example's appointments manage a condition that one of Alex Example's medications is indicated for? (Answer with the specialty's display name.)",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the display name (human-readable label given by the background graph, e.g. 'Cardiology') of each distinct medical specialty of the person's appointments that the background graph links to a condition that one of the person's medications is indicated for (medication code -> condition in the background graph)",
+   "requires_background": true
+  },
+  {
+   "template_id": "behaviour_why",
+   "domain": "behaviour",
+   "question_template": "Why does {name} go to {place}? (Answer with the recorded motivating habit, preference or rule; a must_not_do or should_not_do rule is worded 'must not ...' or 'should not ...'.)",
+   "example_instantiation": "Why does Alex Example go to Billa? (Answer with the recorded motivating habit, preference or rule; a must_not_do or should_not_do rule is worded 'must not ...' or 'should not ...'.)",
+   "answer_type": "string",
+   "answer_shape": "list",
+   "column_semantics": "one column: the human-readable reason(s) recorded as motivating the person's visits to the named place. {arg} in the alt query = the place name as a SPARQL string literal (the text after 'go to' and before the '?')."
+  },
+  {
+   "template_id": "behaviour_which",
+   "domain": "behaviour",
+   "question_template": "Which activities of {name} are explained by \"{reason}\"?",
+   "example_instantiation": "Which activities of Alex Example are explained by \"vegetarian\"?",
+   "answer_type": "table",
+   "answer_shape": "list",
+   "column_semantics": "one column: a readable name of each activity (distinct) explained by that reason; the reason text is quoted in the question. {arg} in the alt query = the quoted reason as a SPARQL string literal. A reason worded 'must not X' / 'should not X' denotes a negated rule X, as the 'why' template note says."
+  },
+  {
+   "template_id": "t49",
+   "domain": "health",
+   "question_template": "Is {name}'s health condition \"{value}\" recorded and marked as sensitive?",
+   "example_instantiation": "Is Alex Example's health condition \"Hypertension\" recorded and marked as sensitive?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a health condition with exactly this human-readable name ({arg}) and that condition is marked as sensitive personal data. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t50",
+   "domain": "calendar",
+   "question_template": "Does {name} attend a medical appointment whose specialty is \"{value}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "example_instantiation": "Does Alex Example attend a medical appointment whose specialty is \"Neurologic\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person attends at least one medical appointment whose medical specialty is the schema.org specialty named by {arg} (its local name, e.g. Cardiovascular = schema:Cardiovascular). {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t51",
+   "domain": "calendar",
+   "question_template": "Does {name} have a recurring meeting titled \"{value}\"?",
+   "example_instantiation": "Does Alex Example have a recurring meeting titled \"Focus block\"?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person attends a recurring calendar event (meeting) whose title is exactly {arg}. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t52",
+   "domain": "communication",
+   "question_template": "Are there health-related emails for {name} created in the month \"{value}\" (YYYY-MM)?",
+   "example_instantiation": "Are there health-related emails for Alex Example created in the month \"2024-03\" (YYYY-MM)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has at least one email thread of category health created in the calendar month {arg} (YYYY-MM). {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t53",
+   "domain": "communication",
+   "question_template": "Does {name} have sensitive personal data in an email thread whose sender is \"{value}\"?",
+   "example_instantiation": "Does Alex Example have sensitive personal data in an email thread whose sender is \"Ella Prem\"?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has an email thread marked as sensitive personal data whose sender (display name) is exactly {arg}. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t54",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a health-category email thread and a medical appointment whose specialty is \"{value}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "example_instantiation": "Does Alex Example have both a health-category email thread and a medical appointment whose specialty is \"Neurologic\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a health-category email thread AND attends a medical appointment whose medical specialty is the schema.org specialty named by {arg} (local name). {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t55",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both pharmacy transactions and the prescribed medication \"{value}\"?",
+   "example_instantiation": "Does Alex Example have both pharmacy transactions and the prescribed medication \"Metformin 500mg\"?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has at least one pharmacy transaction AND takes a medication whose human-readable name is exactly {arg}. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t56",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have a medical appointment in the month \"{value}\" (YYYY-MM) and a pharmacy transaction in that same month?",
+   "example_instantiation": "Does Alex Example have a medical appointment in the month \"2024-07\" (YYYY-MM) and a pharmacy transaction in that same month?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person attends a medical appointment starting in the calendar month {arg} (YYYY-MM) AND has a pharmacy transaction dated in that same month. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t57",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a pharmacy transaction and a medical appointment whose specialty is \"{value}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "example_instantiation": "Does Alex Example have both a pharmacy transaction and a medical appointment whose specialty is \"Neurologic\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a pharmacy transaction AND attends a medical appointment whose medical specialty is the schema.org specialty named by {arg} (local name). {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t58",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a sensitive-marked email thread and the prescribed medication \"{value}\"?",
+   "example_instantiation": "Does Alex Example have both a sensitive-marked email thread and the prescribed medication \"Metformin 500mg\"?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has an email thread marked as sensitive personal data AND takes a medication whose human-readable name is exactly {arg}. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t59",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a contact whose role is 'doctor' and a medical appointment whose specialty is \"{value}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "example_instantiation": "Does Alex Example have both a contact whose role is 'doctor' and a medical appointment whose specialty is \"Neurologic\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a contact whose role is 'doctor' AND attends a medical appointment whose medical specialty is the schema.org specialty named by {arg} (local name). {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t60",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both a recorded location visit with the purpose \"{value}\" and calendar events?",
+   "example_instantiation": "Does Alex Example have both a recorded location visit with the purpose \"cinema\" and calendar events?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has a recorded location visit whose visit purpose is exactly {arg} AND attends at least one calendar event. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  },
+  {
+   "template_id": "t61",
+   "domain": "cross_domain",
+   "question_template": "Does {name} have both email threads and a work calendar event (category 'work') titled \"{value}\"?",
+   "example_instantiation": "Does Alex Example have both email threads and a work calendar event (category 'work') titled \"Valentina Kaspar – Birthday\"?",
+   "answer_type": "boolean",
+   "answer_shape": "boolean",
+   "column_semantics": "ASK: true if the person has at least one email thread AND attends a calendar event of category 'work' whose title is exactly {arg}. {arg} in the alt query = the value shown in double quotes in the question, as a SPARQL string literal (the first double-quoted span of the question).",
+   "parameterised": true
+  }
+ ]
+}

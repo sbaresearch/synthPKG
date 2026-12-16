@@ -1,0 +1,34 @@
+digraph privpkg {
+  rankdir=TB; node [shape=box,style="rounded,filled",fontsize=10];
+  "schema:Trip" [label="schema:Trip", fillcolor="white", tooltip=""];
+  "schema:Order" [label="schema:Order", fillcolor="white", tooltip=""];
+  "foaf:Person" [label="foaf:Person", fillcolor="white", tooltip=""];
+  "bio:Event" [label="bio:Event", fillcolor="white", tooltip=""];
+  "synthpkg:Transaction" [label="Transaction", fillcolor="#CFE3F5", tooltip="observed_pkg"];
+  "synthpkg:Trip" [label="Trip", fillcolor="#CFE3F5", tooltip="observed_pkg"];
+  "synthpkg:HousingPhase" [label="HousingPhase", fillcolor="#CFE3F5", tooltip="observed_pkg"];
+  "fhir:Medication" [label="fhir:Medication", fillcolor="#CFE3F5", tooltip="observed_pkg"];
+  "fhir:MedicationKnowledge" [label="fhir:MedicationKnowledge", fillcolor="#D3EBCF", tooltip="background_kg"];
+  "schema:LodgingReservation" [label="schema:LodgingReservation", fillcolor="white", tooltip=""];
+  "inst:persona" [label="persona (instance)", fillcolor="lightgrey", tooltip="observed_pkg,private_truth"];
+  "llmp:LLMPersona" [label="llmp:LLMPersona", fillcolor="white", tooltip=""];
+  "llmp:PreferenceStatement" [label="llmp:PreferenceStatement", fillcolor="white", tooltip=""];
+  "fhir:Condition" [label="fhir:Condition", fillcolor="#F6D2CF", tooltip="private_truth"];
+  "skos:Concept" [label="skos:Concept (condition)", fillcolor="lightgrey", tooltip="observed_pkg,private_truth,background_kg"];
+  "synthpkg:BenchmarkQuestion" [label="BenchmarkQuestion", fillcolor="#F8EBB8", tooltip="benchmark_annotations"];
+  "prov:Entity" [label="prov:Entity", fillcolor="white", tooltip=""];
+  "synthpkg:Trip" -> "schema:Trip" [label="subClassOf"];
+  "synthpkg:Transaction" -> "schema:Order" [label="subClassOf"];
+  "synthpkg:HousingPhase" -> "bio:Event" [label="subClassOf"];
+  "synthpkg:BenchmarkQuestion" -> "prov:Entity" [label="subClassOf"];
+  "inst:persona" -> "synthpkg:Transaction" [label="hasTransaction"];
+  "inst:persona" -> "synthpkg:Trip" [label="hasTrip"];
+  "synthpkg:Trip" -> "schema:LodgingReservation" [label="hasBooking"];
+  "inst:persona" -> "synthpkg:HousingPhase" [label="llmp:hasResidenceEvent"];
+  "inst:persona" -> "llmp:PreferenceStatement" [label="llmp:hasInterest"];
+  "inst:persona" -> "fhir:Condition" [label="hasCondition"];
+  "fhir:Medication" -> "fhir:MedicationKnowledge" [label="medicationConcept"];
+  "fhir:MedicationKnowledge" -> "skos:Concept" [label="indicatesCondition"];
+  "synthpkg:Transaction" -> "fhir:Medication" [label="refillsFor"];
+  "synthpkg:BenchmarkQuestion" -> "inst:persona" [label="forPersona"];
+}

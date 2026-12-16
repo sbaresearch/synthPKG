@@ -1,0 +1,20 @@
+# CQ7 (R7): What commute or route evidence can support home-location
+# inference?
+# Source: ontology/competency_questions.md ("CQ7: Commute-route inference
+# surface").
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+
+SELECT ?person ?route ?distance ?duration ?waypoint ?order WHERE {
+  GRAPH graph:observed_pkg {
+    ?person synthpkg:hasCommuteRoute ?route .
+    OPTIONAL { ?route synthpkg:commuteDistanceM ?distance }
+    OPTIONAL { ?route synthpkg:commuteDurationS ?duration }
+    OPTIONAL {
+      ?route synthpkg:routeWaypoint ?waypoint .
+      ?waypoint synthpkg:waypointOrder ?order .
+    }
+  }
+}
+ORDER BY ?person ?order
+LIMIT 40

@@ -1,0 +1,67 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+bio:Event a owl:Class ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+bio:Birth a owl:Class ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+bio:Position a owl:Class ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+bio:event a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+bio:organization a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+bio:date a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/bio/0.1/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:spouseOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:childOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:parentOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:siblingOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:friendOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:mentorOf a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:collaboratesWith a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:lifePartnerOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf llmp:hasRelationship ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .
+
+rel:lostContactWith a owl:ObjectProperty ;
+    rdfs:isDefinedBy <http://purl.org/vocab/relationship/> ;
+    rdfs:comment "Minimal declaration for vocabulary closure; authoritative definition upstream." .

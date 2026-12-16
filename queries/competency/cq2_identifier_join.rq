@@ -1,0 +1,23 @@
+# CQ2 (R2) — variant "identifier_join": Which calendar events involve which
+# contacts, joined purely by IRI (no label/name matching)?
+# The join runs over both link predicates: schema:attendee (event -> person,
+# schema.org-conformant direction since commit 63327d6) and the uniform
+# cross-domain link synthpkg:involvesEntity. Contacts are typed foaf:Person;
+# ?name is only projected for readability, it is NOT part of the join.
+# Verified against examples/dataset.nq: schema:attendee already points at
+# contact IRIs there (as well as at the persona), so the attendee direction
+# alone yields rows; involvesEntity adds the cross-domain links. The
+# persona's own attendance rows are kept — they are IRI joins too.
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?event ?contact ?name WHERE {
+  GRAPH graph:observed_pkg {
+    ?event a schema:Event ;
+           schema:attendee|synthpkg:involvesEntity ?contact .
+    ?contact a foaf:Person .
+    OPTIONAL { ?contact foaf:name ?name }
+  }
+} ORDER BY ?event ?contact

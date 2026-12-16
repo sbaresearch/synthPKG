@@ -1,0 +1,17 @@
+
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+
+data:persona_005_visit_0 synthpkg:motivatedBy data:persona_005_goal_0 .
+data:persona_005_visit_2 synthpkg:motivatedBy data:persona_005_goal_0 .
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_005_constraint_must_not_do_1 a synthpkg:BehaviourConstraint ;
+    rdfs:label "Skip medication refills" ; synthpkg:constraintKind "must_not_do" .
+data:persona_005_call_x a synthpkg:CallEvent ; schema:startDate "2024-06-05"^^xsd:date ;
+    synthpkg:contactName "Dr Alvarez" ; synthpkg:motivatedBy data:persona_005_constraint_must_not_do_1 .
+data:persona_005_order_x a schema:Order ; schema:orderDate "2024-06-06"^^xsd:date ;
+    schema:seller "Corner Pharmacy" ; synthpkg:motivatedBy data:persona_005_constraint_must_not_do_1 .

@@ -1,0 +1,51 @@
+SynthPKG third-party notices
+
+This file lists third-party material that the repository and the release
+archive contain or derive from. Each item is under its own terms, not under
+the project's MIT (code) or CC BY 4.0 (data, ontology) licences. The
+repository contains identifiers, names and derived values from these sources,
+not the terminologies or databases themselves. Full wording: LICENSE-DATA.
+
+OpenStreetMap
+  Place names, addresses, coordinates and routes in the generated data, and
+  the extracts in assets/osm_cache_mini/, derive from OpenStreetMap data.
+  (c) OpenStreetMap contributors. Licence: Open Database License (ODbL) 1.0,
+  https://opendatacommons.org/licenses/odbl/1-0/ ;
+  https://www.openstreetmap.org/copyright
+
+SNOMED CT
+  Six SNOMED CT concept identifiers with English labels (ontology/
+  background_kg.ttl and the background graph of generated datasets).
+  (c) SNOMED International. Used under SNOMED International's terms; use of
+  SNOMED CT beyond these identifiers, or in a non-Member territory, can
+  require a SNOMED CT Affiliate Licence (https://www.snomed.org/get-snomed).
+
+LOINC
+  Ten LOINC codes and long common names (ontology/synthpkg.ttl).
+  This material contains content from LOINC (https://loinc.org). LOINC is
+  copyright (c) Regenstrief Institute, Inc. and the LOINC Committee, and is
+  available at no cost under the licence at https://loinc.org/license/.
+
+RxNorm
+  Nine RxNorm identifiers (RxCUI), names and term types in
+  ontology/data/rxnorm_codes.csv, retrieved through the NLM RxNav API; the
+  RxNorm version date is in the CSV (source_date column).
+  RxNorm names and identifiers (RXCUI) are created by the U.S. National
+  Library of Medicine (NLM) and are public domain under NLM's terms
+  (https://www.nlm.nih.gov/research/umls/rxnorm/docs/termsofservice.html);
+  the full RxNorm release, which is not redistributed here, requires a UMLS
+  licence (https://uts.nlm.nih.gov/uts/license.html). This product uses
+  publicly available data courtesy of the U.S. National Library of Medicine
+  (NLM). NLM is not responsible for the product and does not endorse or
+  recommend it. RxNorm version 02-Nov-2026, retrieved via RxNav on
+  2026-12-03; it may not reflect the current RxNorm.
+
+LLM Persona Ontology (LLMP) 0.1.1
+  Vendored unmodified in ontology/external/llmp/ from
+  https://github.com/D2KLab/llm_persona_ontology. Licence: CC BY 4.0, by its
+  authors (EURECOM / D2KLab), as stated in the dcterms:license of the
+  vendored llmp-ontology.ttl. Provenance and checksums:
+  ontology/external/llmp/SOURCE.md.
+
+FHIR: RDF class and property IRIs (hl7.org/fhir/); HL7 specification
+material under CC0 1.0; "FHIR" is an HL7 trademark.

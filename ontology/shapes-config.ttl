@@ -1,0 +1,155 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix pkgc:    <https://w3id.org/synthpkg/config/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix schema:  <https://schema.org/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Shapes for the instantiation description. Each constraint exists because a
+# competency question would otherwise be unanswerable on a conforming graph.
+
+pkgc:InstantiationShape a sh:NodeShape ;
+    sh:targetClass pkgc:Instantiation ;
+    rdfs:comment "CCQ1, CCQ2, CCQ4, CCQ5 must all be answerable." ;
+    sh:property [
+        sh:path pkgc:declaresDomain ;
+        sh:minCount 1 ;
+        sh:class pkgc:Domain ;
+        sh:message "An instantiation that declares no domain cannot answer CCQ1." ;
+    ] ;
+    sh:property [
+        sh:path pkgc:governedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class pkgc:DisclosurePolicy ;
+        sh:message "Exactly one disclosure policy governs an instantiation." ;
+    ] ;
+    sh:property [
+        sh:path pkgc:declaresArchetype ;
+        sh:minCount 1 ;
+        sh:message "CCQ4 requires at least one declared archetype." ;
+    ] ;
+    sh:property [
+        sh:path pkgc:declaresLocale ;
+        sh:minCount 1 ;
+        sh:message "CCQ5 requires at least one declared locale." ;
+    ] ;
+    .
+
+pkgc:DomainShape a sh:NodeShape ;
+    sh:targetClass pkgc:Domain ;
+    sh:property [
+        sh:path pkgc:projectionModule ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A domain is emitted by exactly one projection (CCQ1)." ;
+    ] ;
+    .
+
+pkgc:DisclosurePolicyShape a sh:NodeShape ;
+    sh:targetClass pkgc:DisclosurePolicy ;
+    rdfs:comment "A policy that withholds nothing is not a policy: it would make the observed/private split vacuous." ;
+    sh:property [
+        sh:path pkgc:withholdsPredicate ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "CCQ2: the policy must name what it withholds." ;
+    ] ;
+    .
+
+pkgc:GeneralisationRuleShape a sh:NodeShape ;
+    sh:targetClass pkgc:GeneralisationRule ;
+    rdfs:comment "CCQ3: a generalisation must say both what is reduced and what replaces it, or it is indistinguishable from withholding." ;
+    sh:property [
+        sh:path pkgc:generalisedPredicate ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "Name the predicate being generalised." ;
+    ] ;
+    sh:property [
+        sh:path pkgc:exposedAs ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "Name the predicate that carries the reduced form." ;
+    ] ;
+    .
+
+pkgc:ArchetypeShape a sh:NodeShape ;
+    sh:targetClass pkgc:Archetype ;
+    sh:property [
+        sh:path pkgc:variesAlong ;
+        sh:minCount 1 ;
+        sh:class pkgc:BehaviouralDimension ;
+        sh:message "CCQ4: an archetype must vary along at least one dimension a projection reads." ;
+    ] ;
+    .
+
+pkgc:LocaleShape a sh:NodeShape ;
+    sh:targetClass pkgc:Locale ;
+    sh:property [
+        sh:path pkgc:countryCode ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{2}$" ;
+        sh:message "Two-letter uppercase country code." ;
+    ] ;
+    .
+
+pkgc:PublicHolidayShape a sh:NodeShape ;
+    sh:targetClass pkgc:PublicHoliday ;
+    rdfs:comment "A holiday is fixed-date, Easter-relative or nth-weekday; it must be locatable in a country and carry a name." ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; ] ;
+    sh:property [ sh:path schema:addressCountry ; sh:minCount 1 ; ] ;
+    .
+
+# ── CCQ9: the calibration register ───────────────────────────────────────────
+# A parameter group must say where in the configuration it applies and what
+# fixes its values, and "calibrated" must be backed by a source.
+
+pkgc:ParameterGroupShape
+    a sh:NodeShape ;
+    sh:targetClass pkgc:ParameterGroup ;
+    sh:property [
+        sh:path pkgc:parameterPath ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path pkgc:calibrationStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "calibrated" "derived" "design-choice" "unverified" ) ;
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:minCount 1 ;
+    ] ;
+    .
+
+pkgc:CalibratedGroupShape
+    a sh:NodeShape ;
+    sh:targetClass pkgc:ParameterGroup ;
+    sh:sparql [
+        sh:message "a group with calibrationStatus 'calibrated' must name at least one pkgc:calibratedBy source" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://w3id.org/synthpkg/config/calibrationStatus> "calibrated" .
+                FILTER NOT EXISTS {
+                    $this <https://w3id.org/synthpkg/config/calibratedBy> ?src .
+                }
+            }
+        """ ;
+    ] ;
+    .
+
+pkgc:CalibrationSourceShape
+    a sh:NodeShape ;
+    sh:targetClass pkgc:CalibrationSource ;
+    sh:property [
+        sh:path dcterms:bibliographicCitation ;
+        sh:minCount 1 ;
+        sh:message "a calibration source without a citation cannot be checked" ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    .

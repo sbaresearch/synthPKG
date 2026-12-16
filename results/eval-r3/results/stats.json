@@ -1,0 +1,132 @@
+{
+  "synthpkg-2": {
+    "archetypes": [
+      "frequent_traveler",
+      "student"
+    ],
+    "llm_fallback": 0,
+    "locales": [
+      "AT"
+    ],
+    "observed_triples_mean": 32875.5,
+    "observed_triples_total": 65751,
+    "personas": 2,
+    "span_years": [
+      1
+    ],
+    "triples_per_domain": {
+      "calendar": 3211,
+      "communication": 12431,
+      "contacts": 6457,
+      "documents": 112,
+      "finance": 9978,
+      "health": 228,
+      "other": 13357,
+      "sensor": 19844,
+      "travel": 133
+    },
+    "triples_per_graph": {
+      "background_kg": 488,
+      "benchmark_annotations": 10147,
+      "observed_pkg": 65751,
+      "private_truth": 849
+    },
+    "version": "1.0"
+  },
+  "synthpkg-60": {
+    "archetypes": [
+      "academic_researcher",
+      "entrepreneur",
+      "expat",
+      "freelancer",
+      "frequent_traveler",
+      "gig_worker",
+      "healthcare_worker",
+      "parent_caregiver",
+      "remote_employee",
+      "retiree",
+      "student",
+      "tradesperson"
+    ],
+    "llm_fallback": 0,
+    "locales": [
+      "AT",
+      "DE",
+      "FR",
+      "GB",
+      "US"
+    ],
+    "observed_triples_mean": 29671.7,
+    "observed_triples_total": 1780300,
+    "personas": 60,
+    "span_years": [
+      1
+    ],
+    "triples_per_domain": {
+      "calendar": 94430,
+      "communication": 339937,
+      "contacts": 166131,
+      "documents": 3804,
+      "finance": 233789,
+      "health": 5784,
+      "other": 333172,
+      "sensor": 600580,
+      "travel": 2673
+    },
+    "triples_per_graph": {
+      "background_kg": 14640,
+      "benchmark_annotations": 246956,
+      "observed_pkg": 1780300,
+      "private_truth": 24284
+    },
+    "version": "1.0"
+  },
+  "synthpkg-60-alias": {
+    "archetypes": [
+      "academic_researcher",
+      "entrepreneur",
+      "expat",
+      "freelancer",
+      "frequent_traveler",
+      "gig_worker",
+      "healthcare_worker",
+      "parent_caregiver",
+      "remote_employee",
+      "retiree",
+      "student",
+      "tradesperson"
+    ],
+    "llm_fallback": 0,
+    "locales": [
+      "AT",
+      "DE",
+      "FR",
+      "GB",
+      "US"
+    ],
+    "observed_triples_mean": 29731.1,
+    "observed_triples_total": 1783866,
+    "personas": 60,
+    "span_years": [
+      1
+    ],
+    "triples_per_domain": {
+      "calendar": 94430,
+      "communication": 339937,
+      "contacts": 169697,
+      "documents": 3804,
+      "finance": 233789,
+      "health": 5784,
+      "other": 333172,
+      "sensor": 600580,
+      "travel": 2673
+    },
+    "triples_per_graph": {
+      "background_kg": 14640,
+      "benchmark_annotations": 246596,
+      "observed_pkg": 1783866,
+      "private_truth": 24284
+    },
+    "version": "1.0"
+  }
+}

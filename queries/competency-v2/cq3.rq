@@ -1,0 +1,29 @@
+# CQ3: What are the persona's interests, preferences, and goals?
+# Graphs read: observed_pkg. The observed graph carries interests only (llmp:hasInterest,
+#   each with a polarity and a topic). Goals (llmp:hasGoal) and the dietary preference are
+#   emitted only in private_truth / persona_card, so this query cannot return them.
+# Applicable when: the persona card has interests, preferences, or goals.
+# Truth: persona_card (interests + preferences + goals).
+# truth_source: hidden truth
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?value WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona llmp:hasInterest ?i .
+    ?i llmp:preferenceTarget/skos:prefLabel ?topic ;
+       llmp:preferencePolarity ?pol .
+    BIND("Interest" AS ?type)
+    BIND(CONCAT(STRAFTER(STR(?pol), "vocab/"), ": ", STR(?topic)) AS ?value)
+  }
+}
+ORDER BY ?value

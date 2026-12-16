@@ -1,0 +1,69 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix cardshapes: <https://w3id.org/synthpkg/shapes/card#> .
+
+# Shapes for the standalone LLMP persona card (persona_card.ttl). The card is
+# pure LLMP, so the shapes use only LLMP / schema.org terms.
+
+cardshapes:PersonaCardShape
+    a sh:NodeShape ;
+    sh:name "LLMP persona card shape" ;
+    sh:description "A persona card carries identity, occupation, home, the five Big Five trait assessments, 2-4 goals, 1-3 needs and the decision-style and level attributes." ;
+    sh:targetClass llmp:LLMPersona ;
+    sh:property [ sh:path llmp:hasFullName ; sh:minCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path llmp:hasGender ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasAgentType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasApparentAge ; sh:minCount 1 ; sh:maxCount 1 ; sh:node cardshapes:ApparentAgeShape ] ;
+    sh:property [ sh:path llmp:hasOccupation ; sh:minCount 1 ; sh:class schema:Occupation ] ;
+    sh:property [ sh:path llmp:hasAffiliation ; sh:class foaf:Organization ] ;
+    sh:property [ sh:path llmp:hasHomeLocation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasTraitAssessment ; sh:minCount 5 ; sh:maxCount 5 ; sh:node cardshapes:TraitShape ] ;
+    sh:property [ sh:path llmp:hasGoal ; sh:minCount 2 ; sh:maxCount 4 ; sh:node cardshapes:GoalShape ] ;
+    sh:property [ sh:path llmp:hasNeed ; sh:minCount 1 ; sh:maxCount 3 ; sh:node cardshapes:NeedShape ] ;
+    sh:property [ sh:path llmp:hasRiskAttitude ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasDecisionSpeed ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasCollaborationPreference ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasAutonomyLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path llmp:hasConfidenceLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path llmp:hasInformationSeekingLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path llmp:hasPersistenceLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path llmp:hasInterest ; sh:node cardshapes:PreferenceShape ] ;
+    sh:property [ sh:path llmp:hasPreference ; sh:node cardshapes:PreferenceShape ] ;
+    sh:property [ sh:path foaf:img ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:image ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+cardshapes:ApparentAgeShape
+    a sh:NodeShape ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+cardshapes:TraitShape
+    a sh:NodeShape ;
+    sh:property [ sh:path llmp:assessesTrait ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasTraitIntensity ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ] ;
+    sh:property [ sh:path llmp:hasTraitExpression ; sh:minCount 1 ; sh:datatype rdf:langString ] .
+
+cardshapes:GoalShape
+    a sh:NodeShape ;
+    sh:property [ sh:path llmp:hasGoalType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasPriority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+cardshapes:NeedShape
+    a sh:NodeShape ;
+    sh:property [ sh:path llmp:hasNeedType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasPriority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+cardshapes:PreferenceShape
+    a sh:NodeShape ;
+    sh:description "preferenceStrength is optional: observed entertainment items carry none. preferenceTarget is an IRI (llmp:preferenceTarget is an owl:ObjectProperty)." ;
+    sh:property [ sh:path llmp:preferencePolarity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:preferenceStrength ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path llmp:preferenceTarget ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .

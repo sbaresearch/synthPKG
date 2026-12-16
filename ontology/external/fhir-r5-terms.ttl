@@ -1,0 +1,58 @@
+# FHIR R5 RDF terms that SynthPKG data uses (https://hl7.org/fhir/R5/rdf.html).
+#
+# Minimal declarations for vocabulary closure; the authoritative definitions are the FHIR R5 RDF ontology
+# (http://hl7.org/fhir/, unversioned namespace). fhir: terms are described once, here;
+# synthpkg.ttl may only carry bare owl:Class declarations for the fhir: IRIs its own axioms reference
+# (OWL API tools need them to tell a class from a datatype). Add a term here when the generator starts emitting it.
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ── Resource and datatype classes ───────────────────────────────────────────
+
+fhir:Condition a owl:Class ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/condition.html> ;
+    rdfs:comment "FHIR R5 Condition: a clinical condition, problem or diagnosis of a patient. Minimal declaration for vocabulary closure." .
+
+fhir:Medication a owl:Class ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/medication.html> ;
+    rdfs:comment "FHIR R5 Medication: a medication definition, here a persona's medication. Minimal declaration for vocabulary closure." .
+
+fhir:MedicationKnowledge a owl:Class ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/medicationknowledge.html> ;
+    rdfs:comment "FHIR R5 MedicationKnowledge: the drug concept in the background graph. Minimal declaration for vocabulary closure." .
+
+fhir:CodeableConcept a owl:Class ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/datatypes.html#CodeableConcept> ;
+    rdfs:comment "FHIR R5 CodeableConcept: a concept with one or more Codings. Minimal declaration for vocabulary closure." .
+
+fhir:Coding a owl:Class ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/datatypes.html#Coding> ;
+    rdfs:comment "FHIR R5 Coding: a code in a code system. Minimal declaration for vocabulary closure." .
+
+# ── Properties (R5 RDF element names are unprefixed; primitives sit behind fhir:v) ──
+
+fhir:code a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "On a resource (Condition, Medication, MedicationKnowledge): its CodeableConcept. On a Coding: the code primitive (a node whose fhir:v is the string). Minimal declaration for vocabulary closure." .
+
+fhir:coding a owl:ObjectProperty ;
+    rdfs:domain fhir:CodeableConcept ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "The Codings of a CodeableConcept, as an rdf:List (R5 RDF represents repeating elements as lists). Minimal declaration for vocabulary closure." .
+
+fhir:system a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "The code system of a Coding, a uri primitive (fhir:v with xsd:anyURI). Minimal declaration for vocabulary closure." .
+
+fhir:display a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "The human-readable name of a Coding, a string primitive. Minimal declaration for vocabulary closure." .
+
+fhir:text a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "Plain-text representation of a CodeableConcept, a string primitive. Declared for completeness; not emitted yet." .
+
+fhir:v a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hl7.org/fhir/R5/rdf.html> ;
+    rdfs:comment "The value of a FHIR primitive: every primitive element is a node whose fhir:v carries the literal. Minimal declaration for vocabulary closure." .

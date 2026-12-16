@@ -1,0 +1,230 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_frequent_traveler/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:country_AT a schema:Country ;
+    schema:name "AT" .
+
+data:persona_001 a foaf:Person,
+        llmp:LLMPersona ;
+    foaf:img data:persona_001_portrait ;
+    schema:image <persona_portrait.png> ;
+    schema:memberOf data:persona_001_project_0 ;
+    llmp:hasAffiliation data:org_fresenius_kabi_austria ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge data:persona_001_age ;
+    llmp:hasAutonomyLevel 0.7 ;
+    llmp:hasBackstory "Fridolin Buchinger comes from Austria and has built his professional life in Graz. His work path centres on commercial account development, with practical learning through client discussions and proposal preparation rather than a stated academic credential. He works as a Business Development Manager at Fresenius Kabi Austria, dividing his working time between home and the office and using public transport to reach work. He shares a rented home with his partner, Chris Tiefenbacher, where conference paperwork sometimes occupies the table before departure. Running and tennis give his free time a different rhythm from presentations and account planning."@en ;
+    llmp:hasBehaviorDescription "He reserves uninterrupted time for client briefs before opening the pipeline discussion to colleagues. Receipt handling is immediate enough that expense reports rarely require reconstructing a whole journey. His October conference visit to London by flight made him particularly careful to finish presentation revisions before departure. He returns to running and tennis after demanding work periods without trying to compensate with an excessively hard session."@en ;
+    llmp:hasBirthDate "1981-01-08"^^xsd:date ;
+    llmp:hasBirthEvent data:persona_001_birth ;
+    llmp:hasCareerPosition data:persona_001_employment_1 ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceConsultative ;
+    llmp:hasConfidenceLevel 0.5 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedModerate ;
+    llmp:hasFullName "Fridolin Buchinger"@en ;
+    llmp:hasGender llmpv:man ;
+    llmp:hasGoal data:persona_001_goal_0,
+        data:persona_001_goal_1,
+        data:persona_001_goal_2 ;
+    llmp:hasHomeLocation data:persona_001_location_home ;
+    llmp:hasInformationSeekingLevel 0.8 ;
+    llmp:hasInterest data:persona_001_entertainment_0,
+        data:persona_001_entertainment_1,
+        data:persona_001_entertainment_narrative_0,
+        data:persona_001_entertainment_narrative_1,
+        data:persona_001_entertainment_narrative_2,
+        data:persona_001_entertainment_narrative_3,
+        data:persona_001_entertainment_narrative_4,
+        data:persona_001_interest_0,
+        data:persona_001_interest_1 ;
+    llmp:hasLifeEvent data:persona_001_life_event_0 ;
+    llmp:hasNationality data:country_AT ;
+    llmp:hasNeed data:persona_001_need_0,
+        data:persona_001_need_1 ;
+    llmp:hasOccupation data:persona_001_occupation ;
+    llmp:hasPersistenceLevel 0.8 ;
+    llmp:hasPersonalDescription "At home, Fridolin likes to unpack promptly so that work travel does not spill into every evening with Chris. His migraines have been quiet, and he keeps Sumatriptan 100mg available only if needed. He manages hypertension with Amlodipine 5mg and brings home measurements to Dr. Igor Danninger. Anxiety still makes uncertain arrangements harder to leave alone, and Sertraline 50mg supports his daily steadiness."@en ;
+    llmp:hasPreference data:persona_001_dietary ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Chris Tiefenbacher is his partner and the person he discusses household spending with. Emanuel Neumann is a colleague he can speak candidly with about a difficult client conversation. Carlo Siller shares his interest in tennis, and arranging a court gives them an easy reason to catch up. Fridolin contributes readily in conversation but does not feel obliged to keep every pause filled."@en ;
+    llmp:hasTraitAssessment data:persona_001_trait_agreeableness,
+        data:persona_001_trait_conscientiousness,
+        data:persona_001_trait_extraversion,
+        data:persona_001_trait_neuroticism,
+        data:persona_001_trait_openness ;
+    llmp:mayDo "Pay more for a booking that protects an important presentation schedule"@en ;
+    llmp:mustDo "Confirm prescription supply before departure"@en,
+        "Reconcile conference receipts before the reimbursement deadline"@en ;
+    llmp:mustNotDo "Promise a client delivery terms that have not been confirmed"@en ;
+    llmp:shouldDo "Check court availability before inviting Carlo"@en,
+        "Reserve proposal-writing time before a client presentation"@en ;
+    llmp:shouldNotDo "Fill the evening before departure with unfinished work"@en ;
+    llmp:usesDecisionCriterion llmpv:costCriterion,
+        llmpv:feasibilityCriterion,
+        llmpv:trustCriterion .
+
+data:persona_001_age a schema:QuantitativeValue ;
+    schema:value 42 .
+
+data:persona_001_birth a bio:Birth ;
+    bio:date "1981-01-08"^^xsd:date .
+
+data:persona_001_dietary a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.8 ;
+    llmp:preferenceTarget data:topic_vegetarian_35a14b .
+
+data:persona_001_employment_1 a bio:Position,
+        schema:EmployeeRole ;
+    schema:employee data:persona_001 ;
+    schema:roleName "Business Development Manager"@en ;
+    schema:startDate "2024-01-01"^^xsd:date ;
+    schema:worksFor data:org_fresenius_kabi_austria .
+
+data:persona_001_entertainment_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_travel_podcasts_7d934d .
+
+data:persona_001_entertainment_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_jazz_6abc74 .
+
+data:persona_001_entertainment_narrative_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_documentary__netflix__80b1c5 .
+
+data:persona_001_entertainment_narrative_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_science__spotify__0c26d1 .
+
+data:persona_001_entertainment_narrative_2 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_tennis_coverage__eurospo_bb7cf9 .
+
+data:persona_001_entertainment_narrative_3 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_running_technique__youtu_a4ee51 .
+
+data:persona_001_entertainment_narrative_4 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_tennis_interviews__spoti_60e6f2 .
+
+data:persona_001_goal_0 a llmp:Goal ;
+    rdfs:label "Improve conversion of qualified client opportunities through clearer follow-up proposals"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 3 .
+
+data:persona_001_goal_1 a llmp:Goal ;
+    rdfs:label "Improve tennis serve placement without rushing the second serve"@en ;
+    llmp:hasGoalType llmpv:learningGoal ;
+    llmp:hasPriority 2 .
+
+data:persona_001_goal_2 a llmp:Goal ;
+    rdfs:label "Keep running sessions manageable around conference commitments"@en ;
+    llmp:hasGoalType llmpv:secondaryGoal ;
+    llmp:hasPriority 1 .
+
+data:persona_001_interest_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.88 ;
+    llmp:preferenceTarget data:topic_running_at_a_sustainable_a9265e .
+
+data:persona_001_interest_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceStrength 0.91 ;
+    llmp:preferenceTarget data:topic_tennis_serve_technique_a_dd5fcb .
+
+data:persona_001_life_event_0 a bio:Event .
+
+data:persona_001_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Graz"@en ;
+    schema:geo data:persona_001_geo_home ;
+    schema:postalCode "8045"^^xsd:string ;
+    schema:streetAddress "Strasserhofweg 67"@en .
+
+data:persona_001_need_0 a llmp:Need ;
+    rdfs:label "A complete receipt trail for conference reimbursement"@en ;
+    llmp:hasNeedTrigger "When submitting an expense report"@en ;
+    llmp:hasNeedType llmpv:functionalNeed ;
+    llmp:hasPriority 2 .
+
+data:persona_001_need_1 a llmp:Need ;
+    rdfs:label "Clear prescription supply instructions before departure"@en ;
+    llmp:hasNeedTrigger "When preparing for a conference trip"@en ;
+    llmp:hasNeedType llmpv:informationNeed ;
+    llmp:hasPriority 1 .
+
+data:persona_001_occupation a schema:Occupation ;
+    schema:name "Business Development Manager"@en .
+
+data:persona_001_portrait a foaf:Image ;
+    schema:contentUrl "persona_portrait.png"^^xsd:string ;
+    schema:encodingFormat "image/png"^^xsd:string .
+
+data:persona_001_trait_agreeableness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "He negotiates tennis bookings around his friend's availability."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_conscientiousness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "He attaches receipts before closing an expense claim."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_001_trait_extraversion a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "He is comfortable presenting but leaves space for client questions."@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_001_trait_neuroticism a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "Unclear departure arrangements can occupy his attention until they are resolved."@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_001_trait_openness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "He tests different presentation approaches when a client needs a clearer explanation."@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:topic_documentary__netflix__80b1c5 a skos:Concept ;
+    skos:prefLabel "documentary (Netflix)"@en .
+
+data:topic_jazz_6abc74 a skos:Concept ;
+    skos:prefLabel "jazz"@en .
+
+data:topic_running_at_a_sustainable_a9265e a skos:Concept ;
+    skos:prefLabel "Running at a sustainable pace"@en .
+
+data:topic_running_technique__youtu_a4ee51 a skos:Concept ;
+    skos:prefLabel "running technique (YouTube)"@en .
+
+data:topic_science__spotify__0c26d1 a skos:Concept ;
+    skos:prefLabel "science (Spotify)"@en .
+
+data:topic_tennis_coverage__eurospo_bb7cf9 a skos:Concept ;
+    skos:prefLabel "tennis coverage (Eurosport)"@en .
+
+data:topic_tennis_interviews__spoti_60e6f2 a skos:Concept ;
+    skos:prefLabel "tennis interviews (Spotify)"@en .
+
+data:topic_tennis_serve_technique_a_dd5fcb a skos:Concept ;
+    skos:prefLabel "Tennis serve technique and match play"@en .
+
+data:topic_travel_podcasts_7d934d a skos:Concept ;
+    skos:prefLabel "travel podcasts"@en .
+
+data:topic_vegetarian_35a14b a skos:Concept ;
+    skos:prefLabel "vegetarian"@en .
+
+data:org_fresenius_kabi_austria a foaf:Organization,
+        schema:Organization ;
+    schema:name "Fresenius Kabi Austria"@en .
+

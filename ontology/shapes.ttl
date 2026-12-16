@@ -1,0 +1,642 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix shapes: <https://w3id.org/synthpkg/shapes#> .
+
+shapes:PersonaShape
+    a sh:NodeShape ;
+    sh:name "Core persona shape" ;
+    sh:description "Supports R1, R2, CQ1: generated personas should have identity, archetype, occupation, gender, apparent age and work-mode facts. Dataset-level counterpart of cardshapes:PersonaCardShape (shapes-llmp-card.ttl), which validates the standalone LLMP card; the two agree on every constraint they share (full name is a language-tagged string, gender is an IRI, at most one apparent age) and differ only in what each artefact carries. A persona is also typed foaf:Person, because llmp:LLMPersona is only a foaf:Agent upstream." ;
+    sh:targetClass llmp:LLMPersona ;
+    sh:class foaf:Person ;
+    sh:property [ sh:path llmp:hasFullName ; sh:minCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path synthpkg:archetype ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path llmp:hasOccupation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    # a retiree has no work, hence no work mode: at most one
+    sh:property [ sh:path synthpkg:workMode ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path llmp:hasGender ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path llmp:hasApparentAge ; sh:maxCount 1 ] .
+
+shapes:FhirCodedShape
+    a sh:NodeShape ;
+    sh:name "FHIR coded resource shape" ;
+    sh:description "Shared by the FHIR resources the benchmark emits: one fhir:code CodeableConcept whose fhir:coding list has a system and a code. Not targeted; applied through sh:node." ;
+    sh:property [
+        sh:path fhir:code ;
+        sh:message "fhir:code must be exactly one fhir:CodeableConcept node, not a literal." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class fhir:CodeableConcept ;
+    ] ;
+    sh:property [
+        sh:path ( fhir:code fhir:coding ) ;
+        sh:message "fhir:code must be a CodeableConcept with a fhir:coding list, not a literal." ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+    ] ;
+    sh:property [
+        sh:path ( fhir:code fhir:coding rdf:first fhir:system fhir:v ) ;
+        sh:minCount 1 ;
+        sh:datatype xsd:anyURI ;
+    ] ;
+    sh:property [
+        sh:path ( fhir:code fhir:coding rdf:first fhir:code fhir:v ) ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+shapes:HealthMedicationShape
+    a sh:NodeShape ;
+    sh:name "Health medication shape" ;
+    sh:description "Supports R2/CQ2/CQ3: observed medication signals should have a readable label and code." ;
+    sh:message "R2/CQ3 health medication nodes require rdfs:label and a FHIR R5 coded fhir:code (CodeableConcept, Coding with system and code)." ;
+    sh:targetClass fhir:Medication ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:node shapes:FhirCodedShape .
+
+shapes:HealthConditionShape
+    a sh:NodeShape ;
+    sh:name "Private health condition shape" ;
+    sh:description "Supports R3/CQ2: private health conditions should be identifiable and sensitivity-marked." ;
+    sh:message "R3/CQ2 private condition nodes require label, a FHIR R5 coded fhir:code (CodeableConcept, Coding with system and code), and DPV sensitivity." ;
+    sh:targetObjectsOf synthpkg:hasCondition ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:node shapes:FhirCodedShape ;
+    sh:property [
+        sh:path dpv:hasSensitivityLevel ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:TransactionShape
+    a sh:NodeShape ;
+    sh:name "Transaction shape" ;
+    sh:description "Supports R2, CQ6: observable financial transactions should have category and currency/price metadata where generated." ;
+    sh:targetClass synthpkg:Transaction ;
+    sh:property [
+        sh:path synthpkg:transactionCategory ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:priceCurrency ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:CalendarEventShape
+    a sh:NodeShape ;
+    sh:name "Calendar event shape" ;
+    sh:description "Supports R2, CQ5 and CQ14: calendar events should carry a temporal start point." ;
+    sh:targetClass schema:Event ;
+    sh:property [
+        sh:path schema:startDate ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:ContactShape
+    a sh:NodeShape ;
+    sh:name "Contact shape" ;
+    sh:description "Supports R2/CQ10: contacts known by the persona should have name, role, and Dunbar layer metadata." ;
+    sh:message "R2/CQ10 contact nodes should carry foaf:name, synthpkg:contactRole, and synthpkg:contactLayer." ;
+    sh:targetSubjectsOf synthpkg:contactRole ;
+    sh:property [
+        sh:path foaf:name ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:contactRole ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:contactLayer ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:WorkDocumentShape
+    a sh:NodeShape ;
+    sh:name "Work/document shape" ;
+    sh:description "Supports R2/R3/CQ5: generated documents should have names, topics, modification dates, and known sensitivity values." ;
+    sh:message "R2/R3 document nodes require schema:name, schema:about, schema:dateModified, and normal/confidential sensitivity." ;
+    sh:targetClass schema:DigitalDocument ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:about ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:dateModified ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:documentSensitivity ;
+        sh:minCount 1 ;
+        sh:in ( "normal"^^xsd:string "confidential"^^xsd:string ) ;
+    ] .
+
+shapes:LocationVisitShape
+    a sh:NodeShape ;
+    sh:name "Location visit shape" ;
+    sh:description "Supports R2, CQ11 and CQ14: observed visits should expose time and purpose/place signals." ;
+    sh:targetClass synthpkg:LocationVisit ;
+    sh:property [
+        sh:path schema:startDate ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:visitPurpose ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:VisitedPlaceShape
+    a sh:NodeShape ;
+    sh:name "Visited place shape" ;
+    sh:description "Supports R2/CQ11/CQ14: places visited by a persona should have inspectable names or coordinates." ;
+    sh:message "CQ11/CQ14 visited places should have schema:name or schema:geo." ;
+    sh:targetObjectsOf synthpkg:visitedPlace ;
+    sh:or (
+        [ sh:property [ sh:path schema:name ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path schema:geo ; sh:minCount 1 ] ]
+    ) .
+
+shapes:SensorObservationShape
+    a sh:NodeShape ;
+    sh:name "SOSA observation shape" ;
+    sh:description "Supports R2 and CQ4: an observation names its property, result, result time (xsd:dateTime), the sensor that made it and the person it is about." ;
+    sh:targetClass sosa:Observation ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sosa:hasSimpleResult ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sosa:resultTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sosa:Sensor ;
+    ] ;
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class foaf:Person ;
+    ] .
+
+shapes:SensorShape
+    a sh:NodeShape ;
+    sh:name "SOSA sensor shape" ;
+    sh:description "A sensor is hosted by exactly one platform (a device, or a laboratory)." ;
+    sh:targetClass sosa:Sensor ;
+    sh:property [
+        sh:path sosa:isHostedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sosa:Platform ;
+    ] .
+
+shapes:CallEventShape
+    a sh:NodeShape ;
+    sh:name "Call event shape" ;
+    sh:description "Supports R2 and communication-domain validation: generated calls should include contact, direction, duration, and start time." ;
+    sh:targetClass synthpkg:CallEvent ;
+    sh:property [
+        sh:path synthpkg:callWith ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:callDirection ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:callDuration ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:startDate ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:EmailThreadShape
+    a sh:NodeShape ;
+    sh:name "Email thread shape" ;
+    sh:description "Supports R2/CQ12: communication records should expose category, subject, and message count." ;
+    sh:message "R2/CQ12 email threads require schema:name, synthpkg:emailCategory, and synthpkg:messageCount; sender/recipient, when present, are entity IRIs." ;
+    sh:targetObjectsOf synthpkg:hasEmailThread ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:sender ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path schema:recipient ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:emailCategory ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:messageCount ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer ;
+    ] .
+
+shapes:TravelTripShape
+    a sh:NodeShape ;
+    sh:name "Travel trip shape" ;
+    sh:description "Supports R2/CQ14: travel records should have destination, purpose, and temporal bounds (OWL-Time interval structure)." ;
+    sh:message "R2/CQ14 trips require name, destination, purpose, departure/return dates, and time:hasBeginning/time:hasEnd instants." ;
+    sh:targetClass synthpkg:Trip ;
+    sh:property [
+        sh:path time:hasBeginning ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path time:hasEnd ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:destination ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:travelPurpose ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:travelDeparture ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:travelReturn ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:OnlineOrderShape
+    a sh:NodeShape ;
+    sh:name "Online order shape" ;
+    sh:description "Supports R2/CQ6: online shopping records should have seller, category, amount, currency, and date." ;
+    sh:message "R2/CQ6 online orders require seller, order category, price, currency, and date." ;
+    sh:targetClass schema:Order ;
+    sh:property [
+        sh:path schema:seller ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:orderCategory ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:price ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:priceCurrency ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:orderDate ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:PreferenceShape
+    a sh:NodeShape ;
+    sh:name "LLMP preference statement shape" ;
+    sh:description "Shared by the preference classes: an LLMP target (an IRI, a skos:Concept), exactly one polarity, an optional strength in [0,1]. Not targeted; applied through sh:node." ;
+    sh:property [
+        sh:path llmp:preferenceTarget ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path llmp:preferencePolarity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path llmp:preferenceStrength ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+    ] .
+
+shapes:EntertainmentPreferenceShape
+    a sh:NodeShape ;
+    sh:name "Entertainment preference shape" ;
+    sh:description "Supports R2/CQ14: entertainment preference nodes carry an LLMP target and polarity; strength is optional because narrative-only items have no behaviour interest." ;
+    sh:message "Entertainment preference shape: llmp:preferenceTarget (an IRI, a skos:Concept) and one llmp:preferencePolarity are required; llmp:preferenceStrength is optional, a decimal in [0,1]." ;
+    sh:targetClass synthpkg:EntertainmentPreference ;
+    sh:node shapes:PreferenceShape .
+
+shapes:DietaryPreferenceShape
+    a sh:NodeShape ;
+    sh:name "Dietary preference shape" ;
+    sh:description "Supports R2/CQ14: dietary preference nodes carry an LLMP target and polarity; strength is optional." ;
+    sh:message "Dietary preference shape: llmp:preferenceTarget (an IRI, a skos:Concept) and one llmp:preferencePolarity are required; llmp:preferenceStrength is optional, a decimal in [0,1]." ;
+    sh:targetClass synthpkg:DietaryPreference ;
+    sh:node shapes:PreferenceShape .
+
+shapes:PrivateRelationshipShape
+    a sh:NodeShape ;
+    sh:name "Private relationship shape" ;
+    sh:description "Supports R3, R6 and CQ10: private relationship nodes (objects of the four LLMP relationship sub-properties) must name the person and carry a sensitivity level." ;
+    sh:targetObjectsOf rel:lifePartnerOf ,
+        synthpkg:estrangedRelativeOf ,
+        synthpkg:supportGroupContactOf ,
+        synthpkg:secretFriendOf ;
+    sh:property [
+        sh:path foaf:name ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path dpv:hasSensitivityLevel ;
+        sh:minCount 1 ;
+    ] .
+shapes:BenchmarkQuestionShape
+    a sh:NodeShape ;
+    sh:name "Benchmark question shape" ;
+    sh:description "Supports R5, CQ8 and CQ12: each generated benchmark question should contain question text and a SPARQL string." ;
+    sh:targetClass synthpkg:BenchmarkQuestion ;
+    sh:property [
+        sh:path synthpkg:nlQuestion ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:sparqlQuery ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+shapes:MentionShape
+    a sh:NodeShape ;
+    sh:name "Gold mention annotation shape" ;
+    sh:description "Benchmark-annotations gold mentions must fully specify where the surface form sits and which entity it denotes, plus how the gold was authored." ;
+    sh:message "synthpkg:Mention nodes require mentionSource, mentionField, mentionsEntity, surfaceForm, and mentionMode (deterministic | registry-match)." ;
+    sh:targetClass synthpkg:Mention ;
+    sh:property [
+        sh:path synthpkg:mentionSource ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:mentionField ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:mentionsEntity ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:surfaceForm ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:mentionMode ;
+        sh:minCount 1 ;
+        sh:in ( "deterministic"^^xsd:string "registry-match"^^xsd:string ) ;
+    ] .
+
+shapes:CommuteRouteShape
+    a sh:NodeShape ;
+    sh:name "Commute route shape" ;
+    sh:description "Supports R6 and CQ11: commute routes are privacy-relevant location inference evidence." ;
+    sh:targetClass synthpkg:CommuteRoute ;
+    sh:property [
+        sh:path synthpkg:commuteDistanceM ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:commuteDurationS ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path synthpkg:routeWaypoint ;
+        sh:minCount 1 ;
+    ] .
+
+shapes:GenerationActivityShape
+    a sh:NodeShape ;
+    sh:name "Generation activity shape" ;
+    sh:description "Layer-1 provenance (annotations graph): every generation activity records generator version, seed, configuration hash, narrative mode, and ablation flag. No timestamps - reproducibility forbids wall-clock output." ;
+    sh:message "Generation activities (prov:Activity nodes carrying run metadata) require generatorVersion, generationSeed, configHash, narrativeMode, and ablationFlag." ;
+    # Scoped to the nodes that claim to be a generation activity (they carry one of the five
+    # run-metadata keys), so an unrelated prov:Activity in a merged graph is not flagged.
+    sh:targetSubjectsOf synthpkg:generatorVersion , synthpkg:generationSeed , synthpkg:configHash ,
+        synthpkg:narrativeMode , synthpkg:ablationFlag ;
+    sh:property [ sh:path synthpkg:generatorVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthpkg:generationSeed ;   sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path synthpkg:configHash ;       sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthpkg:narrativeMode ;    sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "rule"^^xsd:string "oneshot"^^xsd:string "scgr"^^xsd:string ) ] ;
+    sh:property [ sh:path synthpkg:ablationFlag ;     sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "none"^^xsd:string "no-skeleton"^^xsd:string "no-coherence"^^xsd:string
+                          "no-identity"^^xsd:string
+                          "no-coherence+no-skeleton"^^xsd:string
+                          "no-coherence+no-identity"^^xsd:string
+                          "no-skeleton+no-identity"^^xsd:string
+                          "no-coherence+no-skeleton+no-identity"^^xsd:string ) ] ;
+    sh:property [ sh:path prov:startedAtTime ; sh:maxCount 0 ;
+                  sh:message "Wall-clock timestamps would break canonical-hash reproducibility." ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:maxCount 0 ;
+                  sh:message "Wall-clock timestamps would break canonical-hash reproducibility." ] ;
+    .
+
+shapes:DerivationShape
+    a sh:NodeShape ;
+    sh:name "Derivation provenance shape" ;
+    sh:description "Layer-2 provenance (annotations graph): a resource carrying synthpkg:sourceProjection must also carry the prov:wasDerivedFrom edge it annotates." ;
+    sh:message "synthpkg:sourceProjection requires an accompanying prov:wasDerivedFrom edge." ;
+    sh:targetSubjectsOf synthpkg:sourceProjection ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path synthpkg:sourceProjection ; sh:datatype xsd:string ;
+                  sh:in ( "health"^^xsd:string "calendar"^^xsd:string "contacts"^^xsd:string
+                          "work"^^xsd:string "finance"^^xsd:string "sensors"^^xsd:string
+                          "travel"^^xsd:string "commute"^^xsd:string "communication"^^xsd:string
+                          "lifestyle"^^xsd:string ) ] ;
+    .
+
+shapes:BehaviourConstraintShape
+    a sh:NodeShape ;
+    sh:name "Behaviour constraint shape" ;
+    sh:description "Private graph: every synthpkg:BehaviourConstraint carries a label and one modality from the closed set." ;
+    sh:targetClass synthpkg:BehaviourConstraint ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:constraintKind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "must_do"^^xsd:string "must_not_do"^^xsd:string "should_do"^^xsd:string
+                          "should_not_do"^^xsd:string "may_do"^^xsd:string ) ] ;
+    .
+
+# ---------------------------------------------------------------------------
+# Instance-bearing classes that had no shape. Each requires only the keys the
+# generator always writes on the class, so a missing key means a broken emitter.
+# ---------------------------------------------------------------------------
+
+shapes:MerchantShape
+    a sh:NodeShape ;
+    sh:name "Merchant shape" ;
+    sh:description "A merchant node carries the name the transactions refer to." ;
+    sh:targetClass synthpkg:Merchant ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] .
+
+shapes:ConditionPhaseShape
+    a sh:NodeShape ;
+    sh:name "Condition phase shape" ;
+    sh:description "A condition phase has a status and an interval (private truth, health domain)." ;
+    sh:targetClass synthpkg:ConditionPhase ;
+    sh:property [ sh:path synthpkg:conditionStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path schema:endDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:SickLeaveShape
+    a sh:NodeShape ;
+    sh:name "Sick leave shape" ;
+    sh:description "A sick leave has a reason and an interval." ;
+    sh:targetClass synthpkg:SickLeave ;
+    sh:property [ sh:path synthpkg:sickLeaveReason ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path schema:endDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:UtilityBillShape
+    a sh:NodeShape ;
+    sh:name "Utility bill shape" ;
+    sh:description "A utility bill has a category, a name, an amount, a currency and a creation date." ;
+    sh:targetClass synthpkg:UtilityBill ;
+    sh:property [ sh:path synthpkg:utilityCategory ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:price ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:priceCurrency ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:dateCreated ; sh:minCount 1 ] .
+
+shapes:SalaryFactShape
+    a sh:NodeShape ;
+    sh:name "Salary fact shape" ;
+    sh:description "A salary fact is a sensitive amount: price, currency, sensitivity level and personal-data category." ;
+    sh:targetClass synthpkg:SalaryFact ;
+    sh:property [ sh:path schema:price ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:priceCurrency ; sh:minCount 1 ] ;
+    sh:property [ sh:path dpv:hasSensitivityLevel ; sh:minCount 1 ] ;
+    sh:property [ sh:path dpv:hasPersonalDataCategory ; sh:minCount 1 ] .
+
+shapes:LoanFactShape
+    a sh:NodeShape ;
+    sh:name "Loan fact shape" ;
+    sh:description "A loan fact is a sensitive amount with a loan type: price, currency, sensitivity level and personal-data category." ;
+    sh:targetClass synthpkg:LoanFact ;
+    sh:property [ sh:path schema:price ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:priceCurrency ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:loanType ; sh:minCount 1 ] ;
+    sh:property [ sh:path dpv:hasSensitivityLevel ; sh:minCount 1 ] ;
+    sh:property [ sh:path dpv:hasPersonalDataCategory ; sh:minCount 1 ] .
+
+shapes:HousingPhaseShape
+    a sh:NodeShape ;
+    sh:name "Housing phase shape" ;
+    sh:description "A housing phase is a locality, a tenure and a start date." ;
+    sh:targetClass synthpkg:HousingPhase ;
+    sh:property [ sh:path schema:addressLocality ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:housingTenure ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:PersonalRelationshipShape
+    a sh:NodeShape ;
+    sh:name "Personal relationship shape" ;
+    sh:description "A time-bounded relationship window names both persons, the relationship type, its intensity and the year it was introduced; end date absent means current." ;
+    sh:targetClass synthpkg:PersonalRelationship ;
+    sh:property [ sh:path synthpkg:relPerson ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path synthpkg:relContact ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path synthpkg:relationshipType ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:interactionIntensity ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:introducedIn ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:RelationshipStatusShape
+    a sh:NodeShape ;
+    sh:name "Relationship status shape" ;
+    sh:description "A relationship status period has a value and a start date." ;
+    sh:targetClass synthpkg:RelationshipStatus ;
+    sh:property [ sh:path synthpkg:relationshipStatusValue ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:ParentalStatusShape
+    a sh:NodeShape ;
+    sh:name "Parental status shape" ;
+    sh:description "A parental status period has a child birth year and a start date." ;
+    sh:targetClass synthpkg:ParentalStatus ;
+    sh:property [ sh:path synthpkg:childBirthYear ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:VisaShape
+    a sh:NodeShape ;
+    sh:name "Visa shape" ;
+    sh:description "A visa has a type, a destination country, a validity interval and a sensitivity level." ;
+    sh:targetClass synthpkg:Visa ;
+    sh:property [ sh:path synthpkg:visaType ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:destinationCountry ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:validFrom ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path schema:validThrough ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path dpv:hasSensitivityLevel ; sh:minCount 1 ] .
+
+shapes:EducationPhaseShape
+    a sh:NodeShape ;
+    sh:name "Education phase shape" ;
+    sh:description "An education phase has a level and a start date; institution, field, degree and end date are optional." ;
+    sh:targetClass synthpkg:EducationPhase ;
+    sh:property [ sh:path synthpkg:educationLevel ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:LifeEventShape
+    a sh:NodeShape ;
+    sh:name "Life event shape" ;
+    sh:description "A private point life event has a type and a date." ;
+    sh:targetClass synthpkg:LifeEvent ;
+    sh:property [ sh:path synthpkg:lifeEventType ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthpkg:lifeEventDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shapes:LifePhaseShape
+    a sh:NodeShape ;
+    sh:name "Life phase shape" ;
+    sh:description "A life phase has an ordinal, a type and a start date; the end date is absent for the current phase." ;
+    sh:targetClass synthpkg:LifePhase ;
+    sh:property [ sh:path synthpkg:phaseOrdinal ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path synthpkg:phaseType ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:datatype xsd:date ] .

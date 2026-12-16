@@ -1,0 +1,8 @@
+# Baseline for (b): the asserted classes are named directly (schema:Event and the declared
+# subclasses synthpkg:CallEvent, synthpkg:LocationVisit, synthpkg:LifeEvent), run without reasoning.
+PREFIX schema: <https://schema.org/>
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+SELECT DISTINCT ?event WHERE {
+  VALUES ?c { schema:Event synthpkg:CallEvent synthpkg:LocationVisit synthpkg:LifeEvent }
+  ?event a ?c .
+}

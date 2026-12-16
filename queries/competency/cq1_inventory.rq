@@ -1,0 +1,20 @@
+# CQ1 (R1) — variant "inventory": Who is the persona and what data instances
+# exist about them (profile, events, transactions, sensor records)?
+# Instance inventory per persona (events, transactions, sensor and lab observations).
+# Source: ontology/competency_questions.md ("CQ1: Persona profile and
+# instance inventory", second block).
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?person (COUNT(DISTINCT ?e) AS ?events)
+       (COUNT(DISTINCT ?t) AS ?transactions)
+       (COUNT(DISTINCT ?o) AS ?observations) WHERE {
+  GRAPH graph:observed_pkg {
+    ?person a foaf:Person ; synthpkg:archetype ?a .
+    OPTIONAL { ?person synthpkg:hasEvent ?e }
+    OPTIONAL { ?person synthpkg:hasTransaction ?t }
+    OPTIONAL { ?o sosa:hasFeatureOfInterest ?person }
+  }
+} GROUP BY ?person

@@ -1,0 +1,26 @@
+{
+ "synthpkg-60": {
+  "personas": 60,
+  "tags": {
+   "en": 159799
+  },
+  "personas_with_other_tags": 0,
+  "other_tag_literals": 0
+ },
+ "synthpkg-60-alias": {
+  "personas": 60,
+  "tags": {
+   "en": 159739
+  },
+  "personas_with_other_tags": 0,
+  "other_tag_literals": 0
+ },
+ "synthpkg-2": {
+  "personas": 2,
+  "tags": {
+   "en": 5814
+  },
+  "personas_with_other_tags": 0,
+  "other_tag_literals": 0
+ }
+}

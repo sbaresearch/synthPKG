@@ -1,0 +1,169 @@
+@prefix bg: <https://w3id.org/synthpkg/data/background/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix ns1: <http://snomed.info/id/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema:Cardiovascular rdfs:label "Cardiology"@en ;
+    synthpkg:associatedConditionCategory bg:condition_38341003 .
+
+schema:Endocrine rdfs:label "Endocrinology"@en ;
+    synthpkg:associatedConditionCategory bg:condition_44054006 .
+
+schema:Neurologic rdfs:label "Neurology"@en ;
+    synthpkg:associatedConditionCategory bg:condition_73583000 .
+
+schema:Psychiatric rdfs:label "Psychiatry"@en ;
+    synthpkg:associatedConditionCategory bg:condition_35489007,
+        bg:condition_48694002 .
+
+synthpkg:SleepMedicine rdfs:label "Sleep Medicine"@en ;
+    synthpkg:associatedConditionCategory bg:condition_193462001 .
+
+bg:rx_amlodipine a fhir:MedicationKnowledge ;
+    rdfs:label "Amlodipine"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "17767" ] ;
+                        fhir:display [ fhir:v "amlodipine" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Amlodipine 5mg" ;
+    synthpkg:indicatesCondition bg:condition_38341003 .
+
+bg:rx_aspirin_100 a fhir:MedicationKnowledge ;
+    rdfs:label "Aspirin 100mg (OTC)"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "1191" ] ;
+                        fhir:display [ fhir:v "aspirin" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    synthpkg:conditionHint "cardiovascular prevention"^^xsd:string .
+
+bg:rx_escitalopram a fhir:MedicationKnowledge ;
+    rdfs:label "Escitalopram"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "321988" ] ;
+                        fhir:display [ fhir:v "escitalopram" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Escitalopram 10mg" ;
+    synthpkg:indicatesCondition bg:condition_35489007,
+        bg:condition_48694002 .
+
+bg:rx_melatonin a fhir:MedicationKnowledge ;
+    rdfs:label "Melatonin"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "6711" ] ;
+                        fhir:display [ fhir:v "melatonin" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Melatonin 5mg" ;
+    synthpkg:indicatesCondition bg:condition_193462001 .
+
+bg:rx_metformin a fhir:MedicationKnowledge ;
+    rdfs:label "Metformin"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "6809" ] ;
+                        fhir:display [ fhir:v "metformin" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Metformin 500mg" ;
+    synthpkg:indicatesCondition bg:condition_44054006 .
+
+bg:rx_omega3 a fhir:MedicationKnowledge ;
+    rdfs:label "Omega-3 Fish Oil"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "484348" ] ;
+                        fhir:display [ fhir:v "omega-3 acid ethyl esters (USP)" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    synthpkg:conditionHint "cardiovascular supplement"^^xsd:string .
+
+bg:rx_sertraline a fhir:MedicationKnowledge ;
+    rdfs:label "Sertraline"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "36437" ] ;
+                        fhir:display [ fhir:v "sertraline" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Sertraline 50mg" ;
+    synthpkg:indicatesCondition bg:condition_35489007,
+        bg:condition_48694002 .
+
+bg:rx_sumatriptan a fhir:MedicationKnowledge ;
+    rdfs:label "Sumatriptan"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "37418" ] ;
+                        fhir:display [ fhir:v "sumatriptan" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    schema:name "Sumatriptan 100mg" ;
+    synthpkg:indicatesCondition bg:condition_73583000 .
+
+bg:rx_vitamin_d a fhir:MedicationKnowledge ;
+    rdfs:label "Vitamin D3 2000IU"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "2418" ] ;
+                        fhir:display [ fhir:v "cholecalciferol" ] ;
+                        fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
+    synthpkg:conditionHint "bone health supplement"^^xsd:string .
+
+bg:condition_193462001 a skos:Concept ;
+    rdfs:label "Insomnia"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "193462001" ] ;
+                        fhir:display [ fhir:v "Insomnia" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:193462001 .
+
+bg:condition_38341003 a skos:Concept ;
+    rdfs:label "Hypertension"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "38341003" ] ;
+                        fhir:display [ fhir:v "Hypertension" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:38341003 .
+
+bg:condition_44054006 a skos:Concept ;
+    rdfs:label "Type 2 Diabetes Mellitus"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "44054006" ] ;
+                        fhir:display [ fhir:v "Type 2 Diabetes Mellitus" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:44054006 .
+
+bg:condition_73583000 a skos:Concept ;
+    rdfs:label "Migraine"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "73583000" ] ;
+                        fhir:display [ fhir:v "Migraine" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:73583000 .
+
+bg:condition_35489007 a skos:Concept ;
+    rdfs:label "Depressive Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "35489007" ] ;
+                        fhir:display [ fhir:v "Depressive Disorder" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:35489007 .
+
+bg:condition_48694002 a skos:Concept ;
+    rdfs:label "Anxiety Disorder"@en ;
+    fhir:code [ a fhir:CodeableConcept ;
+            fhir:coding ( [ a fhir:Coding ;
+                        fhir:code [ fhir:v "48694002" ] ;
+                        fhir:display [ fhir:v "Anxiety Disorder" ] ;
+                        fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ] ) ] ;
+    skos:exactMatch ns1:48694002 .
+

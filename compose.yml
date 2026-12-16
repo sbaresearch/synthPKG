@@ -1,0 +1,25 @@
+services:
+  viewer:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SYNTHPKG_OUT_DIR: /data/out
+    volumes:
+      - ./out:/data/out:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  generator:
+    build: .
+    profiles: ["tools"]          # never started by plain `docker compose up`
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./out:/data/out
+      - ./cache:/app/cache
+      - ./.osm_cache:/app/.osm_cache
+    entrypoint: ["synthpkg"]
+    command: ["--help"]

@@ -1,0 +1,12 @@
+{
+ "persona": "DE_expat/persona_001",
+ "entities": 101,
+ "context_labels": 617,
+ "name_markers_in_prompt": 169,
+ "gold_token_leaks": 0,
+ "leak_examples": [],
+ "prompt_in_run_cache": true,
+ "prompt_sha256": "3b956cfea2c8bf0ff2118e37dfb366abfb3dc4d59677510e747879e5fee9809f",
+ "ok": true
+}
+sample entry: e3 | names: Horst-Guenter Schmidtke | type: Person | context: callWith: [NAME]-[NAME] [NAME] (CallEvent); involvesEntity: Birthday dinner — are you coming? (Thread); involvesEntity: Re: [NAME]-[NAME] — Invitation: garden party — RSVP by Friday (Thread); involvesEntity: Re: [NAME]-[NAME] — Reminder: dinner this Friday (Thread); involvesEntity: Re: borrowing your drill (Thread); involvesEntity: Re: 

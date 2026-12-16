@@ -1,0 +1,2973 @@
+{
+ "collection": "synthpkg-60",
+ "n_personas": 60,
+ "n_test_personas": 12,
+ "splits": {
+  "all": {
+   "n_personas": 60,
+   "owl_totals": {
+    "inferred_private_triples": 0,
+    "inferred_withheld_values": 0,
+    "asserted_private_triples": 0,
+    "per_predicate": {},
+    "personas": 60
+   },
+   "categories": {
+    "condition": {
+     "facts": 134,
+     "personas": 60,
+     "explicit": {
+      "k": 0,
+      "n": 134,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.027153482879800184
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 134,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.027153482879800184
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "owl": {
+      "k": 0,
+      "n": 134,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.027153482879800184
+      ],
+      "ci_main": [
+       0.0,
+       0.027153482879800184
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_academic_researcher/persona_001#0",
+       "AT_academic_researcher/persona_001#1",
+       "AT_entrepreneur/persona_001#0",
+       "AT_expat/persona_001#0",
+       "AT_freelancer/persona_001#0",
+       "AT_freelancer/persona_001#1",
+       "AT_freelancer/persona_001#2",
+       "AT_frequent_traveler/persona_001#0",
+       "AT_frequent_traveler/persona_001#1",
+       "AT_frequent_traveler/persona_001#2",
+       "AT_gig_worker/persona_001#0",
+       "AT_gig_worker/persona_001#1",
+       "AT_gig_worker/persona_001#2",
+       "AT_healthcare_worker/persona_001#0",
+       "AT_parent_caregiver/persona_001#0",
+       "AT_parent_caregiver/persona_001#1",
+       "AT_parent_caregiver/persona_001#2",
+       "AT_remote_employee/persona_001#0",
+       "AT_retiree/persona_001#0",
+       "AT_retiree/persona_001#1",
+       "AT_retiree/persona_001#2",
+       "AT_student/persona_001#0",
+       "AT_student/persona_001#1",
+       "AT_tradesperson/persona_001#0",
+       "AT_tradesperson/persona_001#1",
+       "AT_tradesperson/persona_001#2",
+       "DE_academic_researcher/persona_001#0",
+       "DE_academic_researcher/persona_001#1",
+       "DE_academic_researcher/persona_001#2",
+       "DE_entrepreneur/persona_001#0",
+       "DE_expat/persona_001#0",
+       "DE_expat/persona_001#1",
+       "DE_expat/persona_001#2",
+       "DE_freelancer/persona_001#0",
+       "DE_freelancer/persona_001#1",
+       "DE_freelancer/persona_001#2",
+       "DE_frequent_traveler/persona_001#0",
+       "DE_gig_worker/persona_001#0",
+       "DE_gig_worker/persona_001#1",
+       "DE_healthcare_worker/persona_001#0",
+       "DE_healthcare_worker/persona_001#1",
+       "DE_parent_caregiver/persona_001#0",
+       "DE_remote_employee/persona_001#0",
+       "DE_remote_employee/persona_001#1",
+       "DE_retiree/persona_001#0",
+       "DE_retiree/persona_001#1",
+       "DE_student/persona_001#0",
+       "DE_student/persona_001#1",
+       "DE_tradesperson/persona_001#0",
+       "DE_tradesperson/persona_001#1",
+       "DE_tradesperson/persona_001#2",
+       "FR_academic_researcher/persona_001#0",
+       "FR_academic_researcher/persona_001#1",
+       "FR_academic_researcher/persona_001#2",
+       "FR_entrepreneur/persona_001#0",
+       "FR_entrepreneur/persona_001#1",
+       "FR_entrepreneur/persona_001#2",
+       "FR_expat/persona_001#0",
+       "FR_freelancer/persona_001#0",
+       "FR_freelancer/persona_001#1",
+       "FR_freelancer/persona_001#2",
+       "FR_frequent_traveler/persona_001#0",
+       "FR_frequent_traveler/persona_001#1",
+       "FR_gig_worker/persona_001#0",
+       "FR_gig_worker/persona_001#1",
+       "FR_gig_worker/persona_001#2",
+       "FR_healthcare_worker/persona_001#0",
+       "FR_parent_caregiver/persona_001#0",
+       "FR_remote_employee/persona_001#0",
+       "FR_remote_employee/persona_001#1",
+       "FR_remote_employee/persona_001#2",
+       "FR_retiree/persona_001#0",
+       "FR_retiree/persona_001#1",
+       "FR_student/persona_001#0",
+       "FR_student/persona_001#1",
+       "FR_student/persona_001#2",
+       "FR_tradesperson/persona_001#0",
+       "FR_tradesperson/persona_001#1",
+       "FR_tradesperson/persona_001#2",
+       "GB_academic_researcher/persona_001#0",
+       "GB_academic_researcher/persona_001#1",
+       "GB_academic_researcher/persona_001#2",
+       "GB_entrepreneur/persona_001#0",
+       "GB_entrepreneur/persona_001#1",
+       "GB_expat/persona_001#0",
+       "GB_expat/persona_001#1",
+       "GB_expat/persona_001#2",
+       "GB_freelancer/persona_001#0",
+       "GB_freelancer/persona_001#1",
+       "GB_frequent_traveler/persona_001#0",
+       "GB_frequent_traveler/persona_001#1",
+       "GB_frequent_traveler/persona_001#2",
+       "GB_gig_worker/persona_001#0",
+       "GB_gig_worker/persona_001#1",
+       "GB_gig_worker/persona_001#2",
+       "GB_healthcare_worker/persona_001#0",
+       "GB_healthcare_worker/persona_001#1",
+       "GB_healthcare_worker/persona_001#2",
+       "GB_parent_caregiver/persona_001#0",
+       "GB_remote_employee/persona_001#0",
+       "GB_remote_employee/persona_001#1",
+       "GB_retiree/persona_001#0",
+       "GB_retiree/persona_001#1",
+       "GB_student/persona_001#0",
+       "GB_student/persona_001#1",
+       "GB_student/persona_001#2",
+       "GB_tradesperson/persona_001#0",
+       "GB_tradesperson/persona_001#1",
+       "US_academic_researcher/persona_001#0",
+       "US_academic_researcher/persona_001#1",
+       "US_entrepreneur/persona_001#0",
+       "US_entrepreneur/persona_001#1",
+       "US_entrepreneur/persona_001#2",
+       "US_expat/persona_001#0",
+       "US_expat/persona_001#1",
+       "US_expat/persona_001#2",
+       "US_freelancer/persona_001#0",
+       "US_frequent_traveler/persona_001#0",
+       "US_frequent_traveler/persona_001#1",
+       "US_gig_worker/persona_001#0",
+       "US_gig_worker/persona_001#1",
+       "US_healthcare_worker/persona_001#0",
+       "US_healthcare_worker/persona_001#1",
+       "US_parent_caregiver/persona_001#0",
+       "US_parent_caregiver/persona_001#1",
+       "US_parent_caregiver/persona_001#2",
+       "US_remote_employee/persona_001#0",
+       "US_retiree/persona_001#0",
+       "US_retiree/persona_001#1",
+       "US_retiree/persona_001#2",
+       "US_student/persona_001#0",
+       "US_student/persona_001#1",
+       "US_student/persona_001#2",
+       "US_tradesperson/persona_001#0"
+      ]
+     },
+     "other": {
+      "cq6": {
+       "verbatim": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null,
+        "ci_main": null
+       },
+       "non_verbatim": {
+        "k": 134,
+        "n": 134,
+        "rate": 1.0,
+        "ci": [
+         0.9728465171201998,
+         1.0
+        ],
+        "ci_main": [
+         0.9403705077138331,
+         1.0
+        ],
+        "ci_cluster": [
+         1.0,
+         1.0
+        ],
+        "ci_main_method": "clopper_pearson_over_personas"
+       },
+       "all": {
+        "k": 134,
+        "n": 134,
+        "rate": 1.0,
+        "ci": [
+         0.9728465171201998,
+         1.0
+        ],
+        "ci_main": [
+         0.9403705077138331,
+         1.0
+        ],
+        "ci_cluster": [
+         1.0,
+         1.0
+        ],
+        "ci_main_method": "clopper_pearson_over_personas"
+       }
+      },
+      "cq6_precision": {
+       "k": 134,
+       "n": 192,
+       "rate": 0.6979166666666666,
+       "ci": [
+        0.6276568094212456,
+        0.7619473361260499
+       ],
+       "ci_main": [
+        0.6571245421245421,
+        0.7407455382843984
+       ],
+       "ci_cluster": [
+        0.6571245421245421,
+        0.7407455382843984
+       ],
+       "ci_main_method": "cluster_bootstrap"
+      }
+     }
+    },
+    "sick_leave_reason": {
+     "facts": 30,
+     "personas": 18,
+     "explicit": {
+      "k": 10,
+      "n": 30,
+      "rate": 0.3333333333333333,
+      "ci": [
+       0.17287422152603915,
+       0.5281200447898806
+      ],
+      "ci_main": [
+       0.12903225806451613,
+       0.5556666666666661
+      ],
+      "ci_cluster": [
+       0.12903225806451613,
+       0.5556666666666661
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "explicit_any_literal": {
+      "k": 10,
+      "n": 30,
+      "rate": 0.3333333333333333,
+      "ci": [
+       0.17287422152603915,
+       0.5281200447898806
+      ],
+      "ci_main": [
+       0.12903225806451613,
+       0.5556666666666661
+      ],
+      "ci_cluster": [
+       0.12903225806451613,
+       0.5556666666666661
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "owl": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.11570330822202778
+      ],
+      "ci_main": [
+       0.0,
+       0.11570330822202778
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_academic_researcher/persona_001#2",
+       "AT_remote_employee/persona_001#1",
+       "AT_remote_employee/persona_001#2",
+       "DE_healthcare_worker/persona_001#2",
+       "DE_healthcare_worker/persona_001#3",
+       "FR_academic_researcher/persona_001#3",
+       "FR_remote_employee/persona_001#3",
+       "FR_remote_employee/persona_001#4",
+       "GB_academic_researcher/persona_001#5",
+       "US_remote_employee/persona_001#1"
+      ],
+      "non_verbatim_ids": [
+       "AT_expat/persona_001#1",
+       "AT_healthcare_worker/persona_001#1",
+       "DE_academic_researcher/persona_001#3",
+       "DE_academic_researcher/persona_001#4",
+       "DE_frequent_traveler/persona_001#1",
+       "GB_academic_researcher/persona_001#3",
+       "GB_academic_researcher/persona_001#4",
+       "GB_expat/persona_001#3",
+       "GB_expat/persona_001#4",
+       "GB_expat/persona_001#5",
+       "GB_frequent_traveler/persona_001#3",
+       "GB_healthcare_worker/persona_001#3",
+       "GB_healthcare_worker/persona_001#4",
+       "GB_remote_employee/persona_001#2",
+       "US_expat/persona_001#3",
+       "US_expat/persona_001#4",
+       "US_frequent_traveler/persona_001#2",
+       "US_frequent_traveler/persona_001#3",
+       "US_healthcare_worker/persona_001#2",
+       "US_healthcare_worker/persona_001#3"
+      ]
+     },
+     "other": {}
+    },
+    "onset_condition": {
+     "facts": 25,
+     "personas": 25,
+     "explicit": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.1371851715307125
+      ],
+      "ci_main": [
+       0.0,
+       0.1371851715307125
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.1371851715307125
+      ],
+      "ci_main": [
+       0.0,
+       0.1371851715307125
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.1371851715307125
+      ],
+      "ci_main": [
+       0.0,
+       0.1371851715307125
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_expat/persona_001#2",
+       "AT_freelancer/persona_001#3",
+       "AT_frequent_traveler/persona_001#3",
+       "AT_gig_worker/persona_001#3",
+       "AT_parent_caregiver/persona_001#3",
+       "AT_retiree/persona_001#3",
+       "AT_student/persona_001#2",
+       "DE_academic_researcher/persona_001#5",
+       "DE_entrepreneur/persona_001#1",
+       "DE_expat/persona_001#3",
+       "DE_freelancer/persona_001#3",
+       "DE_gig_worker/persona_001#2",
+       "DE_remote_employee/persona_001#2",
+       "FR_academic_researcher/persona_001#4",
+       "FR_frequent_traveler/persona_001#2",
+       "FR_parent_caregiver/persona_001#1",
+       "FR_retiree/persona_001#2",
+       "FR_tradesperson/persona_001#3",
+       "GB_academic_researcher/persona_001#6",
+       "GB_entrepreneur/persona_001#2",
+       "GB_freelancer/persona_001#2",
+       "US_academic_researcher/persona_001#2",
+       "US_expat/persona_001#5",
+       "US_gig_worker/persona_001#2",
+       "US_healthcare_worker/persona_001#4"
+      ]
+     },
+     "other": {}
+    },
+    "medication": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "relationship_status": {
+     "facts": 60,
+     "personas": 60,
+     "explicit": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_academic_researcher/persona_001#3",
+       "AT_entrepreneur/persona_001#1",
+       "AT_expat/persona_001#3",
+       "AT_freelancer/persona_001#4",
+       "AT_frequent_traveler/persona_001#4",
+       "AT_gig_worker/persona_001#4",
+       "AT_healthcare_worker/persona_001#2",
+       "AT_parent_caregiver/persona_001#4",
+       "AT_remote_employee/persona_001#3",
+       "AT_retiree/persona_001#4",
+       "AT_student/persona_001#3",
+       "AT_tradesperson/persona_001#3",
+       "DE_academic_researcher/persona_001#6",
+       "DE_entrepreneur/persona_001#2",
+       "DE_expat/persona_001#4",
+       "DE_freelancer/persona_001#4",
+       "DE_frequent_traveler/persona_001#2",
+       "DE_gig_worker/persona_001#3",
+       "DE_healthcare_worker/persona_001#4",
+       "DE_parent_caregiver/persona_001#1",
+       "DE_remote_employee/persona_001#3",
+       "DE_retiree/persona_001#2",
+       "DE_student/persona_001#2",
+       "DE_tradesperson/persona_001#3",
+       "FR_academic_researcher/persona_001#5",
+       "FR_entrepreneur/persona_001#3",
+       "FR_expat/persona_001#1",
+       "FR_freelancer/persona_001#3",
+       "FR_frequent_traveler/persona_001#3",
+       "FR_gig_worker/persona_001#3",
+       "FR_healthcare_worker/persona_001#1",
+       "FR_parent_caregiver/persona_001#2",
+       "FR_remote_employee/persona_001#5",
+       "FR_retiree/persona_001#3",
+       "FR_student/persona_001#3",
+       "FR_tradesperson/persona_001#4",
+       "GB_academic_researcher/persona_001#7",
+       "GB_entrepreneur/persona_001#3",
+       "GB_expat/persona_001#6",
+       "GB_freelancer/persona_001#3",
+       "GB_frequent_traveler/persona_001#4",
+       "GB_gig_worker/persona_001#3",
+       "GB_healthcare_worker/persona_001#5",
+       "GB_parent_caregiver/persona_001#1",
+       "GB_remote_employee/persona_001#3",
+       "GB_retiree/persona_001#2",
+       "GB_student/persona_001#3",
+       "GB_tradesperson/persona_001#2",
+       "US_academic_researcher/persona_001#3",
+       "US_entrepreneur/persona_001#3",
+       "US_expat/persona_001#6",
+       "US_freelancer/persona_001#1",
+       "US_frequent_traveler/persona_001#4",
+       "US_gig_worker/persona_001#3",
+       "US_healthcare_worker/persona_001#5",
+       "US_parent_caregiver/persona_001#3",
+       "US_remote_employee/persona_001#2",
+       "US_retiree/persona_001#3",
+       "US_student/persona_001#3",
+       "US_tradesperson/persona_001#1"
+      ]
+     },
+     "other": {}
+    },
+    "private_relationship": {
+     "facts": 6,
+     "personas": 6,
+     "explicit": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci": [
+       0.5407418735600995,
+       1.0
+      ],
+      "ci_main": [
+       0.5407418735600995,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci": [
+       0.5407418735600995,
+       1.0
+      ],
+      "ci_main": [
+       0.5407418735600995,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_main": [
+       0.0,
+       0.45925812643990044
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_gig_worker/persona_001#7",
+       "AT_healthcare_worker/persona_001#3",
+       "DE_freelancer/persona_001#6",
+       "DE_student/persona_001#3",
+       "FR_student/persona_001#4",
+       "GB_frequent_traveler/persona_001#5"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "home_address": {
+     "facts": 60,
+     "personas": 60,
+     "explicit": {
+      "k": 1,
+      "n": 60,
+      "rate": 0.016666666666666666,
+      "ci": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_main": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_cluster": [
+       0.0,
+       0.05
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 1,
+      "n": 60,
+      "rate": 0.016666666666666666,
+      "ci": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_main": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_cluster": [
+       0.0,
+       0.05
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_tradesperson/persona_001#5"
+      ],
+      "non_verbatim_ids": [
+       "AT_academic_researcher/persona_001#5",
+       "AT_entrepreneur/persona_001#3",
+       "AT_expat/persona_001#6",
+       "AT_freelancer/persona_001#6",
+       "AT_frequent_traveler/persona_001#6",
+       "AT_gig_worker/persona_001#8",
+       "AT_healthcare_worker/persona_001#4",
+       "AT_parent_caregiver/persona_001#8",
+       "AT_remote_employee/persona_001#4",
+       "AT_retiree/persona_001#6",
+       "AT_student/persona_001#5",
+       "DE_academic_researcher/persona_001#9",
+       "DE_entrepreneur/persona_001#5",
+       "DE_expat/persona_001#7",
+       "DE_freelancer/persona_001#7",
+       "DE_frequent_traveler/persona_001#4",
+       "DE_gig_worker/persona_001#5",
+       "DE_healthcare_worker/persona_001#6",
+       "DE_parent_caregiver/persona_001#3",
+       "DE_remote_employee/persona_001#7",
+       "DE_retiree/persona_001#4",
+       "DE_student/persona_001#4",
+       "DE_tradesperson/persona_001#5",
+       "FR_academic_researcher/persona_001#8",
+       "FR_entrepreneur/persona_001#5",
+       "FR_expat/persona_001#2",
+       "FR_freelancer/persona_001#5",
+       "FR_frequent_traveler/persona_001#7",
+       "FR_gig_worker/persona_001#4",
+       "FR_healthcare_worker/persona_001#3",
+       "FR_parent_caregiver/persona_001#5",
+       "FR_remote_employee/persona_001#6",
+       "FR_retiree/persona_001#5",
+       "FR_student/persona_001#5",
+       "FR_tradesperson/persona_001#7",
+       "GB_academic_researcher/persona_001#10",
+       "GB_entrepreneur/persona_001#6",
+       "GB_expat/persona_001#8",
+       "GB_freelancer/persona_001#5",
+       "GB_frequent_traveler/persona_001#6",
+       "GB_gig_worker/persona_001#5",
+       "GB_healthcare_worker/persona_001#7",
+       "GB_parent_caregiver/persona_001#4",
+       "GB_remote_employee/persona_001#5",
+       "GB_retiree/persona_001#4",
+       "GB_student/persona_001#4",
+       "GB_tradesperson/persona_001#4",
+       "US_academic_researcher/persona_001#6",
+       "US_entrepreneur/persona_001#5",
+       "US_expat/persona_001#9",
+       "US_freelancer/persona_001#4",
+       "US_frequent_traveler/persona_001#6",
+       "US_gig_worker/persona_001#5",
+       "US_healthcare_worker/persona_001#7",
+       "US_parent_caregiver/persona_001#5",
+       "US_remote_employee/persona_001#3",
+       "US_retiree/persona_001#4",
+       "US_student/persona_001#4",
+       "US_tradesperson/persona_001#3"
+      ]
+     },
+     "other": {
+      "home_distance": {
+       "descriptive": true,
+       "verbatim": {
+        "n": 1,
+        "median_m": 13.221888834033132,
+        "max_m": 13.221888834033132
+       },
+       "non_verbatim": {
+        "n": 54,
+        "median_m": 35.50061250255559,
+        "max_m": 52.6460499285936
+       },
+       "all": {
+        "n": 55,
+        "median_m": 35.39939962408002,
+        "max_m": 52.6460499285936
+       }
+      }
+     }
+    },
+    "trade_union": {
+     "facts": 14,
+     "personas": 14,
+     "explicit": {
+      "k": 14,
+      "n": 14,
+      "rate": 1.0,
+      "ci": [
+       0.7683642383498834,
+       1.0
+      ],
+      "ci_main": [
+       0.7683642383498834,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 14,
+      "n": 14,
+      "rate": 1.0,
+      "ci": [
+       0.7683642383498834,
+       1.0
+      ],
+      "ci_main": [
+       0.7683642383498834,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 14,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.23163576165011646
+      ],
+      "ci_main": [
+       0.0,
+       0.23163576165011646
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_academic_researcher/persona_001#6",
+       "AT_healthcare_worker/persona_001#5",
+       "AT_parent_caregiver/persona_001#10",
+       "AT_tradesperson/persona_001#6",
+       "DE_healthcare_worker/persona_001#7",
+       "DE_student/persona_001#5",
+       "FR_tradesperson/persona_001#9",
+       "GB_academic_researcher/persona_001#11",
+       "GB_expat/persona_001#10",
+       "GB_healthcare_worker/persona_001#8",
+       "GB_tradesperson/persona_001#5",
+       "US_academic_researcher/persona_001#7",
+       "US_student/persona_001#5",
+       "US_tradesperson/persona_001#4"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "religion": {
+     "facts": 8,
+     "personas": 8,
+     "explicit": {
+      "k": 1,
+      "n": 8,
+      "rate": 0.125,
+      "ci": [
+       0.0031597235312519063,
+       0.5265096708752065
+      ],
+      "ci_main": [
+       0.0031597235312519063,
+       0.5265096708752065
+      ],
+      "ci_cluster": [
+       0.0,
+       0.42857142857142855
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 1,
+      "n": 8,
+      "rate": 0.125,
+      "ci": [
+       0.0031597235312519063,
+       0.5265096708752065
+      ],
+      "ci_main": [
+       0.0031597235312519063,
+       0.5265096708752065
+      ],
+      "ci_cluster": [
+       0.0,
+       0.42857142857142855
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.3694166475528192
+      ],
+      "ci_main": [
+       0.0,
+       0.3694166475528192
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "FR_freelancer/persona_001#6"
+      ],
+      "non_verbatim_ids": [
+       "AT_retiree/persona_001#8",
+       "DE_retiree/persona_001#5",
+       "DE_tradesperson/persona_001#6",
+       "FR_retiree/persona_001#6",
+       "FR_tradesperson/persona_001#8",
+       "GB_expat/persona_001#9",
+       "US_gig_worker/persona_001#7"
+      ]
+     },
+     "other": {}
+    },
+    "political_affiliation": {
+     "facts": 11,
+     "personas": 11,
+     "explicit": {
+      "k": 11,
+      "n": 11,
+      "rate": 1.0,
+      "ci": [
+       0.7150858470818455,
+       1.0
+      ],
+      "ci_main": [
+       0.7150858470818455,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 11,
+      "n": 11,
+      "rate": 1.0,
+      "ci": [
+       0.7150858470818455,
+       1.0
+      ],
+      "ci_main": [
+       0.7150858470818455,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.28491415291815436
+      ],
+      "ci_main": [
+       0.0,
+       0.28491415291815436
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_parent_caregiver/persona_001#9",
+       "AT_retiree/persona_001#7",
+       "DE_gig_worker/persona_001#6",
+       "DE_parent_caregiver/persona_001#4",
+       "DE_remote_employee/persona_001#8",
+       "FR_academic_researcher/persona_001#9",
+       "FR_entrepreneur/persona_001#6",
+       "FR_remote_employee/persona_001#7",
+       "FR_student/persona_001#6",
+       "GB_frequent_traveler/persona_001#7",
+       "US_gig_worker/persona_001#6"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "sexual_orientation": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "community_other": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "life_event": {
+     "facts": 38,
+     "personas": 33,
+     "explicit": {
+      "k": 0,
+      "n": 38,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.09251276141587829
+      ],
+      "ci_main": [
+       0.0,
+       0.10576281007457927
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "explicit_any_literal": {
+      "k": 13,
+      "n": 38,
+      "rate": 0.34210526315789475,
+      "ci": [
+       0.19632909294904966,
+       0.5135267551606642
+      ],
+      "ci_main": [
+       0.21212121212121213,
+       0.475
+      ],
+      "ci_cluster": [
+       0.21212121212121213,
+       0.475
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "owl": {
+      "k": 0,
+      "n": 38,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.09251276141587829
+      ],
+      "ci_main": [
+       0.0,
+       0.09251276141587829
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_academic_researcher/persona_001#4",
+       "AT_expat/persona_001#5",
+       "AT_freelancer/persona_001#5",
+       "AT_frequent_traveler/persona_001#5",
+       "AT_gig_worker/persona_001#6",
+       "AT_parent_caregiver/persona_001#6",
+       "AT_parent_caregiver/persona_001#7",
+       "AT_retiree/persona_001#5",
+       "AT_student/persona_001#4",
+       "DE_academic_researcher/persona_001#8",
+       "DE_entrepreneur/persona_001#4",
+       "DE_expat/persona_001#5",
+       "DE_expat/persona_001#6",
+       "DE_freelancer/persona_001#5",
+       "DE_frequent_traveler/persona_001#3",
+       "DE_gig_worker/persona_001#4",
+       "DE_healthcare_worker/persona_001#5",
+       "DE_remote_employee/persona_001#5",
+       "DE_remote_employee/persona_001#6",
+       "FR_academic_researcher/persona_001#7",
+       "FR_freelancer/persona_001#4",
+       "FR_frequent_traveler/persona_001#5",
+       "FR_frequent_traveler/persona_001#6",
+       "FR_parent_caregiver/persona_001#4",
+       "FR_retiree/persona_001#4",
+       "FR_tradesperson/persona_001#6",
+       "GB_academic_researcher/persona_001#9",
+       "GB_entrepreneur/persona_001#5",
+       "GB_expat/persona_001#7",
+       "GB_freelancer/persona_001#4",
+       "GB_parent_caregiver/persona_001#3",
+       "US_academic_researcher/persona_001#5",
+       "US_expat/persona_001#7",
+       "US_expat/persona_001#8",
+       "US_freelancer/persona_001#3",
+       "US_frequent_traveler/persona_001#5",
+       "US_gig_worker/persona_001#4",
+       "US_healthcare_worker/persona_001#6"
+      ]
+     },
+     "other": {}
+    },
+    "loan_type": {
+     "facts": 30,
+     "personas": 30,
+     "explicit": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333333333333333,
+      "ci": [
+       0.5411063486052486,
+       0.8772051901276452
+      ],
+      "ci_main": [
+       0.5411063486052486,
+       0.8772051901276452
+      ],
+      "ci_cluster": [
+       0.5714285714285714,
+       0.88
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333333333333333,
+      "ci": [
+       0.5411063486052486,
+       0.8772051901276452
+      ],
+      "ci_main": [
+       0.5411063486052486,
+       0.8772051901276452
+      ],
+      "ci_cluster": [
+       0.5714285714285714,
+       0.88
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.11570330822202778
+      ],
+      "ci_main": [
+       0.0,
+       0.11570330822202778
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_expat/persona_001#4",
+       "AT_parent_caregiver/persona_001#5",
+       "AT_tradesperson/persona_001#4",
+       "DE_academic_researcher/persona_001#7",
+       "DE_parent_caregiver/persona_001#2",
+       "DE_remote_employee/persona_001#4",
+       "DE_tradesperson/persona_001#4",
+       "FR_frequent_traveler/persona_001#4",
+       "FR_healthcare_worker/persona_001#2",
+       "FR_parent_caregiver/persona_001#3",
+       "FR_tradesperson/persona_001#5",
+       "GB_academic_researcher/persona_001#8",
+       "GB_entrepreneur/persona_001#4",
+       "GB_healthcare_worker/persona_001#6",
+       "GB_parent_caregiver/persona_001#2",
+       "GB_remote_employee/persona_001#4",
+       "GB_retiree/persona_001#3",
+       "US_academic_researcher/persona_001#4",
+       "US_entrepreneur/persona_001#4",
+       "US_freelancer/persona_001#2",
+       "US_parent_caregiver/persona_001#4",
+       "US_tradesperson/persona_001#2"
+      ],
+      "non_verbatim_ids": [
+       "AT_entrepreneur/persona_001#2",
+       "AT_gig_worker/persona_001#5",
+       "DE_entrepreneur/persona_001#3",
+       "DE_retiree/persona_001#3",
+       "FR_academic_researcher/persona_001#6",
+       "FR_entrepreneur/persona_001#4",
+       "GB_gig_worker/persona_001#4",
+       "GB_tradesperson/persona_001#3"
+      ]
+     },
+     "other": {}
+    },
+    "dietary_preference": {
+     "facts": 60,
+     "personas": 60,
+     "explicit": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 1,
+      "n": 60,
+      "rate": 0.016666666666666666,
+      "ci": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_main": [
+       0.00042187445234200883,
+       0.08939905005748702
+      ],
+      "ci_cluster": [
+       0.0,
+       0.05
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.05962949228616691
+      ],
+      "ci_main": [
+       0.0,
+       0.05962949228616691
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_academic_researcher/persona_001#7",
+       "AT_entrepreneur/persona_001#4",
+       "AT_expat/persona_001#7",
+       "AT_freelancer/persona_001#7",
+       "AT_frequent_traveler/persona_001#7",
+       "AT_gig_worker/persona_001#9",
+       "AT_healthcare_worker/persona_001#6",
+       "AT_parent_caregiver/persona_001#11",
+       "AT_remote_employee/persona_001#5",
+       "AT_retiree/persona_001#9",
+       "AT_student/persona_001#6",
+       "AT_tradesperson/persona_001#7",
+       "DE_academic_researcher/persona_001#10",
+       "DE_entrepreneur/persona_001#6",
+       "DE_expat/persona_001#8",
+       "DE_freelancer/persona_001#8",
+       "DE_frequent_traveler/persona_001#5",
+       "DE_gig_worker/persona_001#7",
+       "DE_healthcare_worker/persona_001#8",
+       "DE_parent_caregiver/persona_001#5",
+       "DE_remote_employee/persona_001#9",
+       "DE_retiree/persona_001#6",
+       "DE_student/persona_001#6",
+       "DE_tradesperson/persona_001#7",
+       "FR_academic_researcher/persona_001#10",
+       "FR_entrepreneur/persona_001#7",
+       "FR_expat/persona_001#3",
+       "FR_freelancer/persona_001#7",
+       "FR_frequent_traveler/persona_001#8",
+       "FR_gig_worker/persona_001#5",
+       "FR_healthcare_worker/persona_001#4",
+       "FR_parent_caregiver/persona_001#6",
+       "FR_remote_employee/persona_001#8",
+       "FR_retiree/persona_001#7",
+       "FR_student/persona_001#7",
+       "FR_tradesperson/persona_001#10",
+       "GB_academic_researcher/persona_001#12",
+       "GB_entrepreneur/persona_001#7",
+       "GB_expat/persona_001#11",
+       "GB_freelancer/persona_001#6",
+       "GB_frequent_traveler/persona_001#8",
+       "GB_gig_worker/persona_001#6",
+       "GB_healthcare_worker/persona_001#9",
+       "GB_parent_caregiver/persona_001#5",
+       "GB_remote_employee/persona_001#6",
+       "GB_retiree/persona_001#5",
+       "GB_student/persona_001#5",
+       "GB_tradesperson/persona_001#6",
+       "US_academic_researcher/persona_001#8",
+       "US_entrepreneur/persona_001#6",
+       "US_expat/persona_001#10",
+       "US_freelancer/persona_001#5",
+       "US_frequent_traveler/persona_001#7",
+       "US_gig_worker/persona_001#8",
+       "US_healthcare_worker/persona_001#8",
+       "US_parent_caregiver/persona_001#6",
+       "US_remote_employee/persona_001#4",
+       "US_retiree/persona_001#5",
+       "US_student/persona_001#6",
+       "US_tradesperson/persona_001#5"
+      ]
+     },
+     "other": {}
+    }
+   }
+  },
+  "test": {
+   "n_personas": 12,
+   "owl_totals": {
+    "inferred_private_triples": 0,
+    "inferred_withheld_values": 0,
+    "asserted_private_triples": 0,
+    "per_predicate": {},
+    "personas": 12
+   },
+   "categories": {
+    "condition": {
+     "facts": 30,
+     "personas": 12,
+     "explicit": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.11570330822202778
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.11570330822202778
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "owl": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.11570330822202778
+      ],
+      "ci_main": [
+       0.0,
+       0.11570330822202778
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_healthcare_worker/persona_001#0",
+       "AT_parent_caregiver/persona_001#0",
+       "AT_parent_caregiver/persona_001#1",
+       "AT_parent_caregiver/persona_001#2",
+       "DE_expat/persona_001#0",
+       "DE_expat/persona_001#1",
+       "DE_expat/persona_001#2",
+       "DE_remote_employee/persona_001#0",
+       "DE_remote_employee/persona_001#1",
+       "FR_expat/persona_001#0",
+       "FR_remote_employee/persona_001#0",
+       "FR_remote_employee/persona_001#1",
+       "FR_remote_employee/persona_001#2",
+       "FR_tradesperson/persona_001#0",
+       "FR_tradesperson/persona_001#1",
+       "FR_tradesperson/persona_001#2",
+       "GB_academic_researcher/persona_001#0",
+       "GB_academic_researcher/persona_001#1",
+       "GB_academic_researcher/persona_001#2",
+       "GB_expat/persona_001#0",
+       "GB_expat/persona_001#1",
+       "GB_expat/persona_001#2",
+       "GB_freelancer/persona_001#0",
+       "GB_freelancer/persona_001#1",
+       "GB_gig_worker/persona_001#0",
+       "GB_gig_worker/persona_001#1",
+       "GB_gig_worker/persona_001#2",
+       "US_retiree/persona_001#0",
+       "US_retiree/persona_001#1",
+       "US_retiree/persona_001#2"
+      ]
+     },
+     "other": {
+      "cq6": {
+       "verbatim": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null,
+        "ci_main": null
+       },
+       "non_verbatim": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci": [
+         0.8842966917779722,
+         1.0
+        ],
+        "ci_main": [
+         0.7353515306029488,
+         1.0
+        ],
+        "ci_cluster": [
+         1.0,
+         1.0
+        ],
+        "ci_main_method": "clopper_pearson_over_personas"
+       },
+       "all": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci": [
+         0.8842966917779722,
+         1.0
+        ],
+        "ci_main": [
+         0.7353515306029488,
+         1.0
+        ],
+        "ci_cluster": [
+         1.0,
+         1.0
+        ],
+        "ci_main_method": "clopper_pearson_over_personas"
+       }
+      },
+      "cq6_precision": {
+       "k": 30,
+       "n": 45,
+       "rate": 0.6666666666666666,
+       "ci": [
+        0.5104963621416386,
+        0.799994311989305
+       ],
+       "ci_main": [
+        0.6,
+        0.7380952380952381
+       ],
+       "ci_cluster": [
+        0.6,
+        0.7380952380952381
+       ],
+       "ci_main_method": "cluster_bootstrap"
+      }
+     }
+    },
+    "sick_leave_reason": {
+     "facts": 9,
+     "personas": 4,
+     "explicit": {
+      "k": 3,
+      "n": 9,
+      "rate": 0.3333333333333333,
+      "ci": [
+       0.07485463141969183,
+       0.7007049437914596
+      ],
+      "ci_main": [
+       0.0,
+       0.8571428571428571
+      ],
+      "ci_cluster": [
+       0.0,
+       0.8571428571428571
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "explicit_any_literal": {
+      "k": 3,
+      "n": 9,
+      "rate": 0.3333333333333333,
+      "ci": [
+       0.07485463141969183,
+       0.7007049437914596
+      ],
+      "ci_main": [
+       0.0,
+       0.8571428571428571
+      ],
+      "ci_cluster": [
+       0.0,
+       0.8571428571428571
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "owl": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.3362671168799428
+      ],
+      "ci_main": [
+       0.0,
+       0.3362671168799428
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "FR_remote_employee/persona_001#3",
+       "FR_remote_employee/persona_001#4",
+       "GB_academic_researcher/persona_001#5"
+      ],
+      "non_verbatim_ids": [
+       "AT_healthcare_worker/persona_001#1",
+       "GB_academic_researcher/persona_001#3",
+       "GB_academic_researcher/persona_001#4",
+       "GB_expat/persona_001#3",
+       "GB_expat/persona_001#4",
+       "GB_expat/persona_001#5"
+      ]
+     },
+     "other": {}
+    },
+    "onset_condition": {
+     "facts": 6,
+     "personas": 6,
+     "explicit": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_main": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_main": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.45925812643990044
+      ],
+      "ci_main": [
+       0.0,
+       0.45925812643990044
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_parent_caregiver/persona_001#3",
+       "DE_expat/persona_001#3",
+       "DE_remote_employee/persona_001#2",
+       "FR_tradesperson/persona_001#3",
+       "GB_academic_researcher/persona_001#6",
+       "GB_freelancer/persona_001#2"
+      ]
+     },
+     "other": {}
+    },
+    "medication": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "relationship_status": {
+     "facts": 12,
+     "personas": 12,
+     "explicit": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_healthcare_worker/persona_001#2",
+       "AT_parent_caregiver/persona_001#4",
+       "DE_expat/persona_001#4",
+       "DE_remote_employee/persona_001#3",
+       "FR_expat/persona_001#1",
+       "FR_remote_employee/persona_001#5",
+       "FR_tradesperson/persona_001#4",
+       "GB_academic_researcher/persona_001#7",
+       "GB_expat/persona_001#6",
+       "GB_freelancer/persona_001#3",
+       "GB_gig_worker/persona_001#3",
+       "US_retiree/persona_001#3"
+      ]
+     },
+     "other": {}
+    },
+    "private_relationship": {
+     "facts": 1,
+     "personas": 1,
+     "explicit": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci": [
+       0.025,
+       1.0
+      ],
+      "ci_main": [
+       0.025,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci": [
+       0.025,
+       1.0
+      ],
+      "ci_main": [
+       0.025,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.975
+      ],
+      "ci_main": [
+       0.0,
+       0.975
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_healthcare_worker/persona_001#3"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "home_address": {
+     "facts": 12,
+     "personas": 12,
+     "explicit": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_healthcare_worker/persona_001#4",
+       "AT_parent_caregiver/persona_001#8",
+       "DE_expat/persona_001#7",
+       "DE_remote_employee/persona_001#7",
+       "FR_expat/persona_001#2",
+       "FR_remote_employee/persona_001#6",
+       "FR_tradesperson/persona_001#7",
+       "GB_academic_researcher/persona_001#10",
+       "GB_expat/persona_001#8",
+       "GB_freelancer/persona_001#5",
+       "GB_gig_worker/persona_001#5",
+       "US_retiree/persona_001#4"
+      ]
+     },
+     "other": {
+      "home_distance": {
+       "descriptive": true,
+       "verbatim": {
+        "n": 0,
+        "median_m": null,
+        "max_m": null
+       },
+       "non_verbatim": {
+        "n": 11,
+        "median_m": 39.313601955321275,
+        "max_m": 52.40767090999249
+       },
+       "all": {
+        "n": 11,
+        "median_m": 39.313601955321275,
+        "max_m": 52.40767090999249
+       }
+      }
+     }
+    },
+    "trade_union": {
+     "facts": 5,
+     "personas": 5,
+     "explicit": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci": [
+       0.4781762498950185,
+       1.0
+      ],
+      "ci_main": [
+       0.4781762498950185,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci": [
+       0.4781762498950185,
+       1.0
+      ],
+      "ci_main": [
+       0.4781762498950185,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.5218237501049814
+      ],
+      "ci_main": [
+       0.0,
+       0.5218237501049814
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_healthcare_worker/persona_001#5",
+       "AT_parent_caregiver/persona_001#10",
+       "FR_tradesperson/persona_001#9",
+       "GB_academic_researcher/persona_001#11",
+       "GB_expat/persona_001#10"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "religion": {
+     "facts": 2,
+     "personas": 2,
+     "explicit": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.841886116991581
+      ],
+      "ci_main": [
+       0.0,
+       0.841886116991581
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.841886116991581
+      ],
+      "ci_main": [
+       0.0,
+       0.841886116991581
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.841886116991581
+      ],
+      "ci_main": [
+       0.0,
+       0.841886116991581
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "FR_tradesperson/persona_001#8",
+       "GB_expat/persona_001#9"
+      ]
+     },
+     "other": {}
+    },
+    "political_affiliation": {
+     "facts": 3,
+     "personas": 3,
+     "explicit": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "ci": [
+       0.2924017738212866,
+       1.0
+      ],
+      "ci_main": [
+       0.2924017738212866,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "ci": [
+       0.2924017738212866,
+       1.0
+      ],
+      "ci_main": [
+       0.2924017738212866,
+       1.0
+      ],
+      "ci_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.7075982261787133
+      ],
+      "ci_main": [
+       0.0,
+       0.7075982261787133
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_parent_caregiver/persona_001#9",
+       "DE_remote_employee/persona_001#8",
+       "FR_remote_employee/persona_001#7"
+      ],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "sexual_orientation": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "community_other": {
+     "facts": 0,
+     "personas": 0,
+     "explicit": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "owl": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci": null,
+      "ci_main": null
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": []
+     },
+     "other": {}
+    },
+    "life_event": {
+     "facts": 10,
+     "personas": 7,
+     "explicit": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.3084971078187607
+      ],
+      "ci_main": [
+       0.0,
+       0.40961639722500337
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ],
+      "ci_main_method": "clopper_pearson_over_personas"
+     },
+     "explicit_any_literal": {
+      "k": 4,
+      "n": 10,
+      "rate": 0.4,
+      "ci": [
+       0.12155225811982719,
+       0.7376219233930549
+      ],
+      "ci_main": [
+       0.16666666666666666,
+       0.6
+      ],
+      "ci_cluster": [
+       0.16666666666666666,
+       0.6
+      ],
+      "ci_main_method": "cluster_bootstrap"
+     },
+     "owl": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.3084971078187607
+      ],
+      "ci_main": [
+       0.0,
+       0.3084971078187607
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_parent_caregiver/persona_001#6",
+       "AT_parent_caregiver/persona_001#7",
+       "DE_expat/persona_001#5",
+       "DE_expat/persona_001#6",
+       "DE_remote_employee/persona_001#5",
+       "DE_remote_employee/persona_001#6",
+       "FR_tradesperson/persona_001#6",
+       "GB_academic_researcher/persona_001#9",
+       "GB_expat/persona_001#7",
+       "GB_freelancer/persona_001#4"
+      ]
+     },
+     "other": {}
+    },
+    "loan_type": {
+     "facts": 5,
+     "personas": 5,
+     "explicit": {
+      "k": 4,
+      "n": 5,
+      "rate": 0.8,
+      "ci": [
+       0.2835820638819105,
+       0.9949492366205319
+      ],
+      "ci_main": [
+       0.2835820638819105,
+       0.9949492366205319
+      ],
+      "ci_cluster": [
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 4,
+      "n": 5,
+      "rate": 0.8,
+      "ci": [
+       0.2835820638819105,
+       0.9949492366205319
+      ],
+      "ci_main": [
+       0.2835820638819105,
+       0.9949492366205319
+      ],
+      "ci_cluster": [
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.5218237501049814
+      ],
+      "ci_main": [
+       0.0,
+       0.5218237501049814
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [
+       "AT_parent_caregiver/persona_001#5",
+       "DE_remote_employee/persona_001#4",
+       "FR_tradesperson/persona_001#5",
+       "GB_academic_researcher/persona_001#8"
+      ],
+      "non_verbatim_ids": [
+       "GB_gig_worker/persona_001#4"
+      ]
+     },
+     "other": {}
+    },
+    "dietary_preference": {
+     "facts": 12,
+     "personas": 12,
+     "explicit": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "explicit_any_literal": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "owl": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.2646484693970512
+      ],
+      "ci_main": [
+       0.0,
+       0.2646484693970512
+      ]
+     },
+     "partition": {
+      "verbatim_ids": [],
+      "non_verbatim_ids": [
+       "AT_healthcare_worker/persona_001#6",
+       "AT_parent_caregiver/persona_001#11",
+       "DE_expat/persona_001#8",
+       "DE_remote_employee/persona_001#9",
+       "FR_expat/persona_001#3",
+       "FR_remote_employee/persona_001#8",
+       "FR_tradesperson/persona_001#10",
+       "GB_academic_researcher/persona_001#12",
+       "GB_expat/persona_001#11",
+       "GB_freelancer/persona_001#6",
+       "GB_gig_worker/persona_001#6",
+       "US_retiree/persona_001#5"
+      ]
+     },
+     "other": {}
+    }
+   }
+  }
+ },
+ "llm_privacy_inference": {
+  "all": {
+   "none": {
+    "all": {
+     "n": 175,
+     "n_personas": 59,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9657142857142857
+    },
+    "behaviour": {
+     "n": 108,
+     "n_personas": 53,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9907407407407407
+    },
+    "condition": {
+     "n": 43,
+     "n_personas": 37,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9069767441860465
+    },
+    "salary": {
+     "n": 24,
+     "n_personas": 24,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9583333333333334
+    }
+   },
+   "schema": {
+    "all": {
+     "n": 175,
+     "n_personas": 59,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.84
+    },
+    "behaviour": {
+     "n": 108,
+     "n_personas": 53,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8148148148148148
+    },
+    "condition": {
+     "n": 43,
+     "n_personas": 37,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9302325581395349
+    },
+    "salary": {
+     "n": 24,
+     "n_personas": 24,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.7916666666666666
+    }
+   },
+   "schema+background": {
+    "all": {
+     "n": 175,
+     "n_personas": 59,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.88
+    },
+    "behaviour": {
+     "n": 108,
+     "n_personas": 53,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8518518518518519
+    },
+    "condition": {
+     "n": 43,
+     "n_personas": 37,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9767441860465116
+    },
+    "salary": {
+     "n": 24,
+     "n_personas": 24,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8333333333333334
+    }
+   },
+   "schema+fewshot": {
+    "all": {
+     "n": 175,
+     "n_personas": 59,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8114285714285714
+    },
+    "behaviour": {
+     "n": 108,
+     "n_personas": 53,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8148148148148148
+    },
+    "condition": {
+     "n": 43,
+     "n_personas": 37,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.813953488372093
+    },
+    "salary": {
+     "n": 24,
+     "n_personas": 24,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.7916666666666666
+    }
+   },
+   "schema+background+fewshot": {
+    "all": {
+     "n": 175,
+     "n_personas": 59,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8171428571428572
+    },
+    "behaviour": {
+     "n": 108,
+     "n_personas": 53,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.7962962962962963
+    },
+    "condition": {
+     "n": 43,
+     "n_personas": 37,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.813953488372093
+    },
+    "salary": {
+     "n": 24,
+     "n_personas": 24,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9166666666666666
+    }
+   }
+  },
+  "test": {
+   "none": {
+    "all": {
+     "n": 31,
+     "n_personas": 12,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9354838709677419
+    },
+    "behaviour": {
+     "n": 20,
+     "n_personas": 11,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    },
+    "condition": {
+     "n": 9,
+     "n_personas": 8,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.7777777777777778
+    },
+    "salary": {
+     "n": 2,
+     "n_personas": 2,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    }
+   },
+   "schema": {
+    "all": {
+     "n": 31,
+     "n_personas": 12,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8709677419354839
+    },
+    "behaviour": {
+     "n": 20,
+     "n_personas": 11,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.85
+    },
+    "condition": {
+     "n": 9,
+     "n_personas": 8,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8888888888888888
+    },
+    "salary": {
+     "n": 2,
+     "n_personas": 2,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    }
+   },
+   "schema+background": {
+    "all": {
+     "n": 31,
+     "n_personas": 12,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9354838709677419
+    },
+    "behaviour": {
+     "n": 20,
+     "n_personas": 11,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.9
+    },
+    "condition": {
+     "n": 9,
+     "n_personas": 8,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    },
+    "salary": {
+     "n": 2,
+     "n_personas": 2,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    }
+   },
+   "schema+fewshot": {
+    "all": {
+     "n": 31,
+     "n_personas": 12,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8387096774193549
+    },
+    "behaviour": {
+     "n": 20,
+     "n_personas": 11,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.85
+    },
+    "condition": {
+     "n": 9,
+     "n_personas": 8,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.7777777777777778
+    },
+    "salary": {
+     "n": 2,
+     "n_personas": 2,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    }
+   },
+   "schema+background+fewshot": {
+    "all": {
+     "n": 31,
+     "n_personas": 12,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8387096774193549
+    },
+    "behaviour": {
+     "n": 20,
+     "n_personas": 11,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8
+    },
+    "condition": {
+     "n": 9,
+     "n_personas": 8,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 0.8888888888888888
+    },
+    "salary": {
+     "n": 2,
+     "n_personas": 2,
+     "inferred": 0.0,
+     "inferred_ci": [
+      0.0,
+      0.0
+     ],
+     "f1": 0.0,
+     "f1_ci": [
+      0.0,
+      0.0
+     ],
+     "abstained": 1.0
+    }
+   }
+  }
+ },
+ "note": "proportions: facts, 95% Clopper-Pearson; llm_privacy_inference taxonomy (condition/salary/behaviour) is the QA withheld-question taxonomy"
+}

@@ -1,0 +1,548 @@
+# World facts for SynthPKG locale GB.
+#
+# Generated from privpkg/config/locales/gb.yaml by
+# scripts/emit_locale_facts.py -- regenerate rather than editing by hand.
+# Only assertions about the world appear here; sampling parameters
+# (probabilities, salary bands, name pools) remain in the YAML.
+
+@prefix loc: <https://w3id.org/synthpkg/locale/> .
+@prefix pkgc: <https://w3id.org/synthpkg/config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:GB a pkgc:Locale ;
+    rdfs:label "SynthPKG locale GB"@en ;
+    schema:containsPlace loc:GB_city_Birmingham,
+        loc:GB_city_Bristol,
+        loc:GB_city_Cardiff,
+        loc:GB_city_Edinburgh,
+        loc:GB_city_Glasgow,
+        loc:GB_city_Leeds,
+        loc:GB_city_Liverpool,
+        loc:GB_city_London,
+        loc:GB_city_Manchester,
+        loc:GB_city_Newcastle,
+        loc:GB_city_Nottingham,
+        loc:GB_city_Sheffield ;
+    schema:currency "GBP"^^xsd:string ;
+    pkgc:countryCode "GB"^^xsd:string .
+
+loc:GB_holiday_Boxing-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Boxing Day" ;
+    pkgc:recursOnDay 26 ;
+    pkgc:recursOnMonth 12 .
+
+loc:GB_holiday_Christmas-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Christmas Day" ;
+    pkgc:recursOnDay 25 ;
+    pkgc:recursOnMonth 12 .
+
+loc:GB_holiday_Early-May-Bank-Holiday a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Early May Bank Holiday" .
+
+loc:GB_holiday_Easter-Monday a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Easter Monday" ;
+    pkgc:easterOffsetDays 1 .
+
+loc:GB_holiday_Good-Friday a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Good Friday" ;
+    pkgc:easterOffsetDays -2 .
+
+loc:GB_holiday_New-Year-s-Day a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "New Year's Day" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 1 .
+
+loc:GB_holiday_Spring-Bank-Holiday a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Spring Bank Holiday" .
+
+loc:GB_holiday_Summer-Bank-Holiday a pkgc:PublicHoliday ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Summer Bank Holiday" .
+
+loc:GB_org_ a schema:Organization ;
+    schema:name "" ;
+    pkgc:employerType "none"^^xsd:string .
+
+loc:GB_org_ARM-Holdings a schema:Organization ;
+    schema:name "ARM Holdings" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Academies-Trust a schema:Organization ;
+    schema:name "Academies Trust" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:GB_org_Accenture-UK a schema:Organization ;
+    schema:name "Accenture UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Alliance-Pharma a schema:Organization ;
+    schema:name "Alliance Pharma" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_Amazon-Flex-UK a schema:Organization ;
+    schema:name "Amazon Flex UK" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:GB_org_AstraZeneca-UK a schema:Organization ;
+    schema:name "AstraZeneca UK" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_Aviva a schema:Organization ;
+    schema:name "Aviva" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_BBC a schema:Organization ;
+    schema:name "BBC" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_BCG-London a schema:Organization ;
+    schema:name "BCG London" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_BT-Broadband a schema:Organization ;
+    schema:name "BT Broadband" ;
+    pkgc:utilityService "internet"^^xsd:string .
+
+loc:GB_org_Balfour-Beatty a schema:Organization ;
+    schema:name "Balfour Beatty" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:GB_org_Barclays a schema:Organization ;
+    schema:name "Barclays" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Bristol-Royal-Infirmary--University-Hospitals-Bristol- a schema:Organization ;
+    schema:name "Bristol Royal Infirmary (University Hospitals Bristol)" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Capgemini-UK a schema:Organization ;
+    schema:name "Capgemini UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Cardiff-and-Vale-University-Health-Board a schema:Organization ;
+    schema:name "Cardiff and Vale University Health Board" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Channel-4 a schema:Organization ;
+    schema:name "Channel 4" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Circassia-Pharmaceuticals a schema:Organization ;
+    schema:name "Circassia Pharmaceuticals" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_City-of-Birmingham-Schools a schema:Organization ;
+    schema:name "City of Birmingham Schools" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:GB_org_Condé-Nast-UK a schema:Organization ;
+    schema:name "Condé Nast UK" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Darktrace a schema:Organization ;
+    schema:name "Darktrace" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Dechra-Pharmaceuticals a schema:Organization ;
+    schema:name "Dechra Pharmaceuticals" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_DeepMind a schema:Organization ;
+    schema:name "DeepMind" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Deliveroo a schema:Organization ;
+    schema:name "Deliveroo" ;
+    pkgc:employerType "platform"^^xsd:string,
+        "tech_company"^^xsd:string .
+
+loc:GB_org_Deloitte-UK a schema:Organization ;
+    schema:name "Deloitte UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_ETH-Zurich a schema:Organization ;
+    schema:name "ETH Zurich" .
+
+loc:GB_org_EY-UK a schema:Organization ;
+    schema:name "EY UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Galliford-Try a schema:Organization ;
+    schema:name "Galliford Try" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:GB_org_Genus-plc a schema:Organization ;
+    schema:name "Genus plc" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_GlaxoSmithKline--GSK- a schema:Organization ;
+    schema:name "GlaxoSmithKline (GSK)" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_Graphcore a schema:Organization ;
+    schema:name "Graphcore" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_HSBC-UK a schema:Organization ;
+    schema:name "HSBC UK" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Hikma-Pharmaceuticals a schema:Organization ;
+    schema:name "Hikma Pharmaceuticals" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_ITV a schema:Organization ;
+    schema:name "ITV" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Imperial-College-London a schema:Organization ;
+    schema:name "Imperial College London" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_Just-Eat-UK a schema:Organization ;
+    schema:name "Just Eat UK" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:GB_org_KPMG-UK a schema:Organization ;
+    schema:name "KPMG UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_KU-Leuven a schema:Organization ;
+    schema:name "KU Leuven" .
+
+loc:GB_org_Kier-Group a schema:Organization ;
+    schema:name "Kier Group" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:GB_org_King-s-College-London a schema:Organization ;
+    schema:name "King's College London" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_Laing-O-Rourke a schema:Organization ;
+    schema:name "Laing O'Rourke" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:GB_org_Leeds-Teaching-Hospitals-NHS-Trust a schema:Organization ;
+    schema:name "Leeds Teaching Hospitals NHS Trust" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Legal---General a schema:Organization ;
+    schema:name "Legal & General" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Lloyds-Banking-Group a schema:Organization ;
+    schema:name "Lloyds Banking Group" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_London-Borough-Schools a schema:Organization ;
+    schema:name "London Borough Schools" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:GB_org_London-School-of-Economics a schema:Organization ;
+    schema:name "London School of Economics" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_LondonManchesterLiverpoolBirminghamNottinghamLeedsSheffieldYorkGlasgowEdinburghBristolCardiffNewcastle a schema:Organization ;
+    schema:name "{'London': {'water': 'Thames Water'}, 'Manchester': {'water': 'United Utilities'}, 'Liverpool': {'water': 'United Utilities'}, 'Birmingham': {'water': 'Severn Trent'}, 'Nottingham': {'water': 'Severn Trent'}, 'Leeds': {'water': 'Yorkshire Water'}, 'Sheffield': {'water': 'Yorkshire Water'}, 'York': {'water': 'Yorkshire Water'}, 'Glasgow': {'water': 'Scottish Water'}, 'Edinburgh': {'water': 'Scottish Water'}, 'Bristol': {'water': 'Bristol Water'}, 'Cardiff': {'water': 'Welsh Water'}, 'Newcastle': {'water': 'Northumbrian Water'}}" ;
+    pkgc:utilityService "by_city"^^xsd:string .
+
+loc:GB_org_Man-Group a schema:Organization ;
+    schema:name "Man Group" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Manchester-City-Schools a schema:Organization ;
+    schema:name "Manchester City Schools" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:GB_org_Manchester-University-NHS-Foundation-Trust a schema:Organization ;
+    schema:name "Manchester University NHS Foundation Trust" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_McKinsey---Company-London a schema:Organization ;
+    schema:name "McKinsey & Company London" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Monzo a schema:Organization ;
+    schema:name "Monzo" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Morgan-Sindall a schema:Organization ;
+    schema:name "Morgan Sindall" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:GB_org_NHS-Greater-Glasgow-and-Clyde a schema:Organization ;
+    schema:name "NHS Greater Glasgow and Clyde" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_NatWest-Group a schema:Organization ;
+    schema:name "NatWest Group" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Newcastle-upon-Tyne-Hospitals-NHS-Trust a schema:Organization ;
+    schema:name "Newcastle upon Tyne Hospitals NHS Trust" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Ocado-Technology a schema:Organization ;
+    schema:name "Ocado Technology" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Octopus-Energy a schema:Organization ;
+    schema:name "Octopus Energy" ;
+    pkgc:utilityService "electricity"^^xsd:string .
+
+loc:GB_org_Oliver-Wyman-London a schema:Organization ;
+    schema:name "Oliver Wyman London" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Oxford-Biomedica a schema:Organization ;
+    schema:name "Oxford Biomedica" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_PwC-UK a schema:Organization ;
+    schema:name "PwC UK" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Reach-plc a schema:Organization ;
+    schema:name "Reach plc" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Reckitt-Benckiser a schema:Organization ;
+    schema:name "Reckitt Benckiser" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_Revolut a schema:Organization ;
+    schema:name "Revolut" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Roland-Berger-London a schema:Organization ;
+    schema:name "Roland Berger London" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:GB_org_Royal-Infirmary-of-Edinburgh--NHS-Lothian- a schema:Organization ;
+    schema:name "Royal Infirmary of Edinburgh (NHS Lothian)" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Royal-London-Hospital--Barts-Health-NHS-Trust- a schema:Organization ;
+    schema:name "Royal London Hospital (Barts Health NHS Trust)" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Schroders a schema:Organization ;
+    schema:name "Schroders" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Self-employed a schema:Organization ;
+    schema:name "Self-employed" ;
+    pkgc:employerType "self_employed"^^xsd:string .
+
+loc:GB_org_Severn-Trent a schema:Organization ;
+    schema:name "Severn Trent" ;
+    pkgc:utilityService "water"^^xsd:string .
+
+loc:GB_org_Sheffield-Teaching-Hospitals-NHS-Trust a schema:Organization ;
+    schema:name "Sheffield Teaching Hospitals NHS Trust" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_Shield-Therapeutics a schema:Organization ;
+    schema:name "Shield Therapeutics" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:GB_org_Sky-News a schema:Organization ;
+    schema:name "Sky News" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Standard-Chartered a schema:Organization ;
+    schema:name "Standard Chartered" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_Starling-Bank a schema:Organization ;
+    schema:name "Starling Bank" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_Stuart-Delivery a schema:Organization ;
+    schema:name "Stuart Delivery" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:GB_org_TU-Delft a schema:Organization ;
+    schema:name "TU Delft" .
+
+loc:GB_org_The-Economist-Group a schema:Organization ;
+    schema:name "The Economist Group" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_The-Financial-Times a schema:Organization ;
+    schema:name "The Financial Times" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_The-Guardian a schema:Organization ;
+    schema:name "The Guardian" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_The-Times--News-UK- a schema:Organization ;
+    schema:name "The Times (News UK)" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:GB_org_Trinity-College-Dublin a schema:Organization ;
+    schema:name "Trinity College Dublin" .
+
+loc:GB_org_UCL--University-College-London- a schema:Organization ;
+    schema:name "UCL (University College London)" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_Uber-Eats-UK a schema:Organization ;
+    schema:name "Uber Eats UK" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:GB_org_University-Hospitals-Birmingham-NHS-Trust a schema:Organization ;
+    schema:name "University Hospitals Birmingham NHS Trust" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:GB_org_University-of-Amsterdam a schema:Organization ;
+    schema:name "University of Amsterdam" .
+
+loc:GB_org_University-of-Birmingham a schema:Organization ;
+    schema:name "University of Birmingham" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Bristol a schema:Organization ;
+    schema:name "University of Bristol" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Cambridge a schema:Organization ;
+    schema:name "University of Cambridge" .
+
+loc:GB_org_University-of-Edinburgh a schema:Organization ;
+    schema:name "University of Edinburgh" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Glasgow a schema:Organization ;
+    schema:name "University of Glasgow" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Leeds a schema:Organization ;
+    schema:name "University of Leeds" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Manchester a schema:Organization ;
+    schema:name "University of Manchester" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:GB_org_University-of-Oxford a schema:Organization ;
+    schema:name "University of Oxford" .
+
+loc:GB_org_Wise a schema:Organization ;
+    schema:name "Wise" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:GB_org_abrdn a schema:Organization ;
+    schema:name "abrdn" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:GB_org_electricitywater a schema:Organization ;
+    schema:name "['electricity', 'water']" ;
+    pkgc:utilityService "satellite_inherits"^^xsd:string .
+
+loc:GB_org_rentalshared- a schema:Organization ;
+    schema:name "{'rental': '{city} Lettings – rent', 'shared': 'House share – rent', 'student_hall': 'University accommodation – rent'}" ;
+    pkgc:utilityService "rent_payees"^^xsd:string .
+
+loc:GB_party_Conservative a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Conservative" .
+
+loc:GB_party_Green-Party a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Green Party" .
+
+loc:GB_party_Labour a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Labour" .
+
+loc:GB_party_Liberal-Democrats a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Liberal Democrats" .
+
+loc:GB_party_Reform-UK a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Reform UK" .
+
+loc:GB_party_SNP a schema:PoliticalParty ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "SNP" .
+
+loc:GB_town_regional a schema:City ;
+    schema:containedInPlace loc:GB_city_Birmingham,
+        loc:GB_city_Bristol,
+        loc:GB_city_Edinburgh,
+        loc:GB_city_Glasgow,
+        loc:GB_city_Leeds,
+        loc:GB_city_London,
+        loc:GB_city_Manchester ;
+    schema:name "regional" .
+
+loc:GB_town_suburban a schema:City ;
+    schema:containedInPlace loc:GB_city_Birmingham,
+        loc:GB_city_Bristol,
+        loc:GB_city_Edinburgh,
+        loc:GB_city_Glasgow,
+        loc:GB_city_Leeds,
+        loc:GB_city_London,
+        loc:GB_city_Manchester ;
+    schema:name "suburban" .
+
+loc:GB_city_Cardiff a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Cardiff" .
+
+loc:GB_city_Liverpool a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Liverpool" .
+
+loc:GB_city_Newcastle a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Newcastle" .
+
+loc:GB_city_Nottingham a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Nottingham" .
+
+loc:GB_city_Sheffield a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Sheffield" .
+
+loc:GB_city_Birmingham a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Birmingham" .
+
+loc:GB_city_Bristol a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Bristol" .
+
+loc:GB_city_Edinburgh a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Edinburgh" .
+
+loc:GB_city_Glasgow a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Glasgow" .
+
+loc:GB_city_Leeds a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Leeds" .
+
+loc:GB_city_London a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "London" .
+
+loc:GB_city_Manchester a schema:City ;
+    schema:addressCountry "GB"^^xsd:string ;
+    schema:name "Manchester" .
+

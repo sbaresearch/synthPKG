@@ -1,0 +1,16 @@
+@prefix d: <https://w3id.org/synthpkg/data/G1/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix bg: <https://w3id.org/synthpkg/data/background/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bg:rx_sumatriptan a fhir:MedicationKnowledge ; rdfs:label "Sumatriptan" ;
+    fhir:code [ fhir:coding ( [ fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ;
+                                fhir:code [ fhir:v "37418" ] ] ) ] ;
+    synthpkg:indicatesCondition bg:condition_73583000 .
+bg:condition_73583000 rdfs:label "Migraine"@en .

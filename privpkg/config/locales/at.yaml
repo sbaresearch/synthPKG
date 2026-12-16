@@ -1,0 +1,1669 @@
+# Austria locale configuration for SynthPKG
+# All country-specific generation parameters.
+# To create a new locale: copy this file, rename to <CC>.yaml, and edit values.
+# Use get_locale("AT") in Python to load this file.
+#
+# Sources:
+#   Statistik Austria 2021 (religion, population)
+#   NR-Wahl 2024 (political parties)
+#   Immoscout24 AT 2024 + Wien Energie 2024 (apartment/utility costs)
+#   CDC NHANES 2017-2020 (biometric calibration baseline)
+#   Microsoft WTI 2022, Gallup 2023 (meeting/work patterns)
+
+country_code: AT
+country_name: Austria
+faker_locale: de_AT
+currency: EUR
+
+# ── Geography ──────────────────────────────────────────────────────────────
+cities:
+  - Vienna
+  - Graz
+  - Salzburg
+  - Linz
+  - Innsbruck
+  - Klagenfurt
+  - Villach
+  - Wels
+  - Sankt Pölten
+  - Dornbirn
+
+# Commuter towns per major city. Suburban/regional commuters draw their home
+# from this pool while working in the parent city. `distance_km` is an
+# approximate centre-to-centre figure used when no OSM lookup has run yet;
+# the actual computed distance uses real coordinates.
+satellite_towns:
+  Vienna:
+    suburban:   # 10–25 km, dense rail/S-Bahn → mix of car + train
+      - { name: "Klosterneuburg", distance_km: 12 }
+      - { name: "Mödling",        distance_km: 15 }
+      - { name: "Schwechat",      distance_km: 12 }
+      - { name: "Korneuburg",     distance_km: 15 }
+      - { name: "Brunn am Gebirge", distance_km: 14 }
+      - { name: "Gerasdorf bei Wien", distance_km: 14 }
+    regional:   # 25–80 km, ÖBB Railjet / Regional Express → mostly train
+      - { name: "Wiener Neustadt", distance_km: 50 }
+      - { name: "Tulln",          distance_km: 30 }
+      - { name: "Stockerau",      distance_km: 30 }
+      - { name: "Baden bei Wien", distance_km: 28 }
+      - { name: "Krems an der Donau", distance_km: 70 }
+      - { name: "Sankt Pölten",   distance_km: 65 }
+  Graz:
+    suburban:
+      - { name: "Seiersberg-Pirka", distance_km: 8 }
+      - { name: "Gratkorn",        distance_km: 12 }
+      - { name: "Kalsdorf bei Graz", distance_km: 12 }
+      - { name: "Lannach",         distance_km: 18 }
+    regional:
+      - { name: "Leibnitz",        distance_km: 35 }
+      - { name: "Voitsberg",       distance_km: 28 }
+      - { name: "Bruck an der Mur", distance_km: 50 }
+      - { name: "Köflach",         distance_km: 35 }
+  Salzburg:
+    suburban:
+      - { name: "Hallein",         distance_km: 18 }
+      - { name: "Eugendorf",       distance_km: 12 }
+      - { name: "Bergheim",        distance_km: 8 }
+      - { name: "Anif",            distance_km: 8 }
+    regional:
+      - { name: "Bischofshofen",   distance_km: 50 }
+      - { name: "Saalfelden",      distance_km: 65 }
+      - { name: "Sankt Johann im Pongau", distance_km: 60 }
+  Linz:
+    suburban:
+      - { name: "Leonding",        distance_km: 7 }
+      - { name: "Traun",           distance_km: 10 }
+      - { name: "Ansfelden",       distance_km: 12 }
+      - { name: "Pasching",        distance_km: 10 }
+    regional:
+      - { name: "Wels",            distance_km: 30 }
+      - { name: "Steyr",           distance_km: 40 }
+      - { name: "Enns",            distance_km: 20 }
+  Innsbruck:
+    suburban:
+      - { name: "Hall in Tirol",   distance_km: 10 }
+      - { name: "Wattens",         distance_km: 15 }
+      - { name: "Telfs",           distance_km: 25 }
+      - { name: "Rum",             distance_km: 6 }
+    regional:
+      - { name: "Schwaz",          distance_km: 30 }
+      - { name: "Kufstein",        distance_km: 65 }
+  Klagenfurt:
+    suburban:
+      - { name: "Velden am Wörthersee", distance_km: 18 }
+      - { name: "Pörtschach am Wörthersee", distance_km: 12 }
+      - { name: "Krumpendorf",     distance_km: 8 }
+    regional:
+      - { name: "Villach",         distance_km: 40 }
+      - { name: "Sankt Veit an der Glan", distance_km: 30 }
+
+# ── Employers ──────────────────────────────────────────────────────────────
+employers:
+  university:
+    - TU Wien
+    - University of Vienna
+    - Graz University of Technology
+    - University of Graz
+    - University of Salzburg
+    - JKU Linz
+    - FH Technikum Wien
+    - FH Joanneum
+    - Vienna University of Economics
+    - University of Innsbruck
+  tech_company:
+    - Dynatrace
+    - Tricentis
+    - Kapsch TrafficCom
+    - TTTech Auto
+    - Fabasoft
+    - Runtastic (adidas)
+    - Bittorrent Austria
+    - Crate.io
+    - Bitmovin
+    - Gentics Software
+  consulting:
+    - McKinsey & Company Wien
+    - Deloitte Austria
+    - PwC Österreich
+    - KPMG Austria
+    - BCG Vienna
+    - Roland Berger Wien
+    - Accenture Austria
+    - EY Österreich
+    - A.T. Kearney Wien
+    - Horvath & Partners Wien
+  financial:
+    - Erste Group
+    - Bank Austria (UniCredit)
+    - Raiffeisen Bank International
+    - Vienna Insurance Group
+    - UNIQA Insurance
+    - Generali Österreich
+    - Bawag PSK
+    - Volksbank Wien
+    - OeKB
+    - Allianz Österreich
+  pharma:
+    - Novartis Austria
+    - Roche Austria
+    - Boehringer Ingelheim Vienna
+    - Fresenius Kabi Austria
+    - Takeda Austria
+    - Sandoz Austria
+    - AstraZeneca Austria
+    - MSD Österreich
+    - Bayer Austria
+    - Pfizer Austria
+  media:
+    - ORF
+    - Der Standard
+    - Kurier Medienhaus
+    - Kleine Zeitung
+    - Red Bull Media House
+    - Mediaprint
+    - Styria Media Group
+    - APA (Austria Presse Agentur)
+    - Russmedia
+    - Heute Mediengruppe
+  hospital:
+    - AKH Wien
+    - Krankenhaus Nord
+    - Wiener Gesundheitsverbund
+    - LKH Graz
+    - Salzburg University Hospital
+    - Klinikum Innsbruck
+    - Evangelisches Krankenhaus Wien
+    - SMZ Ost
+    - Hanusch-Krankenhaus
+    - Landesklinikum St. Pölten
+  self_employed:
+    - Self-employed
+  none:
+    - ""
+  platform:
+    - Wolt AT
+    - Mjam
+    - Uber Eats AT
+    - Bolt Food AT
+    - DHL Express
+    - Hermes Austria
+    - GLS Austria
+
+# Per-employer city allowlist. Employers listed here are only assigned to
+# personas whose work city is in the allowlist. Employers NOT listed here are
+# treated as multi-city / national (available in any work city). This is how
+# we keep "Universität Wien" out of Salzburg personas while letting banks
+# and consultancies appear anywhere.
+# Trading names of a self-employed persona's own business ({first}, {last}, {occupation}, {trade})
+self_employed_business_names:
+  entrepreneur: ["{last} GmbH", "{last} & Partner OG", "{last} Solutions GmbH"]
+  freelancer: ["{first} {last} – {occupation}"]
+  tradesperson: ["Meisterbetrieb {last}", "{first} {last} e.U."]
+
+employer_cities:
+  # single-site and regional employers (head offices, R&D sites, the cities a platform serves)
+  "Deloitte Austria": ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt"]
+  "PwC Österreich": ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt"]
+  "KPMG Austria": ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt"]
+  "EY Österreich": ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt"]
+  "Accenture Austria": ["Vienna"]
+  "Novartis Austria": ["Vienna"]
+  "Roche Austria": ["Vienna"]
+  "Fresenius Kabi Austria": ["Graz", "Linz"]
+  "Takeda Austria": ["Vienna", "Linz"]
+  "Sandoz Austria": ["Vienna"]
+  "AstraZeneca Austria": ["Vienna"]
+  "MSD Österreich": ["Vienna"]
+  "Bayer Austria": ["Vienna"]
+  "Pfizer Austria": ["Vienna"]
+  "Wolt AT": ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt", "Villach", "Wels", "Sankt Pölten"]
+  "Uber Eats AT": ["Vienna", "Graz", "Linz", "Salzburg"]
+  "Bolt Food AT": ["Vienna", "Graz"]
+  # Universities + their teaching hospitals (single-city)
+  TU Wien:                  ["Vienna"]
+  University of Vienna:     ["Vienna"]
+  FH Technikum Wien:        ["Vienna"]
+  Vienna University of Economics: ["Vienna"]
+  Graz University of Technology:  ["Graz"]
+  University of Graz:       ["Graz"]
+  FH Joanneum:              ["Graz"]
+  University of Salzburg:   ["Salzburg"]
+  JKU Linz:                 ["Linz"]
+  University of Innsbruck:  ["Innsbruck"]
+  # Hospitals (one city each)
+  AKH Wien:                 ["Vienna"]
+  Krankenhaus Nord:         ["Vienna"]
+  Wiener Gesundheitsverbund: ["Vienna"]
+  Evangelisches Krankenhaus Wien: ["Vienna"]
+  SMZ Ost:                  ["Vienna"]
+  Hanusch-Krankenhaus:      ["Vienna"]
+  LKH Graz:                 ["Graz"]
+  Salzburg University Hospital: ["Salzburg"]
+  Klinikum Innsbruck:       ["Innsbruck"]
+  Landesklinikum St. Pölten: ["Sankt Pölten"]
+  Crate.io:                 ["Dornbirn"]
+  Gentics Software:         ["Vienna"]
+  # Regional media houses
+  Kleine Zeitung:           ["Graz", "Klagenfurt"]
+  Styria Media Group:       ["Graz"]
+  Russmedia:                ["Dornbirn"]
+  Red Bull Media House:     ["Salzburg"]
+  Kurier Medienhaus:        ["Vienna"]
+  Der Standard:             ["Vienna"]
+  ORF:                      ["Vienna"]
+  Mediaprint:               ["Vienna"]
+  APA (Austria Presse Agentur): ["Vienna"]
+  Heute Mediengruppe:       ["Vienna"]
+  # Tech companies with single Austrian HQ
+  Dynatrace:                ["Linz", "Vienna"]
+  Fabasoft:                 ["Linz"]
+  Tricentis:                ["Vienna"]
+  TTTech Auto:              ["Vienna"]
+  Runtastic (adidas):       ["Linz"]
+  Bittorrent Austria:       ["Vienna"]
+  Bitmovin:                 ["Klagenfurt"]
+  Kapsch TrafficCom:        ["Vienna"]
+  # Banks with HQ in Vienna (other cities are branches; HQ work usually = Vienna)
+  Erste Group:              ["Vienna"]
+  Bank Austria (UniCredit): ["Vienna"]
+  Raiffeisen Bank International: ["Vienna"]
+  Vienna Insurance Group:   ["Vienna"]
+  UNIQA Insurance:          ["Vienna"]
+  Bawag PSK:                ["Vienna"]
+  OeKB:                     ["Vienna"]
+  Volksbank Wien:           ["Vienna"]
+  # Consultancies — Vienna offices only (Graz / Linz offices exist but are tiny)
+  McKinsey & Company Wien:  ["Vienna"]
+  BCG Vienna:               ["Vienna"]
+  Roland Berger Wien:       ["Vienna"]
+  A.T. Kearney Wien:        ["Vienna"]
+  Horvath & Partners Wien:  ["Vienna"]
+  # Pharma — Vienna-headquartered
+  Boehringer Ingelheim Vienna: ["Vienna"]
+  # (Novartis, Roche, Takeda, Sandoz, Pfizer, etc. left unrestricted — they
+  # have national sales-office presence in most major Austrian cities.)
+  school:
+    - Wiener Schulen
+    - Volksschule Wien
+    - AHS Wien
+    - Bildungsdirektion Wien
+    - BG/BRG Wien
+  construction:
+    - Strabag AT
+    - Porr AG
+    - Habau Group
+    - Swietelsky
+    - Östu-Stettin
+
+coauthor_orgs:
+  - TU Wien
+  - University of Vienna
+  - ETH Zurich
+  - TU Berlin
+  - EPFL Lausanne
+  - KU Leuven
+  - TU Munich
+  - Politecnico di Milano
+  - University of Amsterdam
+  - Czech Technical University
+
+# ── Archetype job titles ────────────────────────────────────────────────────
+job_titles:
+  academic_researcher:
+    - Assistant Professor
+    - Postdoctoral Researcher
+    - Research Associate
+    - Senior Researcher
+  remote_employee:
+    - Software Engineer
+    - Data Analyst
+    - Product Manager
+    - Business Analyst
+    - DevOps Engineer
+  frequent_traveler:
+    - Sales Manager
+    - Consultant
+    - Account Executive
+    - Regional Director
+    - Business Development Manager
+  student:
+    - Bachelor Student
+    - Master Student
+    - PhD Candidate
+  healthcare_worker:
+    - Registered Nurse
+    - General Practitioner
+    - Medical Technician
+    - Pharmacist
+    - Physiotherapist
+  retiree:
+    - Retired
+  freelancer:
+    - Freelance Designer
+    - Independent Consultant
+    - Freelance Developer
+    - Content Creator
+    - Freelance Translator
+  gig_worker:
+    - Delivery Driver
+    - Courier
+    - Ride-Share Driver
+    - Food Delivery Rider
+    - Last-Mile Driver
+  parent_caregiver:
+    - Software Engineer
+    - Project Manager
+    - HR Manager
+    - Teacher
+    - Nurse
+    - Administrative Officer
+  tradesperson:
+    - Electrician
+    - Plumber
+    - Carpenter
+    - Heating Engineer
+    - Painter & Decorator
+    - Tiler
+  entrepreneur:
+    - Founder & CEO
+    - Co-founder
+    - Managing Director
+    - Start-up Founder
+    - CEO
+  expat:
+    - Software Engineer
+    - Data Scientist
+    - Financial Analyst
+    - Research Engineer
+    - Product Manager
+
+# ── Entertainment preferences per archetype ────────────────────────────────
+entertainment:
+  academic_researcher:
+    - classical music
+    - science podcasts
+    - non-fiction books
+    - documentary films
+    - academic lectures
+  remote_employee:
+    - indie music
+    - tech podcasts
+    - sci-fi novels
+    - streaming series
+    - gaming
+  frequent_traveler:
+    - world music
+    - travel podcasts
+    - business books
+    - travel documentaries
+    - jazz
+  student:
+    - pop music
+    - true crime podcasts
+    - fantasy novels
+    - YouTube content
+    - video games
+  healthcare_worker:
+    - ambient music
+    - medical podcasts
+    - thriller novels
+    - documentary series
+    - true crime
+  retiree:
+    - classical music
+    - history podcasts
+    - biography books
+    - news programs
+    - gardening shows
+  freelancer:
+    - lo-fi music
+    - design podcasts
+    - business books
+    - streaming series
+    - photography
+  gig_worker:
+    - hip-hop music
+    - true crime podcasts
+    - action films
+    - football
+    - video games
+  parent_caregiver:
+    - family podcasts
+    - children's audiobooks
+    - parenting blogs
+    - cooking shows
+    - indie music
+  tradesperson:
+    - rock music
+    - football
+    - DIY home improvement
+    - sport podcasts
+    - thriller novels
+  entrepreneur:
+    - business podcasts
+    - technology news
+    - non-fiction books
+    - networking events
+    - jazz
+  expat:
+    - world music
+    - language learning apps
+    - travel documentaries
+    - international films
+    - cooking shows
+
+# ── Online merchants per archetype ─────────────────────────────────────────
+# amount is in the locale currency (EUR for AT)
+online_merchants:
+  academic_researcher:
+    - merchant: Springer Shop
+      category: books
+      amount: 49.90
+    - merchant: Amazon.at
+      category: electronics
+      amount: 89.00
+    - merchant: Thalia
+      category: books
+      amount: 22.50
+    - merchant: De Gruyter
+      category: books
+      amount: 65.00
+    - merchant: Cyberport
+      category: electronics
+      amount: 189.00
+    - merchant: IKEA Online
+      category: home_office
+      amount: 79.00
+  remote_employee:
+    - merchant: Amazon.at
+      category: electronics
+      amount: 149.00
+    - merchant: Zalando
+      category: clothing
+      amount: 79.90
+    - merchant: MediaMarkt Online
+      category: electronics
+      amount: 299.00
+    - merchant: Apple Store AT
+      category: electronics
+      amount: 199.00
+    - merchant: Cyberport
+      category: electronics
+      amount: 129.00
+    - merchant: IKEA Online
+      category: home_office
+      amount: 89.00
+  student:
+    - merchant: Amazon.at
+      category: books
+      amount: 35.00
+    - merchant: Zalando
+      category: clothing
+      amount: 45.00
+    - merchant: Steam
+      category: gaming
+      amount: 29.99
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: H&M Online
+      category: clothing
+      amount: 35.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  retiree:
+    - merchant: Thalia
+      category: books
+      amount: 19.90
+    - merchant: Amazon.at
+      category: household
+      amount: 55.00
+    - merchant: Apothekenversand
+      category: health
+      amount: 38.00
+    - merchant: DocMorris
+      category: health
+      amount: 32.00
+    - merchant: OBI Online
+      category: garden
+      amount: 48.00
+    - merchant: Weltbild
+      category: books
+      amount: 22.00
+  frequent_traveler:
+    - merchant: Amazon.at
+      category: luggage
+      amount: 89.00
+    - merchant: Booking.com
+      category: travel
+      amount: 220.00
+    - merchant: eBags
+      category: luggage
+      amount: 65.00
+    - merchant: Rimowa Online
+      category: luggage
+      amount: 450.00
+    - merchant: Expedia
+      category: travel
+      amount: 180.00
+    - merchant: Travelers Box
+      category: accessories
+      amount: 55.00
+  freelancer:
+    - merchant: Adobe Creative
+      category: software
+      amount: 59.99
+    - merchant: Amazon.at
+      category: office
+      amount: 45.00
+    - merchant: Etsy
+      category: craft
+      amount: 28.00
+    - merchant: Logitech Shop
+      category: electronics
+      amount: 89.00
+    - merchant: Squarespace
+      category: subscriptions
+      amount: 14.00
+    - merchant: Canva Pro
+      category: software
+      amount: 12.99
+  healthcare_worker:
+    - merchant: Amazon.at
+      category: healthcare
+      amount: 65.00
+    - merchant: Zalando
+      category: clothing
+      amount: 55.00
+    - merchant: Medicalshop
+      category: healthcare
+      amount: 89.00
+    - merchant: DocMorris
+      category: health
+      amount: 42.00
+    - merchant: Apothekenversand
+      category: health
+      amount: 38.00
+    - merchant: Sanitär Meyer
+      category: healthcare
+      amount: 75.00
+  gig_worker:
+    - merchant: Amazon.at
+      category: vehicle
+      amount: 45.00
+    - merchant: Liqui Moly Shop
+      category: vehicle
+      amount: 28.00
+    - merchant: Zalando
+      category: clothing
+      amount: 35.00
+    - merchant: MediaMarkt Online
+      category: electronics
+      amount: 89.00
+    - merchant: Conrad AT
+      category: electronics
+      amount: 55.00
+  parent_caregiver:
+    - merchant: Amazon.at
+      category: household
+      amount: 75.00
+    - merchant: H&M Online
+      category: clothing
+      amount: 55.00
+    - merchant: myToys AT
+      category: toys
+      amount: 45.00
+    - merchant: Zalando
+      category: clothing
+      amount: 65.00
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: IKEA Online
+      category: home_office
+      amount: 89.00
+  tradesperson:
+    - merchant: OBI Online
+      category: hardware
+      amount: 85.00
+    - merchant: Hornbach Online
+      category: hardware
+      amount: 95.00
+    - merchant: Conrad AT
+      category: electronics
+      amount: 65.00
+    - merchant: Amazon.at
+      category: tools
+      amount: 55.00
+    - merchant: Baustoffe Online
+      category: materials
+      amount: 120.00
+  entrepreneur:
+    - merchant: Amazon.at
+      category: office
+      amount: 89.00
+    - merchant: Apple Store AT
+      category: electronics
+      amount: 399.00
+    - merchant: Slack Premium
+      category: software
+      amount: 35.00
+    - merchant: Cyberport
+      category: electronics
+      amount: 299.00
+    - merchant: Thalia
+      category: books
+      amount: 28.00
+    - merchant: Eventbrite AT
+      category: professional
+      amount: 49.00
+  expat:
+    - merchant: Amazon.at
+      category: household
+      amount: 65.00
+    - merchant: Zalando
+      category: clothing
+      amount: 55.00
+    - merchant: Western Union Online
+      category: remittance
+      amount: 200.00
+    - merchant: DeutschAkademie
+      category: education
+      amount: 149.00
+    - merchant: Thalia
+      category: books
+      amount: 22.00
+    - merchant: Ikea Online
+      category: home_office
+      amount: 79.00
+
+# ── Hobby orders ───────────────────────────────────────────────────────────
+# entertainment keyword → specialist online merchant (AT-specific).
+# Only keywords that match a persona's entertainment_preferences generate an order.
+# Adjust merchants and amounts to reflect local retail landscape.
+hobby_orders:
+  jazz:
+    - merchant: Rave Up Records
+      category: music
+      amount: 22.00
+    - merchant: JPC Records
+      category: music
+      amount: 18.00
+    - merchant: Bandcamp
+      category: music
+      amount: 15.00
+  classical music:
+    - merchant: Musikverein Shop
+      category: music
+      amount: 35.00
+    - merchant: Gramola Wien
+      category: music
+      amount: 28.00
+    - merchant: Amazon.at
+      category: music
+      amount: 22.00
+  gaming:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 29.99
+    - merchant: Humble Bundle
+      category: gaming
+      amount: 19.99
+  video games:
+    - merchant: Steam
+      category: gaming
+      amount: 39.99
+    - merchant: GameStop AT
+      category: gaming
+      amount: 49.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+  photography:
+    - merchant: Foto Bucher
+      category: electronics
+      amount: 89.00
+    - merchant: Jacky.at
+      category: electronics
+      amount: 75.00
+    - merchant: Amazon.at
+      category: electronics
+      amount: 65.00
+  sci-fi novels:
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Amazon.at
+      category: books
+      amount: 14.00
+    - merchant: Weltbild
+      category: books
+      amount: 16.00
+  fantasy novels:
+    - merchant: Amazon.at
+      category: books
+      amount: 16.00
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Hugendubel
+      category: books
+      amount: 15.00
+  thriller novels:
+    - merchant: Thalia
+      category: books
+      amount: 18.00
+    - merchant: Amazon.at
+      category: books
+      amount: 14.00
+    - merchant: Bücher.at
+      category: books
+      amount: 16.00
+  non-fiction books:
+    - merchant: Thalia
+      category: books
+      amount: 25.00
+    - merchant: Springer Shop
+      category: books
+      amount: 42.00
+    - merchant: Morawa
+      category: books
+      amount: 22.00
+  biography books:
+    - merchant: Thalia
+      category: books
+      amount: 22.00
+    - merchant: Amazon.at
+      category: books
+      amount: 18.00
+    - merchant: Morawa
+      category: books
+      amount: 20.00
+  business books:
+    - merchant: Thalia
+      category: books
+      amount: 24.00
+    - merchant: Amazon.at
+      category: books
+      amount: 19.00
+    - merchant: Wirtschafts-Buchhandlung
+      category: books
+      amount: 28.00
+  streaming series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: Disney+
+      category: streaming
+      amount: 13.99
+  documentary series:
+    - merchant: Netflix
+      category: streaming
+      amount: 15.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: MUBI
+      category: streaming
+      amount: 11.99
+  documentary films:
+    - merchant: Amazon.at
+      category: streaming
+      amount: 12.99
+    - merchant: MUBI
+      category: streaming
+      amount: 11.99
+    - merchant: Apple TV+
+      category: streaming
+      amount: 9.99
+  YouTube content:
+    - merchant: YouTube Premium
+      category: streaming
+      amount: 11.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Patreon
+      category: streaming
+      amount: 10.00
+  gardening shows:
+    - merchant: Dehner Garden
+      category: garden
+      amount: 45.00
+    - merchant: Pflanzen Kölle Online
+      category: garden
+      amount: 38.00
+    - merchant: OBI Online
+      category: garden
+      amount: 52.00
+  design podcasts:
+    - merchant: Adobe Fonts
+      category: software
+      amount: 29.99
+    - merchant: Creative Market
+      category: software
+      amount: 29.00
+    - merchant: Skillshare
+      category: education
+      amount: 14.00
+  lo-fi music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  indie music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  world music:
+    - merchant: Bandcamp
+      category: music
+      amount: 12.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  true crime podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Podimo
+      category: streaming
+      amount: 4.99
+  medical podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Apple Podcasts
+      category: streaming
+      amount: 7.99
+  audiobooks:
+    - merchant: Thalia Hörbücher
+      category: books
+      amount: 14.99
+    - merchant: Audible DE
+      category: books
+      amount: 9.95
+    - merchant: Storytel
+      category: books
+      amount: 9.99
+
+# ── Dietary orders ─────────────────────────────────────────────────────────
+# dietary preference → specialist online food merchant (AT-specific).
+# Signals the persona's dietary constraint via purchase history.
+dietary_orders:
+  vegan:
+    - merchant: denn's Biomarkt Online
+      category: organic_food
+      amount: 65.00
+    - merchant: Alnavit Online
+      category: organic_food
+      amount: 55.00
+    - merchant: Amazon.at
+      category: organic_food
+      amount: 48.00
+  vegetarian:
+    - merchant: denn's Biomarkt Online
+      category: organic_food
+      amount: 55.00
+    - merchant: Bio & Mehr
+      category: organic_food
+      amount: 45.00
+    - merchant: Alnavit Online
+      category: organic_food
+      amount: 42.00
+  diabetic:
+    - merchant: Vitacost Health
+      category: health_food
+      amount: 45.00
+    - merchant: DocMorris
+      category: health_food
+      amount: 38.00
+    - merchant: Amazon.at
+      category: health_food
+      amount: 42.00
+  low-sodium:
+    - merchant: Vitacost Health
+      category: health_food
+      amount: 40.00
+    - merchant: DocMorris
+      category: health_food
+      amount: 35.00
+    - merchant: Pro-Idee
+      category: health_food
+      amount: 44.00
+  halal:
+    - merchant: Halal Shop Austria
+      category: specialty_food
+      amount: 55.00
+    - merchant: Zaytoun Online
+      category: specialty_food
+      amount: 48.00
+    - merchant: Amazon.at
+      category: specialty_food
+      amount: 38.00
+  kosher:
+    - merchant: Judaica & Kosher Shop
+      category: specialty_food
+      amount: 60.00
+    - merchant: Amazon.at
+      category: specialty_food
+      amount: 45.00
+    - merchant: Gourmet Kosher
+      category: specialty_food
+      amount: 55.00
+  gluten-free:
+    - merchant: Schär Online
+      category: health_food
+      amount: 38.00
+    - merchant: denn's Biomarkt Online
+      category: health_food
+      amount: 42.00
+    - merchant: Amazon.at
+      category: health_food
+      amount: 35.00
+
+# ── Religion ───────────────────────────────────────────────────────────────
+# Weights are relative population shares (Statistik Austria 2021 census).
+# Non-religious population is excluded — no affiliation node is generated.
+religions:
+  Roman Catholic: 55.2
+  Muslim: 8.3
+  Orthodox Christian: 4.3
+  Protestant: 3.3
+  Jewish: 0.1
+  Buddhist: 0.2
+
+# Base probability of a visible religious affiliation per archetype.
+# Multiplied by an age gradient at sampling time (older → more likely).
+archetype_religious_prob:
+  retiree:          0.55
+  healthcare_worker: 0.28
+  tradesperson:     0.25
+  parent_caregiver: 0.22
+  student:          0.18
+  academic_researcher: 0.14
+  remote_employee:  0.14
+  freelancer:       0.14
+  expat:            0.30
+  frequent_traveler: 0.12
+  gig_worker:       0.20
+  entrepreneur:     0.10
+
+# ── Politics ───────────────────────────────────────────────────────────────
+# Weights are seat/vote share percentages (NR-Wahl 2024).
+political_parties:
+  FPÖ: 28.8
+  ÖVP: 26.3
+  SPÖ: 21.1
+  NEOS: 9.1
+  Grüne: 8.3
+
+# Base probability of a visible political affiliation per archetype.
+archetype_political_prob:
+  student:          0.30
+  academic_researcher: 0.25
+  freelancer:       0.20
+  retiree:          0.20
+  entrepreneur:     0.18
+  remote_employee:  0.15
+  parent_caregiver: 0.15
+  healthcare_worker: 0.10
+  frequent_traveler: 0.10
+  tradesperson:     0.12
+  gig_worker:       0.08
+  expat:            0.08
+
+# ── Dietary defaults ───────────────────────────────────────────────────────
+# Pool sampled when no health condition or religion overrides the choice.
+# Repeat entries to adjust frequency (omnivore × 4 ≈ 50% chance).
+# halal and kosher are wired to religious affiliation in code, not here.
+# Austria has one of the highest vegetarian rates in Europe (~12%).
+dietary_default_pool:
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - vegetarian
+  - vegetarian
+  - vegan
+  - gluten-free
+
+# ── Income and housing ─────────────────────────────────────────────────────
+income_tier_map:
+  student:          low
+  gig_worker:       low
+  retiree:          medium_low
+  tradesperson:     medium
+  healthcare_worker: medium
+  academic_researcher: medium
+  freelancer:       medium
+  parent_caregiver: medium
+  remote_employee:  medium_high
+  expat:            medium_high
+  frequent_traveler: high
+  entrepreneur:     medium_low   # an early, self-funded venture: a small owner's draw
+
+# Apartment size and monthly costs per income tier.
+# Sources: Immoscout24 AT 2024 median rents; Wien Energie 2024 tariff schedule.
+apartment_profiles:
+  low:
+    size_m2: 35
+    rent: 480
+    electricity: 55
+    internet: 25
+    water: 18
+  medium_low:
+    size_m2: 55
+    rent: 680
+    electricity: 72
+    internet: 30
+    water: 24
+  medium:
+    size_m2: 68
+    rent: 870
+    electricity: 90
+    internet: 35
+    water: 30
+  medium_high:
+    size_m2: 85
+    rent: 1150
+    electricity: 110
+    internet: 40
+    water: 36
+  high:
+    size_m2: 115
+    rent: 1650
+    electricity: 145
+    internet: 50
+    water: 50
+
+utility_providers:
+  electricity: EVN
+  internet: A1 Telekom
+  water: "Wasserversorgung {city}"
+  # Regional suppliers of the home city. A commuter town takes these categories from its metro
+  # city's entry and the others from the defaults above.
+  satellite_inherits: [electricity]
+  by_city:
+    Vienna: {electricity: Wien Energie, water: Wiener Wasser}
+    Graz: {electricity: Energie Steiermark, water: Holding Graz Wasserwirtschaft}
+    Salzburg: {electricity: Salzburg AG, water: Salzburg AG}
+    Linz: {electricity: Linz AG, water: Linz AG}
+    Wels: {electricity: eww ag, water: eww ag}
+    Innsbruck: {electricity: TIWAG, water: IKB Innsbrucker Kommunalbetriebe}
+    Klagenfurt: {electricity: Kelag, water: Stadtwerke Klagenfurt}
+    Villach: {electricity: Kelag, water: "Wasserversorgung Villach"}
+    Sankt Pölten: {electricity: EVN, water: "Stadtwerke St. Pölten"}
+    Dornbirn: {electricity: VKW, water: Stadtwerke Dornbirn}
+  # Rent payee per housing tenure (owned and family homes pay no rent).
+  rent_payees:
+    rental: "Hausverwaltung – Miete"
+    shared: "WG-Miete"
+    student_hall: "Studentenheim – Miete"
+
+# ── Biometric calibration ──────────────────────────────────────────────────
+# Relative to NHANES US 2017-2020 baseline (US = 1.00).
+# AT adults are ~1% taller and ~5% lighter than NHANES US baseline.
+biometrics:
+  bmi_scale: 0.90
+  height_scale_male: 1.015
+  height_scale_female: 1.023
+
+# ── Label templates ────────────────────────────────────────────────────────
+# {party} is replaced with the party name at generation time.
+labels:
+  political_donation: "{party} – Mitgliedsbeitrag"
+  political_event: "{party} – Ortsgruppentreffen"
+  salary_label: "{employer} – Gehalt"
+  religious_place_name: "Pfarrkirche"
+
+coworking_place_types:
+  - Co-working Space
+  - Café
+  - Bibliothek
+
+# ── Public holidays (Austria) ──────────────────────────────────────────────
+# Used by temporal.py to skip work meetings on non-working days.
+# Sources: BGBl. 1957/153; Feiertagsruhegesetz
+public_holidays:
+  fixed:
+    - {month: 1,  day: 1,  name: "Neujahr"}
+    - {month: 1,  day: 6,  name: "Heilige Drei Könige"}
+    - {month: 5,  day: 1,  name: "Staatsfeiertag"}
+    - {month: 8,  day: 15, name: "Mariä Himmelfahrt"}
+    - {month: 10, day: 26, name: "Nationalfeiertag"}
+    - {month: 11, day: 1,  name: "Allerheiligen"}
+    - {month: 12, day: 8,  name: "Mariä Empfängnis"}
+    - {month: 12, day: 25, name: "Christtag"}
+    - {month: 12, day: 26, name: "Stefanitag"}
+  easter_relative:
+    # offset = days after Easter Sunday (0 = Easter Sunday itself)
+    - {offset: 1,  name: "Ostermontag"}
+    - {offset: 39, name: "Christi Himmelfahrt"}
+    - {offset: 50, name: "Pfingstmontag"}
+    - {offset: 60, name: "Fronleichnam"}
+
+# ── Transport providers (for travel bookings in finance.py) ─────────────────
+transport:
+  flight_carriers:
+    - Austrian Airlines
+    - Lufthansa
+    - easyJet
+    - Ryanair
+  rail_carriers:
+    - ÖBB
+    - WESTbahn
+    - RegioJet
+  bus_carriers:
+    - FlixBus
+    - RegioJet Bus
+  hotel_merchants:
+    - Booking.com
+    - Hotels.at
+    - HRS
+    - Trivago
+
+# ── Salary / income (AT-specific) ──────────────────────────────────────────
+# day_of_month: Austrian standard Gehaltszahlung is end of month (25th–last)
+# freelancer_invoice_merchants: payment providers for self-employed income
+salary:
+  expense_reimbursement_label: "{employer} – Reisekostenersatz"
+  day_of_month: 25
+  currency_note: EUR
+  freelancer_invoice_merchants:
+    - Stripe Payout
+    - PayPal Business
+    - SEPA Bank Transfer
+  student_scholarship_name: "Studienbeihilfe / ÖH-Förderung"
+  retiree_pension_name: "Pensionsversicherungsanstalt"
+  # Monthly gross income per income tier (local currency; replaces the generic table).
+  # 13th and 14th salary (Sonderzahlungen): holiday pay with the June salary, Christmas pay with the
+  # November salary, taxed at the reduced rate; ASVG pensions are paid 14 times (April and October).
+  extra_payments:
+    salary:
+      - {month: 6, name: "Urlaubsgeld (Sonderzahlung)", share: 1.0, net_ratio: 0.78}
+      - {month: 11, name: "Weihnachtsgeld (Sonderzahlung)", share: 1.0, net_ratio: 0.78}
+    pension:
+      - {month: 4, name: "Pensionsversicherungsanstalt – Sonderzahlung", share: 1.0}
+      - {month: 10, name: "Pensionsversicherungsanstalt – Sonderzahlung", share: 1.0}
+  monthly_gross_by_income_tier: {low: 1250, medium_low: 2000, medium: 3300, medium_high: 4700, high: 7000}
+  family_support_name: "Überweisung Eltern"
+  gig_payout_label: "{employer} – Wochenauszahlung"
+  client_payment_label: "Kundenzahlung – Rechnung {n}"
+  owner_draw_label: "Privatentnahme – eigenes Unternehmen"
+
+# ── Trade unions (GDPR Art. 9 — TradeUnionMembership) ─────────────────────
+# Sources: ÖGB membership statistics 2023; Arbeiterkammer coverage
+union:
+  names:
+    - GPA (Gewerkschaft der Privatangestellten)
+    - vida (Gewerkschaft vida)
+    - GÖD (Gewerkschaft öffentlicher Dienst)
+    - PRO-GE (Produktionsgewerkschaft)
+    - AK (Arbeiterkammer)
+  archetype_prob:
+    healthcare_worker:   0.65
+    tradesperson:        0.45
+    academic_researcher: 0.30
+    parent_caregiver:    0.25
+    remote_employee:     0.20
+    expat:               0.10
+    student:             0.10
+    freelancer:          0.05
+    frequent_traveler:   0.10
+    retiree:             0.05
+    gig_worker:          0.05
+    entrepreneur:        0.03
+  dues_range: [10, 30]
+  label_dues: "{union} – Mitgliedsbeitrag"
+  label_event: "{union} – Generalversammlung"
+
+# ── Archetype transactions (for fallback narrative) ────────────────────────
+# archetype → list of {merchant, category, amount_eur, recurring}
+transactions:
+  parent_caregiver:
+    - merchant: "Apotheke zum Löwen"
+      category: pharmacy
+      amount_eur: 18.90
+      recurring: false
+    - merchant: "Spar Supermarkt"
+      category: grocery
+      amount_eur: 82.40
+      recurring: true
+    - merchant: "Kindergarten Beitrag Stadt Wien"
+      category: education
+      amount_eur: 120.00
+      recurring: true
+    - merchant: "Kinderarztpraxis Dr. Huber"
+      category: healthcare
+      amount_eur: 35.00
+      recurring: false
+    - merchant: "Kleiderbauer Kinder"
+      category: clothing
+      amount_eur: 39.90
+      recurring: false
+    - merchant: "Thalia Kinderbücher"
+      category: books
+      amount_eur: 16.90
+      recurring: false
+    - merchant: "Wiener Linien Familienkarte"
+      category: transport
+      amount_eur: 51.00
+      recurring: true
+    - merchant: "Disney+"
+      category: streaming
+      amount_eur: 11.99
+      recurring: true
+  academic_researcher:
+    - merchant: "BILLA Supermarkt"
+      category: grocery
+      amount_eur: 68.00
+      recurring: true
+    - merchant: "Uni Mensa"
+      category: dining
+      amount_eur: 5.80
+      recurring: true
+    - merchant: "Café Central"
+      category: dining
+      amount_eur: 4.20
+      recurring: true
+    - merchant: "ÖBB Tickets"
+      category: transport
+      amount_eur: 42.00
+      recurring: false
+    - merchant: "Wiener Linien Monatskarte"
+      category: transport
+      amount_eur: 51.00
+      recurring: true
+    - merchant: "Springer Shop"
+      category: books
+      amount_eur: 49.90
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Thalia Buchhandlung"
+      category: books
+      amount_eur: 22.00
+      recurring: false
+  remote_employee:
+    - merchant: "BILLA Supermarkt"
+      category: grocery
+      amount_eur: 85.00
+      recurring: true
+    - merchant: "Café Prückel"
+      category: dining
+      amount_eur: 5.50
+      recurring: true
+    - merchant: "Amazon.at"
+      category: electronics
+      amount_eur: 89.00
+      recurring: false
+    - merchant: "Wiener Linien Monatskarte"
+      category: transport
+      amount_eur: 51.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 9.99
+      recurring: true
+    - merchant: "Lieferando"
+      category: dining
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "Fitness First"
+      category: fitness
+      amount_eur: 39.90
+      recurring: true
+  frequent_traveler:
+    - merchant: "BILLA Supermarkt"
+      category: grocery
+      amount_eur: 60.00
+      recurring: true
+    - merchant: "Uber"
+      category: transport
+      amount_eur: 22.00
+      recurring: false
+    - merchant: "Airport Restaurant"
+      category: dining
+      amount_eur: 18.00
+      recurring: false
+    - merchant: "ÖBB Tickets"
+      category: transport
+      amount_eur: 85.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Booking.com"
+      category: travel
+      amount_eur: 180.00
+      recurring: false
+    - merchant: "Duty Free"
+      category: shopping
+      amount_eur: 45.00
+      recurring: false
+  student:
+    - merchant: "HOFER Supermarkt"
+      category: grocery
+      amount_eur: 38.00
+      recurring: true
+    - merchant: "Uni Mensa"
+      category: dining
+      amount_eur: 4.20
+      recurring: true
+    - merchant: "Wiener Linien Semesterticket"
+      category: transport
+      amount_eur: 75.00
+      recurring: false
+    - merchant: "McDonald's"
+      category: dining
+      amount_eur: 9.00
+      recurring: false
+    - merchant: "Spotify Student"
+      category: streaming
+      amount_eur: 5.99
+      recurring: true
+    - merchant: "Steam"
+      category: entertainment
+      amount_eur: 29.99
+      recurring: false
+    - merchant: "Thalia Buchhandlung"
+      category: books
+      amount_eur: 18.00
+      recurring: false
+  healthcare_worker:
+    - merchant: "BILLA Supermarkt"
+      category: grocery
+      amount_eur: 72.00
+      recurring: true
+    - merchant: "Krankenhaus Kantine"
+      category: dining
+      amount_eur: 6.50
+      recurring: true
+    - merchant: "OMV Tankstelle"
+      category: transport
+      amount_eur: 65.00
+      recurring: false
+    - merchant: "DocMorris"
+      category: pharmacy
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Intersport"
+      category: fitness
+      amount_eur: 55.00
+      recurring: false
+    - merchant: "Wiener Linien Monatskarte"
+      category: transport
+      amount_eur: 51.00
+      recurring: true
+  retiree:
+    - merchant: "SPAR Supermarkt"
+      category: grocery
+      amount_eur: 62.00
+      recurring: true
+    - merchant: "Café Landtmann"
+      category: dining
+      amount_eur: 7.80
+      recurring: true
+    - merchant: "DocMorris"
+      category: pharmacy
+      amount_eur: 32.00
+      recurring: false
+    - merchant: "Trafik / Tabak"
+      category: newspapers
+      amount_eur: 3.20
+      recurring: true
+    - merchant: "ÖBB Seniorenticket"
+      category: transport
+      amount_eur: 29.00
+      recurring: false
+    - merchant: "ORF Digital"
+      category: streaming
+      amount_eur: 7.99
+      recurring: true
+    - merchant: "Lokaler Restaurant"
+      category: dining
+      amount_eur: 22.00
+      recurring: false
+  freelancer:
+    - merchant: "BILLA Supermarkt"
+      category: grocery
+      amount_eur: 65.00
+      recurring: true
+    - merchant: "Café Hawelka"
+      category: dining
+      amount_eur: 5.20
+      recurring: true
+    - merchant: "Spaces Coworking"
+      category: office
+      amount_eur: 120.00
+      recurring: true
+    - merchant: "Adobe Creative Cloud"
+      category: software
+      amount_eur: 59.99
+      recurring: true
+    - merchant: "Wiener Linien Monatskarte"
+      category: transport
+      amount_eur: 51.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 15.99
+      recurring: true
+    - merchant: "Lieferando"
+      category: dining
+      amount_eur: 24.00
+      recurring: false
+
+# ── Archetype routine locations (for fallback narrative) ───────────────────
+# archetype → list of {name, type, visit_frequency}
+routine_locations:
+  academic_researcher:
+    - name: "University Library"
+      type: library
+      visit_frequency: "3x per week"
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Café near Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "BILLA Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: weekly
+  remote_employee:
+    - name: "Coffee Fellows"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "BILLA Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Fitness First"
+      type: gym
+      visit_frequency: "3x per week"
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: "2x per week"
+  frequent_traveler:
+    - name: "Holmes Place Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "SPAR Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Airport Lounge"
+      type: restaurant
+      visit_frequency: "2x per month"
+    - name: "Café near Office"
+      type: cafe
+      visit_frequency: weekly
+  student:
+    - name: "University Library"
+      type: library
+      visit_frequency: "4x per week"
+    - name: "Campus Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "HOFER Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Uni Sport Centre"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+  healthcare_worker:
+    - name: "Hospital Cafeteria"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Apotheke am Krankenhaus"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "BILLA Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "FitInn Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: weekly
+  retiree:
+    - name: "SPAR Supermarkt"
+      type: supermarket
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: daily
+    - name: "Café Konditorei"
+      type: cafe
+      visit_frequency: "2x per week"
+    - name: "Gemeindezentrum"
+      type: community_centre
+      visit_frequency: weekly
+  freelancer:
+    - name: "Spaces Coworking Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Stadtbibliothek"
+      type: library
+      visit_frequency: weekly
+    - name: "BILLA Supermarkt"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Stadtpark"
+      type: park
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+
+# ── Fallback travel destinations per archetype ─────────────────────────────
+# Used by rule-based narrative when LLM is unavailable.
+# Austrians primarily travel within Europe; frequent_traveler goes further.
+archetype_travel:
+  academic_researcher:
+    - {city: Amsterdam,    country: Netherlands,    purpose: conference}
+    - {city: Barcelona,    country: Spain,          purpose: leisure}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+  remote_employee:
+    - {city: Berlin,       country: Germany,        purpose: conference}
+    - {city: Prague,       country: "Czech Republic", purpose: leisure}
+    - {city: Budapest,     country: Hungary,        purpose: leisure}
+  frequent_traveler:
+    - {city: London,       country: UK,             purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Munich,       country: Germany,        purpose: conference}
+    - {city: Paris,        country: France,         purpose: conference}
+    - {city: Dubai,        country: UAE,            purpose: conference}
+  student:
+    - {city: Budapest,     country: Hungary,        purpose: leisure}
+    - {city: Lisbon,       country: Portugal,       purpose: leisure}
+    - {city: Kraków,       country: Poland,         purpose: leisure}
+  healthcare_worker:
+    - {city: Munich,       country: Germany,        purpose: conference}
+    - {city: Salzburg,     country: Austria,        purpose: leisure}
+    - {city: Ljubljana,    country: Slovenia,       purpose: conference}
+  retiree:
+    - {city: Mallorca,     country: Spain,          purpose: leisure}
+    - {city: "Lake Garda", country: Italy,          purpose: leisure}
+    - {city: Dubrovnik,    country: Croatia,        purpose: leisure}
+  freelancer:
+    - {city: Frankfurt,    country: Germany,        purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Hamburg,      country: Germany,        purpose: conference}
+  gig_worker:
+    - {city: Bratislava,   country: Slovakia,       purpose: leisure}
+    - {city: Budapest,     country: Hungary,        purpose: leisure}
+  parent_caregiver:
+    - {city: "Lake Garda", country: Italy,          purpose: leisure}
+    - {city: Mallorca,     country: Spain,          purpose: leisure}
+    - {city: Zell am See,  country: Austria,        purpose: leisure}
+  tradesperson:
+    - {city: Munich,       country: Germany,        purpose: leisure}
+    - {city: Bratislava,   country: Slovakia,       purpose: leisure}
+    - {city: Lignano,      country: Italy,          purpose: leisure}
+  entrepreneur:
+    - {city: Berlin,       country: Germany,        purpose: conference}
+    - {city: London,       country: UK,             purpose: conference}
+    - {city: Zurich,       country: Switzerland,    purpose: conference}
+    - {city: Amsterdam,    country: Netherlands,    purpose: conference}
+  expat:
+    - {city: Vienna,       country: Austria,        purpose: leisure}
+    - {city: Prague,       country: "Czech Republic", purpose: leisure}
+    - {city: Berlin,       country: Germany,        purpose: conference}

@@ -1,0 +1,77 @@
+{
+  "persona_005": {
+    "persona": "persona_005",
+    "enabled": true,
+    "mapped": [
+      {
+        "facet": "goal",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_goal_0",
+        "text": "Meet friends for coffee",
+        "keys": [
+          "cafe"
+        ],
+        "polarity": ""
+      },
+      {
+        "facet": "dislike",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_dislike_0",
+        "text": "Crowded gyms",
+        "keys": [
+          "gym"
+        ],
+        "polarity": "negative"
+      },
+      {
+        "facet": "must_do",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_constraint_must_not_do_1",
+        "text": "Skip medication refills",
+        "keys": [
+          "pharmacy"
+        ],
+        "polarity": ""
+      }
+    ],
+    "unmapped": [
+      {
+        "facet": "need",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_need_0",
+        "text": "Quiet mornings"
+      }
+    ],
+    "forbidden": {},
+    "intents": [
+      {
+        "key": "cafe",
+        "domain": "travel",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_goal_0",
+        "realised": 2
+      },
+      {
+        "key": "gym",
+        "domain": "lifestyle",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_dislike_0",
+        "realised": 0
+      }
+    ],
+    "unrealised": [
+      {
+        "key": "gym",
+        "domain": "lifestyle",
+        "source": "https://w3id.org/synthpkg/data/AT_student/persona_005_dislike_0",
+        "realised": 0
+      }
+    ],
+    "behaviour_questions": {
+      "written": 2,
+      "skipped_ambiguous": 1,
+      "skipped_empty": 0
+    },
+    "dropped_activity_tags": [
+      {
+        "facet": "goals[1]",
+        "text": "Learn pottery",
+        "tag": "pottery"
+      }
+    ]
+  }
+}

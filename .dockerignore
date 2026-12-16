@@ -1,0 +1,12 @@
+.venv
+.git
+__pycache__
+*.egg-info
+out
+cache
+.osm_cache
+.synthpkg_cache
+.pytest_cache
+experiments/corpus
+_archive
+.env

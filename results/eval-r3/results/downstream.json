@@ -1,0 +1,2843 @@
+{
+ "data_sha256": "7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3",
+ "git_commit": "b807159691638a0d2d3498b89988d399abe9ab33",
+ "git_dirty": false,
+ "hierarchy_cost": {
+  "a": {
+   "declared_subs_of_roots": {
+    "https://schema.org/location": 1,
+    "https://schema.org/participant": 1
+   },
+   "enumerated_terms": 4,
+   "reasoned_terms": 2
+  },
+  "b": {
+   "declared_subs_of_roots": {
+    "https://schema.org/Event": 5
+   },
+   "enumerated_terms": 4,
+   "reasoned_terms": 1
+  },
+  "c": {
+   "declared_subs_of_roots": {
+    "https://schema.org/Event": 5,
+    "https://schema.org/Trip": 3
+   },
+   "enumerated_terms": 6,
+   "reasoned_terms": 2
+  },
+  "d": {
+   "declared_subs_of_roots": {
+    "https://schema.org/Trip": 3
+   },
+   "enumerated_terms": 2,
+   "reasoned_terms": 1
+  }
+ },
+ "mean_seconds_per_persona": {
+  "none": 1.52,
+  "owlrl": 20.09,
+  "rdfs": 14.18
+ },
+ "notes": "No query reads or entails a private-only predicate (PRIVATE_ONLY_PREDICATES), so every query reads released graphs only. owlrl == rdfs is expected: the released ontology uses no owl:inverseOf, owl:TransitiveProperty or property chain on observed data, only rdfs:subPropertyOf and rdfs:subClassOf (RDFS-level). direct_class_baseline = the same query naming the asserted subclass or subproperty directly, no reasoning: reasoning replaces having to know the subclass. Limitation: backbone flare intervals (compute_flare_dates) are not materialised in RDF, so a refill-during-flare query cannot be answered. All collection-specific figures (answers per persona, personas with a violation of the constraint check) are computed in `queries` below; none is hand-typed.",
+ "personas": {
+  "AT_academic_researcher/persona_001": {
+   "counts": {
+    "none": {
+     "a": 89,
+     "a_direct": 1487,
+     "b": 124,
+     "b_direct": 1522,
+     "c": 0,
+     "c_direct": 8,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1487,
+     "a_direct": null,
+     "b": 1522,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1487,
+     "a_direct": null,
+     "b": 1522,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.03,
+    "owlrl": 26.14,
+    "rdfs": 19.04
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 119,
+    "https://w3id.org/synthpkg/LocationVisit": 1279
+   },
+   "wall": 48.763304710388184
+  },
+  "AT_entrepreneur/persona_001": {
+   "counts": {
+    "none": {
+     "a": 53,
+     "a_direct": 544,
+     "b": 174,
+     "b_direct": 665,
+     "c": 0,
+     "c_direct": 7,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 544,
+     "a_direct": null,
+     "b": 665,
+     "b_direct": null,
+     "c": 7,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 544,
+     "a_direct": null,
+     "b": 665,
+     "b_direct": null,
+     "c": 7,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.32,
+    "owlrl": 19.65,
+    "rdfs": 13.26
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 101,
+    "https://w3id.org/synthpkg/LocationVisit": 390
+   },
+   "wall": 35.6149377822876
+  },
+  "AT_expat/persona_001": {
+   "counts": {
+    "none": {
+     "a": 92,
+     "a_direct": 1400,
+     "b": 169,
+     "b_direct": 1477,
+     "c": 0,
+     "c_direct": 9,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1400,
+     "a_direct": null,
+     "b": 1477,
+     "b_direct": null,
+     "c": 9,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1400,
+     "a_direct": null,
+     "b": 1477,
+     "b_direct": null,
+     "c": 9,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.84,
+    "owlrl": 21.85,
+    "rdfs": 15.76
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 116,
+    "https://w3id.org/synthpkg/LocationVisit": 1192
+   },
+   "wall": 40.737698554992676
+  },
+  "AT_freelancer/persona_001": {
+   "counts": {
+    "none": {
+     "a": 27,
+     "a_direct": 569,
+     "b": 94,
+     "b_direct": 636,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 569,
+     "a_direct": null,
+     "b": 636,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 569,
+     "a_direct": null,
+     "b": 636,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.88,
+    "owlrl": 18.34,
+    "rdfs": 11.81
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 71,
+    "https://w3id.org/synthpkg/LocationVisit": 471
+   },
+   "wall": 32.32830262184143
+  },
+  "AT_frequent_traveler/persona_001": {
+   "counts": {
+    "none": {
+     "a": 47,
+     "a_direct": 1333,
+     "b": 118,
+     "b_direct": 1404,
+     "c": 0,
+     "c_direct": 6,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1333,
+     "a_direct": null,
+     "b": 1404,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1333,
+     "a_direct": null,
+     "b": 1404,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.73,
+    "owlrl": 25.55,
+    "rdfs": 18.65
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 62,
+    "https://w3id.org/synthpkg/LocationVisit": 1224
+   },
+   "wall": 48.51710391044617
+  },
+  "AT_gig_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 24,
+     "a_direct": 394,
+     "b": 32,
+     "b_direct": 403,
+     "c": 0,
+     "c_direct": 0,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 394,
+     "a_direct": null,
+     "b": 403,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 394,
+     "a_direct": null,
+     "b": 403,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.62,
+    "owlrl": 13.23,
+    "rdfs": 8.49
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 61,
+    "https://w3id.org/synthpkg/LocationVisit": 310
+   },
+   "wall": 23.114445447921753
+  },
+  "AT_healthcare_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 335,
+     "a_direct": 1950,
+     "b": 344,
+     "b_direct": 1960,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1950,
+     "a_direct": null,
+     "b": 1960,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1950,
+     "a_direct": null,
+     "b": 1960,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.0,
+    "owlrl": 22.88,
+    "rdfs": 16.51
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 128,
+    "https://w3id.org/synthpkg/LocationVisit": 1488
+   },
+   "wall": 42.609192848205566
+  },
+  "AT_parent_caregiver/persona_001": {
+   "counts": {
+    "none": {
+     "a": 30,
+     "a_direct": 1424,
+     "b": 332,
+     "b_direct": 1726,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1424,
+     "a_direct": null,
+     "b": 1726,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1424,
+     "a_direct": null,
+     "b": 1726,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.0,
+    "owlrl": 26.06,
+    "rdfs": 19.57
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 105,
+    "https://w3id.org/synthpkg/LocationVisit": 1289
+   },
+   "wall": 49.197808027267456
+  },
+  "AT_remote_employee/persona_001": {
+   "counts": {
+    "none": {
+     "a": 20,
+     "a_direct": 828,
+     "b": 313,
+     "b_direct": 1121,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 828,
+     "a_direct": null,
+     "b": 1121,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 828,
+     "a_direct": null,
+     "b": 1121,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.48,
+    "owlrl": 21.23,
+    "rdfs": 15.25
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 62,
+    "https://w3id.org/synthpkg/LocationVisit": 746
+   },
+   "wall": 39.362881660461426
+  },
+  "AT_retiree/persona_001": {
+   "counts": {
+    "none": {
+     "a": 26,
+     "a_direct": 577,
+     "b": 35,
+     "b_direct": 586,
+     "c": 0,
+     "c_direct": 12,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 577,
+     "a_direct": null,
+     "b": 586,
+     "b_direct": null,
+     "c": 12,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 577,
+     "a_direct": null,
+     "b": 586,
+     "b_direct": null,
+     "c": 12,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.31,
+    "owlrl": 15.95,
+    "rdfs": 10.72
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 69,
+    "https://w3id.org/synthpkg/LocationVisit": 482
+   },
+   "wall": 28.856281518936157
+  },
+  "AT_student/persona_001": {
+   "counts": {
+    "none": {
+     "a": 21,
+     "a_direct": 1292,
+     "b": 198,
+     "b_direct": 1469,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1292,
+     "a_direct": null,
+     "b": 1469,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1292,
+     "a_direct": null,
+     "b": 1469,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.28,
+    "owlrl": 20.99,
+    "rdfs": 14.76
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 54,
+    "https://w3id.org/synthpkg/LocationVisit": 1217
+   },
+   "wall": 39.09038949012756
+  },
+  "AT_tradesperson/persona_001": {
+   "counts": {
+    "none": {
+     "a": 86,
+     "a_direct": 657,
+     "b": 80,
+     "b_direct": 651,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 657,
+     "a_direct": null,
+     "b": 651,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 657,
+     "a_direct": null,
+     "b": 651,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.76,
+    "owlrl": 16.4,
+    "rdfs": 10.93
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 185,
+    "https://w3id.org/synthpkg/LocationVisit": 386
+   },
+   "wall": 29.230210304260254
+  },
+  "DE_academic_researcher/persona_001": {
+   "counts": {
+    "none": {
+     "a": 81,
+     "a_direct": 1294,
+     "b": 121,
+     "b_direct": 1334,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1294,
+     "a_direct": null,
+     "b": 1334,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1294,
+     "a_direct": null,
+     "b": 1334,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.12,
+    "owlrl": 23.87,
+    "rdfs": 17.33
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 87,
+    "https://w3id.org/synthpkg/LocationVisit": 1126
+   },
+   "wall": 44.76154398918152
+  },
+  "DE_entrepreneur/persona_001": {
+   "counts": {
+    "none": {
+     "a": 89,
+     "a_direct": 573,
+     "b": 190,
+     "b_direct": 674,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 573,
+     "a_direct": null,
+     "b": 674,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 573,
+     "a_direct": null,
+     "b": 674,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.13,
+    "owlrl": 19.83,
+    "rdfs": 13.28
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 84,
+    "https://w3id.org/synthpkg/LocationVisit": 400
+   },
+   "wall": 35.71560716629028
+  },
+  "DE_expat/persona_001": {
+   "counts": {
+    "none": {
+     "a": 40,
+     "a_direct": 1612,
+     "b": 128,
+     "b_direct": 1700,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1612,
+     "a_direct": null,
+     "b": 1700,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1612,
+     "a_direct": null,
+     "b": 1700,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.91,
+    "owlrl": 23.24,
+    "rdfs": 16.34
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 93,
+    "https://w3id.org/synthpkg/LocationVisit": 1479
+   },
+   "wall": 42.87665843963623
+  },
+  "DE_freelancer/persona_001": {
+   "counts": {
+    "none": {
+     "a": 24,
+     "a_direct": 717,
+     "b": 106,
+     "b_direct": 800,
+     "c": 0,
+     "c_direct": 8,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 717,
+     "a_direct": null,
+     "b": 800,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 717,
+     "a_direct": null,
+     "b": 800,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.18,
+    "owlrl": 20.2,
+    "rdfs": 14.01
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 108,
+    "https://w3id.org/synthpkg/LocationVisit": 586
+   },
+   "wall": 36.75120711326599
+  },
+  "DE_frequent_traveler/persona_001": {
+   "counts": {
+    "none": {
+     "a": 58,
+     "a_direct": 1312,
+     "b": 122,
+     "b_direct": 1376,
+     "c": 0,
+     "c_direct": 14,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1312,
+     "a_direct": null,
+     "b": 1376,
+     "b_direct": null,
+     "c": 14,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1312,
+     "a_direct": null,
+     "b": 1376,
+     "b_direct": null,
+     "c": 14,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 3.07,
+    "owlrl": 25.12,
+    "rdfs": 18.42
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 215,
+    "https://w3id.org/synthpkg/LocationVisit": 1039
+   },
+   "wall": 48.055203914642334
+  },
+  "DE_gig_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 22,
+     "a_direct": 466,
+     "b": 19,
+     "b_direct": 463,
+     "c": 0,
+     "c_direct": 2,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 466,
+     "a_direct": null,
+     "b": 463,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 466,
+     "a_direct": null,
+     "b": 463,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.76,
+    "owlrl": 12.51,
+    "rdfs": 8.08
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 134,
+    "https://w3id.org/synthpkg/LocationVisit": 310
+   },
+   "wall": 22.147514581680298
+  },
+  "DE_healthcare_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 49,
+     "a_direct": 1531,
+     "b": 87,
+     "b_direct": 1569,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1531,
+     "a_direct": null,
+     "b": 1569,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1531,
+     "a_direct": null,
+     "b": 1569,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.21,
+    "owlrl": 22.32,
+    "rdfs": 15.57
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 64,
+    "https://w3id.org/synthpkg/LocationVisit": 1418
+   },
+   "wall": 40.44211721420288
+  },
+  "DE_parent_caregiver/persona_001": {
+   "counts": {
+    "none": {
+     "a": 75,
+     "a_direct": 1383,
+     "b": 327,
+     "b_direct": 1635,
+     "c": 0,
+     "c_direct": 6,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1383,
+     "a_direct": null,
+     "b": 1635,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1383,
+     "a_direct": null,
+     "b": 1635,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.87,
+    "owlrl": 23.68,
+    "rdfs": 17.7
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 88,
+    "https://w3id.org/synthpkg/LocationVisit": 1220
+   },
+   "wall": 44.65871024131775
+  },
+  "DE_remote_employee/persona_001": {
+   "counts": {
+    "none": {
+     "a": 25,
+     "a_direct": 730,
+     "b": 376,
+     "b_direct": 1081,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 730,
+     "a_direct": null,
+     "b": 1081,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 730,
+     "a_direct": null,
+     "b": 1081,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.51,
+    "owlrl": 22.5,
+    "rdfs": 15.88
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 62,
+    "https://w3id.org/synthpkg/LocationVisit": 643
+   },
+   "wall": 41.32839798927307
+  },
+  "DE_retiree/persona_001": {
+   "counts": {
+    "none": {
+     "a": 26,
+     "a_direct": 473,
+     "b": 25,
+     "b_direct": 472,
+     "c": 0,
+     "c_direct": 12,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 473,
+     "a_direct": null,
+     "b": 472,
+     "b_direct": null,
+     "c": 12,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 473,
+     "a_direct": null,
+     "b": 472,
+     "b_direct": null,
+     "c": 12,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.97,
+    "owlrl": 14.18,
+    "rdfs": 9.13
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 93,
+    "https://w3id.org/synthpkg/LocationVisit": 354
+   },
+   "wall": 25.219656467437744
+  },
+  "DE_student/persona_001": {
+   "counts": {
+    "none": {
+     "a": 23,
+     "a_direct": 1386,
+     "b": 196,
+     "b_direct": 1559,
+     "c": 0,
+     "c_direct": 10,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1386,
+     "a_direct": null,
+     "b": 1559,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1386,
+     "a_direct": null,
+     "b": 1559,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.87,
+    "owlrl": 21.73,
+    "rdfs": 15.38
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 101,
+    "https://w3id.org/synthpkg/LocationVisit": 1262
+   },
+   "wall": 40.10821509361267
+  },
+  "DE_tradesperson/persona_001": {
+   "counts": {
+    "none": {
+     "a": 46,
+     "a_direct": 648,
+     "b": 92,
+     "b_direct": 694,
+     "c": 0,
+     "c_direct": 2,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 648,
+     "a_direct": null,
+     "b": 694,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 648,
+     "a_direct": null,
+     "b": 694,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.76,
+    "owlrl": 15.39,
+    "rdfs": 10.15
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 88,
+    "https://w3id.org/synthpkg/LocationVisit": 514
+   },
+   "wall": 27.362223863601685
+  },
+  "FR_academic_researcher/persona_001": {
+   "counts": {
+    "none": {
+     "a": 41,
+     "a_direct": 1479,
+     "b": 129,
+     "b_direct": 1567,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1479,
+     "a_direct": null,
+     "b": 1567,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1479,
+     "a_direct": null,
+     "b": 1567,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.85,
+    "owlrl": 25.87,
+    "rdfs": 18.88
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 92,
+    "https://w3id.org/synthpkg/LocationVisit": 1346
+   },
+   "wall": 48.17578601837158
+  },
+  "FR_entrepreneur/persona_001": {
+   "counts": {
+    "none": {
+     "a": 96,
+     "a_direct": 711,
+     "b": 221,
+     "b_direct": 836,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 711,
+     "a_direct": null,
+     "b": 836,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 711,
+     "a_direct": null,
+     "b": 836,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.14,
+    "owlrl": 17.15,
+    "rdfs": 11.9
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 123,
+    "https://w3id.org/synthpkg/LocationVisit": 492
+   },
+   "wall": 31.266635417938232
+  },
+  "FR_expat/persona_001": {
+   "counts": {
+    "none": {
+     "a": 71,
+     "a_direct": 1306,
+     "b": 99,
+     "b_direct": 1334,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1306,
+     "a_direct": null,
+     "b": 1334,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1306,
+     "a_direct": null,
+     "b": 1334,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.53,
+    "owlrl": 21.57,
+    "rdfs": 15.06
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 125,
+    "https://w3id.org/synthpkg/LocationVisit": 1110
+   },
+   "wall": 39.48518371582031
+  },
+  "FR_freelancer/persona_001": {
+   "counts": {
+    "none": {
+     "a": 33,
+     "a_direct": 636,
+     "b": 134,
+     "b_direct": 737,
+     "c": 0,
+     "c_direct": 8,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 636,
+     "a_direct": null,
+     "b": 737,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 636,
+     "a_direct": null,
+     "b": 737,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.37,
+    "owlrl": 16.93,
+    "rdfs": 11.66
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 115,
+    "https://w3id.org/synthpkg/LocationVisit": 488
+   },
+   "wall": 31.162348985671997
+  },
+  "FR_frequent_traveler/persona_001": {
+   "counts": {
+    "none": {
+     "a": 32,
+     "a_direct": 1239,
+     "b": 109,
+     "b_direct": 1316,
+     "c": 0,
+     "c_direct": 17,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1239,
+     "a_direct": null,
+     "b": 1316,
+     "b_direct": null,
+     "c": 17,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1239,
+     "a_direct": null,
+     "b": 1316,
+     "b_direct": null,
+     "c": 17,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.44,
+    "owlrl": 22.32,
+    "rdfs": 15.91
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 120,
+    "https://w3id.org/synthpkg/LocationVisit": 1087
+   },
+   "wall": 42.03528428077698
+  },
+  "FR_gig_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 30,
+     "a_direct": 459,
+     "b": 27,
+     "b_direct": 456,
+     "c": 0,
+     "c_direct": 2,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 459,
+     "a_direct": null,
+     "b": 456,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 459,
+     "a_direct": null,
+     "b": 456,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.61,
+    "owlrl": 12.9,
+    "rdfs": 8.43
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 120,
+    "https://w3id.org/synthpkg/LocationVisit": 309
+   },
+   "wall": 22.81976866722107
+  },
+  "FR_healthcare_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 36,
+     "a_direct": 1508,
+     "b": 82,
+     "b_direct": 1554,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1508,
+     "a_direct": null,
+     "b": 1554,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1508,
+     "a_direct": null,
+     "b": 1554,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.26,
+    "owlrl": 20.65,
+    "rdfs": 13.78
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 105,
+    "https://w3id.org/synthpkg/LocationVisit": 1367
+   },
+   "wall": 36.84457612037659
+  },
+  "FR_parent_caregiver/persona_001": {
+   "counts": {
+    "none": {
+     "a": 76,
+     "a_direct": 1345,
+     "b": 343,
+     "b_direct": 1612,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1345,
+     "a_direct": null,
+     "b": 1612,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1345,
+     "a_direct": null,
+     "b": 1612,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.82,
+    "owlrl": 24.09,
+    "rdfs": 17.72
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 101,
+    "https://w3id.org/synthpkg/LocationVisit": 1168
+   },
+   "wall": 45.1302273273468
+  },
+  "FR_remote_employee/persona_001": {
+   "counts": {
+    "none": {
+     "a": 33,
+     "a_direct": 985,
+     "b": 341,
+     "b_direct": 1293,
+     "c": 0,
+     "c_direct": 6,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 985,
+     "a_direct": null,
+     "b": 1293,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 985,
+     "a_direct": null,
+     "b": 1293,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.08,
+    "owlrl": 22.51,
+    "rdfs": 16.56
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 97,
+    "https://w3id.org/synthpkg/LocationVisit": 855
+   },
+   "wall": 42.48421788215637
+  },
+  "FR_retiree/persona_001": {
+   "counts": {
+    "none": {
+     "a": 27,
+     "a_direct": 706,
+     "b": 38,
+     "b_direct": 717,
+     "c": 0,
+     "c_direct": 10,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 706,
+     "a_direct": null,
+     "b": 717,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 706,
+     "a_direct": null,
+     "b": 717,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.21,
+    "owlrl": 16.59,
+    "rdfs": 10.86
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 113,
+    "https://w3id.org/synthpkg/LocationVisit": 566
+   },
+   "wall": 29.560649394989014
+  },
+  "FR_student/persona_001": {
+   "counts": {
+    "none": {
+     "a": 26,
+     "a_direct": 1324,
+     "b": 215,
+     "b_direct": 1514,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1324,
+     "a_direct": null,
+     "b": 1514,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1324,
+     "a_direct": null,
+     "b": 1514,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.67,
+    "owlrl": 20.52,
+    "rdfs": 14.29
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 63,
+    "https://w3id.org/synthpkg/LocationVisit": 1236
+   },
+   "wall": 37.666669607162476
+  },
+  "FR_tradesperson/persona_001": {
+   "counts": {
+    "none": {
+     "a": 93,
+     "a_direct": 644,
+     "b": 89,
+     "b_direct": 640,
+     "c": 0,
+     "c_direct": 0,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 644,
+     "a_direct": null,
+     "b": 640,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 644,
+     "a_direct": null,
+     "b": 640,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.57,
+    "owlrl": 14.39,
+    "rdfs": 9.3
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 83,
+    "https://w3id.org/synthpkg/LocationVisit": 468
+   },
+   "wall": 25.325126886367798
+  },
+  "GB_academic_researcher/persona_001": {
+   "counts": {
+    "none": {
+     "a": 38,
+     "a_direct": 1042,
+     "b": 111,
+     "b_direct": 1115,
+     "c": 0,
+     "c_direct": 11,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1042,
+     "a_direct": null,
+     "b": 1115,
+     "b_direct": null,
+     "c": 11,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1042,
+     "a_direct": null,
+     "b": 1115,
+     "b_direct": null,
+     "c": 11,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.78,
+    "owlrl": 21.98,
+    "rdfs": 15.29
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 62,
+    "https://w3id.org/synthpkg/LocationVisit": 942
+   },
+   "wall": 40.51011323928833
+  },
+  "GB_entrepreneur/persona_001": {
+   "counts": {
+    "none": {
+     "a": 83,
+     "a_direct": 751,
+     "b": 191,
+     "b_direct": 859,
+     "c": 0,
+     "c_direct": 2,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 751,
+     "a_direct": null,
+     "b": 859,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 751,
+     "a_direct": null,
+     "b": 859,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.2,
+    "owlrl": 19.34,
+    "rdfs": 13.49
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 101,
+    "https://w3id.org/synthpkg/LocationVisit": 567
+   },
+   "wall": 35.369728565216064
+  },
+  "GB_expat/persona_001": {
+   "counts": {
+    "none": {
+     "a": 77,
+     "a_direct": 1098,
+     "b": 148,
+     "b_direct": 1169,
+     "c": 0,
+     "c_direct": 2,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1098,
+     "a_direct": null,
+     "b": 1169,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1098,
+     "a_direct": null,
+     "b": 1169,
+     "b_direct": null,
+     "c": 2,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.38,
+    "owlrl": 18.49,
+    "rdfs": 12.87
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 116,
+    "https://w3id.org/synthpkg/LocationVisit": 905
+   },
+   "wall": 33.79923725128174
+  },
+  "GB_freelancer/persona_001": {
+   "counts": {
+    "none": {
+     "a": 24,
+     "a_direct": 610,
+     "b": 98,
+     "b_direct": 684,
+     "c": 0,
+     "c_direct": 8,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 610,
+     "a_direct": null,
+     "b": 684,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 610,
+     "a_direct": null,
+     "b": 684,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.04,
+    "owlrl": 17.42,
+    "rdfs": 11.94
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 96,
+    "https://w3id.org/synthpkg/LocationVisit": 490
+   },
+   "wall": 31.577232599258423
+  },
+  "GB_frequent_traveler/persona_001": {
+   "counts": {
+    "none": {
+     "a": 80,
+     "a_direct": 1220,
+     "b": 109,
+     "b_direct": 1249,
+     "c": 0,
+     "c_direct": 14,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1220,
+     "a_direct": null,
+     "b": 1249,
+     "b_direct": null,
+     "c": 14,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1220,
+     "a_direct": null,
+     "b": 1249,
+     "b_direct": null,
+     "c": 14,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.47,
+    "owlrl": 23.21,
+    "rdfs": 16.71
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 154,
+    "https://w3id.org/synthpkg/LocationVisit": 986
+   },
+   "wall": 43.857208251953125
+  },
+  "GB_gig_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 24,
+     "a_direct": 618,
+     "b": 20,
+     "b_direct": 614,
+     "c": 0,
+     "c_direct": 13,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 618,
+     "a_direct": null,
+     "b": 614,
+     "b_direct": null,
+     "c": 13,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 618,
+     "a_direct": null,
+     "b": 614,
+     "b_direct": null,
+     "c": 13,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.15,
+    "owlrl": 15.22,
+    "rdfs": 10.02
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 88,
+    "https://w3id.org/synthpkg/LocationVisit": 506
+   },
+   "wall": 27.20789909362793
+  },
+  "GB_healthcare_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 313,
+     "a_direct": 1532,
+     "b": 317,
+     "b_direct": 1536,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1532,
+     "a_direct": null,
+     "b": 1536,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1532,
+     "a_direct": null,
+     "b": 1536,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.2,
+    "owlrl": 21.05,
+    "rdfs": 15.04
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 113,
+    "https://w3id.org/synthpkg/LocationVisit": 1106
+   },
+   "wall": 38.571943044662476
+  },
+  "GB_parent_caregiver/persona_001": {
+   "counts": {
+    "none": {
+     "a": 33,
+     "a_direct": 1129,
+     "b": 364,
+     "b_direct": 1460,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1129,
+     "a_direct": null,
+     "b": 1460,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1129,
+     "a_direct": null,
+     "b": 1460,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.3,
+    "owlrl": 21.21,
+    "rdfs": 15.58
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 71,
+    "https://w3id.org/synthpkg/LocationVisit": 1025
+   },
+   "wall": 39.25226879119873
+  },
+  "GB_remote_employee/persona_001": {
+   "counts": {
+    "none": {
+     "a": 69,
+     "a_direct": 659,
+     "b": 375,
+     "b_direct": 965,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 659,
+     "a_direct": null,
+     "b": 965,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 659,
+     "a_direct": null,
+     "b": 965,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.33,
+    "owlrl": 18.44,
+    "rdfs": 14.32
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 123,
+    "https://w3id.org/synthpkg/LocationVisit": 467
+   },
+   "wall": 35.40981674194336
+  },
+  "GB_retiree/persona_001": {
+   "counts": {
+    "none": {
+     "a": 27,
+     "a_direct": 700,
+     "b": 25,
+     "b_direct": 698,
+     "c": 0,
+     "c_direct": 10,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 700,
+     "a_direct": null,
+     "b": 698,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 700,
+     "a_direct": null,
+     "b": 698,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.2,
+    "owlrl": 16.56,
+    "rdfs": 10.59
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 84,
+    "https://w3id.org/synthpkg/LocationVisit": 589
+   },
+   "wall": 29.26655912399292
+  },
+  "GB_student/persona_001": {
+   "counts": {
+    "none": {
+     "a": 25,
+     "a_direct": 1258,
+     "b": 187,
+     "b_direct": 1420,
+     "c": 0,
+     "c_direct": 8,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1258,
+     "a_direct": null,
+     "b": 1420,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1258,
+     "a_direct": null,
+     "b": 1420,
+     "b_direct": null,
+     "c": 8,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.73,
+    "owlrl": 19.03,
+    "rdfs": 13.4
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 112,
+    "https://w3id.org/synthpkg/LocationVisit": 1121
+   },
+   "wall": 35.121426820755005
+  },
+  "GB_tradesperson/persona_001": {
+   "counts": {
+    "none": {
+     "a": 68,
+     "a_direct": 468,
+     "b": 80,
+     "b_direct": 480,
+     "c": 0,
+     "c_direct": 0,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 468,
+     "a_direct": null,
+     "b": 480,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 468,
+     "a_direct": null,
+     "b": 480,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.58,
+    "owlrl": 15.08,
+    "rdfs": 10.22
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 146,
+    "https://w3id.org/synthpkg/LocationVisit": 254
+   },
+   "wall": 27.035619974136353
+  },
+  "US_academic_researcher/persona_001": {
+   "counts": {
+    "none": {
+     "a": 70,
+     "a_direct": 1541,
+     "b": 133,
+     "b_direct": 1604,
+     "c": 0,
+     "c_direct": 4,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1541,
+     "a_direct": null,
+     "b": 1604,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1541,
+     "a_direct": null,
+     "b": 1604,
+     "b_direct": null,
+     "c": 4,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 2.45,
+    "owlrl": 25.94,
+    "rdfs": 19.85
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 145,
+    "https://w3id.org/synthpkg/LocationVisit": 1326
+   },
+   "wall": 49.739455223083496
+  },
+  "US_entrepreneur/persona_001": {
+   "counts": {
+    "none": {
+     "a": 165,
+     "a_direct": 888,
+     "b": 216,
+     "b_direct": 939,
+     "c": 0,
+     "c_direct": 6,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 888,
+     "a_direct": null,
+     "b": 939,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 888,
+     "a_direct": null,
+     "b": 939,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.29,
+    "owlrl": 21.72,
+    "rdfs": 14.91
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 130,
+    "https://w3id.org/synthpkg/LocationVisit": 593
+   },
+   "wall": 39.572027921676636
+  },
+  "US_expat/persona_001": {
+   "counts": {
+    "none": {
+     "a": 41,
+     "a_direct": 1400,
+     "b": 155,
+     "b_direct": 1514,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1400,
+     "a_direct": null,
+     "b": 1514,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1400,
+     "a_direct": null,
+     "b": 1514,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.81,
+    "owlrl": 24.24,
+    "rdfs": 17.61
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 69,
+    "https://w3id.org/synthpkg/LocationVisit": 1290
+   },
+   "wall": 45.11574673652649
+  },
+  "US_freelancer/persona_001": {
+   "counts": {
+    "none": {
+     "a": 22,
+     "a_direct": 731,
+     "b": 101,
+     "b_direct": 810,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 731,
+     "a_direct": null,
+     "b": 810,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 731,
+     "a_direct": null,
+     "b": 810,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.52,
+    "owlrl": 20.49,
+    "rdfs": 14.24
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 73,
+    "https://w3id.org/synthpkg/LocationVisit": 636
+   },
+   "wall": 37.653324127197266
+  },
+  "US_frequent_traveler/persona_001": {
+   "counts": {
+    "none": {
+     "a": 41,
+     "a_direct": 1292,
+     "b": 123,
+     "b_direct": 1374,
+     "c": 0,
+     "c_direct": 21,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1292,
+     "a_direct": null,
+     "b": 1374,
+     "b_direct": null,
+     "c": 21,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1292,
+     "a_direct": null,
+     "b": 1374,
+     "b_direct": null,
+     "c": 21,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 3.04,
+    "owlrl": 26.65,
+    "rdfs": 19.84
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 174,
+    "https://w3id.org/synthpkg/LocationVisit": 1077
+   },
+   "wall": 51.164185523986816
+  },
+  "US_gig_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 21,
+     "a_direct": 593,
+     "b": 18,
+     "b_direct": 590,
+     "c": 0,
+     "c_direct": 0,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 593,
+     "a_direct": null,
+     "b": 590,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 593,
+     "a_direct": null,
+     "b": 590,
+     "b_direct": null,
+     "c": 0,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 0.49,
+    "owlrl": 14.62,
+    "rdfs": 9.34
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 84,
+    "https://w3id.org/synthpkg/LocationVisit": 488
+   },
+   "wall": 25.466132402420044
+  },
+  "US_healthcare_worker/persona_001": {
+   "counts": {
+    "none": {
+     "a": 67,
+     "a_direct": 1532,
+     "b": 72,
+     "b_direct": 1537,
+     "c": 0,
+     "c_direct": 5,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1532,
+     "a_direct": null,
+     "b": 1537,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1532,
+     "a_direct": null,
+     "b": 1537,
+     "b_direct": null,
+     "c": 5,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.79,
+    "owlrl": 22.17,
+    "rdfs": 15.56
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 72,
+    "https://w3id.org/synthpkg/LocationVisit": 1393
+   },
+   "wall": 40.77405285835266
+  },
+  "US_parent_caregiver/persona_001": {
+   "counts": {
+    "none": {
+     "a": 67,
+     "a_direct": 1045,
+     "b": 323,
+     "b_direct": 1301,
+     "c": 0,
+     "c_direct": 16,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1045,
+     "a_direct": null,
+     "b": 1301,
+     "b_direct": null,
+     "c": 16,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1045,
+     "a_direct": null,
+     "b": 1301,
+     "b_direct": null,
+     "c": 16,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.62,
+    "owlrl": 22.11,
+    "rdfs": 15.93
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 71,
+    "https://w3id.org/synthpkg/LocationVisit": 907
+   },
+   "wall": 41.06351637840271
+  },
+  "US_remote_employee/persona_001": {
+   "counts": {
+    "none": {
+     "a": 72,
+     "a_direct": 866,
+     "b": 368,
+     "b_direct": 1162,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 866,
+     "a_direct": null,
+     "b": 1162,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 866,
+     "a_direct": null,
+     "b": 1162,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.47,
+    "owlrl": 23.68,
+    "rdfs": 17.4
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 83,
+    "https://w3id.org/synthpkg/LocationVisit": 711
+   },
+   "wall": 44.05532169342041
+  },
+  "US_retiree/persona_001": {
+   "counts": {
+    "none": {
+     "a": 28,
+     "a_direct": 776,
+     "b": 34,
+     "b_direct": 782,
+     "c": 0,
+     "c_direct": 6,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 776,
+     "a_direct": null,
+     "b": 782,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 776,
+     "a_direct": null,
+     "b": 782,
+     "b_direct": null,
+     "c": 6,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.29,
+    "owlrl": 15.45,
+    "rdfs": 10.63
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 104,
+    "https://w3id.org/synthpkg/LocationVisit": 644
+   },
+   "wall": 28.236374616622925
+  },
+  "US_student/persona_001": {
+   "counts": {
+    "none": {
+     "a": 27,
+     "a_direct": 1526,
+     "b": 198,
+     "b_direct": 1697,
+     "c": 0,
+     "c_direct": 10,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 1526,
+     "a_direct": null,
+     "b": 1697,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 1526,
+     "a_direct": null,
+     "b": 1697,
+     "b_direct": null,
+     "c": 10,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.9,
+    "owlrl": 18.36,
+    "rdfs": 14.99
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 100,
+    "https://w3id.org/synthpkg/LocationVisit": 1399
+   },
+   "wall": 36.51675868034363
+  },
+  "US_tradesperson/persona_001": {
+   "counts": {
+    "none": {
+     "a": 82,
+     "a_direct": 725,
+     "b": 75,
+     "b_direct": 718,
+     "c": 0,
+     "c_direct": 3,
+     "d": 0,
+     "d_direct": 0
+    },
+    "owlrl": {
+     "a": 725,
+     "a_direct": null,
+     "b": 718,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    },
+    "rdfs": {
+     "a": 725,
+     "a_direct": null,
+     "b": 718,
+     "b_direct": null,
+     "c": 3,
+     "c_direct": null,
+     "d": 0,
+     "d_direct": null
+    }
+   },
+   "seconds": {
+    "none": 1.12,
+    "owlrl": 14.77,
+    "rdfs": 10.85
+   },
+   "subclasses": {
+    "https://w3id.org/synthpkg/CallEvent": 62,
+    "https://w3id.org/synthpkg/LocationVisit": 581
+   },
+   "wall": 27.882297039031982
+  }
+ },
+ "personas_total": 60,
+ "queries": {
+  "a": {
+   "direct_class_baseline": {
+    "file": "ontology_properties_direct.rq",
+    "mean": 1015.37,
+    "nonempty": 60,
+    "timeouts": 0,
+    "total": 60
+   },
+   "file": "ontology_properties.rq",
+   "graph_layer": "observed",
+   "graphs": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "kind": "demo",
+   "label": "(a) participants and places via schema: properties",
+   "reasoning": {
+    "none": {
+     "mean": 59.43,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    },
+    "owlrl": {
+     "mean": 1015.37,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    },
+    "rdfs": {
+     "mean": 1015.37,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    }
+   }
+  },
+  "b": {
+   "direct_class_baseline": {
+    "file": "ontology_events_direct.rq",
+    "mean": 1113.83,
+    "nonempty": 60,
+    "timeouts": 0,
+    "total": 60
+   },
+   "file": "ontology_events.rq",
+   "graph_layer": "observed",
+   "graphs": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "kind": "demo",
+   "label": "(b) all schema:Event",
+   "reasoning": {
+    "none": {
+     "mean": 157.83,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    },
+    "owlrl": {
+     "mean": 1113.83,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    },
+    "rdfs": {
+     "mean": 1113.83,
+     "nonempty": 60,
+     "timeouts": 0,
+     "total": 60
+    }
+   }
+  },
+  "c": {
+   "direct_class_baseline": {
+    "file": "temporal_trip_overlap_direct.rq",
+    "mean": 6.15,
+    "nonempty": 56,
+    "timeouts": 0,
+    "total": 60
+   },
+   "file": "temporal_trip_overlap.rq",
+   "graph_layer": "observed",
+   "graphs": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "kind": "demo",
+   "label": "(c) events overlapping a trip",
+   "reasoning": {
+    "none": {
+     "mean": 0.0,
+     "nonempty": 0,
+     "timeouts": 0,
+     "total": 60
+    },
+    "owlrl": {
+     "mean": 6.15,
+     "nonempty": 56,
+     "timeouts": 0,
+     "total": 60
+    },
+    "rdfs": {
+     "mean": 6.15,
+     "nonempty": 56,
+     "timeouts": 0,
+     "total": 60
+    }
+   }
+  },
+  "d": {
+   "direct_class_baseline": {
+    "file": "temporal_refill_trip_direct.rq",
+    "mean": 0.0,
+    "nonempty": 0,
+    "timeouts": 0,
+    "total": 60
+   },
+   "expected": 0,
+   "file": "temporal_refill_trip.rq",
+   "graph_layer": "observed",
+   "graphs": [
+    "observed_pkg",
+    "background_kg"
+   ],
+   "kind": "constraint_check",
+   "label": "(d) refills within a trip",
+   "personas_violating": 0,
+   "reasoning": {
+    "none": {
+     "mean": 0.0,
+     "nonempty": 0,
+     "timeouts": 0,
+     "total": 60
+    },
+    "owlrl": {
+     "mean": 0.0,
+     "nonempty": 0,
+     "timeouts": 0,
+     "total": 60
+    },
+    "rdfs": {
+     "mean": 0.0,
+     "nonempty": 0,
+     "timeouts": 0,
+     "total": 60
+    }
+   },
+   "source": "state.py:548 blocked_ranges"
+  }
+ },
+ "subclasses_b_total_answers": {
+  "https://w3id.org/synthpkg/CallEvent": 6040,
+  "https://w3id.org/synthpkg/LocationVisit": 51320
+ }
+}

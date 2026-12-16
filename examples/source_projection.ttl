@@ -1,0 +1,2956 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_tradesperson/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fhir:code synthpkg:emittedBy "health"^^xsd:string .
+
+fhir:coding synthpkg:emittedBy "health"^^xsd:string .
+
+fhir:display synthpkg:emittedBy "health"^^xsd:string .
+
+fhir:system synthpkg:emittedBy "health"^^xsd:string .
+
+fhir:v synthpkg:emittedBy "health"^^xsd:string .
+
+bio:date synthpkg:emittedBy "core"^^xsd:string .
+
+rdf:first synthpkg:emittedBy "health"^^xsd:string .
+
+rdf:rest synthpkg:emittedBy "health"^^xsd:string .
+
+rdf:type synthpkg:emittedBy "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "contacts"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "network"^^xsd:string,
+        "sensors"^^xsd:string,
+        "work"^^xsd:string .
+
+rdfs:label synthpkg:emittedBy "core"^^xsd:string,
+        "health"^^xsd:string .
+
+skos:prefLabel synthpkg:emittedBy "core"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+sosa:hasFeatureOfInterest synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+sosa:hasSimpleResult synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+sosa:isHostedBy synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+sosa:madeBySensor synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+sosa:observedProperty synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+sosa:resultTime synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+foaf:name synthpkg:emittedBy "contacts"^^xsd:string .
+
+schema:about synthpkg:emittedBy "communication"^^xsd:string,
+        "health"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:address synthpkg:emittedBy "commute"^^xsd:string .
+
+schema:addressCountry synthpkg:emittedBy "commute"^^xsd:string .
+
+schema:addressLocality synthpkg:emittedBy "commute"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string .
+
+schema:affiliation synthpkg:emittedBy "contacts"^^xsd:string .
+
+schema:attendee synthpkg:emittedBy "calendar"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:birthDate synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+schema:dateCreated synthpkg:emittedBy "communication"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+schema:dateModified synthpkg:emittedBy "health"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:employee synthpkg:emittedBy "core"^^xsd:string .
+
+schema:endDate synthpkg:emittedBy "calendar"^^xsd:string,
+        "health"^^xsd:string .
+
+schema:founder synthpkg:emittedBy "core"^^xsd:string .
+
+schema:geo synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string .
+
+schema:knows synthpkg:emittedBy "contacts"^^xsd:string .
+
+schema:knowsAbout synthpkg:emittedBy "work"^^xsd:string .
+
+schema:latitude synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string .
+
+schema:location synthpkg:emittedBy "calendar"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string .
+
+schema:longitude synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string .
+
+schema:medicalSpecialty synthpkg:emittedBy "commute"^^xsd:string,
+        "health"^^xsd:string .
+
+schema:memberOf synthpkg:emittedBy "work"^^xsd:string .
+
+schema:name synthpkg:emittedBy "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "contacts"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "network"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:orderDate synthpkg:emittedBy "finance"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:organizer synthpkg:emittedBy "calendar"^^xsd:string .
+
+schema:owns synthpkg:emittedBy "health"^^xsd:string .
+
+schema:postalCode synthpkg:emittedBy "commute"^^xsd:string .
+
+schema:price synthpkg:emittedBy "finance"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:priceCurrency synthpkg:emittedBy "finance"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:recipient synthpkg:emittedBy "communication"^^xsd:string .
+
+schema:roleName synthpkg:emittedBy "core"^^xsd:string .
+
+schema:seller synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+schema:sender synthpkg:emittedBy "communication"^^xsd:string .
+
+schema:startDate synthpkg:emittedBy "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "contacts"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "network"^^xsd:string,
+        "work"^^xsd:string .
+
+schema:streetAddress synthpkg:emittedBy "commute"^^xsd:string .
+
+schema:value synthpkg:emittedBy "core"^^xsd:string .
+
+schema:workLocation synthpkg:emittedBy "commute"^^xsd:string .
+
+schema:worksFor synthpkg:emittedBy "core"^^xsd:string .
+
+dpv:hasPersonalDataCategory synthpkg:emittedBy "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "work"^^xsd:string .
+
+dpv:hasSensitivityLevel synthpkg:emittedBy "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "work"^^xsd:string .
+
+llmp:assessesTrait synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasAffiliation synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasAgentType synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasApparentAge synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasAutonomyLevel synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasBackstory synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasBehaviorDescription synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasBirthDate synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasBirthEvent synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasCareerPosition synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasCollaborationPreference synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasCommunity synthpkg:emittedBy "work"^^xsd:string .
+
+llmp:hasConfidenceLevel synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasDecisionSpeed synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasFullName synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasGender synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasGoal synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasGoalType synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasHomeLocation synthpkg:emittedBy "commute"^^xsd:string .
+
+llmp:hasInformationSeekingLevel synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasInterest synthpkg:emittedBy "core"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+llmp:hasLifeEvent synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasNationality synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasNeed synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasNeedTrigger synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasNeedType synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasOccupation synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasPersistenceLevel synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasPersonalDescription synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasPriority synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasRelationshipEvent synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasResidenceEvent synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasRiskAttitude synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasSocialDescription synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasTraitAssessment synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasTraitExpression synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:hasTraitIntensity synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:mayDo synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:mustDo synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:mustNotDo synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:preferencePolarity synthpkg:emittedBy "core"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+llmp:preferenceStrength synthpkg:emittedBy "core"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+llmp:preferenceTarget synthpkg:emittedBy "core"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+llmp:shouldDo synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:shouldNotDo synthpkg:emittedBy "core"^^xsd:string .
+
+llmp:usesDecisionCriterion synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:archetype synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:bodyMassIndex synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:callDirection synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:callDuration synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:callWith synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:careerLevel synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:childBirthYear synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:childCount synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:commuteDistanceM synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:commuteDurationS synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:commuteMode synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:conditionStatus synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:constraintKind synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:contactLayer synthpkg:emittedBy "communication"^^xsd:string,
+        "contacts"^^xsd:string .
+
+synthpkg:contactName synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:contactRole synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:crossPersonaLink synthpkg:emittedBy "network"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/country_AT> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_beer_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_dorner_kg> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_draxler_schwarz_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_epfl_lausanne> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_ertl_scharinger_kg> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_fichtinger_reich_kg> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_generali__sterreich> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_generali_österreich> synthpkg:sourceProjection "contacts"^^xsd:string,
+        "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_hammerer_schmölzer_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_hartl_bodner_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_kahr_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_klein_wiesner_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_kröll_lipp_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_kummer_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_kölbl_kg> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_leibetseder_reischl_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_nemeth_reischl_og> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_resch_schöberl_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_steininger_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_strauß_gmbh> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/org_windisch_glaser_ag> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> synthpkg:sourceProjection "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "contacts"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "network"^^xsd:string,
+        "sensors"^^xsd:string,
+        "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_bakery_12> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_bakery_13> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_bank_16> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_cafe_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_gym_7> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_home_coarse> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_pharmacy_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_pharmacy_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_restaurant_10> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_restaurant_11> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_restaurant_9> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_supermarket_5> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_addr_supermarket_6> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_affiliation_union> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_age> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_2> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_3> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_4> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birth> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birthday_0> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birthday_1> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birthday_2> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birthday_3> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_birthday_4> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_bp_cuff> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_0> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_1> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_10> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_11> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_2> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_3> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_4> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_5> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_6> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_7> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_8> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_9> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_call_doctor> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_10> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_11> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_12> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_13> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_14> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_15> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_16> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_17> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_18> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_19> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_5> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_6> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_7> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_8> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_9> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_commute_route> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condition_2> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_2> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_3> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_condphase_2_4> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_may_do_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_do_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_must_not_do_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_do_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_constraint_should_not_do_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_doctor> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_family> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l1_2> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l1_3> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l1_4> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l1_5> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l1_6> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_10> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_11> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_12> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_13> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_14> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_15> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_16> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_17> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_18> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_19> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_20> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_7> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_8> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l2_9> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_21> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_22> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_23> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_24> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_25> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_26> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_27> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_28> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_29> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_30> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_31> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_32> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_33> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_34> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_35> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_36> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_37> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_38> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_39> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_40> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_41> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l3_42> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_43> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_44> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_45> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_46> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_47> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_48> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_49> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_50> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_51> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_52> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_l4_53> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_narrative_0> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_dietary> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_0> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_1> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_2> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_3> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_4> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_doc_5> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_donation_union> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_0> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_1> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_10> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_11> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_12> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_13> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_14> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_15> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_16> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_17> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_18> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_19> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_2> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_20> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_21> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_22> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_23> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_24> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_25> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_26> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_27> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_28> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_29> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_3> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_30> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_31> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_32> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_33> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_34> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_35> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_36> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_37> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_38> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_39> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_4> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_40> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_41> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_42> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_43> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_44> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_45> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_46> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_47> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_48> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_49> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_5> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_50> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_51> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_52> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_53> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_54> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_55> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_6> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_7> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_8> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_email_9> synthpkg:sourceProjection "communication"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_employment_1> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_0> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_1> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_2> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_3> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_narrative_0> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_entertainment_narrative_1> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_10> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_11> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_4> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_5> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_6> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_7> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_8> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_meeting_9> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_rec_0> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_rec_1> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_rec_2> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_rec_3> synthpkg:sourceProjection "calendar"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_event_union> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_bakery_12> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_bakery_13> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_bank_16> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_cafe_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_cafe_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_cafe_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_clinic> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_clinic_Cardiovascular> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_clinic_Endocrine> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_clinic_Psychiatric> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_gym_7> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_gym_8> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_home> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_home_coarse> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_park_14> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_park_15> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_pharmacy_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_pharmacy_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_post_office_17> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_restaurant_10> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_restaurant_11> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_restaurant_9> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_supermarket_5> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_supermarket_6> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_geo_workplace> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_1> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_goal_2> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_health_doc> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_housing_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_income_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_income_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_income_2> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_interest_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_depression_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_1_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_1_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_life_event_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_loan_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_loan_repay_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Cardiovascular> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Endocrine> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_home> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_home_city> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_workplace> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_medication_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_medication_1> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_medication_2> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_an_loc_quan> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_andrea_s_mein_café> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_bäckerei_dallmeier> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_bäckerei_konditorei_meßner> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_generali_österreich_gehalt> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_haushaltsgeld_von_nikola> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_heinemann_duty_free> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_indisches_restaurant_namaste> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_netflix> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_netto_marken_discount> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_penny> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_pizzeria_annabella> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_post_cafe> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_uber> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_vinzentius_apotheke> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_merchant_öbb_tickets> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_1> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_need_2> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_nvisit_persona_002_0> synthpkg:sourceProjection "network"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_nvisit_persona_002_1> synthpkg:sourceProjection "network"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_blood_pressure_diastolic_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_blood_pressure_systolic_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-03-04> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-03-10> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-03-16> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-03-22> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_bmi_2024-03-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-02-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-02-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-03> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-04> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-05> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-06> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-07> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-08> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-09> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-10> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-11> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-12> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-13> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-14> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-15> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-16> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-17> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-18> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-19> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-20> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-21> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-22> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-23> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-24> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-25> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-26> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-30> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-03-31> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-04-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_resting_hr_2024-04-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-02-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-02-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-03> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-04> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-05> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-06> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-07> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-08> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-09> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-10> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-11> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-12> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-13> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-14> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-15> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-16> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-17> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-18> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-19> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-20> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-21> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-22> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-23> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-24> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-25> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-26> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-30> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-03-31> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-04-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_sleep_2024-04-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-02-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-02-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-03> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-04> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-05> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-06> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-07> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-08> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-09> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-10> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-11> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-12> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-13> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-14> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-15> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-16> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-17> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-18> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-19> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-20> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-21> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-22> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-23> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-24> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-25> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-26> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-29> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-30> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-03-31> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-04-01> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_steps_2024-04-02> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-02-27> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-03-04> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-03-10> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-03-16> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-03-22> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_obs_weight_2024-03-28> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_occupation> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_order_0> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_order_1> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_order_2> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_payday_tx_1_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_payday_tx_1_2> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_payday_tx_1_3> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_phase_1> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_bakery_12> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_bakery_13> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_bank_16> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_cafe_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_cafe_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_cafe_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_gym_7> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_gym_8> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_home_departure> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_park_14> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_park_15> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_pharmacy_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_pharmacy_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_post_office_17> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_restaurant_10> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_restaurant_11> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_restaurant_9> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_supermarket_5> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_place_supermarket_6> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_project_0> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_refill_0_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_refill_0_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_refill_1_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_refill_2_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_doctor> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_family> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l1_2> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l1_3> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l1_4> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l1_5> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l1_6> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_10> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_11> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_12> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_13> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_14> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_15> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_16> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_17> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_18> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_19> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_20> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_7> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_8> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l2_9> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_21> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_22> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_23> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_24> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_25> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_26> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_27> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_28> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_29> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_30> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_31> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_32> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_33> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_34> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_35> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_36> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_37> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_38> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_39> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_40> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_41> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l3_42> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_43> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_44> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_45> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_46> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_47> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_48> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_49> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_50> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_51> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_52> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_l4_53> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_rel_narrative_0> synthpkg:sourceProjection "contacts"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_relstatus_0> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_00> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_01> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_02> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_03> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_04> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_05> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_06> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_07> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_08> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_09> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_10> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_11> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_12> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_13> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_14> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_15> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_16> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_17> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_18> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_19> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_20> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_21> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_22> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_23> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_24> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_25> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_26> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_27> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_28> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_route_wp_29> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_salary_fact> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_scale> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_bp_cuff> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_scale> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_wearable> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sickleave_2_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_0_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_12_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_13_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_1_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_1_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_1_2> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_stop_tx_routine_2_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_agreeableness> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_conscientiousness> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_extraversion> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_neuroticism> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_trait_openness> synthpkg:sourceProjection "core"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_10> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_11> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_12> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_13> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_14> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_15> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_16> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_17> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_18> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_19> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_2> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_20> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_21> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_22> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_23> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_24> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_25> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_26> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_27> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_28> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_29> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_3> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_30> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_31> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_32> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_4> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_5> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_6> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_7> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_8> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_9> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_tx_m0_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_utility_0_0> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_utility_0_1> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_utility_0_3> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_utility_0_4> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_14_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_14_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_14_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_14_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_14_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_16_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_16_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_16_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_17_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_17_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_17_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_17_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_17_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_7_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_8_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_8_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_8_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_0> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_1> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_2> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_3> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_4> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_5> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_6> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_7> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_8> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_appt_9> synthpkg:sourceProjection "commute"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_bakery_13_2024-03-11> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_bakery_13_2024-03-12> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_cafe_0_2024-03-31> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_cafe_1_2024-03-17> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_cafe_1_2024-03-18> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_cafe_1_2024-04-01> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_cafe_2_2024-03-25> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_pharmacy_3_2024-02-27> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_pharmacy_3_2024-03-11> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_pharmacy_3_2024-03-27> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_10_2024-03-26> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_10_2024-03-30> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_11_2024-03-07> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_11_2024-03-10> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_11_2024-03-21> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_9_2024-03-16> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_9_2024-03-17> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_9_2024-03-24> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_9_2024-03-28> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_restaurant_9_2024-03-30> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-04> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-05> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-06> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-15> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-16> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-18> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-19> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-20> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-26> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-03-27> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_5_2024-04-02> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_6_2024-03-01> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_6_2024-03-11> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_6_2024-03-12> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_6_2024-03-13> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_visit_pay_persona_001_place_supermarket_6_2024-03-29> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_wearable> synthpkg:sourceProjection "sensors"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_0> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_1> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_2> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_3> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_4> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_5> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_6> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_7> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_weekend_tx_8> synthpkg:sourceProjection "finance"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_wellness_0> synthpkg:sourceProjection "health"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_0> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_1> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_2> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_4> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_5> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_work_doc_6> synthpkg:sourceProjection "work"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_diabetic_4c4c34> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_documentary__netflix__80b1c5> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_jazz_6abc74> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_pop__spotify__83ec79> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_travel_documentaries_3d0b2d> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_travel_podcasts_7d934d> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_world_music_3c405b> synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/topic_yoga_6b3beb> synthpkg:sourceProjection "core"^^xsd:string .
+
+data:country_AT synthpkg:sourceProjection "core"^^xsd:string .
+
+data:org_artner_og synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_bader_jahn_e_v synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_epfl_lausanne synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_fink_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_gollner_knapp_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_hammerer_mitterlehner_ag synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_heinz_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_heinzl_og synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_hummer_krall_gesbr synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_jungwirth_spiegl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_jäger_nagl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_koch_schwarzl_og synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_könig_ag synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_leopold_lammer_ag synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_macher_e_v synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_meisterbetrieb_gasser synthpkg:sourceProjection "core"^^xsd:string .
+
+data:org_paul_og synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_pirker_hartmann_gmbh synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_rabl_göschl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_reif_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_schneider_windisch_gmbh synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_schuster_hufnagl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_schwarzl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_spreitzer_meindl_ag synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_staudacher_springer_gesbr synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_strasser_kaiser_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_stöckl_wenzl_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_unterweger_jungwirth_gmbh synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_waldner_mörth_kg synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:org_wechselberger_weninger_gmbh synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002 synthpkg:sourceProjection "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "commute"^^xsd:string,
+        "contacts"^^xsd:string,
+        "core"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "network"^^xsd:string,
+        "sensors"^^xsd:string,
+        "work"^^xsd:string .
+
+data:persona_002_addr_home_coarse synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_addr_pharmacy_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_addr_post_office_9 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_addr_restaurant_7 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_addr_supermarket_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_affiliation_union synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_age synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_appt_0_0 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_appt_0_1 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_appt_0_2 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_birth synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_birthday_0 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_birthday_1 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_birthday_2 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_birthday_3 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_birthday_4 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_call_0 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_1 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_10 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_11 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_2 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_3 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_4 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_5 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_6 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_7 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_8 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_9 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_call_doctor synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_condition_0 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_condphase_0_0 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_condphase_0_1 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_condphase_0_2 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_condphase_0_3 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_condphase_0_4 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_constraint_may_do_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_constraint_must_do_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_constraint_must_not_do_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_constraint_should_do_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_constraint_should_not_do_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_contact_doctor synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_family synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l1_2 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l1_3 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l1_4 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l1_5 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_10 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_11 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_12 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_13 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_14 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_15 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_6 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_7 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_8 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l2_9 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_16 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_17 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_18 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_19 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_20 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_21 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_22 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_23 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_24 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_25 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_26 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_27 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_28 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_29 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_30 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_31 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_32 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_33 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_34 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l3_35 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_36 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_37 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_38 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_39 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_40 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_41 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_42 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_43 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_44 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_l4_45 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_contact_narrative_0 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_dietary synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_doc_0 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_doc_1 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_doc_2 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_doc_3 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_doc_4 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_donation_union synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_email_0 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_1 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_10 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_11 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_12 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_13 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_14 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_15 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_16 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_17 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_18 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_19 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_2 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_20 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_21 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_22 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_23 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_24 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_25 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_26 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_27 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_28 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_29 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_3 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_30 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_31 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_32 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_33 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_34 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_35 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_36 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_37 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_38 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_39 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_4 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_40 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_41 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_5 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_6 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_7 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_8 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_email_9 synthpkg:sourceProjection "communication"^^xsd:string .
+
+data:persona_002_employment_1 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_entertainment_0 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_entertainment_1 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_entertainment_narrative_0 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_entertainment_narrative_1 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_event_meeting_5 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_meeting_6 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_meeting_7 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_rec_0 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_rec_1 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_rec_2 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_rec_3 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_rec_4 synthpkg:sourceProjection "calendar"^^xsd:string .
+
+data:persona_002_event_union synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_geo_bank_8 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_cafe_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_clinic synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_clinic_Neurologic synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_gym_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_home synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_home_coarse synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_park_10 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_pharmacy_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_post_office_9 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_restaurant_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_restaurant_6 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_restaurant_7 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_shop_c_a_kids synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_geo_supermarket_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_geo_supermarket_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_goal_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_goal_1 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_goal_2 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_goal_3 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_health_doc synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_housing_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_income_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_income_1 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_income_2 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_income_3 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_interest_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_loan_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_loan_repay_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_loan_repay_1 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_location_clinic synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_location_clinic_Neurologic synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_location_home synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_location_home_city synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_location_workplace synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_medication_0 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_merchant_billa synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_c_a_kids synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_familienbeihilfe_finanzamt synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_kindergarten_elternbeitrag synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_kundenzahlung_rechnung_3629 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_kundenzahlung_rechnung_4088 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_kundenzahlung_rechnung_4399 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_lombardo_gelateria_cafe synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_mpreis synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_netflix synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_transit_pass synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_merchant_zum_goldenen_stern synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_need_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_need_1 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_need_2 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_nvisit_persona_001_0 synthpkg:sourceProjection "network"^^xsd:string .
+
+data:persona_002_nvisit_persona_001_1 synthpkg:sourceProjection "network"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-03-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-03-21 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-03-27 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-04-02 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-04-08 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_bmi_2024-04-14 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-20 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-21 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-22 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-23 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-24 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-25 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-26 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-27 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-28 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-29 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-30 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-03-31 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-01 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-02 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-03 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-04 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-05 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-06 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-07 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-08 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-09 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-10 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-11 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-12 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-13 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-14 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_resting_hr_2024-04-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-20 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-21 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-22 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-23 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-24 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-25 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-26 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-27 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-28 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-29 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-30 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-03-31 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-01 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-02 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-03 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-04 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-05 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-06 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-07 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-08 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-09 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-10 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-11 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-12 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-13 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-14 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_sleep_2024-04-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-20 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-21 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-22 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-23 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-24 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-25 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-26 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-27 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-28 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-29 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-30 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-03-31 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-01 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-02 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-03 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-04 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-05 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-06 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-07 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-08 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-09 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-10 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-11 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-12 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-13 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-14 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-16 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-17 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-18 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_steps_2024-04-19 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-03-15 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-03-21 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-03-27 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-04-02 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-04-08 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_obs_weight_2024-04-14 synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_occupation synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_order_0 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_parent_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_phase_1 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_place_bank_8 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_cafe_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_gym_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_home_departure synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_park_10 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_pharmacy_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_post_office_9 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_restaurant_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_restaurant_6 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_restaurant_7 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_shop_c_a_kids synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_place_supermarket_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_place_supermarket_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_refill_0_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_rel_doctor synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_family synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l1_2 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l1_3 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l1_4 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l1_5 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_10 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_11 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_12 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_13 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_14 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_15 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_6 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_7 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_8 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l2_9 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_16 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_17 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_18 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_19 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_20 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_21 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_22 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_23 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_24 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_25 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_26 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_27 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_28 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_29 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_30 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_31 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_32 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_33 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_34 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l3_35 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_36 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_37 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_38 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_39 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_40 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_41 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_42 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_43 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_44 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_l4_45 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_rel_narrative_0 synthpkg:sourceProjection "contacts"^^xsd:string .
+
+data:persona_002_relstatus_0 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_salary_fact synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_scale synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_sensor_scale synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_sensor_wearable synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_stop_tx_routine_0_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_trait_agreeableness synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_trait_conscientiousness synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_trait_extraversion synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_trait_neuroticism synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_trait_openness synthpkg:sourceProjection "core"^^xsd:string .
+
+data:persona_002_tx_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_1 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_10 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_11 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_12 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_2 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_3 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_4 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_5 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_6 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_7 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_8 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_9 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_m0_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_m1_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_tx_m2_0 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_utility_0_0 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_utility_0_1 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_utility_0_2 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_utility_0_3 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:persona_002_visit_10_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_6 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_10_7 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_6 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_7 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_8 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_4_9 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_8_6 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_4 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_9_5 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_appt_0 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_appt_1 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_appt_2 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_appt_3 synthpkg:sourceProjection "commute"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_cafe_0_2024-04-05 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_pharmacy_1_2024-04-02 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_shop_c_a_kids_2024-04-19 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-03-23 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-03-25 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-03-26 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-03-28 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-03-30 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-04-08 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_2_2024-04-15 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_3_2024-03-18 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_3_2024-03-25 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_3_2024-04-06 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_visit_pay_persona_002_place_supermarket_3_2024-04-13 synthpkg:sourceProjection "finance"^^xsd:string .
+
+data:persona_002_wearable synthpkg:sourceProjection "sensors"^^xsd:string .
+
+data:persona_002_wellness_0 synthpkg:sourceProjection "health"^^xsd:string .
+
+data:persona_002_work_doc_2 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_work_doc_3 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_work_doc_4 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:persona_002_work_doc_5 synthpkg:sourceProjection "work"^^xsd:string .
+
+data:topic_documentary__netflix__80b1c5 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:topic_football_2d27b6 synthpkg:sourceProjection "core"^^xsd:string .
+
+data:topic_pop__spotify__83ec79 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:topic_rock_music_6e6439 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:topic_thriller_novels_4f7380 synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+data:topic_vegetarian_35a14b synthpkg:sourceProjection "lifestyle"^^xsd:string .
+
+synthpkg:deviceModel synthpkg:emittedBy "sensors"^^xsd:string .
+
+synthpkg:diagnosisDate synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:distanceFromHomeM synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:documentSensitivity synthpkg:emittedBy "health"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:emailBody synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:emailCategory synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:entertainmentPlatform synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:entertainmentType synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:eventCategory synthpkg:emittedBy "calendar"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:hasCall synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:hasCommuteRoute synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:hasCondition synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:hasConditionPhase synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:hasDietaryPreference synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:hasDocument synthpkg:emittedBy "work"^^xsd:string .
+
+synthpkg:hasEmailThread synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:hasEmploymentRole synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:hasEvent synthpkg:emittedBy "calendar"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:hasLoan synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:hasLocationVisit synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string,
+        "network"^^xsd:string .
+
+synthpkg:hasMedication synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:hasMedicationRefill synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:hasOnlineOrder synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:hasParentalStatus synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:hasPersonalRelationship synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:hasPrivateLifeEvent synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:hasSalaryIncome synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:hasSickLeave synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:hasTransaction synthpkg:emittedBy "finance"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:hasUtilityBill synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:heightCm synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:housingTenure synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:incomeTransaction synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:interactionIntensity synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:interactionWeight synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:introducedIn synthpkg:emittedBy "contacts"^^xsd:string,
+        "core"^^xsd:string .
+
+synthpkg:involvesEntity synthpkg:emittedBy "calendar"^^xsd:string,
+        "communication"^^xsd:string,
+        "finance"^^xsd:string,
+        "health"^^xsd:string,
+        "lifestyle"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:isConfidential synthpkg:emittedBy "work"^^xsd:string .
+
+synthpkg:isRecurring synthpkg:emittedBy "calendar"^^xsd:string,
+        "finance"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:lifeEventDate synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:lifeEventType synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:lifeStage synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:loanType synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:locationType synthpkg:emittedBy "network"^^xsd:string .
+
+synthpkg:medicationConcept synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:medicationLabel synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:meetingMode synthpkg:emittedBy "calendar"^^xsd:string .
+
+synthpkg:messageCount synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:motivatedBy synthpkg:emittedBy "commute"^^xsd:string,
+        "lifestyle"^^xsd:string .
+
+synthpkg:onsetCondition synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:onsetDate synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:orderCategory synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:paymentSpike synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:phaseOrdinal synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:phaseType synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:placeType synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string .
+
+synthpkg:refillDate synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:refillsFor synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:relContact synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:relPerson synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:relationshipStatusValue synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:relationshipType synthpkg:emittedBy "contacts"^^xsd:string .
+
+synthpkg:resultDate synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+synthpkg:routeWaypoint synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:senderName synthpkg:emittedBy "communication"^^xsd:string .
+
+synthpkg:severityLevel synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:sickLeaveReason synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:transactionCategory synthpkg:emittedBy "finance"^^xsd:string,
+        "work"^^xsd:string .
+
+synthpkg:treatedBy synthpkg:emittedBy "health"^^xsd:string .
+
+synthpkg:unit synthpkg:emittedBy "health"^^xsd:string,
+        "sensors"^^xsd:string .
+
+synthpkg:usesDevice synthpkg:emittedBy "sensors"^^xsd:string .
+
+synthpkg:utilityCategory synthpkg:emittedBy "lifestyle"^^xsd:string .
+
+synthpkg:visitPurpose synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string,
+        "network"^^xsd:string .
+
+synthpkg:visitedPlace synthpkg:emittedBy "commute"^^xsd:string,
+        "finance"^^xsd:string .
+
+synthpkg:waypointCount synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:waypointOrder synthpkg:emittedBy "commute"^^xsd:string .
+
+synthpkg:weekendSpending synthpkg:emittedBy "finance"^^xsd:string .
+
+synthpkg:weightKg synthpkg:emittedBy "core"^^xsd:string .
+
+synthpkg:workMode synthpkg:emittedBy "core"^^xsd:string .
+

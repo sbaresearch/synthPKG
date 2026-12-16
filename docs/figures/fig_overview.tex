@@ -1,0 +1,22 @@
+% Standalone wrapper for the pipeline overview figure (body: fig_overview_body.tex, copied from the paper).
+% Build: tectonic fig_overview.tex
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{xcolor}
+\usepackage[htt]{hyphenat}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\definecolor{ttlF}{HTML}{DCEAF7}\definecolor{ttlD}{HTML}{2F6DA8}
+\definecolor{nqF}{HTML}{E8DDF3}\definecolor{nqD}{HTML}{6B3FA0}
+\definecolor{jsonF}{HTML}{FBE3C8}\definecolor{jsonD}{HTML}{B5650D}
+\definecolor{pngF}{HTML}{D8EFD6}\definecolor{pngD}{HTML}{2E7D32}
+\definecolor{dirF}{HTML}{E6E6E6}\definecolor{dirD}{HTML}{555555}
+\definecolor{gObs}{HTML}{DCEBF8}\definecolor{gObsD}{HTML}{3C78B4}
+\definecolor{gPriv}{HTML}{F9DEDB}\definecolor{gPrivD}{HTML}{B4463C}
+\definecolor{gBg}{HTML}{DDF0D9}\definecolor{gBgD}{HTML}{4A8C3F}
+\newcommand{\figfn}[1]{{\ttfamily\fontsize{6}{7}\selectfont #1}}
+\newcommand{\figdesc}[1]{{\fontsize{6}{7}\selectfont #1}}
+\begin{document}
+\input{fig_overview_body}
+\end{document}

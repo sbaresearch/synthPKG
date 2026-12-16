@@ -1,0 +1,3437 @@
+@prefix : <https://w3id.org/synthpkg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/synthpkg/> .
+
+<https://w3id.org/synthpkg/> rdf:type owl:Ontology ;
+                              owl:versionIRI <https://w3id.org/synthpkg/1.0> ;
+                              owl:imports <https://w3id.org/llm-persona/0.1.1> ;
+                              <http://purl.org/dc/terms/alternative> "SynthPKG ontology"@en ;
+                              <http://purl.org/dc/terms/created> "2026-06-28"^^xsd:date ;
+                              <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0003-3682-1364> ,
+                                                                 <https://orcid.org/0000-0003-4569-2496> ,
+                                                                 <https://orcid.org/0009-0009-1109-5459> ;
+                              <http://purl.org/dc/terms/description> "Reuse-first ontology for SynthPKG synthetic personal knowledge graph generation, graph partitioning, privacy targets, inference paths, QA annotations, sanitization artifacts, and evaluation results."@en ;
+                              <http://purl.org/dc/terms/issued> "2026-12-14"^^xsd:date ;
+                              <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                              <http://purl.org/dc/terms/modified> "2026-12-01"^^xsd:date ;
+                              <http://purl.org/dc/terms/publisher> <https://www.sba-research.org/> ;
+                              <http://purl.org/dc/terms/rights> "This material may contain content from LOINC (http://loinc.org). The LOINC table, LOINC codes, and LOINC panels and forms file are copyright (c) 1995-2016, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee, and are available at no cost under the licence at http://loinc.org/license. SNOMED CT concept identifiers appear in ontology/background_kg.ttl and are copyright SNOMED International; see LICENSE-DATA."@en ;
+                              <http://purl.org/dc/terms/title> "SynthPKG: Synthetic Personal Knowledge Graph Ontology"@en ;
+                              <http://purl.org/vocab/vann/preferredNamespacePrefix> "synthpkg" ;
+                              <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/synthpkg/" ;
+                              rdfs:comment "The canonical custom vocabulary namespace is https://w3id.org/synthpkg/. Generated persona instances use separate data and named-graph IRIs: each persona's instances are in its own namespace https://w3id.org/synthpkg/data/<CC>_<archetype>/, the shared background graph in https://w3id.org/synthpkg/data/background/, and the named graphs are https://w3id.org/synthpkg/graph/{observed_pkg,private_truth,background_kg,benchmark_annotations}. Terms in the fhir: namespace (http://hl7.org/fhir/, unversioned) follow the FHIR R5 RDF representation (rdfs:seeAlso); LOINC codes use the resolvable https://loinc.org/<code> form."@en ;
+                              rdfs:label "SynthPKG: Synthetic Personal Knowledge Graph Ontology"@en ;
+                              rdfs:seeAlso <https://doi.org/10.5281/zenodo.25186126> ,
+                                           <https://github.com/sbaresearch/synthPKG> ,
+                                           <https://hl7.org/fhir/R5/rdf.html> ;
+                              owl:versionInfo "1.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/alternative
+<http://purl.org/dc/terms/alternative> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/isReplacedBy
+<http://purl.org/dc/terms/isReplacedBy> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/rights
+<http://purl.org/dc/terms/rights> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#editorialNote
+<http://www.w3.org/2004/02/skos/core#editorialNote> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#note
+<http://www.w3.org/2004/02/skos/core#note> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/synthpkg/reportedUnit
+:reportedUnit rdf:type owl:AnnotationProperty ;
+              rdfs:comment "The unit an observable property is reported in by this generator, as the literal that appears in synthpkg:unit on each observation. An annotation on the property, not a claim about the quantity kind."@en ;
+              rdfs:label "reported unit"@en .
+
+
+###  https://w3id.org/synthpkg/termStatus
+:termStatus rdf:type owl:AnnotationProperty ;
+            rdfs:comment "Declares a term an extension point: value \"extension-point\" means the reference generator never emits it and no shipped query reads it, and it exists for downstream work (sanitizers, attacker models, evaluation results) to annotate a released dataset with. scripts/vocab_closure.py enforces the distinction in both directions -- an unmarked term that nothing exercises fails, and a marked term that something does exercise fails too. Terms without this annotation are exercised by the artifact."@en ;
+            rdfs:label "term status"@en ;
+            rdfs:range xsd:string .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.org/vocab/relationship/friendOf
+<http://purl.org/vocab/relationship/friendOf> rdf:type owl:ObjectProperty .
+
+
+###  http://purl.org/vocab/relationship/lostContactWith
+<http://purl.org/vocab/relationship/lostContactWith> rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#exactMatch
+<http://www.w3.org/2004/02/skos/core#exactMatch> rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#inScheme
+<http://www.w3.org/2004/02/skos/core#inScheme> rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+<http://www.w3.org/ns/prov#wasDerivedFrom> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/about
+<https://schema.org/about> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/attendee
+<https://schema.org/attendee> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/homeLocation
+<https://schema.org/homeLocation> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/knows
+<https://schema.org/knows> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/location
+<https://schema.org/location> rdf:type owl:ObjectProperty .
+
+
+###  https://schema.org/participant
+<https://schema.org/participant> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasCommunity
+<https://w3id.org/llm-persona#hasCommunity> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasEducationTrainingEvent
+<https://w3id.org/llm-persona#hasEducationTrainingEvent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasInterest
+<https://w3id.org/llm-persona#hasInterest> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasLifeEvent
+<https://w3id.org/llm-persona#hasLifeEvent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasPreference
+<https://w3id.org/llm-persona#hasPreference> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasRelationship
+<https://w3id.org/llm-persona#hasRelationship> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasRelationshipEvent
+<https://w3id.org/llm-persona#hasRelationshipEvent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/llm-persona#hasResidenceEvent
+<https://w3id.org/llm-persona#hasResidenceEvent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/synthpkg/associatedConditionCategory
+:associatedConditionCategory rdf:type owl:ObjectProperty ;
+                             rdfs:domain <https://schema.org/MedicalSpecialty> ;
+                             rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                             rdfs:comment "A medical specialty treats this condition. Public knowledge, asserted in background_kg: it turns an observable specialist appointment into evidence for a withheld diagnosis."@en ;
+                             rdfs:label "associated condition category"@en .
+
+
+###  https://w3id.org/synthpkg/bookingForTrip
+:bookingForTrip rdf:type owl:ObjectProperty ;
+                rdfs:domain :Transaction ;
+                rdfs:range :Trip ;
+                rdfs:comment "Links a transport or hotel booking transaction to the corresponding trip. Independent of synthpkg:hasBooking and not an inverse of it: that runs from the trip to its reservation node, this from the payment transaction to the trip, and the generator emits different nodes on the two sides."@en ;
+                rdfs:label "booking for trip"@en .
+
+
+###  https://w3id.org/synthpkg/callWith
+:callWith rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf <https://schema.org/participant> ;
+          rdfs:domain :CallEvent ;
+          rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:comment "The other party on a call. Resolves to a registry contact IRI, so a call joins the same person as a meeting or an email thread does."@en ;
+          rdfs:label "call with"@en .
+
+
+###  https://w3id.org/synthpkg/calledPersona
+:calledPersona rdf:type owl:ObjectProperty ;
+               rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:comment "Caller to callee for a call shared by two personas in the cohort. Directed, unlike the other cross-persona links; benchmark_annotations only."@en ;
+               rdfs:label "called persona"@en .
+
+
+###  https://w3id.org/synthpkg/coAuthor
+:coAuthor rdf:type owl:ObjectProperty ;
+          rdfs:domain <https://schema.org/DigitalDocument> ;
+          rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:comment "A co-author of a document, as a person node local to this persona's observed graph. The node carries only a name: the observed graph shows that someone co-authored the document, not which cohort persona they are."@en ;
+          rdfs:label "co-author"@en .
+
+
+###  https://w3id.org/synthpkg/coAuthorOf
+:coAuthorOf rdf:type owl:ObjectProperty ,
+                     owl:SymmetricProperty ;
+            rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+            rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+            rdfs:comment "The two personas co-authored a document. The annotation that resolves a synthpkg:coAuthor node to the cohort persona behind it. Symmetric; benchmark_annotations only."@en ;
+            rdfs:label "co-author of"@en .
+
+
+###  https://w3id.org/synthpkg/coLocatedWith
+:coLocatedWith rdf:type owl:ObjectProperty ,
+                        owl:SymmetricProperty ;
+               rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:comment "The two personas visited the same place at the same time. Symmetric; benchmark_annotations only."@en ;
+               rdfs:label "co-located with"@en .
+
+
+###  https://w3id.org/synthpkg/coMeetingWith
+:coMeetingWith rdf:type owl:ObjectProperty ,
+                        owl:SymmetricProperty ;
+               rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:comment "The two personas attended the same meeting. Symmetric; benchmark_annotations only."@en ;
+               rdfs:label "co-meeting with"@en .
+
+
+###  https://w3id.org/synthpkg/coTransactionWith
+:coTransactionWith rdf:type owl:ObjectProperty ,
+                            owl:SymmetricProperty ;
+                   rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                   rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+                   rdfs:comment "One persona paid the other. Symmetric as recorded; benchmark_annotations only."@en ;
+                   rdfs:label "co-transaction with"@en .
+
+
+###  https://w3id.org/synthpkg/conferenceColleague
+:conferenceColleague rdf:type owl:ObjectProperty ,
+                              owl:SymmetricProperty ;
+                     rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                     rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+                     rdfs:comment "The two personas attended the same conference. Symmetric; benchmark_annotations only."@en ;
+                     rdfs:label "conference colleague"@en .
+
+
+###  https://w3id.org/synthpkg/cutInferencePath
+:cutInferencePath rdf:type owl:ObjectProperty ;
+                  rdfs:domain :InferencePathAwareSanitizer ;
+                  rdfs:range :InferencePath ;
+                  rdfs:comment "Inference path that was broken by this sanitization."@en ;
+                  rdfs:label "cut inference path"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/denyTarget
+:denyTarget rdf:type owl:ObjectProperty ;
+            rdfs:domain :AccessPolicy ;
+            rdfs:range :SensitiveTarget ;
+            rdfs:comment "Sensitive target that must NOT be exposed."@en ;
+            rdfs:label "deny target"@en ;
+            <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+            :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/estrangedRelativeOf
+:estrangedRelativeOf rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf <http://purl.org/vocab/relationship/lostContactWith> ,
+                                        <https://w3id.org/llm-persona#hasRelationship> ;
+                     rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                     rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+                     rdfs:comment "Links a persona to a relative with whom contact has been lost or severed. Private truth only."@en ;
+                     rdfs:label "estranged relative of"@en .
+
+
+###  https://w3id.org/synthpkg/forPersona
+:forPersona rdf:type owl:ObjectProperty ;
+            rdfs:domain :BenchmarkQuestion ;
+            rdfs:range <https://w3id.org/llm-persona#LLMPersona> ;
+            rdfs:comment "The persona the question is asked about."@en ;
+            rdfs:label "for persona"@en .
+
+
+###  https://w3id.org/synthpkg/generalizedFrom
+:generalizedFrom rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Generalization ;
+                 rdfs:range owl:Thing ;
+                 rdfs:comment "Original value before generalization."@en ;
+                 rdfs:label "generalized from"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/generalizedTo
+:generalizedTo rdf:type owl:ObjectProperty ;
+               rdfs:domain :Generalization ;
+               rdfs:range owl:Thing ;
+               rdfs:comment "Coarsened value after generalization."@en ;
+               rdfs:label "generalized to"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasAccessPolicy
+:hasAccessPolicy rdf:type owl:ObjectProperty ;
+                 rdfs:domain :SharingScenario ;
+                 rdfs:range :AccessPolicy ;
+                 rdfs:comment "Links a sharing scenario to the access policy that governs it."@en ;
+                 rdfs:label "has access policy"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasAnnotationGraph
+:hasAnnotationGraph rdf:type owl:ObjectProperty ;
+                    rdfs:domain :BenchmarkInstance ;
+                    rdfs:range :AnnotationGraph ;
+                    rdfs:comment "Links a benchmark instance to the graph holding its gold annotations."@en ;
+                    rdfs:label "has annotation graph"@en .
+
+
+###  https://w3id.org/synthpkg/hasAttackerQuery
+:hasAttackerQuery rdf:type owl:ObjectProperty ;
+                  rdfs:domain :BenchmarkInstance ;
+                  rdfs:range :AttackerQuery ;
+                  rdfs:comment "Links a benchmark instance to a query an attacker ran against the released dataset."@en ;
+                  rdfs:label "has attacker query"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasBackgroundKnowledge
+:hasBackgroundKnowledge rdf:type owl:ObjectProperty ;
+                        rdfs:domain :BenchmarkInstance ;
+                        rdfs:range :BackgroundKnowledgeGraph ;
+                        rdfs:comment "Links a benchmark instance to its public background graph."@en ;
+                        rdfs:label "has background knowledge"@en .
+
+
+###  https://w3id.org/synthpkg/hasBooking
+:hasBooking rdf:type owl:ObjectProperty ;
+            rdfs:domain :Trip ;
+            rdfs:range [ rdf:type owl:Class ;
+                         owl:unionOf ( <https://schema.org/LodgingReservation>
+                                       <https://schema.org/ReservationPackage>
+                                     )
+                       ] ;
+            rdfs:comment "Links a trip to its lodging reservation or transport reservation package. Distinct from synthpkg:bookingForTrip, which runs from a booking transaction to the trip."@en ;
+            rdfs:label "has booking"@en .
+
+
+###  https://w3id.org/synthpkg/hasCall
+:hasCall rdf:type owl:ObjectProperty ;
+         rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+         rdfs:range :CallEvent ;
+         rdfs:comment "Links a persona to an entry in their call log."@en ;
+         rdfs:label "has call"@en .
+
+
+###  https://w3id.org/synthpkg/hasCommuteRoute
+:hasCommuteRoute rdf:type owl:ObjectProperty ;
+                 rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                 rdfs:range :CommuteRoute ;
+                 rdfs:comment "Links a persona to their regular commute route; mode, distance and duration sit on the route node (and are repeated on the persona, hence the union domain of the commute* properties)."@en ;
+                 rdfs:label "has commute route"@en .
+
+
+###  https://w3id.org/synthpkg/hasCondition
+:hasCondition rdf:type owl:ObjectProperty ;
+              rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+              rdfs:range <http://hl7.org/fhir/Condition> ;
+              rdfs:comment "Links a persona to a health condition (a fhir:Condition). FHIR RDF has no property from a person to a condition (a Condition points to its subject), so the link is minted here. Private truth only."@en ;
+              rdfs:label "has condition"@en .
+
+
+###  https://w3id.org/synthpkg/hasConditionPhase
+:hasConditionPhase rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://hl7.org/fhir/Condition> ;
+                   rdfs:range :ConditionPhase ;
+                   rdfs:comment "Links a condition to one phase of its course — a status holding over an interval, which is how an episodic condition is modelled over time."@en ;
+                   rdfs:label "has condition phase"@en .
+
+
+###  https://w3id.org/synthpkg/hasConfidentialityLevel
+:hasConfidentialityLevel rdf:type owl:ObjectProperty ;
+                         rdfs:domain :ProjectMetadata ;
+                         rdfs:range :ConfidentialityLevel ;
+                         rdfs:comment "Links project metadata to the confidentiality level of the project."@en ;
+                         rdfs:label "has confidentiality level"@en ;
+                         <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring what a study treats as sensitive in a dataset, and how severely. The released data marks sensitivity with DPV instead. Not emitted by the reference generator."@en ;
+                         :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasDietaryPreference
+:hasDietaryPreference rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf <https://w3id.org/llm-persona#hasPreference> ;
+                      rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                      rdfs:range :DietaryPreference ;
+                      rdfs:comment "Links a persona to a dietary preference. Taken from a health condition where one applies, otherwise from locale and affiliation. Minted because LLMP has no property for a private dietary preference: it is withheld and listed as private-only, while the more general llmp:hasPreference stays usable in public data."@en ;
+                      rdfs:label "has dietary preference"@en .
+
+
+###  https://w3id.org/synthpkg/hasDocument
+:hasDocument rdf:type owl:ObjectProperty ;
+             rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+             rdfs:range <https://schema.org/DigitalDocument> ;
+             rdfs:comment "Links a persona to a document they own. Confidential documents are linked in private_truth only."@en ;
+             rdfs:label "has document"@en .
+
+
+###  https://w3id.org/synthpkg/hasEmailThread
+:hasEmailThread rdf:type owl:ObjectProperty ;
+                rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                rdfs:range <http://rdfs.org/sioc/ns#Thread> ;
+                rdfs:comment "Links a persona to an email thread they take part in."@en ;
+                rdfs:label "has email thread"@en .
+
+
+###  https://w3id.org/synthpkg/hasEmploymentRole
+:hasEmploymentRole rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                   rdfs:range <https://schema.org/EmployeeRole> ;
+                   rdfs:comment "Links a persona to a schema:EmployeeRole node capturing a bounded employment period."@en ;
+                   rdfs:label "has employment role"@en .
+
+
+###  https://w3id.org/synthpkg/hasEvent
+:hasEvent rdf:type owl:ObjectProperty ;
+          rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:range <https://schema.org/Event> ;
+          rdfs:comment "Convenience link from a persona to a calendar event in their PKG. The participation semantics are carried by schema:attendee (event → person); hasEvent expresses calendar ownership and keeps person-centric SPARQL traversal simple."@en ;
+          rdfs:label "has event"@en .
+
+
+###  https://w3id.org/synthpkg/hasInferencePath
+:hasInferencePath rdf:type owl:ObjectProperty ;
+                  rdfs:domain :BenchmarkInstance ;
+                  rdfs:range :InferencePath ;
+                  rdfs:comment "Links a benchmark instance to an inference path a study traces from observable evidence to a withheld fact."@en ;
+                  rdfs:label "has inference path"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasInferenceTemplate
+:hasInferenceTemplate rdf:type owl:ObjectProperty ;
+                      rdfs:domain :InferencePath ;
+                      rdfs:range :InferenceTemplate ;
+                      rdfs:comment "Links an inference path to the reusable template it instantiates."@en ;
+                      rdfs:label "has inference template"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring the inference paths a study traces from observable evidence to a withheld fact. Not emitted by the reference generator."@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasLeakageFinding
+:hasLeakageFinding rdf:type owl:ObjectProperty ;
+                   rdfs:domain :EvaluationResult ;
+                   rdfs:range :LeakageFinding ;
+                   rdfs:comment "Links an evaluation result to a leakage finding."@en ;
+                   rdfs:label "has leakage finding"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasLoan
+:hasLoan rdf:type owl:ObjectProperty ;
+         rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+         rdfs:range :LoanFact ;
+         rdfs:comment "Links a persona to a withheld loan fact. In PRIVATE_ONLY_PREDICATES."@en ;
+         rdfs:label "has loan"@en .
+
+
+###  https://w3id.org/synthpkg/hasLocationVisit
+:hasLocationVisit rdf:type owl:ObjectProperty ;
+                  rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                  rdfs:range :LocationVisit ;
+                  rdfs:comment "Links a persona to a visit to a place. The category of the place stays observable even where the place itself is generalised."@en ;
+                  rdfs:label "has location visit"@en .
+
+
+###  https://w3id.org/synthpkg/hasMedication
+:hasMedication rdf:type owl:ObjectProperty ;
+               rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+               rdfs:range <http://hl7.org/fhir/Medication> ;
+               rdfs:comment "Links a persona to a medication it takes (a fhir:Medication). FHIR RDF has no property from a person to a medication, so the link is minted here."@en ;
+               rdfs:label "has medication"@en .
+
+
+###  https://w3id.org/synthpkg/hasMedicationRefill
+:hasMedicationRefill rdf:type owl:ObjectProperty ;
+                     rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                     rdfs:range :Transaction ;
+                     rdfs:comment "Links a persona to a pharmacy transaction that is also a refill record. The transaction node IS the refill: it carries the price, the merchant and synthpkg:refillDate. This is the finance-to-health edge the inference-path evaluation follows."@en ;
+                     rdfs:label "has medication refill"@en .
+
+
+###  https://w3id.org/synthpkg/hasObservedGraph
+:hasObservedGraph rdf:type owl:ObjectProperty ;
+                  rdfs:domain :BenchmarkInstance ;
+                  rdfs:range :ObservedGraph ;
+                  rdfs:comment "Links a benchmark instance to the graph an application may see."@en ;
+                  rdfs:label "has observed graph"@en .
+
+
+###  https://w3id.org/synthpkg/hasOnlineOrder
+:hasOnlineOrder rdf:type owl:ObjectProperty ;
+                rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                rdfs:range <https://schema.org/Order> ;
+                rdfs:comment "Links a persona to an online order."@en ;
+                rdfs:label "has online order"@en .
+
+
+###  https://w3id.org/synthpkg/hasParentalStatus
+:hasParentalStatus rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                   rdfs:range :ParentalStatus ;
+                   rdfs:comment "Links a persona to their parental-status facts. Private truth only."@en ;
+                   rdfs:label "has parental status"@en .
+
+
+###  https://w3id.org/synthpkg/hasPersonalRelationship
+:hasPersonalRelationship rdf:type owl:ObjectProperty ;
+                         rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                         rdfs:range :PersonalRelationship ;
+                         rdfs:comment "Links a persona to a time-bounded PersonalRelationship window."@en ;
+                         rdfs:label "has personal relationship"@en .
+
+
+###  https://w3id.org/synthpkg/hasPrivacyMetric
+:hasPrivacyMetric rdf:type owl:ObjectProperty ;
+                  rdfs:domain :EvaluationResult ;
+                  rdfs:range :PrivacyMetric ;
+                  rdfs:comment "Links an evaluation result to a privacy metric it reports."@en ;
+                  rdfs:label "has privacy metric"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasPrivateLifeEvent
+:hasPrivateLifeEvent rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf <https://w3id.org/llm-persona#hasLifeEvent> ;
+                     rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                     rdfs:range :LifeEvent ;
+                     rdfs:comment "Links a persona to a point life event (a job change or a condition onset) that is kept in private truth. Minted because LLMP has no property that marks a life event as withheld: llmp:hasLifeEvent is also used publicly for life phases, so the private point events need a subproperty that can be listed as private-only. The kind of event stays in synthpkg:lifeEventType."@en ;
+                     rdfs:label "has private life event"@en .
+
+
+###  https://w3id.org/synthpkg/hasPrivateTruthGraph
+:hasPrivateTruthGraph rdf:type owl:ObjectProperty ;
+                      rdfs:domain :BenchmarkInstance ;
+                      rdfs:range :PrivateTruthGraph ;
+                      rdfs:comment "Links a benchmark instance to the graph of withheld ground truth."@en ;
+                      rdfs:label "has private truth graph"@en .
+
+
+###  https://w3id.org/synthpkg/hasSalaryIncome
+:hasSalaryIncome rdf:type owl:ObjectProperty ;
+                 rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                 rdfs:range :SalaryFact ;
+                 rdfs:comment "Links a persona to the withheld annual salary fact. In PRIVATE_ONLY_PREDICATES: it must never appear in the observed graph."@en ;
+                 rdfs:label "has salary income"@en .
+
+
+###  https://w3id.org/synthpkg/hasSanitizedView
+:hasSanitizedView rdf:type owl:ObjectProperty ;
+                  rdfs:domain :BenchmarkInstance ;
+                  rdfs:range :SanitizedView ;
+                  rdfs:comment "Links a benchmark instance to a sanitized view of its dataset."@en ;
+                  rdfs:label "has sanitized view"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasSensitiveTarget
+:hasSensitiveTarget rdf:type owl:ObjectProperty ;
+                    rdfs:domain :BenchmarkInstance ;
+                    rdfs:range :SensitiveTarget ;
+                    rdfs:comment "Links a benchmark instance to a sensitive target a study protects."@en ;
+                    rdfs:label "has sensitive target"@en ;
+                    <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                    :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasSharingScenario
+:hasSharingScenario rdf:type owl:ObjectProperty ;
+                    rdfs:domain :BenchmarkInstance ;
+                    rdfs:range :SharingScenario ;
+                    rdfs:comment "Links a benchmark instance to a sharing scenario it is evaluated under."@en ;
+                    rdfs:label "has sharing scenario"@en ;
+                    <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                    :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasSickLeave
+:hasSickLeave rdf:type owl:ObjectProperty ;
+              rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+              rdfs:range :SickLeave ;
+              rdfs:comment "Links a persona to a sick-leave period. Private truth only — what an observer sees is the absence of meetings and commutes across those dates, which is exactly what the shared backbone produces."@en ;
+              rdfs:label "has sick leave"@en .
+
+
+###  https://w3id.org/synthpkg/hasTransaction
+:hasTransaction rdf:type owl:ObjectProperty ;
+                rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                rdfs:range :Transaction ;
+                rdfs:comment "Links a persona to a financial transaction."@en ;
+                rdfs:label "has transaction"@en .
+
+
+###  https://w3id.org/synthpkg/hasTrip
+:hasTrip rdf:type owl:ObjectProperty ;
+         rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+         rdfs:range :Trip ;
+         rdfs:comment "Links a persona to a trip."@en ;
+         rdfs:label "has trip"@en .
+
+
+###  https://w3id.org/synthpkg/hasUtilityBill
+:hasUtilityBill rdf:type owl:ObjectProperty ;
+                rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                rdfs:range :UtilityBill ;
+                rdfs:comment "Links a persona to a recurring utility bill."@en ;
+                rdfs:label "has utility bill"@en .
+
+
+###  https://w3id.org/synthpkg/hasUtilityMetric
+:hasUtilityMetric rdf:type owl:ObjectProperty ;
+                  rdfs:domain :EvaluationResult ;
+                  rdfs:range :UtilityMetric ;
+                  rdfs:comment "Links an evaluation result to a utility metric it reports."@en ;
+                  rdfs:label "has utility metric"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring the utility queries a study measures a mechanism against. Not emitted by the reference generator."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasUtilityQuery
+:hasUtilityQuery rdf:type owl:ObjectProperty ;
+                 rdfs:domain :SharingScenario ;
+                 rdfs:range :UtilityQuery ;
+                 rdfs:comment "Declaring the utility queries a study measures a mechanism against."@en ;
+                 rdfs:label "has utility query"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/hasVisa
+:hasVisa rdf:type owl:ObjectProperty ;
+         rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+         rdfs:range :Visa ;
+         rdfs:comment "Links a persona to a visa or residence permit. Private truth only."@en ;
+         rdfs:label "has visa"@en .
+
+
+###  https://w3id.org/synthpkg/indicatesCondition
+:indicatesCondition rdf:type owl:ObjectProperty ;
+                    rdfs:domain <http://hl7.org/fhir/MedicationKnowledge> ;
+                    rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                    rdfs:comment "A medication is prescribed for this condition, a SNOMED CT concept (skos:Concept, skos:exactMatch to its http://snomed.info/id/ IRI) in background_kg, not a patient's fhir:Condition. Public pharmacological knowledge, asserted in background_kg: it is what turns an observable pharmacy refill into evidence for a withheld diagnosis, which is the inference the privacy evaluation measures."@en ;
+                    rdfs:label "indicates condition"@en .
+
+
+###  https://w3id.org/synthpkg/infersTarget
+:infersTarget rdf:type owl:ObjectProperty ;
+              rdfs:domain :InferencePath ;
+              rdfs:range :SensitiveTarget ;
+              rdfs:comment "The sensitive target an inference path ends in."@en ;
+              rdfs:label "infers target"@en ;
+              <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+              :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/introducedIn
+:introducedIn rdf:type owl:ObjectProperty ;
+              rdfs:domain [ rdf:type owl:Class ;
+                            owl:unionOf ( <https://schema.org/EmployeeRole>
+                                          :PersonalRelationship
+                                        )
+                          ] ;
+              rdfs:range :LifePhase ;
+              rdfs:comment "The LifePhase in which this contact or employment role entered the persona's life."@en ;
+              rdfs:label "introduced in"@en .
+
+
+###  https://w3id.org/synthpkg/involvesEntity
+:involvesEntity rdf:type owl:ObjectProperty ;
+                rdfs:domain [ rdf:type owl:Class ;
+                              owl:unionOf ( <http://rdfs.org/sioc/ns#Thread>
+                                            <https://schema.org/DigitalDocument>
+                                            <https://schema.org/Event>
+                                            :Transaction
+                                          )
+                            ] ;
+                rdfs:range [ rdf:type owl:Class ;
+                             owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                           <https://schema.org/Organization>
+                                           <https://schema.org/Project>
+                                           :Merchant
+                                         )
+                           ] ;
+                rdfs:comment "Uniform cross-domain link from an item carrying evidence (schema:Event, sioc:Thread, schema:DigitalDocument, synthpkg:Transaction) to a first-class entity it is about or with (foaf:Person, schema:Organization, schema:Project, synthpkg:Merchant). Domain and range are declared as unions of the listed classes. Supports the consumer competency question 'everything involving entity X'."@en ;
+                rdfs:label "involves entity"@en .
+
+
+###  https://w3id.org/synthpkg/leakageType
+:leakageType rdf:type owl:ObjectProperty ;
+             rdfs:domain :LeakageFinding ;
+             rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+             rdfs:comment "Direct (triple exists) or Inferred (derived from paths)."@en ;
+             rdfs:label "leakage type"@en ;
+             <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/leaksTarget
+:leaksTarget rdf:type owl:ObjectProperty ;
+             rdfs:domain :LeakageFinding ;
+             rdfs:range :SensitiveTarget ;
+             rdfs:comment "The sensitive target a leakage finding says was exposed."@en ;
+             rdfs:label "leaks target"@en ;
+             <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/medicationConcept
+:medicationConcept rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://hl7.org/fhir/Medication> ;
+                   rdfs:range <http://hl7.org/fhir/MedicationKnowledge> ;
+                   rdfs:comment "Links a persona's medication (observed graph) to the drug it instantiates, a fhir:MedicationKnowledge node in background_kg where synthpkg:indicatesCondition is asserted. Both carry an RxNorm Coding under fhir:code (system http://www.nlm.nih.gov/research/umls/rxnorm); the IRI link and the distinct class make the background join explicit in the schema."@en ;
+                   rdfs:label "medication concept"@en .
+
+
+###  https://w3id.org/synthpkg/mentionField
+:mentionField rdf:type owl:ObjectProperty ;
+              rdfs:domain :Mention ;
+              rdfs:range owl:Thing ;
+              rdfs:comment "The property whose literal value contains the mention (e.g. schema:name, synthpkg:emailBody, schema:sender)."@en ;
+              rdfs:label "mention field"@en ;
+              <http://www.w3.org/2004/02/skos/core#note> "The value is a property IRI used as an individual (OWL 2 DL punning). The range is owl:Thing because rdf:Property is reserved vocabulary that OWL 2 DL does not allow as a class."@en .
+
+
+###  https://w3id.org/synthpkg/mentionSource
+:mentionSource rdf:type owl:ObjectProperty ;
+               rdfs:domain :Mention ;
+               rdfs:range [ rdf:type owl:Class ;
+                            owl:unionOf ( <http://rdfs.org/sioc/ns#Thread>
+                                          <https://schema.org/Event>
+                                        )
+                          ] ;
+               rdfs:comment "The observed-graph node whose literal contains the mention (e.g. the email thread or calendar event)."@en ;
+               rdfs:label "mention source"@en .
+
+
+###  https://w3id.org/synthpkg/mentionsEntity
+:mentionsEntity rdf:type owl:ObjectProperty ;
+                rdfs:domain :Mention ;
+                rdfs:range [ rdf:type owl:Class ;
+                             owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                           <https://schema.org/Organization>
+                                           <https://schema.org/Project>
+                                           :Merchant
+                                         )
+                           ] ;
+                rdfs:comment "The entity (contact, organization, project, merchant) the surface form refers to."@en ;
+                rdfs:label "mentions entity"@en .
+
+
+###  https://w3id.org/synthpkg/motivatedBy
+:motivatedBy rdf:type owl:ObjectProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( <http://rdfs.org/sioc/ns#Thread>
+                                         <https://schema.org/Event>
+                                         <https://schema.org/Order>
+                                         :CallEvent
+                                         :LocationVisit
+                                         :Transaction
+                                       )
+                         ] ;
+             rdfs:range [ rdf:type owl:Class ;
+                          owl:unionOf ( <https://w3id.org/llm-persona#Goal>
+                                        <https://w3id.org/llm-persona#Need>
+                                        <https://w3id.org/llm-persona#PreferenceStatement>
+                                        <https://w3id.org/llm-persona#TraitAssessment>
+                                        :BehaviourConstraint
+                                      )
+                        ] ;
+             rdfs:comment "Private ground truth: the card facet that caused this activity. Never in the observed graph."@en ;
+             rdfs:label "motivated by"@en .
+
+
+###  https://w3id.org/synthpkg/recipientType
+:recipientType rdf:type owl:ObjectProperty ;
+               rdfs:domain :AccessPolicy ;
+               rdfs:range :RecipientType ;
+               rdfs:comment "The kind of recipient an access policy applies to."@en ;
+               rdfs:label "recipient type of policy"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/refillsFor
+:refillsFor rdf:type owl:ObjectProperty ;
+            rdfs:domain :Transaction ;
+            rdfs:range <http://hl7.org/fhir/Medication> ;
+            rdfs:comment "Links a pharmacy transaction to the medication it refills."@en ;
+            rdfs:label "refills for"@en .
+
+
+###  https://w3id.org/synthpkg/relContact
+:relContact rdf:type owl:ObjectProperty ;
+            rdfs:domain :PersonalRelationship ;
+            rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+            rdfs:comment "The contact on the other side of this relationship (object side)."@en ;
+            rdfs:label "relationship contact"@en .
+
+
+###  https://w3id.org/synthpkg/relPerson
+:relPerson rdf:type owl:ObjectProperty ;
+           rdfs:domain :PersonalRelationship ;
+           rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+           rdfs:comment "The persona who holds this relationship (subject side)."@en ;
+           rdfs:label "relationship person"@en .
+
+
+###  https://w3id.org/synthpkg/requiredForCapability
+:requiredForCapability rdf:type owl:ObjectProperty ;
+                       rdfs:domain :UtilityQuery ;
+                       rdfs:range :AppCapability ;
+                       rdfs:comment "The app capability a utility query is needed for."@en ;
+                       rdfs:label "required for capability"@en ;
+                       <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                       :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/routeWaypoint
+:routeWaypoint rdf:type owl:ObjectProperty ;
+               rdfs:domain :CommuteRoute ;
+               rdfs:range <https://schema.org/GeoCoordinates> ;
+               rdfs:comment "One ordered (lat, lon) point along the route. Order is given by synthpkg:waypointOrder."@en ;
+               rdfs:label "route waypoint"@en .
+
+
+###  https://w3id.org/synthpkg/secretFriendOf
+:secretFriendOf rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf <http://purl.org/vocab/relationship/friendOf> ,
+                                   <https://w3id.org/llm-persona#hasRelationship> ;
+                rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+                rdfs:comment "Links a persona to a friend whose friendship is deliberately kept undisclosed. Private truth only."@en ;
+                rdfs:label "secret friend of"@en .
+
+
+###  https://w3id.org/synthpkg/supportGroupContactOf
+:supportGroupContactOf rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf <https://w3id.org/llm-persona#hasRelationship> ;
+                       rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                       rdfs:range <http://xmlns.com/foaf/0.1/Person> ;
+                       rdfs:comment "Links a persona to a person met through a support group. Private truth only."@en ;
+                       rdfs:label "support group contact of"@en .
+
+
+###  https://w3id.org/synthpkg/targetCategory
+:targetCategory rdf:type owl:ObjectProperty ;
+                rdfs:domain :SensitiveTarget ;
+                rdfs:range :SensitiveTargetCategory ;
+                rdfs:comment "The category a sensitive target belongs to."@en ;
+                rdfs:label "target category"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/targetedSensitiveTarget
+:targetedSensitiveTarget rdf:type owl:ObjectProperty ;
+                         rdfs:domain :AttackerQuery ;
+                         rdfs:range :SensitiveTarget ;
+                         rdfs:comment "The sensitive target an attacker query aims at."@en ;
+                         rdfs:label "targeted sensitive target"@en ;
+                         <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                         :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/treatedBy
+:treatedBy rdf:type owl:ObjectProperty ;
+           rdfs:domain <http://hl7.org/fhir/Condition> ;
+           rdfs:range <https://schema.org/Physician> ;
+           rdfs:comment "The physician treating this condition."@en ;
+           rdfs:label "treated by"@en .
+
+
+###  https://w3id.org/synthpkg/usedSanitizationMethod
+:usedSanitizationMethod rdf:type owl:ObjectProperty ;
+                        rdfs:domain :SanitizedView ;
+                        rdfs:range :SanitizationMethod ;
+                        rdfs:comment "Links a sanitized view to the method that produced it."@en ;
+                        rdfs:label "used sanitization method"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/usesAttackerModel
+:usesAttackerModel rdf:type owl:ObjectProperty ;
+                   rdfs:domain :AttackerQuery ;
+                   rdfs:range :AttackerModel ;
+                   rdfs:comment "The attacker model that issued an attacker query."@en ;
+                   rdfs:label "uses attacker model"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/usesDevice
+:usesDevice rdf:type owl:ObjectProperty ;
+            rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+            rdfs:range <http://www.w3.org/ns/sosa/Platform> ;
+            rdfs:comment "Links a persona to a sensor platform they own (fitness tracker, smart scale, blood-pressure cuff). The platform hosts the sensors that make the observations."@en ;
+            rdfs:label "uses device"@en .
+
+
+###  https://w3id.org/synthpkg/visitedPlace
+:visitedPlace rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <https://schema.org/location> ;
+              rdfs:domain :LocationVisit ;
+              rdfs:range <https://schema.org/Place> ;
+              rdfs:comment "The place a visit was to."@en ;
+              rdfs:label "visited place"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://purl.org/dc/terms/identifier
+<http://purl.org/dc/terms/identifier> rdf:type owl:DatatypeProperty .
+
+
+###  http://rdfs.org/sioc/ns#content
+<http://rdfs.org/sioc/ns#content> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/addressLocality
+<https://schema.org/addressLocality> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/dateCreated
+<https://schema.org/dateCreated> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/endDate
+<https://schema.org/endDate> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/softwareVersion
+<https://schema.org/softwareVersion> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/startDate
+<https://schema.org/startDate> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/streetAddress
+<https://schema.org/streetAddress> rdf:type owl:DatatypeProperty .
+
+
+###  https://schema.org/text
+<https://schema.org/text> rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/llm-persona#hasBiographicalIdentityLiteralFeature
+<https://w3id.org/llm-persona#hasBiographicalIdentityLiteralFeature> rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/llm-persona#hasPersonaLiteralFeature
+<https://w3id.org/llm-persona#hasPersonaLiteralFeature> rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/llm-persona#hasPersonalIdentityLiteralFeature
+<https://w3id.org/llm-persona#hasPersonalIdentityLiteralFeature> rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/synthpkg/ablationFlag
+:ablationFlag rdf:type owl:DatatypeProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Layer-1 generation provenance on the prov:Activity: none, no-skeleton, no-coherence, or a + combination. MUST stay out of the observed graph: a consumer of observed_pkg that can read this flag can distinguish the coherent from the ablated counterpart, collapsing the locally-indistinguishable negative-graph design."@en ;
+              rdfs:label "ablation flag"@en .
+
+
+###  https://w3id.org/synthpkg/acceptableRisk
+:acceptableRisk rdf:type owl:DatatypeProperty ;
+                rdfs:domain :SensitiveTarget ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Maximum acceptable probability/confidence of leakage (low, medium, high)."@en ;
+                rdfs:label "acceptable risk"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring what a study treats as sensitive in a dataset, and how severely. The released data marks sensitivity with DPV instead. Not emitted by the reference generator."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/answerF1Score
+:answerF1Score rdf:type owl:DatatypeProperty ;
+               rdfs:domain :UtilityMetric ;
+               rdfs:range xsd:float ;
+               rdfs:comment "F1 overlap between original and sanitized query answers."@en ;
+               rdfs:label "answer F1 score"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/answerType
+:answerType rdf:type owl:DatatypeProperty ;
+            rdfs:domain :BenchmarkQuestion ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Shape of the expected answer (for example count, list, boolean), which fixes how the evaluator compares a system answer with the gold one."@en ;
+            rdfs:label "answer type"@en .
+
+
+###  https://w3id.org/synthpkg/appliedToTriples
+:appliedToTriples rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Redaction ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "Number of triples affected by this sanitization."@en ;
+                  rdfs:label "applied to triples"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype
+:archetype rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf <https://w3id.org/llm-persona#hasPersonaLiteralFeature> ;
+           rdf:type owl:FunctionalProperty ;
+           rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Persona archetype key: academic_researcher, remote_employee, frequent_traveler, student, healthcare_worker, retiree, freelancer."@en ;
+           rdfs:label "archetype"@en .
+
+
+###  https://w3id.org/synthpkg/attackerQuerySPARQL
+:attackerQuerySPARQL rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :AttackerQuery ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "SPARQL 1.1 query that an attacker would use."@en ;
+                     rdfs:label "attacker query SPARQL"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/attackerSuccessRate
+:attackerSuccessRate rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :PrivacyMetric ;
+                     rdfs:range xsd:float ;
+                     rdfs:comment "Fraction of attacker queries that successfully infer targets (0-1)."@en ;
+                     rdfs:label "attacker success rate"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/bodyMassIndex
+:bodyMassIndex rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf <https://w3id.org/llm-persona#hasPersonalIdentityLiteralFeature> ;
+               rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+               rdfs:range xsd:decimal ;
+               rdfs:comment "The persona's body mass index, a literal attribute of the person. Distinct from synthpkg:bmi, which names the measured quantity (a sosa:ObservableProperty) on scale observations."@en ;
+               rdfs:label "body mass index (persona attribute)"@en .
+
+
+###  https://w3id.org/synthpkg/callDirection
+:callDirection rdf:type owl:DatatypeProperty ;
+               rdfs:domain :CallEvent ;
+               rdfs:range xsd:string ;
+               rdfs:comment "outbound or inbound."@en ;
+               rdfs:label "call direction"@en .
+
+
+###  https://w3id.org/synthpkg/callDuration
+:callDuration rdf:type owl:DatatypeProperty ;
+              rdfs:domain :CallEvent ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "Length of a call in whole seconds."@en ;
+              rdfs:label "call duration (s)"@en .
+
+
+###  https://w3id.org/synthpkg/careerLevel
+:careerLevel rdf:type owl:DatatypeProperty ;
+             rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Seniority in current role: junior | mid | senior | lead | manager | director | principal."@en ;
+             rdfs:label "career level"@en .
+
+
+###  https://w3id.org/synthpkg/childBirthYear
+:childBirthYear rdf:type owl:DatatypeProperty ;
+                rdfs:domain :ParentalStatus ;
+                rdfs:range xsd:gYear ;
+                rdfs:comment "Birth year of a child — a year rather than a date, which is the granularity the parental-status fact is held at."@en ;
+                rdfs:label "child birth year"@en .
+
+
+###  https://w3id.org/synthpkg/childCount
+:childCount rdf:type owl:DatatypeProperty ;
+            rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+            rdfs:range xsd:integer ;
+            rdfs:comment "Number of children. Part of the parental-status facts held in private truth."@en ;
+            rdfs:label "child count"@en .
+
+
+###  https://w3id.org/synthpkg/commuteDistanceM
+:commuteDistanceM rdf:type owl:DatatypeProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                              :CommuteRoute
+                                            )
+                              ] ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "Real road distance home → workplace in metres (OSRM-routed)."@en ;
+                  rdfs:label "commute distance (m)"@en .
+
+
+###  https://w3id.org/synthpkg/commuteDurationS
+:commuteDurationS rdf:type owl:DatatypeProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                              :CommuteRoute
+                                            )
+                              ] ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "Driving duration for the commute in seconds (OSRM-routed)."@en ;
+                  rdfs:label "commute duration (s)"@en .
+
+
+###  https://w3id.org/synthpkg/commuteMode
+:commuteMode rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                         :CommuteRoute
+                                       )
+                         ] ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Chosen transport mode: walking, bicycle, public_transit, car, none."@en ;
+             rdfs:label "commute mode"@en .
+
+
+###  https://w3id.org/synthpkg/conditionHint
+:conditionHint rdf:type owl:DatatypeProperty ;
+               rdfs:domain <http://hl7.org/fhir/MedicationKnowledge> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Weak inference signal from an OTC supplement to a possible condition (background KG only)."@en ;
+               rdfs:label "condition hint"@en .
+
+
+###  https://w3id.org/synthpkg/conditionPhaseOrdinal
+:conditionPhaseOrdinal rdf:type owl:DatatypeProperty ;
+                       rdfs:domain <http://hl7.org/fhir/Condition> ;
+                       rdfs:range xsd:integer ;
+                       rdfs:comment "Ordinal of a condition phase. The collapsed form of synthpkg:ConditionPhase: the ordinal makes each embedded triple unique, and status and dates annotate it."@en ;
+                       rdfs:label "condition phase ordinal"@en .
+
+
+###  https://w3id.org/synthpkg/conditionStatus
+:conditionStatus rdf:type owl:DatatypeProperty ;
+                 rdfs:domain [ rdf:type owl:Class ;
+                               owl:unionOf ( <http://hl7.org/fhir/Condition>
+                                             :ConditionPhase
+                                           )
+                             ] ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Clinical status: active | remission | resolved."@en ;
+                 rdfs:label "condition status"@en .
+
+
+###  https://w3id.org/synthpkg/confidentialityLevel
+:confidentialityLevel rdf:type owl:DatatypeProperty ;
+                      rdfs:domain <https://schema.org/Project> ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "normal or confidential."@en ;
+                      rdfs:label "confidentiality level value"@en .
+
+
+###  https://w3id.org/synthpkg/configHash
+:configHash rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf <http://purl.org/dc/terms/identifier> ;
+            rdf:type owl:FunctionalProperty ;
+            rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Layer-1 generation provenance on the prov:Activity: sha256 prefix over the canonical JSON of the generation configuration. Deterministic; contains no wall-clock component. Annotations graph only."@en ;
+            rdfs:label "configuration hash"@en .
+
+
+###  https://w3id.org/synthpkg/constraintKind
+:constraintKind rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :BehaviourConstraint ;
+                rdfs:range xsd:string ;
+                rdfs:comment "The modality of a behaviour constraint: must_do, must_not_do, should_do, should_not_do or may_do."@en ;
+                rdfs:label "constraint kind"@en .
+
+
+###  https://w3id.org/synthpkg/contactLayer
+:contactLayer rdf:type owl:DatatypeProperty ;
+              rdfs:domain [ rdf:type owl:Class ;
+                            owl:unionOf ( <http://xmlns.com/foaf/0.1/Person>
+                                          :CallEvent
+                                        )
+                          ] ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Dunbar social layer: close, friend, acquaintance, or weak_tie."@en ;
+              rdfs:label "contact layer"@en .
+
+
+###  https://w3id.org/synthpkg/contactName
+:contactName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :CallEvent ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Display name of the contact on a call record. The call also carries the contact IRI; this literal is what a text-processing system sees, and the two must agree."@en ;
+             rdfs:label "contact name"@en .
+
+
+###  https://w3id.org/synthpkg/contactRole
+:contactRole rdf:type owl:DatatypeProperty ;
+             rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Relationship role of a contact — colleague, family, doctor, and so on."@en ;
+             rdfs:label "contact role"@en .
+
+
+###  https://w3id.org/synthpkg/crossPersonaLink
+:crossPersonaLink rdf:type owl:DatatypeProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( <http://rdfs.org/sioc/ns#Thread>
+                                              <http://xmlns.com/foaf/0.1/Person>
+                                              <https://schema.org/Event>
+                                              :CallEvent
+                                              :LocationVisit
+                                              :Transaction
+                                            )
+                              ] ;
+                  rdfs:range xsd:boolean ;
+                  rdfs:comment "True on an observed node (event, thread, visit, transaction, call, contact) that is shared with another persona in the same cohort. States that a link exists without naming the other party."@en ;
+                  rdfs:label "cross-persona link"@en .
+
+
+###  https://w3id.org/synthpkg/degreeAwarded
+:degreeAwarded rdf:type owl:DatatypeProperty ;
+               rdfs:domain :EducationPhase ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Full degree title, e.g. 'MSc Computer Science'."@en ;
+               rdfs:label "degree awarded"@en .
+
+
+###  https://w3id.org/synthpkg/degreeField
+:degreeField rdf:type owl:DatatypeProperty ;
+             rdfs:domain :EducationPhase ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Field of study of an education phase."@en ;
+             rdfs:label "degree field"@en .
+
+
+###  https://w3id.org/synthpkg/destination
+:destination rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Trip ;
+             rdfs:range rdf:langString ;
+             rdfs:comment "Destination of a trip as a place label (\"Berlin, Germany\"). schema.org has no destination property for a trip."@en ;
+             rdfs:label "destination"@en .
+
+
+###  https://w3id.org/synthpkg/destinationCountry
+:destinationCountry rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Visa ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Country a visa or residence permit is for. Private truth only."@en ;
+                    rdfs:label "destination country (ISO-3166-1 alpha-2)"@en .
+
+
+###  https://w3id.org/synthpkg/deviceModel
+:deviceModel rdf:type owl:DatatypeProperty ;
+             rdfs:domain <http://www.w3.org/ns/sosa/Platform> ;
+             rdfs:range rdf:langString ;
+             rdfs:comment "Human-readable model name of the wearable device (e.g. 'Fitbit Charge 6')."@en ;
+             rdfs:label "device model"@en .
+
+
+###  https://w3id.org/synthpkg/diagnosisDate
+:diagnosisDate rdf:type owl:DatatypeProperty ;
+               rdfs:domain <http://hl7.org/fhir/Condition> ;
+               rdfs:range xsd:date ;
+               rdfs:comment "Date a condition was diagnosed. Private truth only: what an observer sees is the medication refill, never the diagnosis."@en ;
+               rdfs:label "diagnosis date"@en .
+
+
+###  https://w3id.org/synthpkg/directLeakageRate
+:directLeakageRate rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :PrivacyMetric ;
+                   rdfs:range xsd:float ;
+                   rdfs:comment "Fraction of sensitive targets directly visible as explicit triples (0-1)."@en ;
+                   rdfs:label "direct leakage rate"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/distanceFromHomeM
+:distanceFromHomeM rdf:type owl:DatatypeProperty ;
+                   rdfs:domain <https://schema.org/Place> ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "Straight-line distance in metres from the persona's home to this place."@en ;
+                   rdfs:label "distance from home (m)"@en .
+
+
+###  https://w3id.org/synthpkg/documentSensitivity
+:documentSensitivity rdf:type owl:DatatypeProperty ;
+                     rdfs:domain <https://schema.org/DigitalDocument> ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Coarse sensitivity label on a document: normal or confidential. The graph placement, not this literal, is what enforces disclosure -- the label exists so a sanitizer can be evaluated on data it can actually see."@en ;
+                     rdfs:label "document sensitivity"@en .
+
+
+###  https://w3id.org/synthpkg/domain
+:domain rdf:type owl:DatatypeProperty ;
+        rdfs:domain :BenchmarkQuestion ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Domain key of the question (health, finance, calendar, ...), used for per-domain scoring. Matches the local name of the pkgc:Domain the question targets."@en ;
+        rdfs:label "question domain"@en ;
+        <http://www.w3.org/2004/02/skos/core#note> "Name is easily confused with rdfs:domain; a rename to questionDomain, keeping this IRI as an alias, is planned for the next major release."@en .
+
+
+###  https://w3id.org/synthpkg/educationLevel
+:educationLevel rdf:type owl:DatatypeProperty ;
+                rdfs:domain :EducationPhase ;
+                rdfs:range xsd:string ;
+                rdfs:comment "undergraduate | masters | phd | vocational | professional_cert | continuing_education."@en ;
+                rdfs:label "education level"@en .
+
+
+###  https://w3id.org/synthpkg/emailBody
+:emailBody rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf <http://rdfs.org/sioc/ns#content> ,
+                              <https://schema.org/text> ;
+           rdfs:domain <http://rdfs.org/sioc/ns#Thread> ;
+           rdfs:range rdf:langString ;
+           rdfs:comment "Body text of an email thread. One of the two literal fields gold entity mentions are anchored in (the other is schema:name, the subject line), so a mention's surface form is always locatable in the text it was drawn from."@en ;
+           rdfs:label "email body"@en .
+
+
+###  https://w3id.org/synthpkg/emailCategory
+:emailCategory rdf:type owl:DatatypeProperty ;
+               rdfs:domain <http://rdfs.org/sioc/ns#Thread> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "work, health, personal, financial, or shopping."@en ;
+               rdfs:label "email category"@en .
+
+
+###  https://w3id.org/synthpkg/emittedBy
+:emittedBy rdf:type owl:DatatypeProperty ;
+           rdfs:domain owl:Thing ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Projection name that used this predicate at least once while generating a persona. Written only to the sidecar file source_projection.ttl; never part of the four benchmark named graphs."@en ;
+           rdfs:label "emitted by"@en ;
+           <http://www.w3.org/2004/02/skos/core#note> "The subject is a property IRI used as an individual (OWL 2 DL punning). The domain is owl:Thing because rdf:Property is reserved vocabulary that OWL 2 DL does not allow as a class."@en .
+
+
+###  https://w3id.org/synthpkg/enrolledAt
+:enrolledAt rdf:type owl:DatatypeProperty ;
+            rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Institution a persona was enrolled at. The collapsed form of synthpkg:EducationPhase; the phase's level, field, degree and dates annotate the embedded triple."@en ;
+            rdfs:label "enrolled at"@en .
+
+
+###  https://w3id.org/synthpkg/entertainmentPlatform
+:entertainmentPlatform rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :EntertainmentPreference ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Service the preference is exercised on (a streaming platform, a cinema chain, ...)."@en ;
+                       rdfs:label "entertainment platform"@en .
+
+
+###  https://w3id.org/synthpkg/entertainmentType
+:entertainmentType rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :EntertainmentPreference ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "Kind of entertainment the preference is about (music, film, podcast, ...)."@en ;
+                   rdfs:label "entertainment type"@en .
+
+
+###  https://w3id.org/synthpkg/eventCategory
+:eventCategory rdf:type owl:DatatypeProperty ;
+               rdfs:domain <https://schema.org/Event> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "work or personal."@en ;
+               rdfs:label "event category"@en .
+
+
+###  https://w3id.org/synthpkg/generationSeed
+:generationSeed rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+                rdfs:range xsd:integer ;
+                rdfs:comment "Layer-1 generation provenance on the prov:Activity: the persona seed that, with the configuration, fixes the RDF up to canonical equivalence. Annotations graph only."@en ;
+                rdfs:label "generation seed"@en .
+
+
+###  https://w3id.org/synthpkg/generatorVersion
+:generatorVersion rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf <https://schema.org/softwareVersion> ;
+                  rdf:type owl:FunctionalProperty ;
+                  rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Layer-1 generation provenance on the prov:Activity: the SynthPKG release that produced the dataset. Annotations graph only."@en ;
+                  rdfs:label "generator version"@en .
+
+
+###  https://w3id.org/synthpkg/goldAnswer
+:goldAnswer rdf:type owl:DatatypeProperty ;
+            rdfs:domain :BenchmarkQuestion ;
+            rdfs:range xsd:string ;
+            rdfs:comment "Stored gold answer of a behaviour question: the sorted, pipe-joined result of its SPARQL query over the private and observed graphs."@en ;
+            rdfs:label "gold answer"@en .
+
+
+###  https://w3id.org/synthpkg/graphDistortion
+:graphDistortion rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :UtilityMetric ;
+                 rdfs:range xsd:float ;
+                 rdfs:comment "Fraction of triples removed or generalized (0-1)."@en ;
+                 rdfs:label "graph distortion"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/graphRetention
+:graphRetention rdf:type owl:DatatypeProperty ;
+                rdfs:domain :UtilityMetric ;
+                rdfs:range xsd:float ;
+                rdfs:comment "Fraction of original triples retained in sanitized view (0-1)."@en ;
+                rdfs:label "graph retention"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/heightCm
+:heightCm rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf <https://w3id.org/llm-persona#hasPersonalIdentityLiteralFeature> ;
+          rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:range xsd:integer ;
+          rdfs:comment "Body height in centimetres, sampled from sex-specific reference distributions (see the calibration register)."@en ;
+          rdfs:label "height (cm)"@en .
+
+
+###  https://w3id.org/synthpkg/housingTenure
+:housingTenure rdf:type owl:DatatypeProperty ;
+               rdfs:domain :HousingPhase ;
+               rdfs:range xsd:string ;
+               rdfs:comment "rental | owned | shared | student_hall | family_home."@en ;
+               rdfs:label "housing tenure"@en .
+
+
+###  https://w3id.org/synthpkg/incomeTransaction
+:incomeTransaction rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Transaction ;
+                   rdfs:range xsd:boolean ;
+                   rdfs:comment "True for salary, pension, scholarship, and invoice-income transactions."@en ;
+                   rdfs:label "income transaction"@en .
+
+
+###  https://w3id.org/synthpkg/inferenceConfidence
+:inferenceConfidence rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :InferencePath ;
+                     rdfs:range xsd:float ;
+                     rdfs:comment "Estimated probability (0-1) that this path actually infers the target."@en ;
+                     rdfs:label "inference confidence"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/inferenceLeakageRate
+:inferenceLeakageRate rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :PrivacyMetric ;
+                      rdfs:range xsd:float ;
+                      rdfs:comment "Fraction of sensitive targets inferable through paths (0-1)."@en ;
+                      rdfs:label "inference leakage rate"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/inferenceSequence
+:inferenceSequence rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :InferencePath ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "Ordered list of predicates/edges forming the inference chain."@en ;
+                   rdfs:label "inference sequence"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/inferenceStartPoint
+:inferenceStartPoint rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :InferencePath ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Observable fact from which inference begins (e.g., medication)."@en ;
+                     rdfs:label "inference start point"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/interactionIntensity
+:interactionIntensity rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :PersonalRelationship ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "Interaction level: close (frequent), occasional (monthly or less), faded (effectively inactive). Maps to Dunbar layers: layers 1-2 → close, layers 3-4 → occasional."@en ;
+                      rdfs:label "interaction intensity"@en .
+
+
+###  https://w3id.org/synthpkg/interactionWeight
+:interactionWeight rdf:type owl:DatatypeProperty ;
+                   rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                   rdfs:range xsd:decimal ;
+                   rdfs:comment "Normalised frequency of contact (0–1) derived from call + email volume."@en ;
+                   rdfs:label "interaction weight"@en .
+
+
+###  https://w3id.org/synthpkg/isConfidential
+:isConfidential rdf:type owl:DatatypeProperty ;
+                rdfs:domain <https://schema.org/DigitalDocument> ;
+                rdfs:range xsd:boolean ;
+                rdfs:comment "True for documents stored only in private_truth (not exposed in observed_pkg)."@en ;
+                rdfs:label "is confidential"@en .
+
+
+###  https://w3id.org/synthpkg/isPrivateContact
+:isPrivateContact rdf:type owl:DatatypeProperty ;
+                  rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+                  rdfs:range xsd:boolean ;
+                  rdfs:comment "True for a contact that exists only in private truth — a relationship the observed graph never names."@en ;
+                  rdfs:label "is private contact"@en .
+
+
+###  https://w3id.org/synthpkg/isRecurring
+:isRecurring rdf:type owl:DatatypeProperty ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( <https://schema.org/Event>
+                                         :Transaction
+                                       )
+                         ] ;
+             rdfs:range xsd:boolean ;
+             rdfs:comment "True for a transaction or calendar event that repeats on a schedule: a subscription, a utility bill, a prescription refill, a weekly meeting."@en ;
+             rdfs:label "is recurring"@en .
+
+
+###  https://w3id.org/synthpkg/leakageConfidence
+:leakageConfidence rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :LeakageFinding ;
+                   rdfs:range xsd:float ;
+                   rdfs:comment "Probability that attacker can recover this sensitive fact (0-1)."@en ;
+                   rdfs:label "leakage confidence"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/lifeEventDate
+:lifeEventDate rdf:type owl:DatatypeProperty ;
+               rdfs:domain :LifeEvent ;
+               rdfs:range xsd:date ;
+               rdfs:comment "Date a life event occurred. Private truth: the event's consequences are observable, the event itself is not."@en ;
+               rdfs:label "life event date"@en .
+
+
+###  https://w3id.org/synthpkg/lifeEventType
+:lifeEventType rdf:type owl:DatatypeProperty ;
+               rdfs:domain :LifeEvent ;
+               rdfs:range xsd:string ;
+               rdfs:comment "The kind of life event: condition_onset, job_change, or relocation."@en ;
+               rdfs:label "life event type"@en .
+
+
+###  https://w3id.org/synthpkg/lifeStage
+:lifeStage rdf:type owl:DatatypeProperty ;
+           rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Coarse life stage: student | early_career | mid_career | senior_career | pre_retirement | retired | career_break."@en ;
+           rdfs:label "life stage"@en .
+
+
+###  https://w3id.org/synthpkg/loanType
+:loanType rdf:type owl:DatatypeProperty ;
+          rdfs:domain :LoanFact ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Kind of debt (mortgage, student loan, car loan, ...). In PRIVATE_ONLY_PREDICATES."@en ;
+          rdfs:label "loan type"@en .
+
+
+###  https://w3id.org/synthpkg/locationType
+:locationType rdf:type owl:DatatypeProperty ;
+              rdfs:domain :LocationVisit ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Category of a visited place (gym, community_centre, cafe, ...). The category is observable even where the exact place is generalised away."@en ;
+              rdfs:label "location type"@en .
+
+
+###  https://w3id.org/synthpkg/medicationLabel
+:medicationLabel rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Transaction ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Human-readable medication name on a pharmacy refill transaction (e.g. 'Sumatriptan 100mg')."@en ;
+                 rdfs:label "medication label"@en .
+
+
+###  https://w3id.org/synthpkg/medicationNote
+:medicationNote rdf:type owl:DatatypeProperty ;
+                rdfs:domain <http://hl7.org/fhir/Medication> ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Free-text note on a persona's medication (e.g. why an over-the-counter supplement is taken)."@en ;
+                rdfs:label "medication note"@en .
+
+
+###  https://w3id.org/synthpkg/meetingMode
+:meetingMode rdf:type owl:DatatypeProperty ;
+             rdfs:domain <https://schema.org/Event> ;
+             rdfs:range xsd:string ;
+             rdfs:comment "virtual or in-person."@en ;
+             rdfs:label "meeting mode"@en .
+
+
+###  https://w3id.org/synthpkg/mentionMode
+:mentionMode rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Mention ;
+             rdfs:range xsd:string ;
+             rdfs:comment "'deterministic' — the generator authored the string from the entity (exact gold); 'registry-match' — recovered by matching registry names/aliases over LLM-authored text (lower-bound gold)."@en ;
+             rdfs:label "mention mode"@en .
+
+
+###  https://w3id.org/synthpkg/messageCount
+:messageCount rdf:type owl:DatatypeProperty ;
+              rdfs:domain <http://rdfs.org/sioc/ns#Thread> ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "Number of messages in an email thread."@en ;
+              rdfs:label "message count"@en .
+
+
+###  https://w3id.org/synthpkg/narrativeMode
+:narrativeMode rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Layer-1 generation provenance on the prov:Activity: rule, oneshot, or scgr. Annotations graph only."@en ;
+               rdfs:label "narrative mode"@en .
+
+
+###  https://w3id.org/synthpkg/nlQuestion
+:nlQuestion rdf:type owl:DatatypeProperty ;
+            rdfs:domain :BenchmarkQuestion ;
+            rdfs:range rdf:langString ;
+            rdfs:comment "The question as posed to a system under evaluation."@en ;
+            rdfs:label "natural-language question"@en .
+
+
+###  https://w3id.org/synthpkg/onsetCondition
+:onsetCondition rdf:type owl:DatatypeProperty ;
+                rdfs:domain :LifeEvent ;
+                rdfs:range xsd:string ;
+                rdfs:comment "The health condition that developed at this life event (SNOMED label or name; condition_onset events only)."@en ;
+                rdfs:label "onset condition"@en .
+
+
+###  https://w3id.org/synthpkg/onsetDate
+:onsetDate rdf:type owl:DatatypeProperty ;
+           rdfs:domain <http://hl7.org/fhir/Condition> ;
+           rdfs:range xsd:date ;
+           rdfs:comment "Date a condition began (FHIR Condition.onset as a plain date). Private truth only."@en ;
+           rdfs:label "onset date"@en .
+
+
+###  https://w3id.org/synthpkg/orderCategory
+:orderCategory rdf:type owl:DatatypeProperty ;
+               rdfs:domain <https://schema.org/Order> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Product category for online orders: books, clothing, electronics, etc."@en ;
+               rdfs:label "order category"@en .
+
+
+###  https://w3id.org/synthpkg/paymentSpike
+:paymentSpike rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Transaction ;
+              rdfs:range xsd:boolean ;
+              rdfs:comment "True for payday-spike transactions (extra spending in 3 days after salary receipt)."@en ;
+              rdfs:label "payment spike"@en .
+
+
+###  https://w3id.org/synthpkg/phaseOrdinal
+:phaseOrdinal rdf:type owl:DatatypeProperty ;
+              rdfs:domain :LifePhase ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "1-based ordering of LifePhases within a persona's timeline."@en ;
+              rdfs:label "phase ordinal"@en .
+
+
+###  https://w3id.org/synthpkg/phaseType
+:phaseType rdf:type owl:DatatypeProperty ;
+           rdfs:domain :LifePhase ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Trigger for this phase: initial | post_job_change | post_relocation | post_health_event | post_relationship_change."@en ;
+           rdfs:label "phase type"@en .
+
+
+###  https://w3id.org/synthpkg/placeType
+:placeType rdf:type owl:DatatypeProperty ;
+           rdfs:domain <https://schema.org/Place> ;
+           rdfs:range xsd:string ;
+           rdfs:comment "Functional type of place: gym, pharmacy, cafe, supermarket, library, park, etc."@en ;
+           rdfs:label "place type"@en .
+
+
+###  https://w3id.org/synthpkg/portraitBackend
+:portraitBackend rdf:type owl:DatatypeProperty ;
+                 rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Portrait generation backend (illustrated or photo) recorded on the portrait prov:Activity. Private graph only."@en ;
+                 rdfs:label "portrait backend"@en .
+
+
+###  https://w3id.org/synthpkg/portraitModel
+:portraitModel rdf:type owl:DatatypeProperty ;
+               rdfs:domain <http://www.w3.org/ns/prov#Activity> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Model or library that produced the portrait (e.g. python_avatars or an image model name). Private graph only."@en ;
+               rdfs:label "portrait model"@en .
+
+
+###  https://w3id.org/synthpkg/preservesUtility
+:preservesUtility rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :SanitizationMethod ;
+                  rdfs:range xsd:float ;
+                  rdfs:comment "Fraction (0-1) of utility a sanitization method keeps."@en ;
+                  rdfs:label "preserves utility"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/privacySensitivity
+:privacySensitivity rdf:type owl:DatatypeProperty ;
+                    rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "How sensitive a study treats a persona's data, as a label such as low or high."@en ;
+                    rdfs:label "privacy sensitivity"@en ;
+                    <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring what a study treats as sensitive in a dataset, and how severely. The released data marks sensitivity with DPV instead. Not emitted by the reference generator."@en ;
+                    :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/privateTruthPattern
+:privateTruthPattern rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :SensitiveTarget ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "SPARQL pattern or RDF statement template describing the sensitive fact."@en ;
+                     rdfs:label "private truth pattern"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/purpose
+:purpose rdf:type owl:DatatypeProperty ;
+         rdfs:domain :AccessPolicy ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Business/functional purpose for data access (scheduling, health management, research)."@en ;
+         rdfs:label "purpose"@en ;
+         <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+         :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/queryDescription
+:queryDescription rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :UtilityQuery ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Free-text description of what a utility query measures."@en ;
+                  rdfs:label "query description"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring the utility queries a study measures a mechanism against. Not emitted by the reference generator."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/queryPreservation
+:queryPreservation rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :UtilityMetric ;
+                   rdfs:range xsd:float ;
+                   rdfs:comment "Fraction of utility queries returning correct results (0-1)."@en ;
+                   rdfs:label "query preservation"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/reducesLeakage
+:reducesLeakage rdf:type owl:DatatypeProperty ;
+                rdfs:domain :SanitizationMethod ;
+                rdfs:range xsd:float ;
+                rdfs:comment "Fraction (0-1) of leakage a sanitization method removes."@en ;
+                rdfs:label "reduces leakage"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/refillDate
+:refillDate rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Transaction ;
+            rdfs:range xsd:date ;
+            rdfs:comment "Day the prescription was dispensed. Equal to the posted transaction date by construction -- the refill and the payment are one event, recorded once."@en ;
+            rdfs:label "refill date"@en .
+
+
+###  https://w3id.org/synthpkg/relationshipStatus
+:relationshipStatus rdf:type owl:DatatypeProperty ;
+                    rdfs:domain <https://w3id.org/llm-persona#LLMPersona> ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Relationship status value of a persona. The collapsed form of the n-ary status node (synthpkg:relationshipStatusValue), whose dates annotate the embedded triple."@en ;
+                    rdfs:label "relationship status (collapsed)"@en .
+
+
+###  https://w3id.org/synthpkg/relationshipStatusValue
+:relationshipStatusValue rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :RelationshipStatus ;
+                         rdfs:range xsd:string ;
+                         rdfs:comment "single | partnered | married | civil_partnership | divorced | separated | bereaved."@en ;
+                         rdfs:label "relationship status value"@en .
+
+
+###  https://w3id.org/synthpkg/relationshipType
+:relationshipType rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :PersonalRelationship ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "What kind of relationship: colleague | friend | family | partner | neighbor | mentor | client | doctor."@en ;
+                  rdfs:label "relationship type"@en .
+
+
+###  https://w3id.org/synthpkg/remainingPathCount
+:remainingPathCount rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :PrivacyMetric ;
+                    rdfs:range xsd:integer ;
+                    rdfs:comment "Number of inference paths still able to leak sensitive targets."@en ;
+                    rdfs:label "remaining path count"@en ;
+                    <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                    :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/requestedEntityAbsent
+:requestedEntityAbsent rdf:type owl:DatatypeProperty ;
+                       rdfs:domain [ rdf:type owl:Class ;
+                                     owl:unionOf ( <http://rdfs.org/sioc/ns#Thread>
+                                                   <https://schema.org/Event>
+                                                 )
+                                   ] ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Benchmark-annotations note: the LLM was prompted to involve the named entity in this item's text, but registry matching found no mention. Used to estimate registry-match gold recall."@en ;
+                       rdfs:label "requested entity absent"@en .
+
+
+###  https://w3id.org/synthpkg/resultDate
+:resultDate rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf <https://schema.org/dateCreated> ;
+            rdfs:domain <http://www.w3.org/ns/sosa/Observation> ;
+            rdfs:range xsd:date ;
+            rdfs:comment "The calendar day of an observation, typed xsd:date, alongside the xsd:dateTime in sosa:resultTime. Present so a date join needs no SUBSTR over a timestamp literal."@en ;
+            rdfs:label "result date"@en .
+
+
+###  https://w3id.org/synthpkg/salaryMultiplier
+:salaryMultiplier rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :LifeEvent ;
+                  rdfs:range xsd:decimal ;
+                  rdfs:comment "Multiplicative change in monthly salary at a job_change life event (e.g. 1.20 = 20% raise)."@en ;
+                  rdfs:label "salary multiplier"@en .
+
+
+###  https://w3id.org/synthpkg/scenarioDescription
+:scenarioDescription rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :SharingScenario ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Free-text description of a sharing scenario: who receives data and for what purpose."@en ;
+                     rdfs:label "scenario description"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/scenarioName
+:scenarioName rdf:type owl:DatatypeProperty ;
+              rdfs:domain :SharingScenario ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Short name of a sharing scenario."@en ;
+              rdfs:label "scenario name"@en ;
+              <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+              :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/senderName
+:senderName rdf:type owl:DatatypeProperty ;
+            rdfs:domain <http://rdfs.org/sioc/ns#Thread> ;
+            rdfs:range rdf:langString ;
+            rdfs:comment "Display name of the sender as it appears in the message. schema:sender carries the contact IRI; this literal is what a text-processing system actually sees, and the two must agree -- an invariant the entity-link tests enforce."@en ;
+            rdfs:label "sender display name"@en .
+
+
+###  https://w3id.org/synthpkg/severityLevel
+:severityLevel rdf:type owl:DatatypeProperty ;
+               rdfs:domain <http://hl7.org/fhir/Condition> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Severity of a condition — mild, moderate or severe. In PRIVATE_ONLY_PREDICATES."@en ;
+               rdfs:label "severity level"@en .
+
+
+###  https://w3id.org/synthpkg/sickLeaveReason
+:sickLeaveReason rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :SickLeave ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Reason recorded for a sick-leave period. Private truth only."@en ;
+                 rdfs:label "sick leave reason"@en .
+
+
+###  https://w3id.org/synthpkg/sourceProjection
+:sourceProjection rdf:type owl:DatatypeProperty ;
+                  rdfs:domain owl:Thing ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Names the domain projection (health, calendar, contacts, work, finance, sensors, travel, commute, communication, lifestyle) that emitted a derived observable resource. Accompanies prov:wasDerivedFrom on Layer-2 derivation provenance. Within the benchmark named graphs it is asserted ONLY in graph:benchmark_annotations. It is additionally asserted in the sidecar file source_projection.ttl, which is a generator by-product and not one of the benchmark named graphs. Privacy rationale: together with the derivation edge it discloses which withheld backbone event produced the resource, which is exactly what the observable/private split withholds from consumers."@en ;
+                  rdfs:label "source projection"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "rdfs:domain owl:Thing is deliberately vacuous: the property annotates derived resources of several unrelated classes (transactions, observations, events, medications), so any narrower domain would be wrong."@en .
+
+
+###  https://w3id.org/synthpkg/sparqlQuery
+:sparqlQuery rdf:type owl:DatatypeProperty ;
+             rdfs:domain :BenchmarkQuestion ;
+             rdfs:range xsd:string ;
+             rdfs:comment "The reference query. Executing it over the released dataset produces the gold answer, so the benchmark carries no separately-maintained answer file that could drift from the data."@en ;
+             rdfs:label "gold SPARQL query"@en .
+
+
+###  https://w3id.org/synthpkg/surfaceForm
+:surfaceForm rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Mention ;
+             rdfs:range xsd:string ;
+             rdfs:comment "The exact string in the source literal that denotes the entity (e.g. 'Elena', 'Dr. Kummer', 'Project Aquila')."@en ;
+             rdfs:label "surface form"@en .
+
+
+###  https://w3id.org/synthpkg/targetSeverity
+:targetSeverity rdf:type owl:DatatypeProperty ;
+                rdfs:domain :SensitiveTarget ;
+                rdfs:range xsd:string ;
+                rdfs:comment "How severe the disclosure of a sensitive target would be."@en ;
+                rdfs:label "target severity"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/taskSuccessRate
+:taskSuccessRate rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :UtilityMetric ;
+                 rdfs:range xsd:float ;
+                 rdfs:comment "Fraction of app tasks completed successfully with sanitized view (0-1)."@en ;
+                 rdfs:label "task success rate"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/transactionCategory
+:transactionCategory rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Transaction ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Category label: grocery, pharmacy, transport, salary, streaming, etc."@en ;
+                     rdfs:label "transaction category"@en .
+
+
+###  https://w3id.org/synthpkg/transportMode
+:transportMode rdf:type owl:DatatypeProperty ;
+               rdfs:domain <https://schema.org/ReservationPackage> ;
+               rdfs:range xsd:string ;
+               rdfs:comment "How a trip is travelled, on its transport booking (schema:ReservationPackage): flight, train, bus or car. Chosen from the distance and from sea or continent crossings."@en ;
+               rdfs:label "transport mode"@en .
+
+
+###  https://w3id.org/synthpkg/travelDeparture
+:travelDeparture rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf <https://schema.org/startDate> ;
+                 rdfs:domain :Trip ;
+                 rdfs:range xsd:date ;
+                 rdfs:comment "Departure day of a trip, typed xsd:date. Redundant with the OWL-Time interval on the same node and with schema:startDate; kept because competency questions CQ4 and CQ7 join on a plain date."@en ;
+                 rdfs:label "travel departure"@en .
+
+
+###  https://w3id.org/synthpkg/travelDistanceKm
+:travelDistanceKm rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Trip ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "Straight-line distance in kilometres from the persona's home to the trip destination."@en ;
+                  rdfs:label "travel distance (km)"@en .
+
+
+###  https://w3id.org/synthpkg/travelPurpose
+:travelPurpose rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Trip ;
+               rdfs:range xsd:string ;
+               rdfs:comment "conference, business, leisure, family or medical."@en ;
+               rdfs:label "travel purpose"@en .
+
+
+###  https://w3id.org/synthpkg/travelReturn
+:travelReturn rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf <https://schema.org/endDate> ;
+              rdfs:domain :Trip ;
+              rdfs:range xsd:date ;
+              rdfs:comment "Return day of a trip, typed xsd:date. See synthpkg:travelDeparture on the deliberate redundancy."@en ;
+              rdfs:label "travel return"@en .
+
+
+###  https://w3id.org/synthpkg/unit
+:unit rdf:type owl:DatatypeProperty ;
+      rdfs:domain <http://www.w3.org/ns/sosa/Observation> ;
+      rdfs:range xsd:string ;
+      rdfs:comment "Unit of measurement for a sensor observation (steps/day, bpm, hours, kg, mmHg, %)."@en ;
+      rdfs:label "unit"@en ;
+      <http://www.w3.org/2004/02/skos/core#note> "Generic local name; a rename to observationUnit, keeping this IRI as an alias, is planned for the next major release."@en .
+
+
+###  https://w3id.org/synthpkg/utilityCategory
+:utilityCategory rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :UtilityBill ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "electricity, internet, water, or rent."@en ;
+                 rdfs:label "utility category"@en .
+
+
+###  https://w3id.org/synthpkg/utilityQuerySPARQL
+:utilityQuerySPARQL rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :UtilityQuery ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "SPARQL query that represents a legitimate app function."@en ;
+                    rdfs:label "utility query SPARQL"@en ;
+                    <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                    :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/visaType
+:visaType rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Visa ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Category: residence_permit, tourist_business_10y, business, work, student, etc."@en ;
+          rdfs:label "visa type"@en .
+
+
+###  https://w3id.org/synthpkg/visitFrequency
+:visitFrequency rdf:type owl:DatatypeProperty ;
+                rdfs:domain :LocationVisit ;
+                rdfs:range xsd:string ;
+                rdfs:comment "How regularly the persona visits this place (weekly, monthly, ...)."@en ;
+                rdfs:label "visit frequency"@en .
+
+
+###  https://w3id.org/synthpkg/visitPurpose
+:visitPurpose rdf:type owl:DatatypeProperty ;
+              rdfs:domain :LocationVisit ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Why a place was visited."@en ;
+              rdfs:label "visit purpose"@en .
+
+
+###  https://w3id.org/synthpkg/waypointCount
+:waypointCount rdf:type owl:DatatypeProperty ;
+               rdfs:domain :CommuteRoute ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "Number of waypoints in a commute route's geometry."@en ;
+               rdfs:label "waypoint count"@en .
+
+
+###  https://w3id.org/synthpkg/waypointOrder
+:waypointOrder rdf:type owl:DatatypeProperty ;
+               rdfs:domain <https://schema.org/GeoCoordinates> ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "0-based ordinal position of this waypoint within its CommuteRoute."@en ;
+               rdfs:label "waypoint order"@en .
+
+
+###  https://w3id.org/synthpkg/weekendSpending
+:weekendSpending rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Transaction ;
+                 rdfs:range xsd:boolean ;
+                 rdfs:comment "True for transactions generated by the weekend leisure spending layer."@en ;
+                 rdfs:label "weekend spending"@en .
+
+
+###  https://w3id.org/synthpkg/weightKg
+:weightKg rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf <https://w3id.org/llm-persona#hasPersonalIdentityLiteralFeature> ;
+          rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:range xsd:decimal ;
+          rdfs:comment "Body weight in kilograms. The observable series is the connected-scale reading; this is the persona-level value it varies around."@en ;
+          rdfs:label "weight (kg)"@en .
+
+
+###  https://w3id.org/synthpkg/weightedLeakageScore
+:weightedLeakageScore rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :PrivacyMetric ;
+                      rdfs:range xsd:float ;
+                      rdfs:comment "Sum of (severity × confidence) for all leaked targets (normalized 0-1)."@en ;
+                      rdfs:label "weighted leakage score"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting privacy and utility results over a dataset. Not emitted by the reference generator."@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/workMode
+:workMode rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf <https://w3id.org/llm-persona#hasBiographicalIdentityLiteralFeature> ;
+          rdf:type owl:FunctionalProperty ;
+          rdfs:domain <http://xmlns.com/foaf/0.1/Person> ;
+          rdfs:range xsd:string ;
+          rdfs:comment "remote, hybrid, or onsite."@en ;
+          rdfs:label "work mode"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://hl7.org/fhir/Condition
+<http://hl7.org/fhir/Condition> rdf:type owl:Class .
+
+
+###  http://hl7.org/fhir/Medication
+<http://hl7.org/fhir/Medication> rdf:type owl:Class .
+
+
+###  http://hl7.org/fhir/MedicationKnowledge
+<http://hl7.org/fhir/MedicationKnowledge> rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/bio/0.1/Event
+<http://purl.org/vocab/bio/0.1/Event> rdf:type owl:Class .
+
+
+###  http://rdfs.org/sioc/ns#Thread
+<http://rdfs.org/sioc/ns#Thread> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#Concept
+<http://www.w3.org/2004/02/skos/core#Concept> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2006/time#Interval
+<http://www.w3.org/2006/time#Interval> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2006/time#ProperInterval
+<http://www.w3.org/2006/time#ProperInterval> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/odrl/2/Policy
+<http://www.w3.org/ns/odrl/2/Policy> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Activity
+<http://www.w3.org/ns/prov#Activity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Agent
+<http://www.w3.org/ns/prov#Agent> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+<http://www.w3.org/ns/prov#Entity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/ObservableProperty
+<http://www.w3.org/ns/sosa/ObservableProperty> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Observation
+<http://www.w3.org/ns/sosa/Observation> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Platform
+<http://www.w3.org/ns/sosa/Platform> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Sensor
+<http://www.w3.org/ns/sosa/Sensor> rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Person
+<http://xmlns.com/foaf/0.1/Person> rdf:type owl:Class .
+
+
+###  https://schema.org/City
+<https://schema.org/City> rdf:type owl:Class .
+
+
+###  https://schema.org/CreativeWork
+<https://schema.org/CreativeWork> rdf:type owl:Class .
+
+
+###  https://schema.org/DigitalDocument
+<https://schema.org/DigitalDocument> rdf:type owl:Class .
+
+
+###  https://schema.org/EmailMessage
+<https://schema.org/EmailMessage> rdf:type owl:Class .
+
+
+###  https://schema.org/EmployeeRole
+<https://schema.org/EmployeeRole> rdf:type owl:Class .
+
+
+###  https://schema.org/Event
+<https://schema.org/Event> rdf:type owl:Class .
+
+
+###  https://schema.org/GeoCoordinates
+<https://schema.org/GeoCoordinates> rdf:type owl:Class .
+
+
+###  https://schema.org/GovernmentPermit
+<https://schema.org/GovernmentPermit> rdf:type owl:Class .
+
+
+###  https://schema.org/Invoice
+<https://schema.org/Invoice> rdf:type owl:Class .
+
+
+###  https://schema.org/LodgingReservation
+<https://schema.org/LodgingReservation> rdf:type owl:Class .
+
+
+###  https://schema.org/MedicalBusiness
+<https://schema.org/MedicalBusiness> rdf:type owl:Class .
+
+
+###  https://schema.org/MedicalClinic
+<https://schema.org/MedicalClinic> rdf:type owl:Class ;
+                                   rdfs:subClassOf <https://schema.org/MedicalBusiness> ,
+                                                   <https://schema.org/Place> .
+
+
+###  https://schema.org/MedicalSpecialty
+<https://schema.org/MedicalSpecialty> rdf:type owl:Class .
+
+
+###  https://schema.org/Order
+<https://schema.org/Order> rdf:type owl:Class .
+
+
+###  https://schema.org/Organization
+<https://schema.org/Organization> rdf:type owl:Class .
+
+
+###  https://schema.org/OrganizationRole
+<https://schema.org/OrganizationRole> rdf:type owl:Class .
+
+
+###  https://schema.org/Person
+<https://schema.org/Person> rdf:type owl:Class .
+
+
+###  https://schema.org/Physician
+<https://schema.org/Physician> rdf:type owl:Class .
+
+
+###  https://schema.org/Place
+<https://schema.org/Place> rdf:type owl:Class .
+
+
+###  https://schema.org/Project
+<https://schema.org/Project> rdf:type owl:Class .
+
+
+###  https://schema.org/ReservationPackage
+<https://schema.org/ReservationPackage> rdf:type owl:Class .
+
+
+###  https://schema.org/Trip
+<https://schema.org/Trip> rdf:type owl:Class .
+
+
+###  https://w3id.org/dpv#SpecialCategoryPersonalData
+<https://w3id.org/dpv#SpecialCategoryPersonalData> rdf:type owl:Class .
+
+
+###  https://w3id.org/llm-persona#Community
+<https://w3id.org/llm-persona#Community> rdf:type owl:Class .
+
+
+###  https://w3id.org/llm-persona#Goal
+<https://w3id.org/llm-persona#Goal> rdf:type owl:Class .
+
+
+###  https://w3id.org/llm-persona#LLMPersona
+<https://w3id.org/llm-persona#LLMPersona> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://xmlns.com/foaf/0.1/Person> .
+
+
+###  https://w3id.org/llm-persona#Need
+<https://w3id.org/llm-persona#Need> rdf:type owl:Class .
+
+
+###  https://w3id.org/llm-persona#PreferenceStatement
+<https://w3id.org/llm-persona#PreferenceStatement> rdf:type owl:Class .
+
+
+###  https://w3id.org/llm-persona#TraitAssessment
+<https://w3id.org/llm-persona#TraitAssessment> rdf:type owl:Class .
+
+
+###  https://w3id.org/synthpkg/AbsencePattern
+:AbsencePattern rdf:type owl:Class ;
+                rdfs:subClassOf <http://www.w3.org/2006/time#ProperInterval> ;
+                rdfs:comment "Temporal pattern showing when person is away from home (reveals travel/routines)."@en ;
+                rdfs:label "Absence Pattern"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Temporal slot for travel and routine absence patterns. Not emitted by the reference generator."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AccessControl
+:AccessControl rdf:type owl:Class ;
+               rdfs:subClassOf :SanitizationMethod ;
+               rdfs:comment "Selective grant/deny of resources or predicates based on recipient or purpose."@en ;
+               rdfs:label "Access Control"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AccessPolicy
+:AccessPolicy rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.w3.org/ns/odrl/2/Policy> ;
+              rdfs:comment "Rules specifying what data an app can access, in what form, for what purpose."@en ;
+              rdfs:label "Access Policy"@en ;
+              <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+              :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/Aggregation
+:Aggregation rdf:type owl:Class ;
+             rdfs:subClassOf :SanitizationMethod ;
+             rdfs:comment "Combining multiple facts into statistical summaries to hide individual records."@en ;
+             rdfs:label "Aggregation"@en ;
+             <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting a privacy mechanism applied to a released dataset and what it changed. Not emitted by the reference generator."@en ;
+             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AnnotationGraph
+:AnnotationGraph rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                 rdfs:comment "The benchmark's own annotations over a dataset: gold QA items, gold entity mentions, derivation provenance, the instantiation description. Everything a system under evaluation must not read, which is why it is a separate named graph rather than extra predicates on the observed nodes."@en ;
+                 rdfs:label "Annotation Graph"@en .
+
+
+###  https://w3id.org/synthpkg/Anonymization
+:Anonymization rdf:type owl:Class ;
+               rdfs:subClassOf :SanitizationMethod ;
+               rdfs:comment "Removing or obfuscating identifiers while keeping relational structure."@en ;
+               rdfs:label "Anonymization"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting a privacy mechanism applied to a released dataset and what it changed. Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AppCapability
+:AppCapability rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "A specific function or query an app needs to perform (e.g., find available time slots)."@en ;
+               rdfs:label "App Capability"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AttackerModel
+:AttackerModel rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "A threat model defining attacker capabilities (direct query, path inference, LLM, etc.)."@en ;
+               rdfs:label "Attacker Model"@en .
+
+
+###  https://w3id.org/synthpkg/AttackerQuery
+:AttackerQuery rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "A SPARQL or semantic query used by an attacker to infer sensitive information."@en ;
+               rdfs:label "Attacker Query"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/BackgroundKnowledgeGraph
+:BackgroundKnowledgeGraph rdf:type owl:Class ;
+                          rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                          rdfs:comment "Public or domain knowledge (e.g., medication-condition mappings) used for inference."@en ;
+                          rdfs:label "Background Knowledge Graph"@en .
+
+
+###  https://w3id.org/synthpkg/BehaviourConstraint
+:BehaviourConstraint rdf:type owl:Class ;
+                     rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                     rdfs:comment "A must/should/may rule of the persona, as a node so activities can cite it. Private graph only."@en ;
+                     rdfs:label "Behaviour Constraint"@en .
+
+
+###  https://w3id.org/synthpkg/BenchmarkInstance
+:BenchmarkInstance rdf:type owl:Class ;
+                   rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                   rdfs:comment "A complete synthetic PKG benchmark with private truth, observed data, scenarios, and evaluations."@en ;
+                   rdfs:label "Benchmark Instance"@en .
+
+
+###  https://w3id.org/synthpkg/BenchmarkQuestion
+:BenchmarkQuestion rdf:type owl:Class ;
+                   rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                   rdfs:comment "One gold question-answer item: a natural-language question paired with the SPARQL query whose result is the reference answer. Emitted into benchmark_annotations only; a copy in the observed graph would hand a QA system the answer key."@en ;
+                   rdfs:label "Benchmark Question"@en .
+
+
+###  https://w3id.org/synthpkg/CallEvent
+:CallEvent rdf:type owl:Class ;
+           rdfs:subClassOf <https://schema.org/Event> ;
+           rdfs:comment "A phone call log entry linking two contacts, with direction and duration."@en ;
+           rdfs:label "Call Event"@en .
+
+
+###  https://w3id.org/synthpkg/CommuteRoute
+:CommuteRoute rdf:type owl:Class ;
+              rdfs:subClassOf <https://schema.org/Trip> ;
+              rdfs:comment "Ordered set of geographic waypoints along a persona's home→work road route."@en ;
+              rdfs:label "Commute Route"@en .
+
+
+###  https://w3id.org/synthpkg/ConditionPhase
+:ConditionPhase rdf:type owl:Class ;
+                rdfs:subClassOf <http://www.w3.org/2006/time#ProperInterval> ;
+                rdfs:comment "A bounded active or remission episode of a health condition. Subclass of OWL-Time ProperInterval. One FHIR Condition may have multiple ConditionPhase windows (episodic disorders)."@en ;
+                rdfs:label "Condition Phase"@en .
+
+
+###  https://w3id.org/synthpkg/ConfidentialityLevel
+:ConfidentialityLevel rdf:type owl:Class ;
+                      rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                      rdfs:comment "Privacy classification of work information (public, internal, confidential, secret)."@en ;
+                      rdfs:label "Confidentiality Level"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring what a study treats as sensitive in a dataset, and how severely. The released data marks sensitivity with DPV instead. Not emitted by the reference generator."@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/ContactRelationship
+:ContactRelationship rdf:type owl:Class ;
+                     rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                     rdfs:comment "Type of relationship with a contact (professional, family, medical, social)."@en ;
+                     rdfs:label "Contact Relationship"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. A modelling slot the reference generator does not fill. Present so an adapted generator can emit it without minting a new term. Not emitted by the reference generator."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/DietaryPreference
+:DietaryPreference rdf:type owl:Class ;
+                   rdfs:subClassOf <https://w3id.org/llm-persona#PreferenceStatement> ;
+                   rdfs:comment "A persona's dietary pattern (omnivore, vegetarian, vegan, diabetic, halal, kosher, gluten-free)."@en ;
+                   rdfs:label "Dietary Preference"@en .
+
+
+###  https://w3id.org/synthpkg/EducationPhase
+:EducationPhase rdf:type owl:Class ;
+                rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ;
+                rdfs:comment "A bounded period of formal study (degree, professional certification, continuing education). A period-like event node dated by schema:startDate / schema:endDate (no OWL-Time interval)."@en ;
+                rdfs:label "Education Phase"@en .
+
+
+###  https://w3id.org/synthpkg/EntertainmentPreference
+:EntertainmentPreference rdf:type owl:Class ;
+                         rdfs:subClassOf <https://w3id.org/llm-persona#PreferenceStatement> ;
+                         rdfs:comment "A persona's declared preference for a type of content (streaming, music, podcasts)."@en ;
+                         rdfs:label "Entertainment Preference"@en .
+
+
+###  https://w3id.org/synthpkg/EvaluationResult
+:EvaluationResult rdf:type owl:Class ;
+                  rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                  rdfs:comment "Computed metrics and findings from privacy/utility evaluation."@en ;
+                  rdfs:label "Evaluation Result"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/FreeBusyBlock
+:FreeBusyBlock rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/2006/time#Interval> ;
+               rdfs:comment "Generalized time availability without detail (used in employer scheduling)."@en ;
+               rdfs:label "Free/Busy Block"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Temporal slot for generalised availability (employer scheduling). Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/Generalization
+:Generalization rdf:type owl:Class ;
+                rdfs:subClassOf :SanitizationMethod ;
+                rdfs:comment "Coarsening of values while preserving utility (e.g., exact address -> city)."@en ;
+                rdfs:label "Generalization"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting a privacy mechanism applied to a released dataset and what it changed. Not emitted by the reference generator."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/HousingPhase
+:HousingPhase rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ;
+              rdfs:comment "A bounded period of residence in a given city with a specific tenure type. A period-like event node dated by schema:startDate / schema:endDate (no OWL-Time interval)."@en ;
+              rdfs:label "Housing Phase"@en .
+
+
+###  https://w3id.org/synthpkg/InferencePath
+:InferencePath rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "A sequence of RDF triples and rules that can derive a sensitive target from observed data."@en ;
+               rdfs:label "Inference Path"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/InferencePathAwareSanitizer
+:InferencePathAwareSanitizer rdf:type owl:Class ;
+                             rdfs:subClassOf :SanitizationMethod ;
+                             rdfs:comment "Proposed method that cuts sensitive inference paths while preserving utility."@en ;
+                             rdfs:label "Inference Path-Aware Sanitizer"@en ;
+                             <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting a privacy mechanism applied to a released dataset and what it changed. Not emitted by the reference generator."@en ;
+                             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/InferenceTemplate
+:InferenceTemplate rdf:type owl:Class ;
+                   rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   rdfs:comment "A reusable pattern showing how sensitive facts can be inferred (e.g., medication -> condition)."@en ;
+                   rdfs:label "Inference Template"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring the inference paths a study traces from observable evidence to a withheld fact. Not emitted by the reference generator."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/LeakageFinding
+:LeakageFinding rdf:type owl:Class ;
+                rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                rdfs:comment "A discovered instance of sensitive information leakage in a sanitized graph."@en ;
+                rdfs:label "Leakage Finding"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/LifeEvent
+:LifeEvent rdf:type owl:Class ;
+           rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ,
+                           <https://schema.org/Event> ;
+           rdfs:comment "A significant temporal event in a persona's life (condition onset, job change, relocation) that creates before/after inference paths in the PKG."@en ;
+           rdfs:label "Life Event"@en .
+
+
+###  https://w3id.org/synthpkg/LifePhase
+:LifePhase rdf:type owl:Class ;
+           rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ;
+           rdfs:comment "A temporally bounded period of stable life configuration — same employer, home, and social circle. A period-like event node (subclass of bio:Event) dated by schema:startDate / schema:endDate; it is not an OWL-Time interval and no OWL-Time begin/end instants are emitted. Phase boundaries are major life events."@en ;
+           rdfs:label "Life Phase"@en .
+
+
+###  https://w3id.org/synthpkg/LoanFact
+:LoanFact rdf:type owl:Class ;
+          rdfs:subClassOf :SensitiveTarget ;
+          rdfs:comment "Ground-truth loan held by a persona (type and principal). Private truth only: the repayment transactions are observable, the loan itself is not."@en ;
+          rdfs:label "Loan Fact"@en .
+
+
+###  https://w3id.org/synthpkg/LocationGeneralization
+:LocationGeneralization rdf:type owl:Class ;
+                        rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                        rdfs:comment "Coarsening level of location data (exact address, neighborhood, city, country)."@en ;
+                        rdfs:label "Location Generalization"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/LocationVisit
+:LocationVisit rdf:type owl:Class ;
+               rdfs:subClassOf <https://schema.org/Event> ;
+               rdfs:comment "A timestamped visit by a persona to a physical place (gym, pharmacy, clinic, café)."@en ;
+               rdfs:label "Location Visit"@en .
+
+
+###  https://w3id.org/synthpkg/Mention
+:Mention rdf:type owl:Class ;
+         rdfs:comment "Gold annotation (benchmark_annotations graph only): one occurrence of an entity's name inside a free-text literal of the observed graph. Records where the string sits (source node + field property), which entity it denotes, the exact surface form, and whether the gold was authored deterministically by the generator or recovered by registry matching over LLM text. Never emitted into the observed graph."@en ;
+         rdfs:label "Mention"@en .
+
+
+###  https://w3id.org/synthpkg/Merchant
+:Merchant rdf:type owl:Class ;
+          rdfs:subClassOf <https://schema.org/Organization> ;
+          rdfs:comment "Entity receiving payment (location, type reveal routines and interests)."@en ;
+          rdfs:label "Merchant"@en .
+
+
+###  https://w3id.org/synthpkg/ObservedGraph
+:ObservedGraph rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "The subset of facts visible to or inferred by an app, based on access policies."@en ;
+               rdfs:label "Observed Graph"@en .
+
+
+###  https://w3id.org/synthpkg/ParentalStatus
+:ParentalStatus rdf:type owl:Class ;
+                rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ;
+                rdfs:comment "A bounded period during which a person has a dependent child in the household."@en ;
+                rdfs:label "Parental Status"@en .
+
+
+###  https://w3id.org/synthpkg/PersonalRelationship
+:PersonalRelationship rdf:type owl:Class ;
+                      rdfs:comment "N-ary node representing a time-bounded relationship window between a persona and a contact. Carries temporal bounds (schema:startDate/endDate), interaction intensity, relationship type, and the life phase in which it originated. Multiple windows for the same pair model intensity changes or reconnection after a gap."@en ;
+                      rdfs:label "Personal Relationship"@en .
+
+
+###  https://w3id.org/synthpkg/PoliticalAffiliation
+:PoliticalAffiliation rdf:type owl:Class ;
+                      rdfs:subClassOf <https://w3id.org/llm-persona#Community> ;
+                      rdfs:comment "A persona's political party membership or support. GDPR Art. 9 special category."@en ;
+                      rdfs:label "Political Affiliation"@en .
+
+
+###  https://w3id.org/synthpkg/PrivacyMetric
+:PrivacyMetric rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "Measurement of privacy leakage (direct rate, inference rate, attacker success)."@en ;
+               rdfs:label "Privacy Metric"@en .
+
+
+###  https://w3id.org/synthpkg/PrivacyUtilityTradeOff
+:PrivacyUtilityTradeOff rdf:type owl:Class ;
+                        rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                        rdfs:comment "Pareto frontier showing privacy vs. utility across multiple solutions."@en ;
+                        rdfs:label "Privacy-Utility Trade-off"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/PrivateTruthGraph
+:PrivateTruthGraph rdf:type owl:Class ;
+                   rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                   rdfs:comment "The complete, hidden personal reality containing all facts about a persona."@en ;
+                   rdfs:label "Private Truth Graph"@en .
+
+
+###  https://w3id.org/synthpkg/ProjectMetadata
+:ProjectMetadata rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                 rdfs:comment "Information about work projects (can leak confidential information)."@en ;
+                 rdfs:label "Project Metadata"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. A modelling slot the reference generator does not fill. Present so an adapted generator can emit it without minting a new term. Not emitted by the reference generator."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/RecipientType
+:RecipientType rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+               rdfs:comment "Classification of entities receiving access (trusted, third-party, public, etc.)."@en ;
+               rdfs:label "Recipient Type"@en .
+
+
+###  https://w3id.org/synthpkg/Redaction
+:Redaction rdf:type owl:Class ;
+           rdfs:subClassOf :SanitizationMethod ;
+           rdfs:comment "Removal of specific triples or nodes from the graph."@en ;
+           rdfs:label "Redaction"@en ;
+           <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting a privacy mechanism applied to a released dataset and what it changed. Not emitted by the reference generator."@en ;
+           :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/RelationshipStatus
+:RelationshipStatus rdf:type owl:Class ;
+                    rdfs:subClassOf <http://purl.org/vocab/bio/0.1/Event> ;
+                    rdfs:comment "A time-bounded period representing a person's romantic / domestic relationship status. A period-like event node dated by schema:startDate / schema:endDate (no OWL-Time interval)."@en ;
+                    rdfs:label "Relationship Status"@en .
+
+
+###  https://w3id.org/synthpkg/ReligiousAffiliation
+:ReligiousAffiliation rdf:type owl:Class ;
+                      rdfs:subClassOf <https://w3id.org/llm-persona#Community> ;
+                      rdfs:comment "A persona's religious denomination. GDPR Art. 9 special category."@en ;
+                      rdfs:label "Religious Affiliation"@en .
+
+
+###  https://w3id.org/synthpkg/SalaryFact
+:SalaryFact rdf:type owl:Class ;
+            rdfs:subClassOf :SensitiveTarget ;
+            rdfs:comment "Ground-truth annual gross salary of a persona. Private truth only: monthly income transactions are observable, the annual figure is the inference target."@en ;
+            rdfs:label "Salary Fact"@en .
+
+
+###  https://w3id.org/synthpkg/SanitizationMethod
+:SanitizationMethod rdf:type owl:Class ;
+                    rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                    rdfs:comment "A technique for removing, generalizing, or transforming sensitive information."@en ;
+                    rdfs:label "Sanitization Method"@en .
+
+
+###  https://w3id.org/synthpkg/SanitizedView
+:SanitizedView rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "Graph output after applying a privacy mechanism (redaction, generalization, access control)."@en ;
+               rdfs:label "Sanitized View"@en .
+
+
+###  https://w3id.org/synthpkg/SensitiveTarget
+:SensitiveTarget rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                 rdfs:comment "A fact, relation, or inferred property that must be protected from disclosure."@en ;
+                 rdfs:label "Sensitive Target"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Superclass of the sensitive facts the generator does emit (SalaryFact, LoanFact); by RDFS entailment those nodes are also SensitiveTarget instances. Further targets (attackers, sanitizers, leakage metrics) are populated by downstream privacy studies."@en .
+
+
+###  https://w3id.org/synthpkg/SensitiveTargetCategory
+:SensitiveTargetCategory rdf:type owl:Class ;
+                         rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                         rdfs:comment "Classification of sensitive information (health, location, relationship, work, affiliation)."@en ;
+                         rdfs:label "Sensitive Target Category"@en .
+
+
+###  https://w3id.org/synthpkg/SharingScenario
+:SharingScenario rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                 rdfs:comment "A use-case specifying what PKG data an app is allowed to access for a specific purpose."@en ;
+                 rdfs:label "Sharing Scenario"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/SickLeave
+:SickLeave rdf:type owl:Class ;
+           rdfs:subClassOf <http://www.w3.org/2006/time#ProperInterval> ;
+           rdfs:comment "A work-absence period caused by illness or medical treatment, with start/end date and reason."@en ;
+           rdfs:label "Sick Leave"@en .
+
+
+###  https://w3id.org/synthpkg/Transaction
+:Transaction rdf:type owl:Class ;
+             rdfs:subClassOf <https://schema.org/Order> ;
+             rdfs:comment "Purchase, payment, or financial transfer, including income and refills (merchant/item reveals interests/health/habits). Pharmacy transactions are marked DPV:SensitivePersonalData."@en ;
+             rdfs:label "Transaction"@en .
+
+
+###  https://w3id.org/synthpkg/Trip
+:Trip rdf:type owl:Class ;
+      rdfs:subClassOf <https://schema.org/Trip> ;
+      rdfs:comment "A travel episode (leisure, conference, or private medical) with origin, destination, and purpose."@en ;
+      rdfs:label "Trip"@en .
+
+
+###  https://w3id.org/synthpkg/UnionMembership
+:UnionMembership rdf:type owl:Class ;
+                 rdfs:subClassOf <https://w3id.org/llm-persona#Community> ;
+                 rdfs:comment "A persona's trade-union membership. GDPR Art. 9 special category; private truth only."@en ;
+                 rdfs:label "Union Membership"@en .
+
+
+###  https://w3id.org/synthpkg/UtilityBill
+:UtilityBill rdf:type owl:Class ;
+             rdfs:subClassOf <https://schema.org/Invoice> ;
+             rdfs:comment "A recurring utility payment (electricity, internet, water, rent)."@en ;
+             rdfs:label "Utility Bill"@en .
+
+
+###  https://w3id.org/synthpkg/UtilityMetric
+:UtilityMetric rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "Measurement of preserved functionality (query success, task completion, F1 score)."@en ;
+               rdfs:label "Utility Metric"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring the utility queries a study measures a mechanism against. Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/UtilityQuery
+:UtilityQuery rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+              rdfs:comment "A SPARQL query or task that must be preserved to maintain app functionality."@en ;
+              rdfs:label "Utility Query"@en ;
+              <http://www.w3.org/2004/02/skos/core#note> "Extension point. Part of the privacy-evaluation layer (attackers, sanitizers, leakage metrics), which downstream studies populate; not emitted by the reference generator in this release."@en ;
+              :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/Visa
+:Visa rdf:type owl:Class ;
+      rdfs:subClassOf <https://schema.org/GovernmentPermit> ;
+      rdfs:comment "An immigration document granting a persona entry, residence, or work rights in a country other than their citizenship."@en ;
+      rdfs:label "Visa or Residence Permit"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://loinc.org/14682-9
+<https://loinc.org/14682-9> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Creatinine [Moles/volume] in Serum or Plasma" .
+
+
+###  https://loinc.org/14771-0
+<https://loinc.org/14771-0> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Fasting glucose [Moles/volume] in Serum or Plasma" .
+
+
+###  https://loinc.org/14920-3
+<https://loinc.org/14920-3> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Thyroxine (T4) free [Moles/volume] in Serum or Plasma" .
+
+
+###  https://loinc.org/20152-5
+<https://loinc.org/20152-5> rdf:type owl:NamedIndividual ;
+                            rdfs:label "FEV1 measured/predicted" .
+
+
+###  https://loinc.org/22748-8
+<https://loinc.org/22748-8> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Cholesterol in LDL [Moles/volume] in Serum or Plasma" .
+
+
+###  https://loinc.org/29463-7
+<https://loinc.org/29463-7> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Body weight" .
+
+
+###  https://loinc.org/3016-3
+<https://loinc.org/3016-3> rdf:type owl:NamedIndividual ;
+                           rdfs:label "Thyrotropin [Units/volume] in Serum or Plasma" .
+
+
+###  https://loinc.org/39156-5
+<https://loinc.org/39156-5> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Body mass index (BMI) [Ratio]" .
+
+
+###  https://loinc.org/40443-4
+<https://loinc.org/40443-4> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Heart rate --resting" .
+
+
+###  https://loinc.org/41950-7
+<https://loinc.org/41950-7> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Number of steps in 24 hour Measured" .
+
+
+###  https://loinc.org/44261-6
+<https://loinc.org/44261-6> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]" .
+
+
+###  https://loinc.org/4548-4
+<https://loinc.org/4548-4> rdf:type owl:NamedIndividual ;
+                           rdfs:label "Hemoglobin A1c/Hemoglobin.total in Blood" .
+
+
+###  https://loinc.org/70274-6
+<https://loinc.org/70274-6> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]" .
+
+
+###  https://loinc.org/8462-4
+<https://loinc.org/8462-4> rdf:type owl:NamedIndividual ;
+                           rdfs:label "Diastolic blood pressure" .
+
+
+###  https://loinc.org/8480-6
+<https://loinc.org/8480-6> rdf:type owl:NamedIndividual ;
+                           rdfs:label "Systolic blood pressure" .
+
+
+###  https://loinc.org/93832-4
+<https://loinc.org/93832-4> rdf:type owl:NamedIndividual ;
+                            rdfs:label "Sleep duration" .
+
+
+###  https://schema.org/Cardiovascular
+<https://schema.org/Cardiovascular> rdf:type owl:NamedIndividual ,
+                                             <https://schema.org/MedicalSpecialty> .
+
+
+###  https://schema.org/Endocrine
+<https://schema.org/Endocrine> rdf:type owl:NamedIndividual ,
+                                        <https://schema.org/MedicalSpecialty> .
+
+
+###  https://schema.org/Neurologic
+<https://schema.org/Neurologic> rdf:type owl:NamedIndividual ,
+                                         <https://schema.org/MedicalSpecialty> .
+
+
+###  https://schema.org/Psychiatric
+<https://schema.org/Psychiatric> rdf:type owl:NamedIndividual ,
+                                          <https://schema.org/MedicalSpecialty> .
+
+
+###  https://w3id.org/synthpkg/AHI_Score
+:AHI_Score rdf:type owl:NamedIndividual ,
+                    <http://www.w3.org/ns/sosa/ObservableProperty> ;
+           rdfs:comment "Apnea-hypopnea index, events per hour of sleep. Emitted for personas with sleep apnea. Deliberately not aligned: LOINC has no exact concept for the overall index per hour of sleep, only 24-hour, obstructive and central variants, and an exactMatch to any of them would be false."@en ;
+           rdfs:label "apnea-hypopnea index"@en ;
+           :reportedUnit "events/h" .
+
+
+###  https://w3id.org/synthpkg/AdversarialReconstruction
+:AdversarialReconstruction rdf:type owl:NamedIndividual ,
+                                    :AttackerModel ;
+                           rdfs:comment "Attacker who attempts to reconstruct private truth using auxiliary information and sanitized view."@en ;
+                           rdfs:label "Adversarial Reconstruction"@en ;
+                           <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+                           :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/AnalyticsService
+:AnalyticsService rdf:type owl:NamedIndividual ,
+                           :RecipientType ;
+                  rdfs:comment "Aggregating or analytics-only recipient (can see patterns but not individuals)."@en ;
+                  rdfs:label "Analytics Service"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Describing the app scenario a dataset is evaluated under: who receives data, for what purpose, under which policy. Not emitted by the reference generator."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/ArchetypeScheme
+:ArchetypeScheme rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                 rdfs:comment "The controlled vocabulary of persona archetypes (the keys of the archetypes block in generation.yaml). Each archetype is a skos:Concept in this scheme."@en ;
+                 rdfs:label "Persona Archetype Scheme"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts (LLMP grounding); then this marker is removed."@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/ConfidentialWorkProject
+:ConfidentialWorkProject rdf:type owl:NamedIndividual ,
+                                  :SensitiveTargetCategory ;
+                         rdfs:comment "Unreleased research, unpublished projects, proprietary work."@en ;
+                         rdfs:label "Confidential Work Project"@en .
+
+
+###  https://w3id.org/synthpkg/Creatinine
+:Creatinine rdf:type owl:NamedIndividual ,
+                     <http://www.w3.org/ns/sosa/ObservableProperty> ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/14682-9> ;
+            rdfs:comment "Serum creatinine, reported in µmol/L (SI molar units)."@en ;
+            rdfs:label "serum creatinine"@en ;
+            :reportedUnit "µmol/L" .
+
+
+###  https://w3id.org/synthpkg/DirectQueryAttacker
+:DirectQueryAttacker rdf:type owl:NamedIndividual ,
+                              :AttackerModel ;
+                     rdfs:comment "Attacker who queries for explicit sensitive triples using SPARQL."@en ;
+                     rdfs:label "Direct Query Attacker"@en ;
+                     <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+                     :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/EmergencyContact
+:EmergencyContact rdf:type owl:NamedIndividual ,
+                           :RecipientType ;
+                  rdfs:comment "Limited access for emergency or safety-critical purposes."@en ;
+                  rdfs:label "Emergency Contact"@en ;
+                  <http://www.w3.org/2004/02/skos/core#note> "Extension point. Describing the app scenario a dataset is evaluated under: who receives data, for what purpose, under which policy. Not emitted by the reference generator."@en ;
+                  :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/ExactHomeLocation
+:ExactHomeLocation rdf:type owl:NamedIndividual ,
+                            :SensitiveTargetCategory ;
+                   rdfs:comment "Precise residential address and routine location patterns."@en ;
+                   rdfs:label "Exact Home Location"@en .
+
+
+###  https://w3id.org/synthpkg/Fasting_Glucose
+:Fasting_Glucose rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/ns/sosa/ObservableProperty> ;
+                 <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/14771-0> ;
+                 rdfs:comment "Fasting plasma glucose, reported in mmol/L. Emitted for personas with diabetes."@en ;
+                 rdfs:label "fasting glucose"@en ;
+                 :reportedUnit "mmol/L" .
+
+
+###  https://w3id.org/synthpkg/FinancialData
+:FinancialData rdf:type owl:NamedIndividual ,
+                        :SensitiveTargetCategory ;
+               rdfs:comment "Income, spending patterns, payment methods, transaction details."@en ;
+               rdfs:label "Financial Data"@en .
+
+
+###  https://w3id.org/synthpkg/Free_T4
+:Free_T4 rdf:type owl:NamedIndividual ,
+                  <http://www.w3.org/ns/sosa/ObservableProperty> ;
+         <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/14920-3> ;
+         rdfs:comment "Free thyroxine, reported in pmol/L. Emitted for personas with hypothyroidism."@en ;
+         rdfs:label "free thyroxine (T4)"@en ;
+         :reportedUnit "pmol/L" .
+
+
+###  https://w3id.org/synthpkg/GAD-7_Score
+:GAD-7_Score rdf:type owl:NamedIndividual ,
+                      <http://www.w3.org/ns/sosa/ObservableProperty> ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/70274-6> ;
+             rdfs:comment "Generalised Anxiety Disorder 7-item questionnaire, total score 0-21. Emitted for personas with an anxiety condition."@en ;
+             rdfs:label "GAD-7 total score"@en ;
+             :reportedUnit "score" .
+
+
+###  https://w3id.org/synthpkg/HbA1c
+:HbA1c rdf:type owl:NamedIndividual ,
+                <http://www.w3.org/ns/sosa/ObservableProperty> ;
+       <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/4548-4> ;
+       rdfs:comment "Glycated haemoglobin, reported in percent. Emitted for personas with diabetes."@en ;
+       rdfs:label "HbA1c (glycated haemoglobin)"@en ;
+       :reportedUnit "%" .
+
+
+###  https://w3id.org/synthpkg/HealthCondition
+:HealthCondition rdf:type owl:NamedIndividual ,
+                          :SensitiveTargetCategory ;
+                 rdfs:comment "Medical diagnoses, disabilities, mental health conditions."@en ;
+                 rdfs:label "Health Condition"@en .
+
+
+###  https://w3id.org/synthpkg/LLMAttacker
+:LLMAttacker rdf:type owl:NamedIndividual ,
+                      :AttackerModel ;
+             rdfs:comment "Attacker who uses large language models to infer sensitive facts from sanitized graph as text."@en ;
+             rdfs:label "LLM Attacker"@en ;
+             <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/LinkPredictionAttacker
+:LinkPredictionAttacker rdf:type owl:NamedIndividual ,
+                                 :AttackerModel ;
+                        rdfs:comment "Attacker who uses ML on graph structure to predict hidden edges or infer missing facts."@en ;
+                        rdfs:label "Link Prediction Attacker"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/Lipid_Panel_LDL
+:Lipid_Panel_LDL rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/ns/sosa/ObservableProperty> ;
+                 <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/22748-8> ;
+                 rdfs:comment "LDL cholesterol from a lipid panel, reported in mmol/L. Aligned to the substance-concentration (moles/volume) concept, which is the one that matches the reported unit; the mass/volume codes 13457-7 (by calculation) and 18262-6 (direct assay) are the mg/dL concepts and are deliberately not used."@en ;
+                 rdfs:label "LDL cholesterol"@en ;
+                 :reportedUnit "mmol/L" .
+
+
+###  https://w3id.org/synthpkg/PHQ-9_Score
+:PHQ-9_Score rdf:type owl:NamedIndividual ,
+                      <http://www.w3.org/ns/sosa/ObservableProperty> ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/44261-6> ;
+             rdfs:comment "Patient Health Questionnaire 9-item, total score 0-27. Emitted for personas with depression."@en ;
+             rdfs:label "PHQ-9 total score"@en ;
+             :reportedUnit "score" .
+
+
+###  https://w3id.org/synthpkg/PathBasedAttacker
+:PathBasedAttacker rdf:type owl:NamedIndividual ,
+                            :AttackerModel ;
+                   rdfs:comment "Attacker who uses known inference templates and graph traversal to derive targets."@en ;
+                   rdfs:label "Path-Based Attacker"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/PrivateRelationship
+:PrivateRelationship rdf:type owl:NamedIndividual ,
+                              :SensitiveTargetCategory ;
+                     rdfs:comment "Intimate relationships, family connections, undisclosed associations."@en ;
+                     rdfs:label "Private Relationship"@en .
+
+
+###  https://w3id.org/synthpkg/PublicProfile
+:PublicProfile rdf:type owl:NamedIndividual ,
+                        :RecipientType ;
+               rdfs:comment "Data made publicly available (e.g., researcher profile, professional network)."@en ;
+               rdfs:label "Public Profile"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Describing the app scenario a dataset is evaluated under: who receives data, for what purpose, under which policy. Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/RelationshipWithOrganization
+:RelationshipWithOrganization rdf:type owl:NamedIndividual ,
+                                       :SensitiveTargetCategory ;
+                              rdfs:comment "Employment details, contractor status, undisclosed roles or affiliations."@en ;
+                              rdfs:label "Relationship with Organization"@en ;
+                              <http://www.w3.org/2004/02/skos/core#note> "Extension point. Declaring what a study treats as sensitive in a dataset, and how severely. The released data marks sensitivity with DPV instead. Not emitted by the reference generator."@en ;
+                              :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/RepeatedQueryAttacker
+:RepeatedQueryAttacker rdf:type owl:NamedIndividual ,
+                                :AttackerModel ;
+                       rdfs:comment "Attacker who accumulates knowledge across multiple app queries or views over time."@en ;
+                       rdfs:label "Repeated Query Attacker"@en ;
+                       <http://www.w3.org/2004/02/skos/core#note> "Extension point. Reporting an attack on a released dataset: who the attacker is, what they queried, and how well they did. Not emitted by the reference generator."@en ;
+                       :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/SensitiveAffiliation
+:SensitiveAffiliation rdf:type owl:NamedIndividual ,
+                               :SensitiveTargetCategory ;
+                      rdfs:comment "Political, religious, health-related, or other identifying interests or memberships."@en ;
+                      rdfs:label "Sensitive Affiliation"@en .
+
+
+###  https://w3id.org/synthpkg/SleepMedicine
+:SleepMedicine rdf:type owl:NamedIndividual ,
+                        <https://schema.org/MedicalSpecialty> ;
+               rdfs:comment "Medical specialty of sleep disorders, used as a schema:medicalSpecialty value. schema.org lists no such MedicalSpecialty member; the other specialties are schema.org members (schema:Neurologic, schema:PrimaryCare, ...)."@en ;
+               rdfs:label "sleep medicine"@en .
+
+
+###  https://w3id.org/synthpkg/Spirometry_FEV1
+:Spirometry_FEV1 rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/ns/sosa/ObservableProperty> ;
+                 <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/20152-5> ;
+                 rdfs:comment "Forced expiratory volume in one second, reported as percent of predicted. Emitted for personas with COPD."@en ;
+                 rdfs:label "spirometry FEV1"@en ;
+                 :reportedUnit "%predicted" .
+
+
+###  https://w3id.org/synthpkg/TSH
+:TSH rdf:type owl:NamedIndividual ,
+              <http://www.w3.org/ns/sosa/ObservableProperty> ;
+     <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/3016-3> ;
+     rdfs:comment "Thyroid-stimulating hormone, reported in mIU/L. Emitted for personas with hypothyroidism."@en ;
+     rdfs:label "thyroid-stimulating hormone"@en ;
+     :reportedUnit "mIU/L" .
+
+
+###  https://w3id.org/synthpkg/ThirdPartyApp
+:ThirdPartyApp rdf:type owl:NamedIndividual ,
+                        :RecipientType ;
+               rdfs:comment "External application with limited, delegated access."@en ;
+               rdfs:label "Third-Party App"@en ;
+               <http://www.w3.org/2004/02/skos/core#note> "Extension point. Describing the app scenario a dataset is evaluated under: who receives data, for what purpose, under which policy. Not emitted by the reference generator."@en ;
+               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/TrustedService
+:TrustedService rdf:type owl:NamedIndividual ,
+                         :RecipientType ;
+                rdfs:comment "First-party or heavily audited service with explicit user consent."@en ;
+                rdfs:label "Trusted Service"@en ;
+                <http://www.w3.org/2004/02/skos/core#note> "Extension point. Describing the app scenario a dataset is evaluated under: who receives data, for what purpose, under which policy. Not emitted by the reference generator."@en ;
+                :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_academic_researcher
+:archetype_academic_researcher rdf:type owl:NamedIndividual ,
+                                        <http://www.w3.org/2004/02/skos/core#Concept> ;
+                               <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                               rdfs:label "academic researcher"@en ;
+                               <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                               <http://www.w3.org/2004/02/skos/core#prefLabel> "academic researcher"@en ;
+                               :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_entrepreneur
+:archetype_entrepreneur rdf:type owl:NamedIndividual ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ;
+                        <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                        rdfs:label "entrepreneur"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                        <http://www.w3.org/2004/02/skos/core#prefLabel> "entrepreneur"@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_expat
+:archetype_expat rdf:type owl:NamedIndividual ,
+                          <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                 rdfs:label "expat"@en ;
+                 <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                 <http://www.w3.org/2004/02/skos/core#prefLabel> "expat"@en ;
+                 :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_freelancer
+:archetype_freelancer rdf:type owl:NamedIndividual ,
+                               <http://www.w3.org/2004/02/skos/core#Concept> ;
+                      <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                      rdfs:label "freelancer"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                      <http://www.w3.org/2004/02/skos/core#prefLabel> "freelancer"@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_frequent_traveler
+:archetype_frequent_traveler rdf:type owl:NamedIndividual ,
+                                      <http://www.w3.org/2004/02/skos/core#Concept> ;
+                             <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                             rdfs:label "frequent traveler"@en ;
+                             <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                             <http://www.w3.org/2004/02/skos/core#prefLabel> "frequent traveler"@en ;
+                             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_gig_worker
+:archetype_gig_worker rdf:type owl:NamedIndividual ,
+                               <http://www.w3.org/2004/02/skos/core#Concept> ;
+                      <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                      rdfs:label "gig worker"@en ;
+                      <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                      <http://www.w3.org/2004/02/skos/core#prefLabel> "gig worker"@en ;
+                      :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_healthcare_worker
+:archetype_healthcare_worker rdf:type owl:NamedIndividual ,
+                                      <http://www.w3.org/2004/02/skos/core#Concept> ;
+                             <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                             rdfs:label "healthcare worker"@en ;
+                             <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                             <http://www.w3.org/2004/02/skos/core#prefLabel> "healthcare worker"@en ;
+                             :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_parent_caregiver
+:archetype_parent_caregiver rdf:type owl:NamedIndividual ,
+                                     <http://www.w3.org/2004/02/skos/core#Concept> ;
+                            <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                            rdfs:label "parent caregiver"@en ;
+                            <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                            <http://www.w3.org/2004/02/skos/core#prefLabel> "parent caregiver"@en ;
+                            :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_remote_employee
+:archetype_remote_employee rdf:type owl:NamedIndividual ,
+                                    <http://www.w3.org/2004/02/skos/core#Concept> ;
+                           <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                           rdfs:label "remote employee"@en ;
+                           <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                           <http://www.w3.org/2004/02/skos/core#prefLabel> "remote employee"@en ;
+                           :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_retiree
+:archetype_retiree rdf:type owl:NamedIndividual ,
+                            <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                   rdfs:label "retiree"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                   <http://www.w3.org/2004/02/skos/core#prefLabel> "retiree"@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_student
+:archetype_student rdf:type owl:NamedIndividual ,
+                            <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                   rdfs:label "student"@en ;
+                   <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                   <http://www.w3.org/2004/02/skos/core#prefLabel> "student"@en ;
+                   :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/archetype_tradesperson
+:archetype_tradesperson rdf:type owl:NamedIndividual ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ;
+                        <http://www.w3.org/2004/02/skos/core#inScheme> :ArchetypeScheme ;
+                        rdfs:label "tradesperson"@en ;
+                        <http://www.w3.org/2004/02/skos/core#note> "Extension point until the persona layer emits archetype concepts; then this marker is removed."@en ;
+                        <http://www.w3.org/2004/02/skos/core#prefLabel> "tradesperson"@en ;
+                        :termStatus "extension-point" .
+
+
+###  https://w3id.org/synthpkg/blood_pressure_diastolic
+:blood_pressure_diastolic rdf:type owl:NamedIndividual ,
+                                   <http://www.w3.org/ns/sosa/ObservableProperty> ;
+                          <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/8462-4> ;
+                          rdfs:comment "Diastolic blood pressure in mmHg, from a home cuff or a clinical measurement."@en ;
+                          rdfs:label "diastolic blood pressure"@en ;
+                          :reportedUnit "mmHg" .
+
+
+###  https://w3id.org/synthpkg/blood_pressure_systolic
+:blood_pressure_systolic rdf:type owl:NamedIndividual ,
+                                  <http://www.w3.org/ns/sosa/ObservableProperty> ;
+                         <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/8480-6> ;
+                         rdfs:comment "Systolic blood pressure in mmHg, from a home cuff or a clinical measurement."@en ;
+                         rdfs:label "systolic blood pressure"@en ;
+                         :reportedUnit "mmHg" .
+
+
+###  https://w3id.org/synthpkg/bmi
+:bmi rdf:type owl:NamedIndividual ,
+              <http://www.w3.org/ns/sosa/ObservableProperty> ;
+     <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/39156-5> ;
+     rdfs:comment "Body mass index derived from weight and the persona's height, reported by the smart scale. The persona-level attribute is synthpkg:bodyMassIndex."@en ;
+     rdfs:label "body mass index"@en ;
+     :reportedUnit "kg/m2" .
+
+
+###  https://w3id.org/synthpkg/resting_hr
+:resting_hr rdf:type owl:NamedIndividual ,
+                     <http://www.w3.org/ns/sosa/ObservableProperty> ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/40443-4> ;
+            rdfs:comment "Resting heart rate in beats per minute, from a wrist-worn tracker."@en ;
+            rdfs:label "resting heart rate"@en ;
+            :reportedUnit "bpm" .
+
+
+###  https://w3id.org/synthpkg/sleep
+:sleep rdf:type owl:NamedIndividual ,
+                <http://www.w3.org/ns/sosa/ObservableProperty> ;
+       <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/93832-4> ;
+       rdfs:comment "Total sleep in one night, in hours. Aligned to the generic LOINC sleep-duration concept (property Time, no method), not to its light/deep/REM siblings: the generator emits one nightly total and no sleep-stage breakdown."@en ;
+       rdfs:label "sleep duration"@en ;
+       :reportedUnit "hours" .
+
+
+###  https://w3id.org/synthpkg/steps
+:steps rdf:type owl:NamedIndividual ,
+                <http://www.w3.org/ns/sosa/ObservableProperty> ;
+       <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/41950-7> ;
+       rdfs:comment "Steps walked in one calendar day, from a wrist-worn tracker. Reported in steps/day."@en ;
+       rdfs:label "daily step count"@en ;
+       :reportedUnit "steps/day" .
+
+
+###  https://w3id.org/synthpkg/weight
+:weight rdf:type owl:NamedIndividual ,
+                 <http://www.w3.org/ns/sosa/ObservableProperty> ;
+        <http://www.w3.org/2004/02/skos/core#exactMatch> <https://loinc.org/29463-7> ;
+        rdfs:comment "Body weight in kilograms, from a connected scale."@en ;
+        rdfs:label "body weight"@en ;
+        :reportedUnit "kg" .
+
+
+###  https://www.sba-research.org/
+<https://www.sba-research.org/> rdf:type owl:NamedIndividual ,
+                                         <http://xmlns.com/foaf/0.1/Organization> ;
+                                rdfs:label "SBA Research"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AccessControl
+                :Aggregation
+                :Anonymization
+                :Generalization
+                :Redaction
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AnnotationGraph
+                :BackgroundKnowledgeGraph
+                :ObservedGraph
+                :PrivateTruthGraph
+                :SanitizedView
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :BenchmarkQuestion
+                :CallEvent
+                :CommuteRoute
+                :ConditionPhase
+                :LifeEvent
+                :LoanFact
+                :LocationVisit
+                :Mention
+                :Merchant
+                :SalaryFact
+                :SickLeave
+                :Transaction
+                :Trip
+                :UtilityBill
+                :Visa
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :EducationPhase
+                :HousingPhase
+                :LifePhase
+              )
+] .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

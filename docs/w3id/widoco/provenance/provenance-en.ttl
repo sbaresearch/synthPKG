@@ -1,0 +1,16 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix : <> .
+<https://w3id.org/synthpkg/1.0> a prov:Entity;
+	 dc:title "SynthPKG: Synthetic Personal Knowledge Graph Ontology";
+	 prov:wasAttributedTo <https://orcid.org/0000-0003-3682-1364>;
+	 dc:creator <https://orcid.org/0000-0003-3682-1364>;
+	 prov:wasAttributedTo <https://orcid.org/0000-0003-4569-2496>;
+	 dc:creator <https://orcid.org/0000-0003-4569-2496>;
+	 prov:wasAttributedTo <https://orcid.org/0009-0009-1109-5459>;
+	 dc:creator <https://orcid.org/0009-0009-1109-5459>;
+	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
+	 prov:specializationOf <https://w3id.org/synthpkg/>;
+	 prov:wasGeneratedAt "2026-12-01";
+.

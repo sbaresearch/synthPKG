@@ -1,0 +1,41 @@
+# CQ8 (R6): Which observable assertions did a given withheld event produce,
+# and in which domains?
+#
+# NOTE ON NUMBERING: this is validation query V3 in
+# ontology/competency_questions.md, not one of the consumer competency
+# questions CQ1-CQ7 that the paper tabulates. It serves the *evaluator*
+# (what did the annotations layer record) rather than a PKG consumer, which
+# is why the paper's CQ table stops at CQ7 while this suite ships eight
+# queries. scripts/cq_coverage.py scores CQ1-CQ7 only; tests/test_cq_suite.py
+# executes every file in this directory, including this one.
+#
+# Answered from the Layer-2 derivation provenance: observable resources carry
+# prov:wasDerivedFrom pointing at the withheld backbone event, plus
+# synthpkg:sourceProjection naming the projection that emitted them — both
+# asserted ONLY in graph:benchmark_annotations (a derivation edge to a
+# withheld event discloses exactly the ground truth the observable/private
+# split protects). The query joins graph:private_truth (the withheld events:
+# life events and health conditions) to graph:benchmark_annotations (the
+# derivation edges); executed over the union of the released N-Quads graphs.
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX fhir:    <http://hl7.org/fhir/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?event ?eventKind ?eventDate ?derived ?projection WHERE {
+  {
+    ?persona synthpkg:hasPrivateLifeEvent ?event .
+    ?event synthpkg:lifeEventType ?eventKind ;
+           synthpkg:lifeEventDate ?eventDate .
+  }
+  UNION
+  {
+    ?persona synthpkg:hasCondition ?event .
+    ?event rdfs:label ?eventKind .
+    OPTIONAL { ?event synthpkg:diagnosisDate ?eventDate }
+  }
+  ?derived prov:wasDerivedFrom ?event ;
+           synthpkg:sourceProjection ?projection .
+}
+ORDER BY ?event ?derived

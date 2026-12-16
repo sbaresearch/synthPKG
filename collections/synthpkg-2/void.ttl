@@ -1,0 +1,90 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2> a void:Dataset,
+        dcat:Dataset ;
+    dct:description "Synthetic personal knowledge graphs, one persona per <LOC>_<archetype> group: the named graphs observed_pkg, private_truth and benchmark_annotations per persona and a background_kg per group, plus a persona card and a source projection file per persona (English free text; one year). Each persona's instance IRIs are in its own namespace https://w3id.org/synthpkg/data/<LOC>_<archetype>/. In the release archive every graph is a Turtle file named after the graph (observed_pkg.ttl, ...); the named-graph IRIs (sd:name) are the names the loader gives them." ;
+    dct:hasVersion "1.0" ;
+    dct:issued "2026-12-14"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:publisher "SBA Research" ;
+    dct:title "SynthPKG-2" ;
+    void:subset <https://w3id.org/synthpkg/dataset/synthpkg-2/background_kg>,
+        <https://w3id.org/synthpkg/dataset/synthpkg-2/benchmark_annotations>,
+        <https://w3id.org/synthpkg/dataset/synthpkg-2/observed_pkg>,
+        <https://w3id.org/synthpkg/dataset/synthpkg-2/persona_card>,
+        <https://w3id.org/synthpkg/dataset/synthpkg-2/private_truth>,
+        <https://w3id.org/synthpkg/dataset/synthpkg-2/source_projection> ;
+    void:triples 77235 ;
+    void:vocabulary <http://hl7.org/fhir/>,
+        <http://purl.org/vocab/bio/0.1/>,
+        <http://rdfs.org/sioc/ns#>,
+        rdf:,
+        rdfs:,
+        skos:,
+        time:,
+        prov:,
+        sosa:,
+        foaf:,
+        schema:,
+        <https://w3id.org/dpv#>,
+        <https://w3id.org/llm-persona#>,
+        <https://w3id.org/llm-persona/vocab/>,
+        <https://w3id.org/synthpkg/>,
+        <https://w3id.org/synthpkg/config/>,
+        <https://w3id.org/synthpkg/instantiation/> ;
+    dcat:distribution <https://w3id.org/synthpkg/dataset/synthpkg-2/distribution> ;
+    dcat:keyword "RDF",
+        "benchmark",
+        "personal knowledge graph",
+        "privacy",
+        "synthetic data" ;
+    dcat:landingPage <https://doi.org/10.5281/zenodo.25186126> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/background_kg> a void:Dataset ;
+    rdfs:label "background_kg" ;
+    void:triples 488 ;
+    sd:name <https://w3id.org/synthpkg/graph/background_kg> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/benchmark_annotations> a void:Dataset ;
+    rdfs:label "benchmark_annotations" ;
+    void:triples 10147 ;
+    sd:name <https://w3id.org/synthpkg/graph/benchmark_annotations> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/distribution> a dcat:Distribution ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "SynthPKG-2 release" ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.25186126> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/observed_pkg> a void:Dataset ;
+    rdfs:label "observed_pkg" ;
+    void:triples 65751 ;
+    sd:name <https://w3id.org/synthpkg/graph/observed_pkg> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/persona_card> a void:Dataset ;
+    rdfs:label "persona_card" ;
+    dct:description "persona_card.ttl per persona (a file, not a named graph; answer key)" ;
+    void:triples 364 .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/private_truth> a void:Dataset ;
+    rdfs:label "private_truth" ;
+    void:triples 849 ;
+    sd:name <https://w3id.org/synthpkg/graph/private_truth> .
+
+<https://w3id.org/synthpkg/dataset/synthpkg-2/source_projection> a void:Dataset ;
+    rdfs:label "source_projection" ;
+    dct:description "source_projection.ttl per persona (a file, not a named graph; answer key)" ;
+    void:triples 9242 .
+

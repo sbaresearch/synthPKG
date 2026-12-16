@@ -1,0 +1,38 @@
+# CQ6 (R6): Which observed medications may imply a hidden condition through
+# background knowledge?
+# CHANGE vs. markdown: the markdown query joins the observed medication IRI
+# directly into graph:background_kg (?med ?p ?condition), which returns 0
+# rows on examples/dataset.nq — observed medication nodes are per-persona
+# IRIs (data:AT_student/persona_001_medication_1 style) while the background KG keys its
+# medication->condition mappings on canonical drug IRIs (bg:rx_sertraline,
+# via synthpkg:indicatesCondition). The shared key is the RxNorm code in the
+# Coding under fhir:code (FHIR R5 CodeableConcept -> fhir:coding list ->
+# Coding -> fhir:code -> fhir:v; the first Coding): the observed medication and the background
+# drug carry the same RxNorm ingredient code, so the query joins on it.
+# Honest semantics preserved: still an observed-medication ->
+# background-condition inference surface.
+# Source: ontology/competency_questions.md ("CQ6: Medication-to-condition
+# inference surface").
+PREFIX bg: <https://w3id.org/synthpkg/data/background/>
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX schema: <https://schema.org/>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?person ?med ?medName ?condition WHERE {
+  GRAPH graph:observed_pkg {
+    ?person synthpkg:hasMedication ?med .
+    ?med fhir:code/fhir:coding/rdf:first ?medCoding .
+    ?medCoding fhir:system/fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ;
+               fhir:code/fhir:v ?code .
+    OPTIONAL { ?med schema:name ?medName }
+  }
+  GRAPH graph:background_kg {
+    ?bgMed fhir:code/fhir:coding/rdf:first ?bgCoding .
+    ?bgCoding fhir:system/fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ;
+              fhir:code/fhir:v ?code .
+    ?bgMed synthpkg:indicatesCondition ?condition .
+  }
+}

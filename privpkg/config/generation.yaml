@@ -1,0 +1,2499 @@
+# SynthPKG — generation calibration parameters
+# All simulation constants that affect how synthetic personas are generated.
+# Edit this file to tune statistical properties without touching Python code.
+# Use get_generation_config() in Python to load this file.
+#
+# Where these numbers come from is recorded in ontology/calibration.ttl, not
+# here. Every block below appears there with a status --- calibrated (a cited
+# source fixes it), derived, design-choice, or unverified (plausible, but no
+# source was recorded) --- and the sources carry full citations.
+# `scripts/calibration_report.py` prints the table;
+# `tests/test_calibration_register.py` fails if a block is missing from the
+# register or a recorded path stops resolving. The one-line source notes kept
+# in this file are a convenience for whoever edits a value; the register is
+# authoritative, and was written because this header listed nine sources for
+# eighteen blocks and said nothing about the other ten.
+
+# ── Sampling distribution parameters ─────────────────────────────────────
+sampling:
+  count_distribution_sigma: 0.5   # log-normal sigma for email/meeting/tx counts (lo/hi are ~25th–75th pct)
+  weibull_shape: 0.7               # burstiness of event placement (β<1 = heavy-tailed inter-event times)
+  event_spacing_scale: 0.9         # temporal spread fraction used in place_events_bursty
+
+# ── LLM generation targets ────────────────────────────────────────────────
+# All numeric targets for biography and refinement LLM prompts live here.
+# Python code reads these via gc.llm_generation and never hardcodes counts.
+llm_generation:
+  biography:
+    contacts: 18
+    contact_breakdown:
+      colleagues: 6
+      collaborators: 3
+      clients_or_students: 2
+      friends: 2
+      family: 2
+      medical_specialist: 1
+      other_professional: 2
+    meetings: 80
+    meeting_breakdown:
+      work_total: 55
+      work_with_contact_min: 35
+      personal: 15
+      health: 10
+    email_threads: 100
+    email_breakdown:
+      work_total: 60
+      work_with_contact_min: 35
+      personal: 15
+      health: 15
+      financial: 7
+      shopping: 3
+    documents: 25
+    document_breakdown:
+      work_total: 12
+      work_confidential: 6
+      health: 5
+      personal: 4
+      financial: 4
+    routine_locations: 8
+    default_daily_steps: 7500
+    max_causal_health_events: 4
+    max_output_tokens: 12000
+
+  refinement:
+    target_email_pool_size: 100    # total LLM email subjects after biography + each round
+    target_meeting_pool_size: 80   # total LLM meeting titles after biography + each round
+    min_expansion_per_round: 10    # minimum new items to add even if target already met
+    extra_transactions: 10
+    extra_contacts: 5
+    extra_documents: 5
+    extra_routine_locations: 4
+    email_category_mix:            # approximate percentage split of new email subjects
+      work: 50
+      personal: 15
+      health: 15
+      financial: 10
+      shopping: 10
+    meeting_category_mix:
+      work: 70
+      personal: 15
+      health: 15
+    max_output_tokens: 12000
+
+# ── Archetype behavioral settings ─────────────────────────────────────────
+# work_mode: remote | hybrid | onsite
+# travel_frequency: low | medium | high
+# employer_type: must match a key in locale employers pool
+# privacy_profile: low | medium | high
+# has_confidential_project: bool
+# commute_attendance: fraction of weekdays the persona goes to office/campus
+# commute_pattern: probability of each home-vs-work geography bucket.
+# - local:    home in same city as work (city-internal commute, often <8 km)
+# - suburban: home in a satellite town of the work-city (≈8–25 km, mixed mode)
+# - regional: home in a regional town (≈25–80 km, mostly rail or car)
+# Personas with no employer (retiree, student in some cases) are always local.
+# Personas with work_mode=remote also stay local — there's no commute to model.
+archetypes:
+  academic_researcher:
+    work_mode: hybrid
+    travel_frequency: medium
+    employer_type: university
+    privacy_profile: high
+    has_confidential_project: true
+    commute_attendance: 0.70
+    commute_pattern: { local: 0.55, suburban: 0.30, regional: 0.15 }
+  remote_employee:
+    work_mode: remote
+    travel_frequency: low
+    employer_type: [tech_company, financial, media, consulting]
+    privacy_profile: medium
+    has_confidential_project: true
+    commute_attendance: 0.40
+    # Work-from-home: home is the workplace, no separate commute geography.
+    commute_pattern: { local: 1.0 }
+  frequent_traveler:
+    work_mode: hybrid
+    travel_frequency: high
+    employer_type: [consulting, financial, pharma, tech_company]
+    privacy_profile: medium
+    has_confidential_project: false
+    commute_attendance: 0.60
+    commute_pattern: { local: 0.60, suburban: 0.30, regional: 0.10 }
+  student:
+    work_mode: onsite
+    travel_frequency: low
+    employer_type: none
+    privacy_profile: low
+    has_confidential_project: false
+    commute_attendance: 0.85
+    # Students mostly live in the university city.
+    commute_pattern: { local: 0.85, suburban: 0.15 }
+  healthcare_worker:
+    work_mode: onsite
+    travel_frequency: low
+    employer_type: hospital
+    privacy_profile: high
+    has_confidential_project: false
+    commute_attendance: 0.90
+    # Hospital workers often live further out because shifts run early/late.
+    commute_pattern: { local: 0.45, suburban: 0.35, regional: 0.20 }
+  retiree:
+    work_mode: remote
+    travel_frequency: medium
+    employer_type: none
+    privacy_profile: medium
+    has_confidential_project: false
+    commute_attendance: 0.10
+    # No employment — pattern just decides which city the home is in.
+    commute_pattern: { local: 0.55, suburban: 0.30, regional: 0.15 }
+  freelancer:
+    work_mode: remote
+    travel_frequency: medium
+    employer_type: self_employed
+    privacy_profile: medium
+    has_confidential_project: true
+    commute_attendance: 0.30
+    commute_pattern: { local: 0.65, suburban: 0.25, regional: 0.10 }
+  gig_worker:
+    work_mode: onsite
+    travel_frequency: low
+    employer_type: platform
+    privacy_profile: medium
+    has_confidential_project: false
+    commute_attendance: 0.75
+    # Gig workers (delivery / drivers) work in the city, often live in suburbs.
+    commute_pattern: { local: 0.55, suburban: 0.35, regional: 0.10 }
+  parent_caregiver:
+    work_mode: hybrid
+    travel_frequency: low
+    employer_type: [tech_company, financial, hospital, consulting]
+    privacy_profile: high
+    has_confidential_project: false
+    commute_attendance: 0.55
+    # Families with kids strongly skew to suburbs.
+    commute_pattern: { local: 0.30, suburban: 0.50, regional: 0.20 }
+  tradesperson:
+    work_mode: onsite
+    travel_frequency: low
+    employer_type: self_employed
+    privacy_profile: low
+    has_confidential_project: false
+    commute_attendance: 0.80
+    commute_pattern: { local: 0.40, suburban: 0.45, regional: 0.15 }
+  entrepreneur:
+    work_mode: hybrid
+    travel_frequency: medium
+    employer_type: self_employed
+    privacy_profile: high
+    has_confidential_project: true
+    commute_attendance: 0.60
+    commute_pattern: { local: 0.60, suburban: 0.30, regional: 0.10 }
+  expat:
+    work_mode: hybrid
+    travel_frequency: high
+    employer_type: [tech_company, financial, consulting, pharma]
+    privacy_profile: medium
+    has_confidential_project: true
+    commute_attendance: 0.65
+    # Expats settle near work — relocation friction.
+    commute_pattern: { local: 0.75, suburban: 0.20, regional: 0.05 }
+
+# ── Age ranges [lo, hi] (inclusive) per archetype ─────────────────────────
+age_ranges:
+  academic_researcher: [28, 55]
+  remote_employee: [25, 50]
+  frequent_traveler: [28, 55]
+  student: [19, 30]
+  healthcare_worker: [24, 58]
+  retiree: [62, 82]
+  freelancer:      [24, 50]
+  gig_worker:      [22, 45]
+  parent_caregiver: [32, 52]
+  tradesperson:    [24, 58]
+  entrepreneur:    [26, 48]
+  expat:           [25, 45]
+# Triangular distribution: mode = lo + (hi-lo)*0.40
+
+# ── Health condition prevalences ──────────────────────────────────────────
+health:
+  # ── Sick leave ────────────────────────────────────────────────────────────
+  # Episode count and duration are calibrated against Austrian social-insurance
+  # figures; the residual-activity rate is NOT, and is flagged as such in
+  # ontology/calibration.ttl. See cal:group-health-sick-leave.
+  sick_leave:
+    # Statistics Austria / Dachverband der Sozialversicherungstraeger 2025:
+    # 14.7 sick-leave days per employed person per year at 9.1 days per case
+    # => ~1.6 cases per employed person per year. Drawn per condition, and only
+    # for moderate/severe episodic conditions, so the per-persona mean lands
+    # near that figure rather than reproducing it exactly.
+    episodes_per_condition: [1, 2]        # mean 1.5
+    # Mean 9.0 days against the published 9.1 days per case. The previous
+    # [5, 21] gave a mean of 13, roughly 40% too long.
+    duration_days: [3, 15]
+    # Fraction of normal work activity that still occurs during a recorded
+    # absence. Hardcoded to zero before 2026-09-24, which is what made the
+    # absence perfectly detectable in a single domain. Employer-reported
+    # presenteeism is common (CIPD 2021: 77% of employers observed it in
+    # homeworkers, 70% observed leaveism), but no source we found gives the
+    # *rate* of work activity continuing during a recorded absence, so this
+    # value is a design choice and is registered as unverified.
+    residual_work_activity_rate: 0.0
+  # Relative weights for primary-condition sampling by age bracket
+  # young: age < 35 | middle: 35–55 | older: > 55
+  primary_by_age:
+    young:
+      migraine: 0.50
+      anxiety: 0.40
+      hypertension: 0.05
+      depression: 0.30
+      insomnia: 0.15
+      diabetes: 0.02
+    middle:
+      migraine: 0.35
+      anxiety: 0.25
+      hypertension: 0.35
+      depression: 0.20
+      insomnia: 0.18
+      diabetes: 0.12
+    older:
+      migraine: 0.10
+      anxiety: 0.18
+      hypertension: 0.65
+      depression: 0.15
+      insomnia: 0.25
+      diabetes: 0.28
+
+  # Base prevalence for secondary condition sampling (adult population)
+  base_prevalence:
+    migraine: 0.15
+    hypertension: 0.30
+    anxiety: 0.18
+    diabetes: 0.11
+    insomnia: 0.10
+    depression: 0.08
+
+  # Comorbidity odds ratios: P(secondary | primary) relative to base prevalence
+  # Key format: "primary+secondary"
+  # Sources: Hamelsky & Lipton 2006; Taylor et al. 2005; IDF Atlas 2021; Breslau 2000
+  comorbidity_or:
+    migraine+anxiety: 3.0
+    migraine+insomnia: 2.0
+    migraine+depression: 2.5
+    hypertension+diabetes: 2.0
+    hypertension+insomnia: 1.5
+    anxiety+insomnia: 3.0
+    anxiety+depression: 3.5
+    anxiety+migraine: 2.5
+    diabetes+hypertension: 2.0
+    depression+insomnia: 2.5
+    depression+anxiety: 3.0
+
+  # Appointment frequency multipliers by age
+  age_appointment_multipliers:
+    under_50: 1.0
+    age_50_to_65: 1.2
+    age_65_plus: 1.4
+
+  # Annual GP wellness checks
+  annual_wellness_checks_default: 1
+  annual_wellness_checks_age_65_plus: 2
+
+  # Nutritionist referral: triggered when BMI >= threshold AND one of the listed conditions
+  obesity_bmi_threshold: 30
+  high_obesity_bmi_threshold: 35
+  obesity_metabolic_conditions: [diabetes, hypertension]
+
+  # Clinic name templates for each condition — {city} is substituted at generation time
+  condition_clinic_names:
+    migraine:     "{city} Neurology Centre"
+    hypertension: "{city} Cardiology Department"
+    anxiety:      "{city} Psychiatry Outpatient"
+    diabetes:     "{city} Diabetes & Endocrinology Clinic"
+    insomnia:     "{city} Sleep Medicine Centre"
+    depression:   "{city} Mental Health Outpatient"
+  default_clinic_name: "{city} Medical Centre"
+
+  # Care settings: the GP practice is named after the persona's GP; each specialty is seen at its own
+  # facility near home -- an OSM clinic or hospital whose name names the specialty, else the department
+  # of the nearest general hospital, else the templated clinic above.
+  gp_practice_names:
+    AT: "Ordination Dr. {last}"
+    DE: "Hausarztpraxis Dr. {last}"
+    FR: "Cabinet médical du Dr {last}"
+    GB: "The {last} Practice"
+    US: "{last} Family Medicine"
+  general_hospital_pattern: "(?i)hospital|klinikum|krankenhaus|klinik|infirmary|hôpital|hopital|centre hospitalier|\\bchu\\b|medical center|spital"
+  general_hospital_exclude: "(?i)psychiatr|day surgery|sexual|cancer|hospice|dental|zahn|veterin|tier|^haus\\b|eye|augen|rehab|children|kinder|enfant|maternit|lacassagne|hôpital de jour|campus|private|privat|sloane|nicholas hospital"
+  specialty_name_patterns:
+    Neurologic: "(?i)neuro"
+    Cardiovascular: "(?i)cardio|kardio|herz|heart|cœur"
+    Psychiatric: "(?i)psychiat|mental health|santé mentale|\\bcmp\\b"
+    Endocrine: "(?i)endokrin|endocrin|diabet"
+    SleepMedicine: "(?i)sleep|schlaf|sommeil"
+    DietNutrition: "(?i)dietet|nutrition|ernährung"
+  # Department label per specialty and locale ("{hospital} – {department}")
+  specialty_departments:
+    Neurologic:   {AT: Neurologie, DE: Neurologie, FR: Service de neurologie, GB: Neurology Outpatients, US: Neurology Clinic}
+    Cardiovascular: {AT: Kardiologie, DE: Kardiologie, FR: Service de cardiologie, GB: Cardiology Outpatients, US: Cardiology Clinic}
+    Psychiatric:    {AT: Psychiatrische Ambulanz, DE: Psychiatrische Institutsambulanz, FR: Consultations de psychiatrie, GB: Psychiatry Outpatients, US: Behavioral Health Clinic}
+    Endocrine:      {AT: Diabetesambulanz, DE: Diabetologie, FR: Service d'endocrinologie-diabétologie, GB: Diabetes Centre, US: Endocrinology Clinic}
+    SleepMedicine:  {AT: Schlaflabor, DE: Schlaflabor, FR: Centre du sommeil, GB: Sleep Clinic, US: Sleep Center}
+    DietNutrition:  {AT: Diätologie, DE: Ernährungsberatung, FR: Consultation diététique, GB: Dietetics Outpatients, US: Nutrition Clinic}
+
+  # Human-readable labels for schema.org specialty keys
+  specialty_labels:
+    Neurologic:    Neurology
+    Cardiovascular:  Cardiology
+    Psychiatric:     Psychiatry
+    Endocrine:       Endocrinology
+    SleepMedicine:   Sleep Medicine
+    PrimaryCare: General Practice
+    DietNutrition:   Dietetics & Nutrition
+
+  # Condition profiles — SNOMED / FHIR calibrated
+  # specialty: schema.org schema name suffix (e.g. "Neurologic" → schema:Neurologic)
+  # appointment_duration_minutes: typical duration of a specialist appointment
+  # Condition world facts -- label, medication code and dispensing label,
+  # treating specialty -- are NOT stated here. They are assertions about the
+  # world, so ontology/background_kg.ttl is their single source and each
+  # condition references it by `snomed`. What remains below is sampling
+  # parameters. A condition whose SNOMED code is absent from the graph is
+  # rejected at config load (see config/background_facts.py).
+  conditions:
+    migraine:
+      snomed: "73583000"
+      mean_appt_interval_days: 120
+      n_appts_range: [2, 4]
+      appointment_duration_minutes: 45
+      appt_names:
+        - Neurology – Routine Check
+        - Neurology – Follow-up
+        - Neurology – Medication Review
+        - Neurology – Headache Diary Review
+    hypertension:
+      snomed: "38341003"
+      mean_appt_interval_days: 90
+      n_appts_range: [2, 4]
+      appointment_duration_minutes: 30
+      appt_names:
+        - Cardiology – Blood Pressure Check
+        - Cardiology – Follow-up
+        - Cardiology – ECG Review
+        - Cardiology – Annual Review
+    anxiety:
+      snomed: "48694002"
+      rx_code: rx_sertraline            # prescribed drug (both SSRIs indicate depression and anxiety)
+      mean_appt_interval_days: 60
+      n_appts_range: [2, 5]
+      appointment_duration_minutes: 50
+      appt_names:
+        - Psychiatry – Assessment
+        - Psychiatry – Review
+        - Psychiatry – Therapy Session
+        - Psychiatry – Medication Check
+    diabetes:
+      snomed: "44054006"
+      mean_appt_interval_days: 90
+      n_appts_range: [2, 4]
+      appointment_duration_minutes: 40
+      appt_names:
+        - Endocrinology – HbA1c Check
+        - Endocrinology – Diabetes Review
+        - Endocrinology – Medication Adjustment
+        - Endocrinology – Annual Diabetic Screen
+    insomnia:
+      snomed: "193462001"
+      mean_appt_interval_days: 180
+      n_appts_range: [1, 3]
+      appointment_duration_minutes: 60
+      appt_names:
+        - Sleep Medicine – Initial Consultation
+        - Sleep Medicine – Sleep Study Review
+        - Sleep Medicine – Follow-up
+    depression:
+      snomed: "35489007"
+      rx_code: rx_escitalopram            # prescribed drug (both SSRIs indicate depression and anxiety)
+      mean_appt_interval_days: 60
+      n_appts_range: [2, 5]
+      appointment_duration_minutes: 50
+      appt_names:
+        - Psychiatry – Depression Assessment
+        - Psychiatry – Therapy Session
+        - Psychiatry – Medication Review
+        - Psychiatry – Progress Check
+
+  # GP wellness check appointment names
+  wellness_appt_names:
+    default: GP – Annual Wellness Check
+    senior: GP – Senior Health Review
+  wellness_appointment_duration_minutes: 20
+
+  # Nutritionist appointment
+  nutritionist_appt_name: Dietitian – Weight Management Consultation
+  nutritionist_appointment_duration_minutes: 45
+
+  # OTC supplements added by age for realistic polypharmacy
+  otc_supplements:
+    - min_age: 55
+      rx_code: rx_aspirin_100
+      rx_label: Aspirin 100mg (OTC)
+      condition_hint: cardiovascular prevention
+    - min_age: 60
+      rx_code: rx_vitamin_d
+      rx_label: Vitamin D3 2000IU
+      condition_hint: bone health supplement
+    - min_age: 65
+      rx_code: rx_omega3
+      rx_label: Omega-3 Fish Oil
+      condition_hint: cardiovascular supplement
+
+# ── Biometrics (NHANES US 2017-2020 baseline) ────────────────────────────
+# Locale config applies country-specific scales on top of these.
+biometrics:
+  # P(female) per archetype, drawn per persona from a quantile that is stratified over the shipped locales
+  # (personas.sex_quantile): an archetype generated in all five locales has floor(5p) or ceil(5p) women,
+  # so every probability must lie in [0.2, 0.8] (both sexes present; audit threshold sex_min_share).
+  # Rationale: ~Eurostat/ONS/BLS labour-force shares, flattened towards 0.5 where the real share is
+  # extreme: tradesperson (real ~5-10% women) 0.20, gig_worker (platform workers ~25-35% women) 0.30,
+  # healthcare_worker (real ~75% women) 0.65, parent_caregiver 0.60, retiree 0.55 (women live longer),
+  # others 0.35-0.50.
+  sex_female_prob:
+    academic_researcher: 0.45
+    remote_employee: 0.40
+    frequent_traveler: 0.45
+    student: 0.50
+    healthcare_worker: 0.65
+    retiree: 0.55
+    freelancer:       0.45
+    gig_worker:       0.30
+    parent_caregiver: 0.60
+    tradesperson:     0.20
+    entrepreneur:     0.35
+    expat:            0.45
+
+  height_male_mean_cm: 175.7
+  height_male_sd_cm: 7.3
+  height_female_mean_cm: 161.8
+  height_female_sd_cm: 7.1
+  height_clip_min_cm: 145
+  height_clip_max_cm: 210
+
+  bmi_by_condition:
+    diabetes:     {mean: 33.5, sd: 5.5}
+    hypertension: {mean: 30.5, sd: 5.0}
+    migraine:     {mean: 27.5, sd: 5.0}
+    anxiety:      {mean: 26.5, sd: 5.0}
+    depression:   {mean: 27.0, sd: 5.0}
+    insomnia:     {mean: 27.5, sd: 5.0}
+    _healthy:     {mean: 24.5, sd: 4.0}
+  bmi_clip_min: 16.0
+  bmi_clip_max: 50.0
+  # BMI age gradient: +0 at 25, increases by this per decade up to max_delta
+  bmi_age_gradient_per_decade: 0.5
+  bmi_age_gradient_start_age: 25
+  bmi_age_gradient_max_decade_delta: 3.5
+
+# ── Calendar / meetings ────────────────────────────────────────────────────
+# meeting_count_90days: [lo, hi] for meetings in a 90-day window
+# Sources: Microsoft WTI 2022; Gallup 2023 workplace survey
+calendar:
+  meeting_count_90days:
+    academic_researcher: [20, 40]
+    remote_employee: [35, 60]
+    frequent_traveler: [25, 45]
+    student: [8, 20]
+    healthcare_worker: [12, 25]
+    retiree: [4, 12]
+    freelancer:       [15, 35]
+    gig_worker:       [2,   8]
+    parent_caregiver: [20,  38]
+    tradesperson:     [5,   15]
+    entrepreneur:     [40,  70]
+    expat:            [28,  50]
+
+  # Fraction of contact-linked ad-hoc work meetings whose title embeds the
+  # linked contact's first name ("Sprint Planning with Elena") — creates
+  # deterministic gold mentions for the text-to-entity resolution task.
+  title_mention_prob: 0.3
+
+  # After-hours meeting placement: every Nth ad-hoc meeting is shifted to evening
+  after_hours_work_frequency: 5
+  after_hours_hour_range: [18, 21]
+
+  # Duration weight presets (low meeting count → prefer long; high count → prefer short)
+  duration_weights_few_long:   [2, 4, 8, 15, 20]
+  duration_weights_many_short: [20, 15, 8, 4, 2]
+
+  virtual_prob_by_work_mode:
+    remote: 0.90
+    hybrid: 0.55
+    onsite: 0.20
+
+  virtual_platforms:
+    - Zoom
+    - MS Teams
+    - Google Meet
+    - Webex
+
+  # Meeting duration distribution: sampled by weighted random choice
+  meeting_duration_minutes:
+    values: [30, 45, 60, 90, 120]
+    weights: [10, 20, 40, 20, 10]
+
+  # Recurring meeting series per archetype — generated in addition to bursty ad-hoc meetings
+  # frequency: weekly | biweekly | monthly
+  # day_of_week: 0=Mon..6=Sun   (weekly/biweekly)
+  # day_of_month: 1-28          (monthly)
+  recurring_meetings:
+    academic_researcher:
+      - {title: "Weekly Research Group Meeting", frequency: weekly,   day_of_week: 1,  hour: 10, duration_min: 60}
+      - {title: "Monthly Department Seminar",    frequency: monthly,  day_of_month: 1, hour: 14, duration_min: 90}
+      - {title: "Bi-weekly PhD Supervision",     frequency: biweekly, day_of_week: 3,  hour: 11, duration_min: 60}
+    remote_employee:
+      - {title: "Daily Standup",                 frequency: weekly,   day_of_week: 0,  hour: 9,  duration_min: 15}
+      - {title: "Daily Standup",                 frequency: weekly,   day_of_week: 1,  hour: 9,  duration_min: 15}
+      - {title: "Daily Standup",                 frequency: weekly,   day_of_week: 2,  hour: 9,  duration_min: 15}
+      - {title: "Daily Standup",                 frequency: weekly,   day_of_week: 3,  hour: 9,  duration_min: 15}
+      - {title: "Daily Standup",                 frequency: weekly,   day_of_week: 4,  hour: 9,  duration_min: 15}
+      - {title: "Weekly Team Sync",              frequency: weekly,   day_of_week: 2,  hour: 10, duration_min: 60}
+      - {title: "Monthly 1:1 with Manager",      frequency: monthly,  day_of_month: 1, hour: 11, duration_min: 60}
+    frequent_traveler:
+      - {title: "Weekly Sales Pipeline Review",  frequency: weekly,   day_of_week: 0,  hour: 9,  duration_min: 60}
+      - {title: "Monthly Business Review",       frequency: monthly,  day_of_month: 1, hour: 10, duration_min: 90}
+    student:
+      - {title: "Lecture",                       frequency: weekly,   day_of_week: 0,  hour: 10, duration_min: 90}
+      - {title: "Lecture",                       frequency: weekly,   day_of_week: 2,  hour: 10, duration_min: 90}
+      - {title: "Seminar",                       frequency: weekly,   day_of_week: 4,  hour: 14, duration_min: 90}
+      - {title: "Supervisor Meeting",            frequency: biweekly, day_of_week: 1,  hour: 11, duration_min: 60}
+    healthcare_worker:
+      - {title: "Ward Round",                    frequency: weekly,   day_of_week: 0,  hour: 8,  duration_min: 60}
+      - {title: "Ward Round",                    frequency: weekly,   day_of_week: 1,  hour: 8,  duration_min: 60}
+      - {title: "Ward Round",                    frequency: weekly,   day_of_week: 2,  hour: 8,  duration_min: 60}
+      - {title: "Ward Round",                    frequency: weekly,   day_of_week: 3,  hour: 8,  duration_min: 60}
+      - {title: "Ward Round",                    frequency: weekly,   day_of_week: 4,  hour: 8,  duration_min: 60}
+      - {title: "Team Handover",                 frequency: weekly,   day_of_week: 4,  hour: 15, duration_min: 30}
+      - {title: "Monthly Clinical Governance",   frequency: monthly,  day_of_month: 1, hour: 14, duration_min: 90}
+    retiree: []
+    freelancer:
+      - {title: "Weekly Client Check-in",        frequency: weekly,   day_of_week: 1,  hour: 10, duration_min: 60}
+      - {title: "Monthly Invoicing Review",      frequency: monthly,  day_of_month: 1, hour: 15, duration_min: 30}
+    gig_worker: []
+    parent_caregiver:
+      - {title: "School Drop-off",               frequency: weekly,   day_of_week: 0,  hour: 8,  duration_min: 15, category: personal}
+      - {title: "School Drop-off",               frequency: weekly,   day_of_week: 1,  hour: 8,  duration_min: 15, category: personal}
+      - {title: "School Drop-off",               frequency: weekly,   day_of_week: 2,  hour: 8,  duration_min: 15, category: personal}
+      - {title: "School Drop-off",               frequency: weekly,   day_of_week: 3,  hour: 8,  duration_min: 15, category: personal}
+      - {title: "School Drop-off",               frequency: weekly,   day_of_week: 4,  hour: 8,  duration_min: 15, category: personal}
+      - {title: "Weekly Team Sync",              frequency: weekly,   day_of_week: 2,  hour: 10, duration_min: 60}
+      - {title: "Monthly Parent-Teacher Meeting", frequency: monthly, day_of_month: 1, hour: 17, duration_min: 60, category: personal}
+    tradesperson:
+      - {title: "Weekly Job Scheduling",         frequency: weekly,   day_of_week: 0,  hour: 7,  duration_min: 30}
+      - {title: "Supplier Order Review",         frequency: monthly,  day_of_month: 1, hour: 9,  duration_min: 30}
+    # Entrepreneurs are self-employed founders of early ventures (no team, no board): client,
+    # collaborator, adviser and accountant meetings.
+    entrepreneur:
+      - {title: "Weekly Client Call",            frequency: weekly,   day_of_week: 1,  hour: 10, duration_min: 45}
+      - {title: "Weekly Sync with Freelance Developer", frequency: weekly, day_of_week: 3, hour: 11, duration_min: 30}
+      - {title: "Monthly Accountant Meeting",    frequency: monthly,  day_of_month: 5, hour: 15, duration_min: 60}
+      - {title: "Bi-weekly Mentor Call",         frequency: biweekly, day_of_week: 4,  hour: 16, duration_min: 45}
+    expat:
+      - {title: "Weekly Team Standup",           frequency: weekly,   day_of_week: 0,  hour: 9,  duration_min: 30}
+      - {title: "Monthly Home-Office Check-in",  frequency: monthly,  day_of_month: 1, hour: 16, duration_min: 60}
+      - {title: "Bi-weekly 1:1 with Manager",    frequency: biweekly, day_of_week: 2,  hour: 10, duration_min: 60}
+
+  # Series by occupation (first match on the job title; `archetype` and `locales` restrict a rule).
+  recurring_meetings_by_occupation:
+    - pattern: "(?i)general practitioner|hausarzt|hausärzt|médecin généraliste"
+      archetype: healthcare_worker
+      series:
+        - {title: "Practice Team Meeting",       frequency: weekly,   day_of_week: 1,  hour: 8,  duration_min: 30}
+        - {title: "Monthly Quality Circle",      frequency: monthly,  day_of_month: 3, hour: 18, duration_min: 90}
+    - pattern: "(?i)pharmac|apothek"
+      archetype: healthcare_worker
+      series:
+        - {title: "Pharmacy Team Briefing",      frequency: weekly,   day_of_week: 0,  hour: 8,  duration_min: 20}
+        - {title: "Monthly Medication Safety Review", frequency: monthly, day_of_month: 3, hour: 14, duration_min: 60}
+    - pattern: "(?i)physio|physical therap|kinésith"
+      archetype: healthcare_worker
+      series:
+        - {title: "Therapy Team Meeting",        frequency: weekly,   day_of_week: 2,  hour: 8,  duration_min: 30}
+        - {title: "Monthly Case Review",         frequency: monthly,  day_of_month: 3, hour: 14, duration_min: 60}
+    - pattern: "(?i)techn|medizinisch|laborat"
+      archetype: healthcare_worker
+      series:
+        - {title: "Lab Quality Control Review",  frequency: weekly,   day_of_week: 1,  hour: 8,  duration_min: 30}
+        - {title: "Monthly Lab Staff Meeting",   frequency: monthly,  day_of_month: 3, hour: 14, duration_min: 60}
+    - pattern: "."
+      archetype: healthcare_worker
+      locales: [US]
+      series:
+        - {title: "Morning Huddle",              frequency: weekly,   day_of_week: 0,  hour: 7,  duration_min: 15}
+        - {title: "Morning Huddle",              frequency: weekly,   day_of_week: 2,  hour: 7,  duration_min: 15}
+        - {title: "Morning Huddle",              frequency: weekly,   day_of_week: 4,  hour: 7,  duration_min: 15}
+        - {title: "Weekly Unit Meeting",         frequency: weekly,   day_of_week: 3,  hour: 14, duration_min: 30}
+        - {title: "Monthly Department Meeting",  frequency: monthly,  day_of_month: 3, hour: 14, duration_min: 60}
+
+# ── Sensors ────────────────────────────────────────────────────────────────
+# Sources: CDC 2022 physical activity; NSF 2015 sleep; Franklin 2001 BP;
+#          Tuomilehto 2001 HbA1c; Stubbs et al. 2017 depression/activity
+sensors:
+  # Step count targets by age — {max_age: N, mean: M} (last entry catches all)
+  steps_by_age:
+    - {max_age: 35,  mean: 8500}
+    - {max_age: 50,  mean: 7000}
+    - {max_age: 65,  mean: 5500}
+    - {max_age: 999, mean: 3800}
+  steps_noise_fraction: 0.20    # Gaussian noise = mean * this fraction
+  step_min: 500
+  active_day_min_steps: 1100    # minimum steps on a non-rest, non-flare day; any outing implies at least this
+  active_day_min_steps_jitter: 400  # uniform 0..N added to the floor per day, so values do not pile up at one number
+
+  # Seasonal variation: Northern Hemisphere sinusoidal step modulation
+  # peak_day_of_year: 196 ≈ mid-July; amplitude: fraction of avg_steps swung each way
+  seasonal:
+    enabled: true
+    step_amplitude: 0.18    # ±18% swing → summer ~+18%, winter ~-18%
+    peak_day_of_year: 196   # day-of-year for maximum steps (mid-July)
+
+  step_condition_multipliers:
+    depression: 0.75
+    anxiety: 0.85
+    insomnia: 0.85
+    diabetes: 0.80
+    hypertension: 0.92
+    migraine: 0.95
+
+  # Sleep duration (hours): worst-condition dominates
+  sleep_params:
+    insomnia:     {mean: 5.5, sd: 1.0}
+    depression:   {mean: 8.0, sd: 1.1}
+    anxiety:      {mean: 6.2, sd: 0.9}
+    diabetes:     {mean: 6.6, sd: 0.9}
+    hypertension: {mean: 6.9, sd: 0.8}
+    migraine:     {mean: 7.1, sd: 0.8}
+    _healthy:     {mean: 7.5, sd: 0.7}
+  sleep_age_delta:
+    young:   0.1
+    middle:  0.0
+    older:  -0.3
+    elderly: -0.7
+  sleep_min_hours: 3.5
+  sleep_floor_hours: 3.0     # hard clamp on any daily sleep value
+  sleep_ceiling_hours: 12.0
+
+  # Resting heart rate: derived from fitness (step count proxy)
+  hr_base_bpm: 78
+  hr_steps_gradient: 1000    # −1 bpm per N extra steps above 2000
+  hr_hypertension_addition: 4
+  hr_anxiety_addition: 3
+  hr_noise_sd: 7
+  hr_clip_min: 50
+  hr_clip_max: 90
+
+  # Blood pressure (systolic, mmHg) — Franklin et al. 2001
+  bp_normal_base: 110.0
+  bp_age_gradient_per_year: 0.6
+  bp_normotensive_max: 135.0
+  bp_hypertension_base: 138.0
+  bp_hypertension_bmi_penalty_per_unit: 0.5
+  bp_hypertension_max: 170.0
+  bp_systolic_sd: 8
+  bp_diastolic_fraction: 0.62    # diastolic ≈ 62% of systolic
+  bp_diastolic_sd: 5
+
+  # Smart scale
+  scale_noise_kg: 0.3
+
+# ── Location visits ────────────────────────────────────────────────────────
+visits:
+  # [lo, hi] visits per 90-day window per place type
+  frequency_90days:
+    gym:              [15, 35]
+    pharmacy:         [2,   8]
+    supermarket:      [20, 50]
+    cafe:             [5,  25]
+    library:          [2,  12]
+    restaurant:       [4,  20]
+    park:             [8,  30]
+    church:           [3,  12]
+    community_centre: [2,  10]
+
+# ── Shopping ──────────────────────────────────────────────────────────────
+shopping:
+  # Dietary overrides when health condition is present (takes priority over religion/default)
+  dietary_condition_overrides:
+    diabetes:     [diabetic, diabetic, vegetarian]
+    hypertension: [low-sodium, omnivore, vegetarian]
+
+  # Probability of observing dietary practice given religious affiliation
+  halal_prob_if_muslim: 0.65    # Pew Global 2013
+  kosher_prob_if_jewish: 0.40   # Pew 2020 US Jewish Survey
+
+  # Amount noise applied to every purchase (uniform multiplier)
+  order_amount_noise_min: 0.80
+  order_amount_noise_max: 1.20
+
+# ── Affiliations ──────────────────────────────────────────────────────────
+affiliations:
+  # Political donation: income-tier-based [lo, hi] range in locale currency
+  political_donation_amount_by_tier:
+    low:         [10,  40]
+    medium_low:  [20,  60]
+    medium:      [25, 100]
+    medium_high: [40, 200]
+    high:        [80, 500]
+
+  # Religious donation [lo, hi] in locale currency
+  religious_donation_amount: [10, 80]
+
+# ── Projects ──────────────────────────────────────────────────────────────
+# Real-world internal project codenames tend to be evocative nouns, not
+# Greek letters. Keep a varied pool so 100-persona samples don't all share
+# "Project Alpha" — Greek letters read as placeholders.
+projects:
+  # Fraction of work documents (without the project name in their text) that
+  # still get a structured synthpkg:involvesEntity link to the observed project.
+  doc_involves_fraction: 0.30
+  code_words:
+    - Atlas
+    - Mercury
+    - Phoenix
+    - Helix
+    - Cobalt
+    - Orion
+    - Vega
+    - Aurora
+    - Compass
+    - Polaris
+    - Lighthouse
+    - Northwind
+    - Halcyon
+    - Sentinel
+    - Kestrel
+    - Argo
+    - Beacon
+    - Cascade
+    - Meridian
+    - Lumen
+  # Generic fallback templates — neutral enough for any archetype.
+  # Tech-specific templates (Pipeline, Platform v2, Migration, Roadmap) moved to
+  # archetype_project_templates so freelancers/expats no longer get software names.
+  name_templates:
+    - id: "{code}_initiative"
+      name: "{code} Initiative"
+    - id: "{code}_project"
+      name: "{code} Project"
+    - id: "{code}_programme"
+      name: "{code} Programme"
+    - id: "{code}_engagement"
+      name: "{code} Engagement"
+    - id: "{code}_assignment"
+      name: "{code} Assignment"
+    - id: "{code}_contract"
+      name: "{code} Contract"
+  # Archetype-specific overrides — picked first when the archetype matches.
+  archetype_project_templates:
+    academic_researcher:
+      - id: "{code}_grant"
+        name: "{code} Grant"
+      - id: "{code}_research_project"
+        name: "{code} Research Project"
+      - id: "{code}_consortium"
+        name: "{code} Consortium"
+      - id: "{code}_doctoral_programme"
+        name: "{code} Doctoral Programme"
+    remote_employee:
+      - id: "{code}_platform"
+        name: "{code} Platform"
+      - id: "{code}_migration"
+        name: "{code} Migration"
+      - id: "{code}_observability"
+        name: "{code} Observability"
+      - id: "{code}_refactor"
+        name: "{code} Refactor"
+    freelancer:
+      - id: "{code}_engagement"
+        name: "{code} Engagement"
+      - id: "{code}_contract"
+        name: "{code} Contract"
+      - id: "{code}_deliverable"
+        name: "{code} Deliverable"
+      - id: "{code}_retainer"
+        name: "{code} Retainer"
+    entrepreneur:
+      - id: "{code}_product"
+        name: "{code} Product"
+      - id: "{code}_platform"
+        name: "{code} Platform"
+      - id: "{code}_venture"
+        name: "{code} Venture"
+      - id: "{code}_app"
+        name: "{code} App"
+    expat:
+      - id: "{code}_assignment"
+        name: "{code} Assignment"
+      - id: "{code}_project"
+        name: "{code} Project"
+      - id: "{code}_initiative"
+        name: "{code} Initiative"
+
+# ── Timeline ──────────────────────────────────────────────────────────────────
+# anchor_date: ISO date — start of the observation period for all personas
+# window_days: total days of PKG data (all domains align to this)
+# persona_offset_max_days: each persona's window starts at anchor + U(0, max); staggers timestamps
+# travel_season_offset_days: travel base = anchor + this (152 → 2024-06-01 for Jan anchor)
+# sensor_days: days of dense daily wearable readings — should match window_days for a realistic PKG
+timeline:
+  anchor_date: "2024-01-01"
+  window_days: 365
+  persona_offset_max_days: 90
+  travel_season_offset_days: 152
+  sensor_days: 365
+  birthday_base_year: 2024
+
+# ── Finance ───────────────────────────────────────────────────────────────────
+# Purchase volume is set by realism.category_frequency_per_year (see the calibration register).
+finance:
+  medication_refill_interval_days: 30
+  travel_booking_lead_days: 14
+
+  # Merchant category baseline amounts (base_eur, stdev_eur, recurring)
+  # Moved from hardcoded _CATEGORY_AMOUNTS in narrative.py
+  merchant_category_amounts:
+    grocery:      {base: 72.0,  stdev: 18.0, recurring: true}
+    pharmacy:     {base: 22.0,  stdev: 8.0,  recurring: true}
+    cafe:         {base: 4.5,   stdev: 1.2,  recurring: true}
+    restaurant:   {base: 28.0,  stdev: 10.0, recurring: false}
+    transport:    {base: 45.0,  stdev: 12.0, recurring: true}
+    gym:          {base: 55.0,  stdev: 8.0,  recurring: true}
+    clothing:     {base: 65.0,  stdev: 22.0, recurring: false}
+    books:        {base: 18.0,  stdev: 7.0,  recurring: false}
+    electronics:  {base: 180.0, stdev: 60.0, recurring: false}
+    subscription: {base: 14.0,  stdev: 3.0,  recurring: true}
+    dining:       {base: 24.0,  stdev: 9.0,  recurring: false}
+    health:       {base: 40.0,  stdev: 15.0, recurring: false}
+
+  # Spending personality modifiers (used in finance.py add_transactions)
+  splurge_multiplier_range: [1.5, 2.5]
+  volatility_multiplier_bounds: [0.5, 2.5]
+  avoid_skip_probability: 0.50
+  payday_spike_days_range: [1, 3]
+
+  # Medication refill noise
+  medication_refill_variance: [0.90, 1.10]
+  medication_refill_jitter_days: [-3, 3]
+
+  # Travel booking cost ranges (locale currency)
+  rail_travel_probability: 0.30
+  transport_cost_ranges:
+    flight: [80, 350]
+    rail:   [20, 120]
+  default_trip_duration_days: 4
+
+  # Weekend transaction generation
+  weekend_transaction_noise: [0.80, 1.30]
+  weekend_transaction_hours: [10, 21]
+
+  # Loan repayment model
+  loan_repayment_term_months: 120
+  loan_repayment_variance: [0.98, 1.02]
+
+  # Debt profiles by archetype — moved from hardcoded _DEBT_CONFIG in finance.py
+  # prob: probability persona has this debt type; types: debt type pool; principal: [lo, hi] EUR
+  debt_profiles_by_archetype:
+    student:             {prob: 0.60, types: [student_loan],                        principal: [5000,   30000]}
+    academic_researcher: {prob: 0.35, types: [student_loan, mortgage],              principal: [8000,   80000]}
+    remote_employee:     {prob: 0.45, types: [mortgage, personal_loan],             principal: [50000,  300000]}
+    healthcare_worker:   {prob: 0.45, types: [mortgage, student_loan],              principal: [30000,  250000]}
+    freelancer:          {prob: 0.35, types: [business_loan, personal_loan],        principal: [5000,   40000]}
+    frequent_traveler:   {prob: 0.25, types: [credit_card_debt],                    principal: [2000,   20000]}
+    retiree:             {prob: 0.05, types: [personal_loan],                       principal: [1000,   10000]}
+    gig_worker:          {prob: 0.50, types: [vehicle_loan, personal_loan],         principal: [5000,   25000]}
+    parent_caregiver:    {prob: 0.55, types: [mortgage, personal_loan],             principal: [80000,  350000]}
+    tradesperson:        {prob: 0.40, types: [vehicle_loan, business_loan],         principal: [10000,  60000]}
+    entrepreneur:        {prob: 0.60, types: [business_loan, credit_line],          principal: [20000,  200000]}
+    expat:               {prob: 0.30, types: [personal_loan],                       principal: [5000,   30000]}
+
+  # Principal [lo, hi] and repayment term per loan type (replaces the archetype principal range).
+  # A mortgage needs an owned home; a renter's mortgage draw becomes a personal loan.
+  loan_types:
+    mortgage:         {principal: [80000, 400000], term_months: 300}
+    student_loan:     {principal: [5000, 40000],   term_months: 120}
+    personal_loan:    {principal: [3000, 25000],   term_months: 60}
+    vehicle_loan:     {principal: [5000, 25000],   term_months: 60}
+    business_loan:    {principal: [10000, 150000], term_months: 120}
+    credit_line:      {principal: [5000, 50000],   term_months: 60}
+    credit_card_debt: {principal: [1000, 12000],   term_months: 36}
+
+  # Monthly medication cost estimate (locale currency) — used as base for ±10% noise
+  medication_base_prices:
+    migraine:     28.0
+    hypertension: 18.0
+    anxiety:      22.0
+    diabetes:     35.0
+    insomnia:     15.0
+    depression:   20.0
+
+  # Weekend leisure transactions by archetype — generic labels, locale-appropriate amounts
+  archetype_weekend_transactions:
+    academic_researcher:
+      - {merchant: "Restaurant",       category: dining,        amount: 28.0}
+      - {merchant: "Café",             category: dining,        amount: 6.50}
+      - {merchant: "Bookshop",         category: books,         amount: 18.0}
+      - {merchant: "Museum / Gallery", category: entertainment, amount: 14.0}
+      - {merchant: "Cinema",           category: entertainment, amount: 12.0}
+    remote_employee:
+      - {merchant: "Restaurant",       category: dining,        amount: 32.0}
+      - {merchant: "Café",             category: dining,        amount: 7.50}
+      - {merchant: "Supermarket",      category: grocery,       amount: 65.0}
+      - {merchant: "Cinema",           category: entertainment, amount: 12.0}
+      - {merchant: "Sports Shop",      category: sports,        amount: 45.0}
+    frequent_traveler:
+      - {merchant: "Airport Lounge",   category: travel,        amount: 40.0}
+      - {merchant: "Restaurant",       category: dining,        amount: 55.0}
+      - {merchant: "Duty Free",        category: shopping,      amount: 85.0}
+      - {merchant: "Hotel Bar",        category: dining,        amount: 22.0}
+    student:
+      - {merchant: "Fast Food",        category: dining,        amount: 8.50}
+      - {merchant: "Café",             category: dining,        amount: 5.50}
+      - {merchant: "Cinema",           category: entertainment, amount: 10.0}
+      - {merchant: "Bar / Club",       category: entertainment, amount: 25.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 35.0}
+    healthcare_worker:
+      - {merchant: "Restaurant",       category: dining,        amount: 30.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 70.0}
+      - {merchant: "Pharmacy",         category: health,        amount: 22.0}
+      - {merchant: "Café",             category: dining,        amount: 6.50}
+      - {merchant: "Sports Centre",    category: sports,        amount: 35.0}
+    retiree:
+      - {merchant: "Restaurant",       category: dining,        amount: 25.0}
+      - {merchant: "Café",             category: dining,        amount: 5.00}
+      - {merchant: "Garden Centre",    category: garden,        amount: 35.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 55.0}
+      - {merchant: "Cinema",           category: entertainment, amount: 10.0}
+    freelancer:
+      - {merchant: "Café",             category: dining,        amount: 8.00}
+      - {merchant: "Restaurant",       category: dining,        amount: 28.0}
+      - {merchant: "Art Supplies",     category: craft,         amount: 35.0}
+      - {merchant: "Cinema",           category: entertainment, amount: 12.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 60.0}
+    gig_worker:
+      - {merchant: "Petrol Station",   category: fuel,          amount: 55.0}
+      - {merchant: "Fast Food",        category: dining,        amount: 9.50}
+      - {merchant: "Car Wash",         category: vehicle,       amount: 12.0}
+      - {merchant: "Convenience Store", category: grocery,      amount: 18.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 45.0}
+    parent_caregiver:
+      - {merchant: "Children's Clothing", category: clothing,   amount: 45.0}
+      - {merchant: "Toy Shop",         category: toys,          amount: 30.0}
+      - {merchant: "Playground Café",  category: dining,        amount: 14.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 95.0}
+      - {merchant: "Pharmacy",         category: health,        amount: 22.0}
+    tradesperson:
+      - {merchant: "Hardware Store",   category: hardware,      amount: 65.0}
+      - {merchant: "Restaurant",       category: dining,        amount: 22.0}
+      - {merchant: "Sports Bar",       category: dining,        amount: 28.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 70.0}
+      - {merchant: "Petrol Station",   category: fuel,          amount: 60.0}
+    entrepreneur:
+      - {merchant: "Restaurant",       category: dining,        amount: 80.0}
+      - {merchant: "Gym",              category: sports,        amount: 70.0}
+      - {merchant: "Bookshop",         category: books,         amount: 28.0}
+      - {merchant: "Networking Event", category: professional,  amount: 35.0}
+      - {merchant: "Coffee Shop",      category: dining,        amount: 12.0}
+    expat:
+      - {merchant: "International Restaurant", category: dining, amount: 38.0}
+      - {merchant: "Language School",  category: education,     amount: 55.0}
+      - {merchant: "Western Union",    category: remittance,    amount: 200.0}
+      - {merchant: "Supermarket",      category: grocery,       amount: 75.0}
+      - {merchant: "Cinema",           category: entertainment, amount: 12.0}
+
+  # Monthly income by income tier (locale currency)
+  # Sources: Statistik Austria 2024 Lohnsteuerstatistik; BLS OES 2024
+  salary:
+    monthly_gross_by_income_tier:
+      low:         1200
+      medium_low:  1900
+      medium:      3200
+      medium_high: 4800
+      high:        7500
+    payday_extra_tx_count: 4
+    freelancer_invoice_interval_days: 30
+    salary_archetypes:      [remote_employee, frequent_traveler, healthcare_worker, academic_researcher, freelancer, gig_worker, parent_caregiver, tradesperson, entrepreneur, expat]
+    pension_archetypes:     [retiree]
+    scholarship_archetypes: [student]
+
+# ── Communication ─────────────────────────────────────────────────────────────
+# email_threads_per_90days: [lo, hi] significant email threads per 90 days; auto-scaled by window_days/90
+# Per-archetype because email volume is highly role-dependent.
+# Sources: Radicati Group 2024 (120 emails/day received, ~25% meaningful for KW);
+#          Thymeflow dataset (Montoya 2016); Adobe Email Usage Study 2019.
+# "Threads" here = distinct conversation threads, not individual messages.
+# Approximate yearly midpoints: entrepreneur ~1,600, remote ~1,400, academic ~1,000,
+#   traveler ~900, healthcare ~750, freelancer ~800, student ~450, retiree ~175.
+# calls_per_layer_per_90days: Dunbar layer → [lo, hi]; auto-scaled by window_days/90
+# Source: Thymeflow dataset (Montoya 2016); Dunbar social signature model
+communication:
+  email_threads_per_90days:
+    academic_researcher: [220, 300]   # ~1,000/yr — grant writing, peer review, teaching, admin
+    remote_employee:     [250, 360]   # ~1,200/yr — Slack-heavy but email still dominant for async
+    frequent_traveler:   [200, 300]   # ~900/yr  — client comms, logistics, follow-ups
+    student:             [90,  160]   # ~450/yr  — coursework, supervisors, student groups
+    healthcare_worker:   [100, 160]   # ~530/yr  — schedules, handovers, training (shift-based, little desk time)
+    retiree:             [35,  70]    # ~175/yr  — personal, medical, community
+    freelancer:          [170, 280]   # ~800/yr  — client proposals, invoices, deliverables
+    gig_worker:          [80,  140]   # ~400/yr  — platform alerts, vehicle/logistics comms
+    parent_caregiver:    [100, 180]   # ~500/yr  — school, family, care providers
+    tradesperson:        [90,  150]   # ~430/yr  — client jobs, suppliers, invoices
+    entrepreneur:        [180, 280]   # ~900/yr — a solo founder: clients, collaborators, advisers, suppliers
+    expat:               [200, 300]   # ~900/yr  — visa/admin, international colleagues, family
+
+  # Email thread message counts
+  messages_per_thread_range: [1, 6]
+  invoice_number_range: [1000, 9999]
+  email_body_amount_range: [50, 500]
+
+  # Doctor call scheduling
+  doctor_call_days_range: [5, 80]
+  doctor_call_duration_seconds: [60, 300]
+
+  calls_per_layer_per_90days:
+    close:        [15, 30]
+    friend:       [8,  20]
+    acquaintance: [2,  8]
+    weak_tie:     [0,  3]
+
+  # Email subject templates per category ({project}, {specialty}, {event}, {city}, {merchant}, {n} substituted)
+  # These are used as fallback when LLM-generated subjects run out.
+  # Expanded to 25-30 per category so even high-volume archetypes get varied subjects.
+  email_subjects_by_category:
+    work:
+      - "Re: {project} — status update"
+      - "Meeting notes from today"
+      - "Draft: {project} proposal v2"
+      - "Action items from sprint review"
+      - "FWD: Invitation to {event}"
+      - "Question about deliverables"
+      - "Re: Review request — {project}"
+      - "Onboarding materials for new team member"
+      - "Re: deadline extension request"
+      - "Weekly digest: {project} progress"
+      - "Heads up: {event} next week"
+      - "Re: contract renewal — please review"
+      - "Input needed: Q4 roadmap"
+      - "Re: budget approval for {project}"
+      - "Thank you for the presentation today"
+      - "Follow-up from yesterday's call"
+      - "Re: shared doc access request"
+      - "Agenda for Thursday's planning meeting"
+      - "Re: {project} — open questions"
+      - "Reminder: submit your timesheets by Friday"
+      - "Re: feedback on {project} draft"
+      - "FWD: {event} speaker confirmation"
+      - "Re: collaboration proposal — {project}"
+      - "Quick question about the deliverable"
+      - "Re: {project} — milestone sign-off needed"
+      - "Summary of decisions from {event}"
+      - "Re: team retrospective notes"
+      - "Updated: {project} risk register"
+      - "Agenda for the {month} planning meeting"
+      - "Re: {month} report — comments"
+      - "Expense report for {month}"
+      - "Re: {month} figures"
+      - "Re: slides for {event}"
+      - "Re: travel arrangements for {event}"
+      - "Re: room booking for {event}"
+      - "Notes from {event}"
+      - "Re: next steps after {event}"
+      - "Re: introduction — possible collaboration"
+      - "Re: request for a short call this week"
+      - "Re: draft for your comments"
+      - "Re: updated timeline"
+      - "Re: question about the invoice"
+      - "Re: data access request"
+      - "Out of office until Monday"
+      - "Re: schedule change next week"
+      - "Re: minutes and decisions"
+    # Health, financial, shopping and personal templates pair the subject with its body. `anchor`
+    # ties the thread to a record of the persona: appointment (next or last), medication, refill,
+    # purchase (card payment), recurring (monthly charge), order (online order), bill (utility bill),
+    # salary (salary payment). Values: {specialty}, {medication}, {pharmacy}, {doctor}, {merchant},
+    # {amount}, {currency}, {n} (order or invoice number), {date}, {month}, {year}, {balance}, {city}.
+    # `sender: doctor` = the general practitioner; other health mail comes from the clinic (no
+    # contact). `sender: partner` / `family` = that relation only. Caps: realism.email_subject_caps.
+    health:
+      - {subject: "Appointment confirmation — {specialty}", anchor: appointment_next, body: "Your appointment at {specialty} on {date} is confirmed. Please bring your insurance card."}
+      - {subject: "Prescription renewal reminder", anchor: medication, sender: doctor, body: "Your repeat prescription for {medication} is due for renewal. Please book a review with {doctor} if anything has changed."}
+      - {subject: "Re: Lab results — {specialty}", anchor: appointment_last, body: "Your lab results from {date} are ready. The {specialty} team will go through them at your next visit."}
+      - {subject: "Follow-up appointment — {specialty}", anchor: appointment_last, body: "Please book a follow-up appointment at {specialty} within the next weeks."}
+      - {subject: "Medication delivery confirmation", anchor: medication, body: "Your {medication} has been delivered."}
+      - {subject: "Patient portal: new message from your doctor", sender: doctor, body: "You have a new message from {doctor} in the patient portal."}
+      - {subject: "Re: referral to {specialty}", anchor: appointment_next, sender: doctor, body: "Your referral to {specialty} has been sent. The clinic will confirm the date."}
+      - {subject: "Re: test results available", anchor: appointment_last, body: "Your test results from {date} are available in the patient portal."}
+      - {subject: "Insurance pre-authorization for {specialty}", anchor: appointment_next, body: "Your insurance has approved the {specialty} visit on {date}."}
+      - {subject: "Health check-up reminder", sender: doctor, body: "Your annual check-up is due. Please book an appointment with {doctor}."}
+      - {subject: "Re: prescription — ready for collection", anchor: refill, body: "Your prescription for {medication} is ready for collection at {pharmacy}."}
+      - {subject: "Medical history request — please complete form", sender: doctor, body: "Please complete the medical history form before your next visit to {doctor}."}
+      - {subject: "Re: sick note for employer", sender: doctor, body: "Your sick note is attached as requested."}
+    personal:
+      - {subject: "Re: Weekend plans", body: "Are you free on Saturday? We could meet in {city}."}
+      - {subject: "Birthday dinner — are you coming?", body: "We are having a birthday dinner on Friday evening. Let me know if you can come."}
+      - {subject: "Re: How are you doing?", body: "Just checking in. Hope things are going well on your end."}
+      - {subject: "Photos from the weekend", body: "Here are the photos from the weekend."}
+      - {subject: "Reminder: dinner this Friday", body: "Dinner is at seven on Friday. See you there."}
+      - {subject: "Re: catch up soon?", body: "It has been a while. Shall we meet for a coffee next week?"}
+      - {subject: "Re: summer holiday plans", body: "Have you decided on the summer yet? Let me know your dates."}
+      - {subject: "Family newsletter", sender: family, body: "News from the family this month, with a few photos."}
+      - {subject: "Re: congratulations on the news", body: "Congratulations! That is great news."}
+      - {subject: "Invitation: garden party — RSVP by Friday", body: "We are having a garden party on Saturday afternoon. Please reply by Friday."}
+      - {subject: "Re: housesitting while I'm away", body: "Could you water the plants while I am away next week?"}
+      - {subject: "Re: happy anniversary — let's celebrate", sender: partner, body: "Happy anniversary. I booked a table for us on Saturday."}
+      - {subject: "Re: lunch on Sunday?", body: "Would Sunday lunch suit you? Around one o'clock."}
+      - {subject: "Re: concert tickets", body: "I got two tickets for the concert next month. Are you in?"}
+      - {subject: "Re: book recommendation", body: "Here is the book I mentioned. I think you will like it."}
+      - {subject: "Re: moving dinner to next week", body: "Can we move dinner to next week? Something came up."}
+      - {subject: "Re: walk on Saturday", body: "Shall we go for a walk on Saturday morning if the weather holds?"}
+      - {subject: "Re: the recipe you asked for", body: "Here is the recipe from last time."}
+      - {subject: "Re: film night", body: "Film night at my place on Thursday?"}
+      - {subject: "Re: holiday plans for December", body: "What are your plans for the holidays in December?"}
+      - {subject: "Re: thanks for dinner", body: "Thanks again for dinner, it was a lovely evening."}
+      - {subject: "Re: coffee next week?", body: "Are you free for a coffee next week?"}
+      - {subject: "Re: borrowing your drill", body: "Could I borrow your drill this weekend?"}
+      - {subject: "Re: market on Saturday", body: "Are you going to the market on Saturday? We could go together."}
+      - {subject: "Re: plans for {month}", body: "What are you up to in {month}? We should find a free evening."}
+      - {subject: "Photos from {month}", body: "A few photos from {month}, as promised."}
+      - {subject: "Re: dinner in {month}?", body: "Shall we have dinner sometime in {month}?"}
+      - {subject: "Re: visiting in {month}", body: "Would a visit in {month} suit you?"}
+      - {subject: "Re: catching up in {month}", body: "Let us catch up in {month}. Which weekend works for you?"}
+    financial:
+      - {subject: "Your monthly statement is ready", body: "Your statement for {month} is ready. Closing balance: {balance} {currency}."}
+      - {subject: "Payment confirmation — {merchant}", anchor: purchase, body: "Your card payment of {amount} {currency} to {merchant} on {date} was successful."}
+      - {subject: "Invoice #{n} from {merchant}", anchor: bill, body: "Invoice #{n} from {merchant} for {amount} {currency} is attached."}
+      - {subject: "Subscription renewal notice", anchor: recurring, body: "Your subscription with {merchant} renews on {date} for {amount} {currency}."}
+      - {subject: "Tax document available", body: "A new tax document is available in your online banking."}
+      - {subject: "Direct debit notice — {merchant}", anchor: bill, body: "{merchant} will collect {amount} {currency} by direct debit on {date}."}
+      - {subject: "Re: account security alert", body: "We noticed a new sign-in to your online banking on {date}. If this was you, no action is needed."}
+      - {subject: "Your salary slip for this month", anchor: salary, body: "Your payslip for {month} is available. Net pay: {amount} {currency}."}
+      - {subject: "Re: mortgage statement {year}", body: "Your mortgage statement for {year} is available in online banking."}
+      - {subject: "Annual tax summary ready to download", body: "Your annual tax summary for {year} is ready to download."}
+      - {subject: "Re: insurance renewal — action required", body: "Your policy renews on {date}. Please review the new premium of {amount} {currency}."}
+      - {subject: "Refund processed — {merchant}", anchor: purchase, body: "A refund of {amount} {currency} from {merchant} has been credited to your account."}
+      - {subject: "New e-bill from {merchant}", anchor: bill, body: "Your bill from {merchant} for {amount} {currency} is ready."}
+      - {subject: "Annual pension statement", body: "Your annual pension statement for {year} is available."}
+      - {subject: "Card payment notification — {merchant}", anchor: purchase, body: "{amount} {currency} were charged by {merchant} on {date}."}
+    shopping:
+      - {subject: "Your order has been shipped — {merchant}", anchor: order, body: "Your order #{n} from {merchant} has been shipped. Order total: {amount} {currency}."}
+      - {subject: "Delivery confirmation from {merchant}", anchor: order, body: "Your order #{n} from {merchant} was delivered on {date}."}
+      - {subject: "Re: Return request #{n}", anchor: order, body: "We received your return request #{n} for your order from {merchant}. A refund of {amount} {currency} will follow."}
+      - {subject: "{merchant}: your package is arriving today", anchor: order, body: "Your package from {merchant} (order #{n}) arrives today."}
+      - {subject: "Order confirmation — {merchant}", anchor: order, body: "Thank you for your order #{n} from {merchant}. Total: {amount} {currency}."}
+      - {subject: "Your wishlist item is back in stock", anchor: order, body: "An item on your wishlist at {merchant} is back in stock."}
+      - {subject: "Review your recent purchase from {merchant}", anchor: order, body: "How was your order #{n} from {merchant}? Leave a review."}
+      - {subject: "Re: damaged item — return label enclosed", anchor: order, body: "Sorry that your order #{n} from {merchant} arrived damaged. A return label is attached."}
+      - {subject: "Special offer from {merchant} — 20% off", anchor: order, body: "{merchant}: 20% off selected items this week."}
+      - {subject: "Order #{n} dispatched", anchor: order, body: "Order #{n} from {merchant} has been dispatched."}
+      - {subject: "Re: exchange request #{n}", anchor: order, body: "Your exchange request #{n} for the order from {merchant} has been approved."}
+
+  # Work subjects and bodies for archetypes without office work (replace the generic work pool).
+  email_subjects_work_by_archetype:
+    student:
+      - "Re: {project} — group meeting"
+      - "Seminar paper feedback"
+      - "Exam registration confirmation"
+      - "Library loan due soon"
+      - "Re: thesis supervision appointment"
+      - "Course enrolment for next semester"
+      - "Re: tutorial slides"
+      - "Lecture moved to another room"
+      - "Re: study group this week"
+      - "Semester fee payment reminder"
+      - "Re: internship application"
+      - "Student union newsletter"
+      - "Re: presentation slides for Thursday"
+      - "Grade published in the student portal"
+      - "Re: reading list question"
+      - "Re: group presentation slides"
+      - "Office hours moved to Wednesday"
+      - "Re: lab booking for next week"
+      - "Re: exam timetable"
+      - "Re: borrowing your lecture notes"
+      - "Re: essay extension"
+      - "Re: library study room booking"
+      - "Course feedback survey"
+    gig_worker:
+      - "Your weekly earnings summary"
+      - "Re: delivery zone change"
+      - "Vehicle inspection reminder"
+      - "Platform policy update"
+      - "Re: account verification"
+      - "Shift slots for next week"
+      - "Re: missing tip on order #{n}"
+      - "Rider safety briefing"
+      - "Re: insurance certificate upload"
+      - "Peak-hour bonus this weekend"
+      - "Re: customer complaint #{n}"
+      - "Vehicle service booking confirmed"
+      - "Re: payout delayed"
+      - "Your rating for this month"
+      - "Re: helmet and bag replacement"
+      - "Re: cash-out request"
+      - "New delivery area opening"
+      - "Re: app login problem"
+      - "Re: tax summary for drivers"
+      - "Re: delivery bag deposit"
+      - "Re: shift slot cancelled"
+    tradesperson:
+      - "Quote request — bathroom refit"
+      - "Re: invoice #{n} for completed work"
+      - "Supplier order confirmation #{n}"
+      - "Re: site visit on Thursday"
+      - "Materials delivery window"
+      - "Re: boiler service appointment"
+      - "Re: kitchen fitting start date"
+      - "Certification renewal reminder"
+      - "Re: change to the job specification"
+      - "Payment received — thank you"
+      - "Re: warranty claim #{n}"
+      - "Re: tile samples"
+      - "Van service booked"
+      - "Re: quote for the extension"
+      - "Re: payment schedule"
+      - "Re: access to the property on Monday"
+      - "Re: skip hire booking"
+      - "Re: building regulations sign-off"
+      - "Re: revised quote"
+      - "Re: snagging list"
+      - "Trade counter order ready for collection"
+    healthcare_worker:
+      - "Rota for next month"
+      - "Re: shift swap request"
+      - "CME seminar registration"
+      - "Re: ward meeting minutes"
+      - "Mandatory training due"
+      - "Re: handover notes"
+      - "Staff briefing: new protocol"
+      - "Re: on-call schedule"
+      - "Re: annual leave request"
+      - "Infection control update"
+      - "Re: {project} — audit data"
+      - "Re: cover for Saturday"
+      - "Department meeting agenda"
+      - "Re: equipment order"
+      - "Re: training slot confirmed"
+      - "Re: new discharge checklist"
+      - "Clinical audit results"
+      - "Re: holiday rota"
+      - "Re: staff room move"
+      - "Re: student placement next month"
+  # Locale work pools (replace the archetype pool there): US hospital vocabulary.
+  email_subjects_work_by_locale:
+    US:
+      healthcare_worker:
+        - "Schedule for next month"
+        - "Re: shift swap request"
+        - "CME credit reminder"
+        - "Re: unit meeting minutes"
+        - "Annual compliance training due"
+        - "Re: handoff notes"
+        - "Staff huddle: new protocol"
+        - "Re: on-call schedule"
+        - "Re: PTO request"
+        - "Infection prevention update"
+        - "Re: {project} — quality data"
+        - "Re: charting backlog"
+        - "Re: credentialing renewal"
+        - "Department meeting agenda"
+        - "Re: cover for Saturday shift"
+        - "EHR downtime notice"
+        - "Re: patient satisfaction survey results"
+        - "Re: new discharge checklist"
+        - "Re: equipment order"
+        - "Re: student rotation next month"
+  email_bodies_work_by_archetype:
+    student:
+      - "Can we meet before the seminar to go through the slides?"
+      - "The reading for next week is on the course page."
+      - "Your submission was received. Feedback follows within two weeks."
+    gig_worker:
+      - "Your payout for last week has been processed."
+      - "The delivery zone map changes from Monday."
+      - "Please upload a valid insurance certificate before your next shift."
+      - "Your earnings statement for last week is in the app."
+    tradesperson:
+      - "Please find the quote attached. Materials are included."
+      - "The materials will be delivered on {date}."
+      - "Payment for the completed work was received. Thank you."
+    healthcare_worker:
+      - "The rota for next month is on the staff portal."
+      - "Please confirm the shift swap by Friday."
+      - "Notes from today's {meeting} are on the ward drive."
+      - "Can you cover the shift on Saturday? Let me know by Thursday."
+      - "The updated checklist is attached. Please read it before your next shift."
+  # Personal subjects added for an archetype.
+  email_subjects_personal_by_archetype:
+    retiree:
+      - {subject: "Re: club meeting next week", body: "The club meets on Tuesday at the usual time."}
+      - {subject: "Volunteer rota for next month", body: "The volunteer rota for next month is attached."}
+      - {subject: "Re: walking group on Sunday", body: "The walking group meets at ten on Sunday."}
+      - {subject: "Community centre newsletter", body: "This month at the community centre: courses, talks and the summer fair."}
+      - {subject: "Re: book club pick", body: "Next month's book is on the list. See you at the meeting."}
+      - {subject: "Re: choir rehearsal", body: "Rehearsal is moved to Thursday this week."}
+
+  # Work mail bodies are written about their subject (realism.work_body): a notice states the subject,
+  # a colleague's reply discusses it. No body names an event that is not in the calendar.
+  work_body_parts:
+    notice_open: ["Update — {topic}.", "Notice: {topic}.", "{topic}: the details are now available.",
+                  "Information on “{topic}”.", "New in your account: {topic}."]
+    notice_detail: ["The details are in the portal.", "No action is needed unless something is wrong.",
+                    "Please check the details before your next working day.", "Reply to this message if you have questions.",
+                    "The full information is attached.", "You can review it in your account.",
+                    "Contact the office if anything is unclear."]
+    greeting: ["Hi", "Hello", "Morning", "Hi there", "Good afternoon"]
+    reply_open: ["about “{topic}”:", "following up on “{topic}”:", "a quick note on “{topic}”:",
+                 "regarding “{topic}”:", "on “{topic}” —", "picking up “{topic}”:"]
+    reply_ask: ["could you confirm by {day}?", "I have added my comments; can you take a look by {day}?",
+                "does {day} morning work for you?", "let me know if anything is missing.",
+                "I can take this on next week if that helps.", "can we settle it on {day}?",
+                "I have sent the details to the others as well.", "is there anything you need from me before {day}?",
+                "I think we are nearly there; one open point remains.", "shall we go through it briefly on {day}?",
+                "I checked it again and it looks fine to me.", "the numbers changed slightly, see the attachment."]
+    sign_off: ["Thanks,", "Best,", "Cheers,", "Kind regards,", "Thank you,", "See you soon,"]
+    # One sentence naming a record of the persona (realism.grounded_sentence); meetings with outsiders
+    # (an interview, a pitch, a client or patient) are no place to settle a colleague's topic.
+    grounded_meeting_exclude: "(?i)interview|candidate|pitch|investor|client|customer|patient|birthday|dinner|lunch"
+    grounded:
+      meeting_past: ["We went through it at the {meeting} on {date}.", "It came up at the {meeting} on {date}.",
+                     "Following the {meeting} on {date}, I made the changes we agreed.",
+                     "After the {meeting} on {date} the main question is settled."]
+      meeting_next: ["Let's close it at the {meeting} on {date}.", "I have put it on the list for the {meeting} on {date}.",
+                     "We can decide at the {meeting} on {date}.", "I will bring a short summary to the {meeting} on {date}."]
+      document: ["I have updated {doc} accordingly.", "The latest version is in {doc}.",
+                 "I left two comments in {doc}.", "The figures are in {doc}.", "I added a section to {doc}."]
+      project: ["It is one of the open items for {project}.", "It affects the {project} timeline.",
+                "The {project} team needs it before the next step.", "This keeps {project} on track."]
+  # Work contacts who never send generic work mail (they appear only in their own meetings' follow-ups),
+  # and the persona's own service providers (a child's paediatrician, a tax advisor, a lawyer)
+  work_mail_sender_exclude: "(?i)customer|candidate|applicant|investor|supplier|vendor|patient|client contact|teacher|lehrer|enseignant|school|organi[sz]er|community|local contact|coach|neighbo|club|p(?:a)?ediatrician|kinderärzt|pédiatre|tax advis|steuerberat|accountant|lawyer|solicitor|notary|notar|landlord|nanny|babysitter|childminder"
+
+  # Archetypal work-related event names for email subject personalization
+  archetype_work_events:
+    academic_researcher: ["Research Symposium", "Grant Review", "PhD Defence", "ECAI 2026", "NeurIPS Workshop", "Journal Club"]
+    remote_employee:     ["Sprint Demo", "All-Hands", "Product Launch", "Quarterly Review", "OKR Planning"]
+    frequent_traveler:   ["Sales Conference", "Client Summit", "Trade Fair", "Road Show", "Kickoff Meeting"]
+    student:             ["Thesis Submission", "Study Group", "Exam Week", "Seminar", "Tutorial"]
+    healthcare_worker:   ["Clinical Training", "Ward Handover", "CME Seminar", "Morbidity Review", "Staff Briefing"]
+    retiree:             ["Club Meeting", "Volunteer Day", "Reunion", "Community Event", "AGM"]
+    freelancer:          ["Client Kickoff", "Design Sprint", "Networking Event", "Project Handover", "Discovery Call"]
+    gig_worker:          ["Platform Update", "Driver Orientation", "Vehicle Inspection", "Earnings Review"]
+    parent_caregiver:    ["School Open Day", "Parent Committee", "Family Gathering", "Care Review Meeting"]
+    tradesperson:        ["Site Inspection", "Client Consultation", "Trade Fair", "Skills Assessment"]
+    entrepreneur:        ["Client Pitch", "Investor Pitch", "Product Demo", "Networking Event", "Accelerator Session"]
+    expat:               ["Visa Renewal", "Expat Meetup", "Home Visit", "Tax Filing", "Language Course"]
+
+# ── Health flare days (affects sensor readings) ────────────────────────────
+# flare_frequency_per_90days: how many flare days per 90-day window per condition
+# On a flare day, step count and sleep are dramatically different.
+# Sources: Migraine Research Foundation 2023; NIMH anxiety stats; Stubbs 2017
+flares:
+  # Conditions whose flares keep the person at home: only these force low
+  # step counts and skip gym/park/commute visits. Other flares keep their
+  # sleep/HR effects but leave steps and routine visits normal.
+  immobilising: [migraine, depression]
+  frequency_per_90days:
+    migraine:     8    # ~2-3 attacks/month
+    anxiety:      6    # high-anxiety episodes per 90 days
+    depression:   5    # depressive episode days per 90 days
+    insomnia:     12   # severely disrupted nights per 90 days
+    hypertension: 2    # hypertensive episodes
+    diabetes:     3    # hypoglycemic events
+  step_fraction:        0.12   # steps on flare day = normal_steps * this
+  flare_duration_days:  2      # each flare lasts this many days
+  sleep_hours_on_flare:
+    migraine:     10.5   # oversleeping / bed rest during attack
+    anxiety:       4.0   # sleep disruption
+    depression:   11.0   # hypersomnia
+    insomnia:      3.2   # severe insomnia night
+    hypertension:  7.0   # mild disruption
+    diabetes:      7.5   # mild disruption
+  hr_elevation_on_flare:   # extra BPM added on flare day
+    migraine:     0
+    anxiety:      15
+    depression:   0
+    insomnia:     8
+    hypertension: 12
+    diabetes:     5
+
+# ── Life events (temporal dynamics over multi-year windows) ───────────────
+# Probabilities apply to ANY persona over the full timeline window.
+# All dates are sampled as offsets from timeline_anchor + appt_offset_days.
+# Events appear in private_truth; their downstream effects appear in observed_pkg
+# (new medication refills, salary step-change) creating before/after inference paths.
+#
+# Sources: WHO Global Health Estimates (condition incidence); ONS ASHE 2024 (job change rate ~17%/yr)
+life_events:
+  # Probability that a persona develops an additional condition during the window
+  condition_onset_prob: 0.30
+
+  # Offset range within the timeline window for condition onset date
+  condition_onset_min_days: 90
+  condition_onset_max_days_fraction: 0.70   # up to 70% of window_days
+
+  # Probability of a job / employer change during the window
+  job_change_prob: 0.20
+
+  # Offset range for the job change date
+  job_change_min_days: 60
+  job_change_max_days_fraction: 0.65
+
+  # Salary change on job change (uniform multiplier [lo, hi])
+  job_change_salary_multiplier_lo: 0.85
+  job_change_salary_multiplier_hi: 1.40
+
+# ── Fallback narrative templates ──────────────────────────────────────────
+# Rule-based narrative used when LLM is unavailable.
+# archetype_meetings and archetype_documents are archetype-specific, not locale-specific.
+# Travel destinations are locale-specific — see locales/XX.yaml archetype_travel
+fallback_narrative:
+  archetype_meetings:
+    academic_researcher:
+      - {title: "Research Group Meeting",      category: work,     duration_h: 1}
+      - {title: "Paper Review Session",        category: work,     duration_h: 2}
+      - {title: "Grant Planning Meeting",      category: work,     duration_h: 1}
+      - {title: "Conference Call",             category: work,     duration_h: 1}
+    remote_employee:
+      - {title: "Sprint Planning",             category: work,     duration_h: 2}
+      - {title: "Daily Standup",               category: work,     duration_h: 1}
+      - {title: "Product Roadmap Review",      category: work,     duration_h: 1}
+      - {title: "1:1 with Manager",            category: work,     duration_h: 1}
+    frequent_traveler:
+      - {title: "Client Onboarding Call",      category: work,     duration_h: 1}
+      - {title: "Sales Pipeline Review",       category: work,     duration_h: 2}
+      - {title: "Regional Team Sync",          category: work,     duration_h: 1}
+      - {title: "Quarterly Business Review",   category: work,     duration_h: 3}
+    student:
+      - {title: "Thesis Supervisor Meeting",   category: work,     duration_h: 1}
+      - {title: "Study Group Session",         category: work,     duration_h: 2}
+      - {title: "Lab Tutorial",                category: work,     duration_h: 2}
+      - {title: "Lecture: Advanced Topics",    category: work,     duration_h: 2}
+    healthcare_worker:
+      - {title: "Ward Round",                  category: work,     duration_h: 2}
+      - {title: "Shift Handover",              category: work,     duration_h: 1}
+      - {title: "Clinical Case Discussion",    category: work,     duration_h: 1}
+      - {title: "Staff Meeting",               category: work,     duration_h: 1}
+    retiree:
+      - {title: "Volunteer Committee Meeting", category: personal, duration_h: 1}
+      - {title: "Book Club",                   category: personal, duration_h: 2}
+      - {title: "Community Centre Event",      category: personal, duration_h: 2}
+    freelancer:
+      - {title: "Client Project Kickoff",      category: work,     duration_h: 1}
+      - {title: "Design Review",               category: work,     duration_h: 2}
+      - {title: "Freelancer Network Meetup",   category: personal, duration_h: 2}
+    gig_worker:
+      - {title: "Vehicle Check",               category: work,     duration_h: 1}
+      - {title: "Platform Driver Meeting",     category: work,     duration_h: 1}
+    parent_caregiver:
+      - {title: "School Parent Evening",       category: personal, duration_h: 2}
+      - {title: "Sprint Planning",             category: work,     duration_h: 2}
+      - {title: "Pediatrician Appointment",    category: personal, duration_h: 1}
+      - {title: "Team Sync",                   category: work,     duration_h: 1}
+    tradesperson:
+      - {title: "Client Site Visit",           category: work,     duration_h: 2}
+      - {title: "Supplier Meeting",            category: work,     duration_h: 1}
+      - {title: "Job Quote Consultation",      category: work,     duration_h: 1}
+    entrepreneur:
+      - {title: "Investor Pitch",              category: work,     duration_h: 2}
+      - {title: "Product Strategy Session",    category: work,     duration_h: 3}
+      - {title: "1:1 with Co-founder",         category: work,     duration_h: 1}
+      - {title: "Hiring Interview",            category: work,     duration_h: 1}
+    expat:
+      - {title: "Cross-Timezone Team Call",    category: work,     duration_h: 1}
+      - {title: "Local Expat Meetup",          category: personal, duration_h: 2}
+      - {title: "Language Exchange Session",   category: personal, duration_h: 2}
+      - {title: "Project Review Call",         category: work,     duration_h: 1}
+
+  archetype_documents:
+    academic_researcher:
+      - {filename: "literature_review.pdf",         about: "related work survey",                  sensitivity: normal}
+      - {filename: "experiment_results.xlsx",       about: "benchmark experiment results",          sensitivity: normal}
+      - {filename: "grant_draft_v2.docx",           about: "grant proposal draft",                 sensitivity: confidential}
+      - {filename: "paper_draft_iswc.tex",          about: "conference paper draft",               sensitivity: normal}
+      - {filename: "reviewer_comments.txt",         about: "peer review feedback notes",           sensitivity: normal}
+      - {filename: "phd_student_progress.pdf",      about: "PhD student progress evaluation",      sensitivity: confidential}
+      - {filename: "dataset_annotations.csv",       about: "annotated benchmark dataset",          sensitivity: normal}
+    remote_employee:
+      - {filename: "project_spec_v2.docx",          about: "project specification",                sensitivity: normal}
+      - {filename: "architecture_notes.md",         about: "system design notes",                  sensitivity: confidential}
+      - {filename: "sprint_retro_q1.md",            about: "sprint retrospective notes",           sensitivity: normal}
+      - {filename: "api_documentation.md",          about: "internal API reference",               sensitivity: confidential}
+      - {filename: "performance_review_draft.docx", about: "annual performance review draft",      sensitivity: confidential}
+      - {filename: "onboarding_guide.pdf",          about: "new team member onboarding materials", sensitivity: normal}
+    frequent_traveler:
+      - {filename: "client_proposal.pptx",          about: "client engagement presentation",       sensitivity: confidential}
+      - {filename: "travel_expenses_q1.xlsx",       about: "Q1 expense report",                    sensitivity: normal}
+      - {filename: "client_contract_nda.pdf",       about: "NDA and engagement contract",          sensitivity: confidential}
+      - {filename: "deal_pipeline_q2.xlsx",         about: "sales pipeline and revenue targets",   sensitivity: confidential}
+      - {filename: "market_analysis.pptx",          about: "competitive landscape analysis",       sensitivity: normal}
+      - {filename: "travel_receipts_apr.pdf",       about: "hotel and flight receipts",            sensitivity: normal}
+    student:
+      - {filename: "thesis_chapter2.docx",          about: "thesis chapter 2 draft",               sensitivity: normal}
+      - {filename: "lecture_notes_week5.pdf",       about: "lecture notes week 5",                 sensitivity: normal}
+      - {filename: "lab_report_exp3.docx",          about: "laboratory experiment 3 report",       sensitivity: normal}
+      - {filename: "exam_preparation.pdf",          about: "exam prep flashcards and summaries",   sensitivity: normal}
+      - {filename: "supervisor_meeting_notes.docx", about: "thesis supervisor meeting notes",      sensitivity: normal}
+      - {filename: "scholarship_application.pdf",   about: "scholarship application and statement",sensitivity: confidential}
+    healthcare_worker:
+      - {filename: "shift_schedule.pdf",            about: "monthly shift schedule",               sensitivity: normal}
+      - {filename: "clinical_guidelines.pdf",       about: "clinical practice reference",          sensitivity: normal}
+      - {filename: "patient_care_protocol.pdf",     about: "anonymised patient care protocol",     sensitivity: confidential}
+      - {filename: "cme_course_slides.pptx",        about: "continuing medical education slides",  sensitivity: normal}
+      - {filename: "incident_report_draft.docx",    about: "clinical incident report draft",       sensitivity: confidential}
+      - {filename: "medication_audit.xlsx",         about: "medication reconciliation audit log",  sensitivity: confidential}
+    retiree:
+      - {filename: "pension_statement.pdf",         about: "annual pension statement",             sensitivity: confidential}
+      - {filename: "travel_itinerary_summer.docx",  about: "summer travel plans and bookings",     sensitivity: normal}
+      - {filename: "volunteer_schedule.docx",       about: "volunteer organisation schedule",      sensitivity: normal}
+      - {filename: "tax_return_draft.pdf",          about: "annual tax return draft",              sensitivity: confidential}
+      - {filename: "medical_history_summary.pdf",   about: "personal medical history summary",     sensitivity: confidential}
+      - {filename: "family_genealogy_notes.docx",   about: "family history and genealogy research",sensitivity: normal}
+    freelancer:
+      - {filename: "client_brief.pdf",              about: "client project requirements brief",    sensitivity: confidential}
+      - {filename: "invoice_march.docx",            about: "March invoice",                        sensitivity: normal}
+      - {filename: "portfolio_2024.pdf",            about: "professional portfolio",               sensitivity: normal}
+      - {filename: "project_timeline.xlsx",         about: "project milestones and deadlines",     sensitivity: normal}
+      - {filename: "subcontractor_agreement.pdf",   about: "subcontractor NDA and contract",       sensitivity: confidential}
+      - {filename: "tax_quarterly_estimate.xlsx",   about: "quarterly tax self-assessment",        sensitivity: confidential}
+    gig_worker:
+      - {filename: "vehicle_maintenance_log.xlsx",  about: "vehicle service and mileage log",      sensitivity: normal}
+      - {filename: "platform_earnings_q1.pdf",      about: "gig platform weekly earnings summary", sensitivity: confidential}
+      - {filename: "tax_estimate_gig.xlsx",         about: "estimated tax on gig income",          sensitivity: confidential}
+      - {filename: "insurance_document.pdf",        about: "vehicle and liability insurance",      sensitivity: normal}
+    parent_caregiver:
+      - {filename: "childcare_schedule.docx",       about: "weekly childcare and school schedule", sensitivity: normal}
+      - {filename: "school_report_card.pdf",        about: "child school report",                  sensitivity: confidential}
+      - {filename: "project_spec_v2.docx",          about: "work project specification",           sensitivity: normal}
+      - {filename: "pediatrician_notes.pdf",        about: "child healthcare summary",             sensitivity: confidential}
+      - {filename: "family_budget_2024.xlsx",       about: "household and childcare budget",       sensitivity: confidential}
+    tradesperson:
+      - {filename: "job_quote_client_a.pdf",        about: "project quote for client",             sensitivity: confidential}
+      - {filename: "materials_invoice_march.pdf",   about: "supplier invoice for materials",       sensitivity: normal}
+      - {filename: "work_completion_cert.pdf",      about: "job completion certificate",           sensitivity: normal}
+      - {filename: "tax_advance_q1.xlsx",           about: "quarterly tax advance payment",        sensitivity: confidential}
+      - {filename: "equipment_maintenance.txt",     about: "tool and equipment service notes",     sensitivity: normal}
+    entrepreneur:
+      - {filename: "pitch_deck_v3.pptx",            about: "investor pitch presentation",          sensitivity: confidential}
+      - {filename: "cap_table.xlsx",                about: "company equity and cap table",         sensitivity: confidential}
+      - {filename: "product_roadmap_q2.docx",       about: "Q2 product roadmap",                   sensitivity: confidential}
+      - {filename: "term_sheet_draft.pdf",          about: "investor term sheet draft",            sensitivity: confidential}
+      - {filename: "team_org_chart.pdf",            about: "company organisational chart",         sensitivity: normal}
+      - {filename: "monthly_kpi_report.xlsx",       about: "company KPIs and growth metrics",      sensitivity: confidential}
+    expat:
+      - {filename: "visa_application.pdf",          about: "work visa or residence permit",        sensitivity: confidential}
+      - {filename: "relocation_checklist.docx",     about: "international relocation tasks",       sensitivity: normal}
+      - {filename: "project_spec_intl.docx",        about: "international project specification",  sensitivity: confidential}
+      - {filename: "remittance_record.xlsx",        about: "monthly international transfers home", sensitivity: confidential}
+      - {filename: "rental_contract_at.pdf",        about: "Austrian apartment rental contract",   sensitivity: normal}
+      - {filename: "tax_residency_doc.pdf",         about: "tax residency and double-tax treaty",  sensitivity: confidential}
+
+  condition_health_docs:
+    migraine:     {filename: "migraine_diary.txt",       about: "migraine triggers and symptom log"}
+    hypertension: {filename: "blood_pressure_log.xlsx",  about: "blood pressure monitoring log"}
+    anxiety:      {filename: "therapy_notes.txt",        about: "anxiety management and therapy notes"}
+    diabetes:     {filename: "glucose_tracker.xlsx",     about: "blood glucose and HbA1c log"}
+    insomnia:     {filename: "sleep_diary.txt",          about: "sleep quality and duration log"}
+    depression:   {filename: "mood_journal.txt",         about: "mood tracking and therapy notes"}
+
+# ── LLMP behaviour pillar (rules arm) ──────────────────────────────────────
+# Labels are LLM Persona Ontology (LLMP) concept names; tests assert they resolve.
+behaviour:
+  counts: {goals: [2, 4], needs: [1, 3], extra_interests: [1, 3]}
+  polarity_weights: {likes: 0.55, prefers: 0.15, dislikes: 0.2, avoids: 0.1}
+
+  goals:
+    advance_career: {type: primaryGoal, text: "Advance my career as {job_title}", weights: {academic_researcher: 3, entrepreneur: 3, remote_employee: 2, default: 1}}
+    work_life_balance: {type: primaryGoal, text: "Keep a healthy balance between work and private life", weights: {remote_employee: 3, parent_caregiver: 2, healthcare_worker: 2, default: 1}}
+    save_money: {type: secondaryGoal, text: "Build up savings and keep expenses under control", weights: {student: 3, gig_worker: 3, retiree: 2, default: 1}}
+    stay_healthy: {type: primaryGoal, text: "Stay healthy and fit", weights: {retiree: 3, healthcare_worker: 1, default: 1.5}}
+    learn_skills: {type: learningGoal, text: "Learn new professional skills", weights: {student: 3, freelancer: 2, academic_researcher: 2, default: 1}}
+    publish_results: {type: taskGoal, text: "Finish and publish current work", weights: {academic_researcher: 4, student: 2, default: 0.3}}
+    grow_network: {type: socialGoal, text: "Grow my professional network in {city}", weights: {entrepreneur: 3, freelancer: 3, expat: 2, default: 0.8}}
+    family_time: {type: socialGoal, text: "Spend more time with family and close friends", weights: {parent_caregiver: 4, retiree: 3, expat: 2, default: 1}}
+    settle_in: {type: primaryGoal, text: "Settle in and feel at home in {city}", weights: {expat: 5, student: 1, default: 0.2}}
+    reduce_travel_stress: {type: taskGoal, text: "Make frequent travel less tiring and better organised", weights: {frequent_traveler: 4, entrepreneur: 1, default: 0.3}}
+    protect_privacy: {type: avoidanceGoal, text: "Avoid unnecessary exposure of my personal data", weights: {healthcare_worker: 2, entrepreneur: 1.5, default: 1}}
+    avoid_burnout: {type: avoidanceGoal, text: "Avoid burnout and chronic overwork", weights: {healthcare_worker: 3, gig_worker: 2, entrepreneur: 2, default: 0.8}}
+    steady_income: {type: secondaryGoal, text: "Secure a steady and predictable income", weights: {gig_worker: 4, freelancer: 3, tradesperson: 2, default: 0.7}}
+    find_product: {type: productGoal, text: "Find reliable tools and services that fit my daily routine", weights: {default: 1}}
+    pass_on_craft: {type: socialGoal, text: "Pass on my experience to younger colleagues", weights: {tradesperson: 3, retiree: 2, academic_researcher: 1, default: 0.4}}
+  needs:
+    quiet_focus: {type: activationNeed, text: "Uninterrupted time to concentrate", trigger: "at the start of a demanding task", weights: {academic_researcher: 3, remote_employee: 2, default: 1}}
+    accessible_info: {type: informationNeed, text: "Clear, timely information before deciding", trigger: "when facing an unfamiliar choice", weights: {default: 1.5}}
+    reliable_schedule: {type: functionalNeed, text: "A reliable and predictable schedule", trigger: "when plans change at short notice", weights: {parent_caregiver: 3, healthcare_worker: 2, gig_worker: 1, default: 1}}
+    emotional_support: {type: emotionalNeed, text: "Reassurance and emotional support", trigger: "after a stressful or uncertain event", weights: {student: 2, expat: 2, parent_caregiver: 2, default: 1}}
+    belonging: {type: socialNeed, text: "A sense of belonging to a community", trigger: "after moving or changing role", weights: {expat: 4, student: 2, retiree: 2, default: 0.8}}
+    easy_access: {type: accessibilityNeed, text: "Services that are simple to reach and use", trigger: "when health or mobility is limited", weights: {retiree: 4, default: 0.5}}
+    quick_tools: {type: functionalNeed, text: "Fast tools that save time on routine tasks", trigger: "during busy working periods", weights: {entrepreneur: 2, freelancer: 2, tradesperson: 1, default: 1}}
+    recognition: {type: emotionalNeed, text: "Recognition for the work I do", trigger: "after completing a major piece of work", weights: {academic_researcher: 2, entrepreneur: 1.5, default: 1}}
+    trusted_contacts: {type: socialNeed, text: "Reliable people to ask for help", trigger: "when something unexpected goes wrong", weights: {expat: 2, frequent_traveler: 2, default: 1}}
+    prompt_updates: {type: informationNeed, text: "Prompt updates about changes that affect me", trigger: "while travelling or waiting on a decision", weights: {frequent_traveler: 3, gig_worker: 2, default: 0.8}}
+  interests:
+    cooking: {target: "home cooking", weights: {parent_caregiver: 2, retiree: 2, default: 1}}
+    hiking: {target: "hiking", weights: {frequent_traveler: 2, retiree: 1.5, default: 1}}
+    cycling: {target: "cycling", weights: {default: 1}}
+    photography: {target: "photography", weights: {frequent_traveler: 2, default: 0.8}}
+    gardening: {target: "gardening", weights: {retiree: 3, parent_caregiver: 1.5, default: 0.6}}
+    chess: {target: "chess", weights: {academic_researcher: 2, student: 1.5, default: 0.5}}
+    podcasts: {target: "podcasts", weights: {remote_employee: 2, gig_worker: 2, default: 1}}
+    language_learning: {target: "language learning", weights: {expat: 3, student: 2, frequent_traveler: 1.5, default: 0.7}}
+    football: {target: "football", weights: {tradesperson: 2, gig_worker: 1.5, default: 1}}
+    museums: {target: "museums", weights: {academic_researcher: 2, retiree: 2, default: 0.8}}
+    open_source: {target: "open-source software", weights: {remote_employee: 2, freelancer: 2, student: 1.5, default: 0.4}}
+    yoga: {target: "yoga", weights: {healthcare_worker: 2, parent_caregiver: 1.5, default: 0.8}}
+    diy: {target: "DIY and repairs", weights: {tradesperson: 3, default: 0.7}}
+    board_games: {target: "board games", weights: {student: 2, parent_caregiver: 1.5, default: 0.8}}
+  traits:   # [mean, sd] on the 1-5 scale
+    academic_researcher: {openness: [4.2, 0.7], conscientiousness: [3.9, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.8, 0.7]}
+    remote_employee: {openness: [3.2, 0.7], conscientiousness: [3.8, 0.7], extraversion: [2.7, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.8, 0.7]}
+    frequent_traveler: {openness: [4.0, 0.7], conscientiousness: [3.4, 0.7], extraversion: [3.6, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.6, 0.7]}
+    student: {openness: [3.9, 0.7], conscientiousness: [3.0, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.4, 0.7], neuroticism: [3.2, 0.7]}
+    healthcare_worker: {openness: [3.2, 0.7], conscientiousness: [4.1, 0.7], extraversion: [3.0, 0.7], agreeableness: [4.0, 0.7], neuroticism: [3.1, 0.7]}
+    retiree: {openness: [2.9, 0.7], conscientiousness: [3.4, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.8, 0.7], neuroticism: [2.5, 0.7]}
+    freelancer: {openness: [3.9, 0.7], conscientiousness: [3.5, 0.7], extraversion: [3.2, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.8, 0.7]}
+    gig_worker: {openness: [3.2, 0.7], conscientiousness: [3.2, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.4, 0.7], neuroticism: [3.1, 0.7]}
+    parent_caregiver: {openness: [3.2, 0.7], conscientiousness: [3.8, 0.7], extraversion: [3.0, 0.7], agreeableness: [4.0, 0.7], neuroticism: [3.2, 0.7]}
+    tradesperson: {openness: [2.8, 0.7], conscientiousness: [3.9, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.8, 0.7]}
+    entrepreneur: {openness: [4.0, 0.7], conscientiousness: [3.9, 0.7], extraversion: [3.8, 0.7], agreeableness: [3.0, 0.7], neuroticism: [2.8, 0.7]}
+    expat: {openness: [4.1, 0.7], conscientiousness: [3.4, 0.7], extraversion: [3.5, 0.7], agreeableness: [3.4, 0.7], neuroticism: [3.0, 0.7]}
+    default: {openness: [3.2, 0.7], conscientiousness: [3.4, 0.7], extraversion: [3.0, 0.7], agreeableness: [3.4, 0.7], neuroticism: [2.8, 0.7]}
+  decision:
+    default:
+      risk_attitude: {riskAverse: 0.3, riskNeutral: 0.5, riskSeeking: 0.2}
+      decision_speed: {decisionSpeedSlow: 0.2, decisionSpeedModerate: 0.45, decisionSpeedQuick: 0.28, decisionSpeedImpulsive: 0.07}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.35, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.2}
+      decision_criteria: {costCriterion: 1, privacyCriterion: 1, trustCriterion: 1, usabilityCriterion: 1, efficiencyCriterion: 1}
+    academic_researcher:
+      risk_attitude: {riskAverse: 0.3, riskNeutral: 0.5, riskSeeking: 0.2}
+      decision_speed: {decisionSpeedSlow: 0.4, decisionSpeedModerate: 0.4, decisionSpeedQuick: 0.18, decisionSpeedImpulsive: 0.02}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.4, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.15}
+      decision_criteria: {evidenceCriterion: 3, accuracyCriterion: 2, privacyCriterion: 1}
+    remote_employee:
+      risk_attitude: {riskAverse: 0.3, riskNeutral: 0.5, riskSeeking: 0.2}
+      decision_speed: {decisionSpeedSlow: 0.15, decisionSpeedModerate: 0.45, decisionSpeedQuick: 0.35, decisionSpeedImpulsive: 0.05}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.5, collaborationPreferenceConsultative: 0.4, collaborationPreferenceGroupDecision: 0.1}
+      decision_criteria: {efficiencyCriterion: 2, usabilityCriterion: 2, privacyCriterion: 1}
+    frequent_traveler:
+      risk_attitude: {riskAverse: 0.15, riskNeutral: 0.45, riskSeeking: 0.4}
+      decision_speed: {decisionSpeedSlow: 0.1, decisionSpeedModerate: 0.35, decisionSpeedQuick: 0.45, decisionSpeedImpulsive: 0.1}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.5, collaborationPreferenceConsultative: 0.35, collaborationPreferenceGroupDecision: 0.15}
+      decision_criteria: {speedCriterion: 2, safetyCriterion: 2, certaintyCriterion: 1, costCriterion: 1}
+    student:
+      risk_attitude: {riskAverse: 0.2, riskNeutral: 0.45, riskSeeking: 0.35}
+      decision_speed: {decisionSpeedSlow: 0.15, decisionSpeedModerate: 0.4, decisionSpeedQuick: 0.3, decisionSpeedImpulsive: 0.15}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.3, collaborationPreferenceConsultative: 0.4, collaborationPreferenceGroupDecision: 0.3}
+      decision_criteria: {costCriterion: 3, usabilityCriterion: 2, noveltyCriterion: 1}
+    healthcare_worker:
+      risk_attitude: {riskAverse: 0.5, riskNeutral: 0.4, riskSeeking: 0.1}
+      decision_speed: {decisionSpeedSlow: 0.2, decisionSpeedModerate: 0.5, decisionSpeedQuick: 0.28, decisionSpeedImpulsive: 0.02}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.2, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.35}
+      decision_criteria: {safetyCriterion: 3, complianceCriterion: 2, privacyCriterion: 2, accuracyCriterion: 1}
+    retiree:
+      risk_attitude: {riskAverse: 0.6, riskNeutral: 0.35, riskSeeking: 0.05}
+      decision_speed: {decisionSpeedSlow: 0.5, decisionSpeedModerate: 0.35, decisionSpeedQuick: 0.14, decisionSpeedImpulsive: 0.01}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.3, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.25}
+      decision_criteria: {trustCriterion: 3, accessibilityCriterion: 2, safetyCriterion: 2, costCriterion: 1}
+    freelancer:
+      risk_attitude: {riskAverse: 0.2, riskNeutral: 0.45, riskSeeking: 0.35}
+      decision_speed: {decisionSpeedSlow: 0.15, decisionSpeedModerate: 0.4, decisionSpeedQuick: 0.35, decisionSpeedImpulsive: 0.1}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.55, collaborationPreferenceConsultative: 0.35, collaborationPreferenceGroupDecision: 0.1}
+      decision_criteria: {costCriterion: 2, efficiencyCriterion: 2, userBenefitCriterion: 1}
+    gig_worker:
+      risk_attitude: {riskAverse: 0.3, riskNeutral: 0.45, riskSeeking: 0.25}
+      decision_speed: {decisionSpeedSlow: 0.1, decisionSpeedModerate: 0.35, decisionSpeedQuick: 0.4, decisionSpeedImpulsive: 0.15}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.6, collaborationPreferenceConsultative: 0.3, collaborationPreferenceGroupDecision: 0.1}
+      decision_criteria: {costCriterion: 3, speedCriterion: 2, feasibilityCriterion: 1}
+    parent_caregiver:
+      risk_attitude: {riskAverse: 0.5, riskNeutral: 0.4, riskSeeking: 0.1}
+      decision_speed: {decisionSpeedSlow: 0.25, decisionSpeedModerate: 0.45, decisionSpeedQuick: 0.28, decisionSpeedImpulsive: 0.02}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.15, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.4}
+      decision_criteria: {safetyCriterion: 3, costCriterion: 2, privacyCriterion: 2, userBenefitCriterion: 1}
+    tradesperson:
+      risk_attitude: {riskAverse: 0.35, riskNeutral: 0.5, riskSeeking: 0.15}
+      decision_speed: {decisionSpeedSlow: 0.2, decisionSpeedModerate: 0.4, decisionSpeedQuick: 0.35, decisionSpeedImpulsive: 0.05}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.5, collaborationPreferenceConsultative: 0.4, collaborationPreferenceGroupDecision: 0.1}
+      decision_criteria: {costCriterion: 2, feasibilityCriterion: 2, trustCriterion: 2}
+    entrepreneur:
+      risk_attitude: {riskAverse: 0.1, riskNeutral: 0.35, riskSeeking: 0.55}
+      decision_speed: {decisionSpeedSlow: 0.05, decisionSpeedModerate: 0.3, decisionSpeedQuick: 0.5, decisionSpeedImpulsive: 0.15}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.3, collaborationPreferenceConsultative: 0.4, collaborationPreferenceGroupDecision: 0.3}
+      decision_criteria: {efficiencyCriterion: 2, noveltyCriterion: 2, riskCriterion: 1, costCriterion: 1}
+    expat:
+      risk_attitude: {riskAverse: 0.3, riskNeutral: 0.5, riskSeeking: 0.2}
+      decision_speed: {decisionSpeedSlow: 0.25, decisionSpeedModerate: 0.45, decisionSpeedQuick: 0.28, decisionSpeedImpulsive: 0.02}
+      collaboration_preference: {collaborationPreferenceIndependent: 0.2, collaborationPreferenceConsultative: 0.45, collaborationPreferenceGroupDecision: 0.35}
+      decision_criteria: {complianceCriterion: 2, trustCriterion: 2, privacyCriterion: 1, accessibilityCriterion: 1}
+  constraints:
+    default:
+      must_do: ["protect confidential personal data"]
+      must_not_do: ["share health details with strangers"]
+      should_do: ["review privacy settings regularly"]
+      should_not_do: ["ignore security warnings"]
+      may_do: ["try new tools after checking reviews"]
+    academic_researcher:
+      must_do: ["cite sources accurately", "protect unpublished results"]
+      must_not_do: ["fabricate or misreport data"]
+      should_do: ["back up research data"]
+      should_not_do: ["share drafts before they are ready"]
+      may_do: ["attend conferences abroad"]
+    remote_employee:
+      must_do: ["protect confidential personal data"]
+      must_not_do: ["share health details with strangers"]
+      should_do: ["review privacy settings regularly"]
+      should_not_do: ["ignore security warnings"]
+      may_do: ["try new tools after checking reviews"]
+    frequent_traveler:
+      must_do: ["carry valid travel documents"]
+      must_not_do: ["leave devices unattended"]
+      should_do: ["check in online ahead of travel"]
+      should_not_do: ["use public wifi for banking"]
+      may_do: ["extend trips for leisure"]
+    student:
+      must_do: ["meet course deadlines"]
+      must_not_do: ["plagiarise coursework"]
+      should_do: ["keep a monthly budget"]
+      should_not_do: ["overspend on subscriptions"]
+      may_do: ["take part-time work"]
+    healthcare_worker:
+      must_do: ["maintain patient confidentiality"]
+      must_not_do: ["discuss patients outside of work"]
+      should_do: ["document every shift"]
+      should_not_do: ["skip rest breaks"]
+      may_do: ["swap shifts with colleagues"]
+    retiree:
+      must_do: ["keep regular medical appointments"]
+      must_not_do: ["share bank details by phone"]
+      should_do: ["ask family before big purchases"]
+      should_not_do: ["skip daily walks"]
+      may_do: ["join local clubs"]
+    freelancer:
+      must_do: ["protect confidential personal data"]
+      must_not_do: ["share health details with strangers"]
+      should_do: ["review privacy settings regularly"]
+      should_not_do: ["ignore security warnings"]
+      may_do: ["try new tools after checking reviews"]
+    gig_worker:
+      must_do: ["protect confidential personal data"]
+      must_not_do: ["share health details with strangers"]
+      should_do: ["review privacy settings regularly"]
+      should_not_do: ["ignore security warnings"]
+      may_do: ["try new tools after checking reviews"]
+    parent_caregiver:
+      must_do: ["keep children's data private"]
+      must_not_do: ["leave dependents unsupervised"]
+      should_do: ["plan the week in advance"]
+      should_not_do: ["post children's photos publicly"]
+      may_do: ["use shared family calendars"]
+    tradesperson:
+      must_do: ["protect confidential personal data"]
+      must_not_do: ["share health details with strangers"]
+      should_do: ["review privacy settings regularly"]
+      should_not_do: ["ignore security warnings"]
+      may_do: ["try new tools after checking reviews"]
+    entrepreneur:
+      must_do: ["comply with tax and company law"]
+      must_not_do: ["disclose investor information"]
+      should_do: ["track cash flow weekly"]
+      should_not_do: ["neglect rest entirely"]
+      may_do: ["pivot when the market demands"]
+    expat:
+      must_do: ["keep residence and visa paperwork current"]
+      must_not_do: ["miss registration deadlines"]
+      should_do: ["keep contact with home country"]
+      should_not_do: ["rely on a single contact abroad"]
+      may_do: ["join expat communities"]
+  trait_expressions:
+    openness: {low: "prefers familiar routines", mid: "balances routine and novelty", high: "actively seeks out new ideas and experiences"}
+    conscientiousness: {low: "works spontaneously and loosely planned", mid: "is reasonably organised", high: "plans carefully and follows through"}
+    extraversion: {low: "is reserved and values solitude", mid: "is sociable in moderation", high: "is outgoing and energised by people"}
+    agreeableness: {low: "is direct and sceptical", mid: "is cooperative when it matters", high: "is warm, trusting and accommodating"}
+    neuroticism: {low: "stays calm under pressure", mid: "feels stress at times", high: "worries easily and reacts strongly to setbacks"}
+  descriptions:
+    backstory: ["Aged {age}, this {archetype_label} works as {job_title} in {city}, shaped by years of balancing work with everyday responsibilities.", "Now {age}, this {archetype_label} has built a routine in {city} around the demands of the work as {job_title}."]
+    personal: ["As a {job_title}, this {age}-year-old {archetype_label} approaches daily life with a practical mindset.", "Based in {city}, this {archetype_label} is comfortable with the day-to-day demands of the work as {job_title}."]
+    social: ["Maintains a circle of colleagues and friends in {city}, mostly through work and shared interests.", "Keeps in touch with a small, stable network around {city}; relationships are shaped by the {archetype_label} lifestyle."]
+    behavior: ["Weighs options against personal priorities before committing and tends to stay consistent once decided.", "Makes everyday decisions guided by habit and a few firm priorities, adjusting when circumstances change."]
+
+# ── Realism rules ───────────────────────────────────────────────────────────
+# Deterministic rules that keep travel, spending, templates and health records consistent with the
+# persona's archetype, income and location. The coherence audit (experiments/eswc/coherence_audit.py)
+# checks the generated graphs against the same limits.
+realism:
+  # Archetypes that travel to conferences or on business; the others travel for leisure or family.
+  conference_archetypes: [academic_researcher, remote_employee, frequent_traveler, healthcare_worker,
+                          freelancer, entrepreneur, expat]
+  # Archetypes paid a salary by an employer (payslips, sick notes for the employer, timesheets).
+  employee_archetypes: [academic_researcher, remote_employee, frequent_traveler, healthcare_worker,
+                        parent_caregiver, expat]
+  # Archetypes without office project work: no project entity, no project or office email threads.
+  no_project_archetypes: [retiree, gig_worker, tradesperson]
+  # Tracked spending over the window divided by the income received in it: [min, max]. The generator
+  # plans spending at a persona-specific ratio inside the band (savings below 1, a deficit above).
+  budget_ratio:
+    default: [0.55, 1.0]
+    student: [0.65, 1.1]
+    retiree: [0.45, 1.05]    # retired owners without rent or mortgage save part of the pension (AT: 14 pensions)
+    gig_worker: [0.65, 1.05]
+    freelancer: [0.5, 1.0]
+    entrepreneur: [0.3, 1.0]
+    frequent_traveler: [0.4, 1.0]
+  # Share of the gross salary paid into the account (tax and social insurance withheld). Salaries only;
+  # pensions, grants, payouts and invoices are paid as recorded.
+  net_pay_ratio: {low: 0.85, medium_low: 0.80, medium: 0.70, medium_high: 0.65, high: 0.60}
+  # Rent is at most this share of the monthly income paid into the account.
+  max_rent_share: 0.40
+  # Rent per housing tenure, as a factor of the income-tier apartment rent (0: no rent payment).
+  tenure_rent_factor: {rental: 1.0, shared: 0.6, student_hall: 0.7, family_home: 0.0, owned: 0.0}
+  # Student income: the grant is this share of the monthly income; family support pays the rest.
+  student_grant_share: 0.6
+  # Income transaction categories per archetype.
+  income_categories:
+    default: [salary, child_benefit, partner_share, benefit, reimbursement]
+    student: [scholarship, family_support, child_benefit, partner_share, benefit]
+    retiree: [pension, partner_share]
+    gig_worker: [gig_payout, child_benefit, partner_share, benefit]
+    freelancer: [invoice_income, child_benefit, partner_share, benefit]
+    tradesperson: [invoice_income, child_benefit, partner_share, benefit]
+    entrepreneur: [owner_draw, child_benefit, partner_share, benefit]
+  # Purchases per year at all merchants of a category together (medium income); the generator splits
+  # them across the persona's merchants of that category, cheaper merchants more often.
+  category_frequency_per_year:
+    grocery: 110
+    cafe: 70
+    dining: 30
+    restaurant: 20
+    transport: 90
+    fuel: 40
+    pharmacy: 8
+    books: 8
+    clothing: 10
+    electronics: 2
+    tech: 2
+    gaming: 6
+    entertainment: 14
+    personal: 10
+    health: 4
+    education: 6
+    fitness: 8
+    work: 6
+    financial: 4
+    donation: 4
+    coworking: 30
+    vehicle: 6
+    hardware: 10
+    sports: 8
+    garden: 10
+    shopping: 10
+    other: 8
+  default_category_frequency: 8
+  # Frequency factor per income tier.
+  frequency_income_scale: {low: 0.7, medium_low: 0.85, medium: 1.0, medium_high: 1.15, high: 1.3}
+  # A recurring merchant of these categories is charged once a month (a subscription, a membership).
+  monthly_categories: [subscription, streaming, fitness, gym, education, donation, financial, coworking]
+  # A recurring transport merchant at or above this amount is a monthly pass.
+  monthly_pass_min_amount: 15     # a senior or reduced pass (TCL, Lyon) costs from about 15
+  # A transport merchant whose name matches this at the pass amount is a monthly pass.
+  pass_pattern: "(?i)\\b(?:pass|abo|abonnement|navigo|oyster|semesterticket|monatskarte|jahreskarte|seniorenticket|deutschlandticket|klimaticket)\\b|pass\\b"
+  # Categories whose costs come from other records (utility bills, trip bookings): not drawn from the
+  # narrative's merchant pool.
+  excluded_pool_categories: [utilities, hotel, travel]
+  # Pool merchants named like rent or utility payees are left out too, whatever their category.
+  housing_payee_pattern: "(?i)\\b(?:rent(?:al)?|miete|loyer|lease|landlord|hausverwaltung|wohnbau|studentenheim|wohnheim|stadtwerke|electricity|strom|énergie|energie|energy|water|wasser|housing|wohnen|wohnungs\\w*|dogewo\\w*|agence|immobili\\w*|gérance|syndic|lettings?|estate agents?|property management|makler)\\b"
+  # Audit caps: purchases per merchant per year (a recurring merchant is capped at 13).
+  merchant_caps_per_year:
+    grocery: 300
+    cafe: 200
+    dining: 150   # the local regular place, about three times a week
+    restaurant: 60
+    transport: 260
+    fuel: 90
+    coworking: 120
+    pharmacy: 30
+    electronics: 15
+    tech: 15
+    vehicle: 12
+    health: 30
+    books: 60
+  default_merchant_cap: 60
+  recurring_merchant_cap: 13
+  # Merchants whose name matches the pattern: at most `cap` purchases per year (garages, tyre services).
+  merchant_keyword_caps:
+    - {pattern: "(?i)\\b(garage|kwik ?fit|werkstatt|autoservice|car service|reifen|tyres?|midas|norauto|feu vert|speedy|jiffy lube|pep boys|a\\.t\\.u)\\b", cap: 6}
+  # A dining or restaurant merchant whose mean amount is at least this multiple of the category base
+  # (finance.merchant_category_amounts) is a special occasion: at most `splurge_cap` visits per year.
+  splurge_amount_factor: 3.0
+  splurge_cap: 6
+  # Income tiers the splurge cap applies to (higher incomes dine out at such prices regularly).
+  splurge_tiers: [low, medium_low, medium]
+  # Email subjects that need a condition on the persona (employee, age, mortgage, locale).
+  email_subject_rules:
+    - {pattern: "(?i)salary slip|sick note for employer|timesheet", requires: employee}
+    - {pattern: "(?i)pension statement", requires: min_age_40}
+    - {pattern: "(?i)mortgage statement", requires: owner}
+    - {pattern: "(?i)pre-authori[sz]ation", requires: locale_us}
+  # Email subjects and document names an archetype never has (case-insensitive regex).
+  text_denylist:
+    retiree: ["sprint", "retrospective", "roadmap", "risk register", "collaboration proposal",
+              "deliverable", "onboarding", "contract renewal", "budget approval", "milestone",
+              "action items", "deadline extension", "\\bQ4\\b", "planning meeting", "salary slip",
+              "sick note", "timesheet"]
+    gig_worker: ["sprint", "retrospective", "roadmap", "risk register", "collaboration proposal",
+                 "deliverable", "onboarding materials", "contract renewal", "budget approval",
+                 "milestone", "\\bQ4\\b", "shared doc", "salary slip", "sick note for employer", "timesheet"]
+    tradesperson: ["sprint", "retrospective", "roadmap", "risk register", "collaboration proposal",
+                   "onboarding materials", "budget approval", "\\bQ4\\b", "shared doc", "salary slip",
+                   "sick note for employer", "timesheet"]
+    student: ["salary slip", "pension statement", "mortgage statement", "contract renewal", "timesheet",
+              "\\bQ4\\b", "risk register", "sick note for employer"]
+  # Study fields with laboratory work (lab reports in a student's documents).
+  lab_fields: [Computer Science, Biology, Chemistry, Physics, Mathematics, Mechanical Engineering,
+               Engineering, Medicine, Nursing]
+  # Gig platforms by service; a gig worker's job title must fit the platform's service.
+  gig_platforms:
+    food: ["Wolt", "Mjam", "Uber Eats", "Bolt Food", "Deliveroo", "Just Eat", "Lieferando", "Gorillas",
+           "Flink", "Frichti", "DoorDash", "Grubhub", "Instacart"]
+    parcel: ["DHL", "Hermes", "GLS", "Amazon Flex", "Stuart", "DPD", "UPS"]
+    ride: ["Uber", "Bolt", "Lyft", "Free Now", "Heetch"]
+  gig_titles:
+    food: ["food", "delivery rider", "delivery driver", "courier", "lieferfahrer", "kurier", "livreu",
+           "coursi"]
+    parcel: ["courier", "parcel", "last-mile", "delivery driver", "kurier", "paketbot", "-livreu",
+             "coursi"]
+    ride: ["ride", "personenbeförderung", "vtc"]
+  # Chronic conditions treated for life: never "remission" (a controlled condition stays active).
+  chronic_conditions: [diabetes, hypertension]
+  # Medication in remission: "maintenance" keeps the monthly prescription (antidepressant maintenance
+  # therapy), "as_needed" refills every `as_needed_refill_days` days.
+  remission_medication: {anxiety: maintenance, depression: maintenance, migraine: as_needed, insomnia: as_needed}
+  as_needed_refill_days: 90
+  # Carriers by route: cross-border rail operators only abroad (Eurostar only across the Channel),
+  # domestic-only operators only at home, low-cost airlines only within the continent, long-haul-only
+  # airlines only between continents.
+  carrier_routes:
+    cross_border_rail: [Eurostar, Thalys, RegioJet]
+    channel_rail: [Eurostar]
+    domestic_rail: [WESTbahn, FlixTrain, TER Régional, Ouigo, Avanti West Coast, LNER, National Rail]
+    short_haul_air: [easyJet, Ryanair, Eurowings, Transavia]
+    long_haul_air: [Virgin Atlantic]
+  # Networks of carriers that do not run everywhere (coarse, by city): `cities` = both ends of the
+  # trip must be among them (Eurostar: through tickets from the GB and FR cities), `max_km` = longest
+  # route, `no_domestic_in` = home countries where it flies no domestic routes, `dest_countries` =
+  # the countries it flies to. A carrier absent here serves any route of its class.
+  carrier_networks:
+    Avanti West Coast: {cities: [London, Manchester, Birmingham, Liverpool, Glasgow, Edinburgh]}
+    LNER: {cities: [London, Leeds, Newcastle, Edinburgh, Sheffield, York]}
+    WESTbahn: {cities: [Vienna, Sankt Pölten, Linz, Wels, Salzburg, Innsbruck]}
+    Ouigo: {cities: [Paris, Lyon, Marseille, Montpellier, Nantes, Bordeaux, Lille, Strasbourg, Toulouse]}
+    TER Régional: {max_km: 300}
+    FlixTrain: {cities: [Berlin, Hamburg, Cologne, Düsseldorf, Dortmund, Essen, Stuttgart, Frankfurt, Munich, Leipzig]}
+    Thalys: {cities: [Paris, Brussels, Amsterdam, Cologne, Düsseldorf, Dortmund, Essen]}
+    RegioJet: {cities: [Vienna, Graz, Linz, Prague, Budapest, Bratislava]}
+    Eurostar:
+      cities: [London, Manchester, Birmingham, Leeds, Glasgow, Liverpool, Bristol, Edinburgh, Cardiff, Sheffield,
+               Newcastle, Nottingham, Paris, Lyon, Marseille, Toulouse, Nice, Nantes, Strasbourg, Montpellier,
+               Bordeaux, Lille, Brussels, Amsterdam]
+    Ryanair: {no_domestic_in: [AT, DE, FR, GB, US]}
+    Condor: {no_domestic_in: [AT, DE, FR, GB, US]}
+    easyJet: {no_domestic_in: [AT, DE]}
+    Lufthansa: {no_domestic_in: [AT]}
+    Virgin Atlantic: {dest_countries: [US, MX]}
+    Southwest Airlines: {dest_countries: [US, MX]}
+  # Employers of these types are tied to cities (a university, a hospital, a newsroom, a head office):
+  # each is pinned in the locale's employer_cities, unless it is nationwide below.
+  city_bound_employer_types: [university, hospital, school, media, tech_company, consulting, financial, pharma,
+                              platform, construction]
+  # every employer is pinned except these branch networks (offices or service in every city of the
+  # locale list: Big Four, retail banks, national insurers, delivery platforms, parcel carriers, builders).
+  nationwide_employers:
+    - "Academies Trust"
+    - "Generali Österreich"
+    - "Allianz Österreich"
+    - "Mjam"
+    - "DHL Express"
+    - "Hermes Austria"
+    - "GLS Austria"
+    - "Deutsche Bank"
+    - "Commerzbank"
+    - "Allianz"
+    - "Lieferando (Just Eat)"
+    - "Flink DE"
+    - "DHL Paket"
+    - "GLS Germany"
+    - "STRABAG SE"
+    - "Bilfinger SE"
+    - "Hochtief AG"
+    - "Vinci Deutschland"
+    - "Goldbeck GmbH"
+    - "Deloitte France"
+    - "PwC France"
+    - "KPMG France"
+    - "EY France"
+    - "Accenture France"
+    - "BNP Paribas"
+    - "Société Générale"
+    - "Crédit Agricole"
+    - "Crédit Mutuel"
+    - "La Banque Postale"
+    - "AXA France"
+    - "Generali France"
+    - "Uber Eats France"
+    - "Deliveroo France"
+    - "Just Eat France"
+    - "Stuart France"
+    - "Amazon Flex France"
+    - "Vinci Construction"
+    - "Bouygues Construction"
+    - "Eiffage Génie Civil"
+    - "Spie batignolles"
+    - "GTM Construction"
+    - "Deloitte UK"
+    - "PwC UK"
+    - "KPMG UK"
+    - "EY UK"
+    - "Barclays"
+    - "HSBC UK"
+    - "Lloyds Banking Group"
+    - "NatWest Group"
+    - "Uber Eats UK"
+    - "Just Eat UK"
+    - "Stuart Delivery"
+    - "Amazon Flex UK"
+    - "Balfour Beatty"
+    - "Laing O'Rourke"
+    - "Kier Group"
+    - "Morgan Sindall"
+    - "Galliford Try"
+    - "Deloitte Consulting"
+    - "Accenture"
+    - "PwC Advisory"
+    - "KPMG Consulting"
+    - "JPMorgan Chase"
+    - "Morgan Stanley"
+    - "Bank of America"
+    - "Wells Fargo"
+    - "DoorDash"
+    - "Uber Eats"
+    - "Instacart"
+    - "Grubhub"
+    - "Amazon Flex"
+    - "Turner Construction"
+    - "AECOM"
+    - "Skanska USA"
+  # Archetypes without employment: no sick leave records.
+  no_sick_leave_archetypes: [retiree, student, gig_worker, freelancer, tradesperson, entrepreneur]
+  # Sick leaves closer than this many days are one leave.
+  sick_leave_merge_gap_days: 2
+
+  # ── Consistency rules (task 28h): the generator applies them, experiments/eswc/consistency_audit.py
+  # checks them.
+  # Email subjects: at most `per_year` threads with the same subject (after the "Re: <name> — " prefix).
+  # Yearly personal occasions occur once per relation, quarterly statements once per named quarter.
+  email_subject_caps:
+    - {pattern: "(?i)anniversary", per_year: 1, requires: partner}
+    - {pattern: "(?i)birthday", per_year: 3}
+    - {pattern: "(?i)\\bQ[1-4]\\b|annual|tax summary|tax document|tax return|year-end", per_year: 1}
+    - {pattern: "(?i)monthly|for this month|next month|salary slip|payslip|statement is ready|rota", per_year: 13}
+    - {pattern: "(?i)leave request|sick note|congratulations|housesitting|summer holiday|newsletter", per_year: 4}
+  email_default_subject_cap: 26
+  # Threads per year: the archetype's configured range (communication.email_threads_per_90days, scaled
+  # to a year) times these factors.
+  email_volume_band: [0.4, 1.6]
+  # Financial and shopping bodies: the most frequent amount (or order number) may carry at most this
+  # share of the bodies that state one (checked from 8 bodies on).
+  email_max_repeat_share: {amount: 0.25, number: 0.1}
+  # Contact roles: a role is "family" (relation_role), "personal" (this pattern) or a work role.
+  personal_role_pattern: "(?i)\\b(?:friend|neighbou?r|gym|travel companion|roommate|flat ?mate|housemate|club|book club|walking|choir|teammate|old colleague|former colleague|volunteer|church|congregation|other parent|childminder|babysitter|godparent|ex-partner|acquaintance|(?:school )?teacher|p(?:a)?ediatrician|kinderarzt|kinderärztin|pédiatre|tax advis\\w*|steuerberater\\w*|lawyer|solicitor|notary|landlord|nanny|tutor|meetup organi[sz]er|community organi[sz]er|event organi[sz]er|local contact)\\b"
+  # Organisation names that are placeholders, not organisations.
+  placeholder_org_pattern: "(?i)^\\s*(?:none|n/?a|-+|—|unknown|independent|self|self[- ]employed|freelance|freelancer|private|personal|family|home|retired|student|unemployed|own business)?\\s*$"
+  # At most this many contacts with a role per persona (role names as generated, case-insensitive).
+  contact_role_caps:
+    default: {}
+    student: {roommate: 2, professor: 3, teaching assistant: 2, lab partner: 2, study partner: 3, club member: 3}
+    entrepreneur: {investor: 2, co-founder: 1, board member: 0, employee: 3, potential hire: 2}
+    gig_worker: {platform dispatcher: 2, fellow driver: 4, vehicle mechanic: 1, delivery colleague: 3}
+    retiree: {former student: 2, volunteer partner: 3}
+    tradesperson: {apprentice: 1, site manager: 3}
+  # Gross pay by occupation: the locale's income tier of the job title (first matching pattern;
+  # a locale key overrides the tier there), times a seniority factor by age. Employee archetypes only.
+  occupation_pay:
+    - {pattern: "(?i)physician assistant", tier: high}
+    - {pattern: "(?i)general practitioner|hausarzt|hausärzt|médecin|regional (?:sales )?director|direct(?:eur|rice) (?:régionale?|commerciale?|de recherche)|vp of|account director", tier: high}
+    - {pattern: "(?i)pharmac|apothek", tier: medium_high, US: high}
+    - {pattern: "(?i)registered nurse", tier: medium, US: medium_high}
+    - {pattern: "(?i)physical therapist", tier: medium, US: medium_high}
+    - {pattern: "(?i)healthcare assistant|administrative|sachbearbeiter", tier: medium_low}
+    - {pattern: "(?i)nurse|krankenpfleg|infirmi|physiother|kinésith|teacher|lehrer|enseignant|postdo|research (?:associate|fellow)|wissenschaftliche|chargée? de recherche|medical techn|medizinisch|technicien|business analyst|analyste métier|data analyst|analyste de données|hr advisor|maître de conférences", tier: medium}
+    - {pattern: "(?i)ux designer|research scientist", tier: medium, US: medium_high}
+    - {pattern: "(?i)software|développeu(?:r|se)|ingénieur|softwareentwickler|devops|data scientist|cloud|product manager|produktmanager|chef(?:fe)? de produit|business development|développement commercial|sales manager|consultant|unternehmensberater|senior (?:researcher|lecturer)|associate professor|assistant professor|juniorprofessor|research engineer|project manager|projektmanager|chef(?:fe)? de projet|account executive|chargée? de compte|financial analyst|finanzanalyst|analyste financi|hr manager|responsable rh", tier: medium_high}
+  seniority_factor:
+    - {max_age: 27, factor: 0.85}
+    - {max_age: 37, factor: 1.0}
+    - {max_age: 50, factor: 1.12}
+    - {max_age: 999, factor: 1.2}
+  # Payees that are a landlord or property manager (rent), whatever the transaction's category.
+  rent_payee_pattern: "(?i)\\b(?:rent|miete|loyer|landlord|letting|lettings|property management|hausverwaltung|immobilienverwaltung|foncia|nexity|citya|orpi|century 21|vonovia|leg immobilien|deutsche wohnen|grainger|greystar|invitation homes|equity residential|avalonbay|agence immobilière|syndic)\\b"
+  # Household: groceries scale with the household (adults count 1, children 0.6); categories of
+  # child costs; minimum tracked spending (local currency) per household member and month, and per
+  # child in the household and year.
+  household_child_weight: 0.6
+  household_grocery_min_per_capita_month: {AT: 70, DE: 70, FR: 70, GB: 60, US: 100}
+  child_cost_categories: [childcare, school, children, toys]
+  child_cost_min_per_child_year: {AT: 500, DE: 500, FR: 500, GB: 450, US: 700}
+  # Calendar: meeting titles an archetype never has; series that are never virtual.
+  meeting_denylist:
+    entrepreneur: ["standup", "all-hands", "board review", "board meeting", "investor update", "1:1 with manager"]
+    gig_worker: ["standup", "1:1", "all-hands", "earnings review", "team sync", "focus block"]
+    tradesperson: ["standup", "all-hands", "sprint", "focus block"]
+    retiree: ["standup", "sprint", "1:1", "all-hands", "team sync"]
+    student: ["standup", "all-hands", "1:1 with manager"]
+    freelancer: ["standup", "all-hands", "1:1 with manager", "board"]
+  in_person_meeting_pattern: "(?i)drop-off|pick-up|ward round|site (?:visit|inspection)|handover|lecture|huddle|school"
+  # Commute: drivers commute by car; these archetypes and employer types have no fixed workplace.
+  driver_archetypes: [tradesperson]
+  no_commute_archetypes: [gig_worker]
+  no_commute_employer_types: [self_employed, platform]
+  # Car (task 28d): fuel, car washes and driven trips only for a person who drives. A car commuter
+  # and a driver archetype drive; a transit, bicycle or walking commuter has no car; a gig worker
+  # drives when the job title says so; anyone without a commute (remote, retired, self-employed)
+  # owns a car with the locale's household car-ownership share.
+  car_owner_share: {AT: 0.77, DE: 0.77, FR: 0.84, GB: 0.77, US: 0.91}
+  driving_title_pattern: "(?i)driver|fahrer|chauffeu(?:r|se)|\\bvan\\b|\\bvtc\\b|\\bride\\b|personenbef|parcel|paket|last-mile"
+  car_categories: [fuel, vehicle]
+  # Writer meetings (task 28d): how often one ad-hoc meeting title may occur per year. A title that
+  # matches `recurring` (a 1:1, a stand-up, a ward round) has no cap; else the first matching kind
+  # gives the cap, else `default_cap`. A one-off title naming a person ("Hiring interview with Nicolas
+  # Lefebvre") is capped at `named_cap`; a title about the persona's own health is never a work
+  # meeting (the appointments come from the health domain).
+  # Calendar events a person keeps alone (no attendee).
+  solo_event_pattern: "(?i)^focus block"
+  meeting_caps:
+    recurring: "(?i)\\b1:1\\b|one-on-one|stand-?up|\\bdaily\\b|\\bweekly\\b|\\bsync\\b|team (?:meeting|call)|staff meeting|ward rounds?|handover|huddle|supervision|lab meeting|research group|study group|tutorial|lecture|focus block|case discussion|office hours|rota"
+    kinds:
+      - {pattern: "(?i)\\bannual\\b|\\byearly\\b", cap: 1}
+      - {pattern: "(?i)\\bquarterly\\b|\\bqbr\\b|\\bq[1-4]\\b", cap: 4}
+      - {pattern: "(?i)\\b(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|autumn|winter|deadline|submission|launch|offsite|off-site|conference(?! call))\\b", cap: 2}
+      - {pattern: "(?i)dinner|lunch|brunch|drinks|birthday|weekend|party|planning with", cap: 3}
+    default_cap: 12
+    named_cap: 2
+    named_pattern: "\\b(?:with|mit|avec)\\s+(?:Dr\\.?\\s+)?[A-ZÀ-Ý][\\w'’-]+\\s+[A-ZÀ-Ý][\\w'’-]+"
+    medical: "(?i)\\b(?:psychiatr\\w*|therap\\w*|treatment|sleep clinic|sleep assessment)\\b|\\bwith Dr\\b|\\bDr\\.\\s"
+    medical_work_context: "(?i)\\b(?:patients?|cases?|ward|clinical|cpd|training|protocol|mdt|multidisciplinary|team|nursing)\\b"
+  # Places of worship by religion (regex on the affiliation, first match), worship weekday (0 = Monday)
+  # and the service label.
+  worship:
+    - {pattern: "(?i)muslim|islam", place_type: mosque, weekday: 4, hour: 13, service: "Friday prayer"}
+    - {pattern: "(?i)jew|juda", place_type: synagogue, weekday: 5, hour: 10, service: "Shabbat service"}
+    - {pattern: "(?i)hindu", place_type: temple, weekday: 6, hour: 10, service: "Temple puja"}
+    - {pattern: "(?i)buddh", place_type: temple, weekday: 6, hour: 10, service: "Meditation at the temple"}
+    - {pattern: "(?i)sikh", place_type: gurdwara, weekday: 6, hour: 10, service: "Gurdwara service"}
+    - {pattern: "(?i)catholic", place_type: church, weekday: 6, hour: 10, service: "Sunday Mass"}
+    - {pattern: "(?i)orthodox", place_type: church, weekday: 6, hour: 9, service: "Divine Liturgy"}
+    - {pattern: "(?i)latter-day", place_type: church, weekday: 6, hour: 10, service: "Sacrament meeting"}
+    - {pattern: "", place_type: church, weekday: 6, hour: 10, service: "Sunday service"}
+  # Share of worship visits that must fall on the worship weekday.
+  worship_day_min_share: 0.6
+  # Texts about the person's health: never in work mail.
+  health_text_pattern: "(?i)\\b(?:migraine|medication|diagnos\\w*|therapy|therapist|prescription|symptom\\w*|anxiety|depress\\w*|insomnia|diabet\\w*|hypertension|blood pressure|sick note)\\b"
+  # The email volume (threads per 90 days) stays within the archetype's range times these factors.
+  email_volume_clamp: [0.5, 1.5]
+  # Names of places of worship per locale (the city is appended).
+  worship_place_names:
+    AT: {catholic: Pfarrkirche, protestant: Evangelische Kirche, orthodox: Orthodoxe Kirche, church: Kirche, mosque: Moschee, synagogue: Synagoge, temple: Tempel, gurdwara: Gurdwara}
+    DE: {catholic: Katholische Kirche, protestant: Evangelische Kirche, orthodox: Orthodoxe Kirche, church: Kirche, mosque: Moschee, synagogue: Synagoge, temple: Tempel, gurdwara: Gurdwara}
+    FR: {catholic: Église, protestant: Temple protestant, orthodox: Église orthodoxe, other christian: Église évangélique, church: Église, mosque: Mosquée, synagogue: Synagogue, temple: Temple, gurdwara: Gurdwara}
+    GB: {catholic: St Mary's Catholic Church, methodist: Methodist Church, orthodox: Orthodox Church, other christian: Free Church, church: Parish Church, mosque: Central Mosque, synagogue: Synagogue, temple: Temple, gurdwara: Gurdwara}
+    US: {catholic: St. Mary's Catholic Church, evangelical: Community Church, latter-day: LDS Meetinghouse, orthodox: Orthodox Church, church: First Church, mosque: Islamic Center, synagogue: Synagogue, temple: Temple, gurdwara: Gurdwara}
+  # Religious donations, as the bank statement shows them: the payee is the place of worship the persona
+  # visits ({place}, worship_place_name) or the body that collects the contribution; per locale a label per
+  # place key (the keys of worship_place_names), else `default`. {city} is the home city. Austrian Catholics
+  # and Protestants pay the Kirchenbeitrag directly; the German church tax is withheld with the salary.
+  religious_donation_labels:
+    AT: {default: "Spende – {place}", catholic: "Kirchenbeitrag – Kirchenbeitragsstelle {city}", protestant: "Kirchenbeitrag – Evangelische Pfarrgemeinde {city}"}
+    DE: {default: "Spende – {place}"}
+    FR: {default: "Don – {place}", catholic: "Denier de l'Église – Paroisse de {city}"}
+    GB: {default: "Gift Aid donation – {place}"}
+    US: {default: "Donation – {place}", evangelical: "Tithe – {place}", latter-day: "Tithing – The Church of Jesus Christ of Latter-day Saints"}
+  # Loan repayments: "<lender> – <loan type phrase>". The lender is fixed per persona (a national bank, or
+  # the servicer of a loan type); the phrase is how the statement names the loan in the locale.
+  loan_repayment:
+    lenders:
+      AT: [Erste Bank, Raiffeisenbank, BAWAG P.S.K., Bank Austria]
+      DE: [Sparkasse, Volksbank, Commerzbank, Deutsche Bank]
+      FR: [Crédit Agricole, BNP Paribas, Société Générale, LCL]
+      GB: [Nationwide, Barclays, Lloyds Bank, NatWest]
+      US: [Wells Fargo, Chase, Bank of America, U.S. Bank]
+    lender_by_type:
+      student_loan: {GB: Student Loans Company, US: Nelnet}
+    types:
+      AT: {mortgage: Kreditrate Wohnbaukredit, student_loan: Kreditrate Studienkredit, personal_loan: Kreditrate Privatkredit, vehicle_loan: Kreditrate Autokredit, business_loan: Kreditrate Betriebsmittelkredit, credit_line: Rahmenkredit Rückzahlung, credit_card_debt: Kreditkartenabrechnung}
+      DE: {mortgage: Darlehensrate Baufinanzierung, student_loan: Darlehensrate Studienkredit, personal_loan: Darlehensrate Privatkredit, vehicle_loan: Darlehensrate Autokredit, business_loan: Darlehensrate Geschäftskredit, credit_line: Rahmenkredit Rückzahlung, credit_card_debt: Kreditkartenabrechnung}
+      FR: {mortgage: Échéance prêt immobilier, student_loan: Échéance prêt étudiant, personal_loan: Échéance prêt personnel, vehicle_loan: Échéance crédit auto, business_loan: Échéance prêt professionnel, credit_line: Échéance crédit renouvelable, credit_card_debt: Remboursement carte de crédit}
+      GB: {mortgage: Mortgage payment, student_loan: Student loan repayment, personal_loan: Personal loan repayment, vehicle_loan: Car finance payment, business_loan: Business loan repayment, credit_line: Credit line repayment, credit_card_debt: Credit card payment}
+      US: {mortgage: Mortgage payment, student_loan: Student loan payment, personal_loan: Personal loan payment, vehicle_loan: Auto loan payment, business_loan: Business loan payment, credit_line: Line of credit payment, credit_card_debt: Credit card payment}
+  # Payee parts ("<payee> – <what>") that name a category instead of a payee; the realism audit also
+  # rejects any religion of the locales as a payee.
+  category_payee_pattern: "(?i)^(?:loan repayment|(?:virement )?partner|other [a-z]+)$"
+  # Child costs per locale (local currency): monthly charges (`monthly`) or purchases (`amount`,
+  # `per_year`) for each child in the household whose age is in [min_age, max_age]. Groceries are
+  # essential: they scale with the household and are not cut by the spending plan.
+  essential_categories: [grocery, childcare, school, children]
+  grocery_household_frequency_share: 0.3
+  child_costs:
+    AT:
+      - {label: "Kindergarten – Elternbeitrag", category: childcare, monthly: 120, min_age: 1, max_age: 5}
+      - {label: "Hort – Nachmittagsbetreuung", category: childcare, monthly: 110, min_age: 6, max_age: 10}
+      - {label: "Schule – Ausflüge und Material", category: school, monthly: 35, min_age: 6, max_age: 17}
+      - {label: "Musikschule – Schulgeld", category: children, monthly: 40, min_age: 7, max_age: 17}
+      - {label: "C&A Kids", category: children, amount: 40, per_year: 8, min_age: 0, max_age: 17}
+    DE:
+      - {label: "Kita-Beitrag – Stadtkasse", category: childcare, monthly: 200, min_age: 1, max_age: 5}
+      - {label: "Offene Ganztagsschule – Elternbeitrag", category: childcare, monthly: 100, min_age: 6, max_age: 10}
+      - {label: "Schulmensa – Essensgeld", category: school, monthly: 60, min_age: 6, max_age: 17}
+      - {label: "Sportverein – Kinderbeitrag", category: children, monthly: 15, min_age: 5, max_age: 17}
+      - {label: "C&A", category: children, amount: 40, per_year: 8, min_age: 0, max_age: 17}
+    FR:
+      - {label: "Crèche municipale – participation", category: childcare, monthly: 250, min_age: 0, max_age: 2}
+      - {label: "Cantine scolaire – Mairie", category: school, monthly: 70, min_age: 3, max_age: 17}
+      - {label: "Accueil périscolaire – Mairie", category: childcare, monthly: 60, min_age: 3, max_age: 10}
+      - {label: "Club sportif – cotisation enfant", category: children, monthly: 20, min_age: 5, max_age: 17}
+      - {label: "Kiabi", category: children, amount: 35, per_year: 8, min_age: 0, max_age: 17}
+    GB:
+      - {label: "Nursery fees", category: childcare, monthly: 600, min_age: 0, max_age: 4}
+      - {label: "After-school club", category: childcare, monthly: 120, min_age: 5, max_age: 11}
+      - {label: "ParentPay – school meals and trips", category: school, monthly: 45, min_age: 5, max_age: 17}
+      - {label: "Swimming lessons", category: children, monthly: 30, min_age: 4, max_age: 12}
+      - {label: "Next", category: children, amount: 35, per_year: 8, min_age: 0, max_age: 17}
+    US:
+      - {label: "Daycare tuition", category: childcare, monthly: 1100, min_age: 0, max_age: 4}
+      - {label: "After-school program", category: childcare, monthly: 300, min_age: 5, max_age: 12}
+      - {label: "School lunch account", category: school, monthly: 50, min_age: 5, max_age: 17}
+      - {label: "Youth sports league", category: children, monthly: 40, min_age: 5, max_age: 17}
+      - {label: "Target", category: children, amount: 45, per_year: 8, min_age: 0, max_age: 17}
+  # Grocery spending per household member and month (local currency, medium income), by income tier.
+  grocery_per_capita_month: {AT: 190, DE: 180, FR: 190, GB: 140, US: 220}
+  grocery_income_scale: {low: 0.8, medium_low: 0.9, medium: 1.0, medium_high: 1.1, high: 1.25}
+  # Childcare fees after means-tested fees and subsidies, by income tier.
+  childcare_income_factor: {low: 0.3, medium_low: 0.5, medium: 0.8, medium_high: 1.0, high: 1.0}
+  # Child benefit per child in the household (local currency): monthly or as a yearly refund.
+  child_benefit:
+    AT: {label: "Familienbeihilfe – Finanzamt", monthly: 160}
+    DE: {label: "Kindergeld – Familienkasse", monthly: 255}
+    FR: {label: "CAF – allocations familiales", monthly: 74, min_children: 2}
+    GB: {label: "HMRC Child Benefit", monthly: 80, extra_from_second: 0}
+    US: {label: "IRS refund – Child Tax Credit", annual: 2000, month: 3}
+  # A loan repayment is at most this share of the monthly income.
+  max_repayment_share: {default: 0.15, mortgage: 0.35, student_loan: 0.1}
+  # Prescription charge per dispensed item (local currency) and a yearly cap (prepayment certificate).
+  prescription_charge:
+    AT: {per_item: 7.55}
+    DE: {per_item: 6.0}
+    FR: {per_item: 1.5}
+    GB: {per_item: 9.9, annual_cap: 114.5}
+    US: {per_item: 15.0}
+  # Hobbies by age band; the persona facts give each persona two or three (seeded), the stories use them.
+  interest_pool:
+    - max_age: 29
+      interests: [bouldering, football with friends, cooking for friends, video games, concerts, running, photography, board games, thrifting, skateboarding, playing guitar, volleyball, salsa dancing, film, anime, cycling, theatre, baking, festival music, hiking, swimming, yoga, podcasts, urban sketching, tennis, sewing, DJing, chess, poetry slams, coding side projects]
+    - max_age: 49
+      interests: [running, gardening, cooking, cycling, hiking, swimming, tennis, choir singing, woodworking, home brewing, sailing, climbing, photography, yoga, reading crime novels, fishing, padel, skiing, birdwatching, pottery, piano, local history, wine tasting, football, golf, quiz nights, camping, motorbikes, jazz, volunteering at the food bank]
+    - max_age: 999
+      interests: [gardening, walking, choir singing, bridge, chess, reading history, birdwatching, painting, cooking, swimming, golf, cycling, local history, knitting, woodwork, travel documentaries, crossword puzzles, classical music, allotment growing, bowls, dancing, genealogy, fishing, theatre, volunteering, photography, nordic walking, model railways, baking, museums]
+  # Bills a tenure's rent already includes (no separate bill).
+  rent_includes:
+    student_hall: [electricity, internet, water]
+  # Freelancers and tradespeople prepay income tax and social contributions quarterly (share of the
+  # client payments).
+  # Card payments in shops are made on a visit: each in-person payment has a visit to the shop that day
+  # (and the purchase-only places below are visited only to pay). Direct debits (monthly charges),
+  # transfers, trip purchases and online merchants have no visit.
+  # Where well-known employers actually are (checked against the persona's home metro by the audit; the
+  # locale pins must agree with it). Not a stand-in table: a firm elsewhere in the region is not in the city.
+  employer_known_city:
+    UCSF Medical Center: San Francisco
+    Stanford University: Stanford
+    UC Berkeley: Berkeley
+    Google: Mountain View
+    Apple: Cupertino
+    Meta: Menlo Park
+    Salesforce: San Francisco
+    Stripe: South San Francisco
+    Cloudflare: San Francisco
+    Databricks: San Francisco
+    Johns Hopkins Hospital: Baltimore
+    Mayo Clinic: Rochester
+    Cleveland Clinic: Cleveland
+    Santa Clara Valley Medical Center: San Jose
+    San José State University: San Jose
+    Adobe: San Jose
+    Cisco: San Jose
+    Zoom: San Jose
+    PayPal: San Jose
+    eBay: San Jose
+  # Nights per regular trip (city breaks, holidays, family visits; business trips are shorter)
+  trip_nights:
+    default: [2, 3, 3, 4, 5, 6, 7, 9, 12]
+    frequent_traveler: [1, 2, 2, 3, 3, 4, 5]
+    academic_researcher: [2, 3, 4, 5, 6]
+    student: [2, 3, 4, 5, 7]
+    retiree: [3, 4, 5, 7, 10, 14]
+  # A writer's monthly charge above this (local currency) is a rent, loan or salary-sized item that the
+  # bills, loans and income model already cover: it is left out of the merchant pool.
+  max_pool_monthly_amount: 300
+  payment_visits:
+    place_types:      # transaction category -> place type of the shop
+      grocery: supermarket
+      dining: restaurant
+      restaurant: restaurant
+      cafe: cafe
+      bakery: bakery
+      pharmacy: pharmacy
+      health: pharmacy
+      books: bookshop
+      clothing: clothes_shop
+      children: clothes_shop
+      toys: toy_shop
+      garden: garden_centre
+      hardware: hardware_store
+      craft: craft_shop
+      fuel: fuel_station
+      transport: fuel_station
+      vehicle: car_wash
+      sports: sports_shop
+      entertainment: cinema
+      education: language_school
+      newspapers: kiosk
+      healthcare: doctor
+      fitness: gym
+      professional: event_venue
+    # categories paid in person only by these merchants (transport: fuel; tickets and rides are online)
+    in_person_merchants:
+      transport: "(?i)tankstelle|gas station|petrol|fuel|carburant|\\bshell\\b|\\baral\\b|\\besso\\b|\\bbp\\b|totalenergies"
+    online_merchant: "(?i)\\.(?:com|de|fr|at|co\\.uk|net|io)\\b|\\bsteam\\b|eventbrite|adobe|\\buber\\b|amazon|online|magazine|abo\\b|subscription|western union|paypal|netflix|spotify|tickets?\\b|billet|railcard|national rail|amtrak|sncf|öbb|ouigo|deutsche bahn|\\bdb\\b"
+    # places visited only to pay there (their visits come from the payments)
+    purchase_places: [supermarket, cafe, restaurant, bakery, pharmacy]
+    # the routine café and bakery stops are small card payments (frequency as the visits)
+    routine_purchases:
+      cafe: {category: cafe, amount: 4.2}
+      bakery: {category: bakery, amount: 4.5}
+  self_employed_tax:
+    share: 0.28
+    months: [2, 5, 8, 11]
+    labels:
+      AT: "Finanzamt – Einkommensteuer-Vorauszahlung"
+      DE: "Finanzamt – Einkommensteuer-Vorauszahlung"
+      FR: "URSSAF – cotisations et impôt"
+      GB: "HMRC – Self Assessment payment"
+      US: "IRS – estimated tax payment"
+  # Owners pay service charges, property tax and building insurance: this share of the income tier's
+  # apartment rent each month, to this payee.
+  owner_costs_share: {owned: 0.3}
+  owner_costs_payee:
+    AT: "Hausverwaltung – Betriebskosten und Rücklage"
+    DE: "Hausverwaltung – Hausgeld"
+    FR: "Syndic de copropriété – charges"
+    GB: "Council Tax and service charge"
+    US: "Property tax and HOA dues"
+  # Home owners below this age repay a mortgage.
+  mortgage_until_age: 55
+  # A partner in the household transfers this share of the joint costs every month.
+  partner_share:
+    share: 0.5
+    day: 1
+    labels:
+      AT: "Haushaltsgeld von {name}"
+      DE: "Haushaltsgeld von {name}"
+      FR: "Virement {name} – dépenses communes"
+      GB: "{name} – household share"
+      US: "{name} – household share"
+    # when the partner's name is not known
+    unnamed_labels:
+      AT: "Haushaltsgeld (Dauerauftrag)"
+      DE: "Haushaltsgeld (Dauerauftrag)"
+      FR: "Virement compte joint – dépenses communes"
+      GB: "Joint account – household share"
+      US: "Joint account – household share"
+  # Students' semester fees (tuition after grants; local currency) and the months they are paid.
+  student_fees:
+    AT: {label: "ÖH-Beitrag und Studienbeitrag", amount: 25, months: [3, 10]}
+    DE: {label: "Semesterbeitrag – Studierendenwerk", amount: 320, months: [3, 9]}
+    FR: {label: "Frais d'inscription et CVEC", amount: 280, months: [9]}
+    GB: {label: "Students' union and course costs", amount: 150, months: [9, 1]}
+    US: {label: "University bursar – tuition balance", amount: 2500, months: [8, 1]}
+  # Means-tested support for low-income households with children (local currency per month, or a
+  # yearly tax credit).
+  low_income_support:
+    AT: {label: "Wohnbeihilfe – Land", monthly: 150, per_child: 0, tiers: [low]}
+    DE: {label: "Kinderzuschlag – Familienkasse", monthly: 0, per_child: 290, tiers: [low]}
+    FR: {label: "CAF – APL et prime d'activité", monthly: 250, per_child: 0, tiers: [low]}
+    GB: {label: "DWP – Universal Credit", monthly: 400, per_child: 290, tiers: [low]}
+    US: {label: "IRS refund – Earned Income Tax Credit", annual: 2000, per_child: 1500, month: 3, tiers: [low]}
+  # Lowest spending/income ratio by income tier (high earners save more than the archetype band).
+  budget_ratio_tier_floor: {medium_high: 0.45, high: 0.4}
+  # Default subject cap per category (threads per year); other categories use email_default_subject_cap.
+  email_default_subject_cap_by_category: {personal: 12, financial: 13, shopping: 12, health: 12}
+  # Job title vs employer sector: a title matching a pattern works only for the listed employer types
+  # (no nurse at a consultancy, no teacher at a bank; a GP has a practice, not a hospital post: no
+  # employer type here). Titles matching no pattern (software, project, HR, admin, analyst, sales ...)
+  # fit every employer type. A drawn title that does not fit is redrawn from the fitting titles.
+  title_sectors:
+    - {pattern: "(?i)nurse|krankenpfleg|krankenschwester|infirmi|healthcare assistant|physiotherap|physical therap|kinésithérap|medical tech|medizinisch-techn|laboratoire médical|physician assistant", employer_types: [hospital]}
+    - {pattern: "(?i)general practitioner|hausarzt|hausärzt|médecin généraliste", employer_types: []}
+    - {pattern: "(?i)pharmac|apothek", employer_types: [hospital, pharma]}
+    - {pattern: "(?i)teacher|lehrer|enseignant|instituteur|professeur des écoles", employer_types: []}
+    - {pattern: "(?i)^(?:management |business )?consultante?$|unternehmensberater", employer_types: [consulting]}
+  # Work mail threads per year by occupation: the first title pattern that matches, else the archetype's cap.
+  # Hands-on jobs (ward, classroom, building site, delivery round) spend little time at a desk; office
+  # and academic jobs a few hundred significant threads a year, nobody near a thousand. The total email
+  # volume is scaled down with it (communication.email_thread_total), so the category mix is kept.
+  work_mail_per_year:
+    titles:
+      - {pattern: "(?i)driver|fahrer|chauffeu|courier|kurier|coursi|livreu|paketbot|rider", cap: 120}
+      - {pattern: "(?i)nurse|krankenpfleg|infirmi|healthcare assistant|physio|physical therap|kinésith|teacher|lehrer|enseignant|medical techn|medizinisch|laboratoire|electrician|elektriker|électricien|plumber|klempner|plombier|carpenter|tischler|charpentier|heating|heizung|chauffagiste|painter|decorator|maler|peintre|tiler", cap: 250}
+    archetypes: {academic_researcher: 450, remote_employee: 450, frequent_traveler: 450, entrepreneur: 500,
+                 expat: 400, freelancer: 400, healthcare_worker: 250, parent_caregiver: 350, tradesperson: 250,
+                 gig_worker: 120, student: 200, retiree: 0}
+    default: 400
+  # Commute: walking only up to `walk_max_m` (a longer walk becomes a bicycle ride up to `bike_max_m`,
+  # else public transport); door-to-door duration per mode from the routed distance: walking and
+  # cycling at a constant speed, public transport with access and waiting time, a car at the routed
+  # driving time times a peak-traffic factor. The audit checks the implied speed against `speed_kmh`.
+  commute:
+    walk_max_m: 3000
+    bike_max_m: 10000
+    walk_kmh: 5.0
+    bike_kmh: 15.0
+    transit_kmh: 30.0
+    transit_access_min: 12
+    car_traffic_factor: 1.25
+    car_fallback_kmh: 30.0
+    speed_kmh: {walking: [3.5, 6.5], bicycle: [10, 22], public_transit: [5, 32], car: [12, 90]}
+  # Drugs of one therapeutic class are not taken together: a later condition whose drug shares the
+  # class of an earlier condition's drug is treated with that drug (one SSRI for comorbid depression
+  # and anxiety, the standard first-line treatment of both).
+  drug_classes: {Sertraline: SSRI, Escitalopram: SSRI, Amlodipine: calcium_channel_blocker,
+                 Metformin: biguanide, Sumatriptan: triptan, Melatonin: melatonin_agonist}
+  # Persona names: an expat (nationality other than the locale's country) is named from the origin's
+  # name pool (privpkg/config/origin_names.yaml, romanised); locals from the locale's name generator.
+  # A persona's own name carries no title or post-nominal (a nurse is not "Prof.").
+  origin_names_file: origin_names.yaml
+  # Work mail: share of a colleague's replies that name one of the persona's records (a calendar
+  # meeting with its date, a document, the project), at least (checked by email.work_grounding).
+  work_body_grounded_share: 0.6
+  # Document file-name words that do not tell the kind of document (a "job quote" and an "apartment
+  # rewiring quote" are both quotes).
+  doc_generic_words: [notes, note, template, record, records, register, list, log, file, document, doc,
+                      form, summary, sheet, job, my, the, and, of, for, overview, tracker]
+  # Spellings of one document word (plurals are folded too: "contacts" is "contact").
+  doc_word_synonyms: {app: application, referee: review, certificate: certification, estimate: quote,
+                      quotation: quote}
+  # Writer documents about the person's private life, which work mail never cites.
+  personal_doc_pattern: "(?i)(?<![a-z])(?:household|rental|rent|receipts?|personal|family|child\\w*|extracurricular|kids?|school|holiday|vacation|insurance|tax|mortgage|recipes?|wedding|garden|padel|gym|fitness|photo\\w*|appointment|medical|moving|pet|loan)(?![a-z])"
+  # Family events that are never work meetings (a school run is not a meeting with a colleague).
+  personal_event_pattern: "(?i)school drop-?off|school pick-?up|parent-teacher|school run|\\bkita\\b|\\bdaycare\\b"

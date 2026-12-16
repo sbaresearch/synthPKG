@@ -1,0 +1,96 @@
+# Romanised given names and surnames by country of origin, for personas whose nationality is not the
+# locale's country (expats, migrants). Common names of the country (national statistics top lists),
+# in the usual Latin spelling; no name starts with a capital outside Latin-1 (Ş, Ł, Ż), so the
+# texts' name matching treats them like any other name. Used by personas.origin_name.
+DE:
+  female: [Anna, Julia, Laura, Lena, Sarah, Katharina, Lisa, Johanna, Miriam, Sophie, Hannah, Nina]
+  male: [Lukas, Jonas, Felix, Maximilian, Tobias, Jan, Florian, Philipp, Simon, Moritz, Niklas, David]
+  surnames: [Müller, Schmidt, Schneider, Fischer, Weber, Meyer, Wagner, Becker, Hoffmann, Koch, Richter, Wolf]
+IT:
+  female: [Giulia, Francesca, Chiara, Sara, Martina, Valentina, Alessia, Federica, Elisa, Silvia, Elena, Marta]
+  male: [Marco, Luca, Alessandro, Andrea, Matteo, Francesco, Lorenzo, Davide, Simone, Stefano, Giorgio, Paolo]
+  surnames: [Rossi, Russo, Ferrari, Esposito, Bianchi, Romano, Colombo, Ricci, Marino, Greco, Bruno, Gallo]
+TR:
+  female: [Elif, Zeynep, Ayşe, Merve, Esra, Büşra, Fatma, Selin, Derya, Ece, Gizem, Hatice]
+  male: [Mehmet, Mustafa, Ahmet, Emre, Burak, Murat, Can, Hakan, Onur, Kerem, Yusuf, Ali]
+  surnames: [Yılmaz, Kaya, Demir, Çelik, Yıldız, Aydın, Öztürk, Arslan, Doğan, Kılıç, Aslan, Kurt]
+PL:
+  female: [Anna, Katarzyna, Magdalena, Agnieszka, Joanna, Monika, Aleksandra, Natalia, Karolina, Marta, Ewa, Justyna]
+  male: [Piotr, Krzysztof, Tomasz, Paweł, Michał, Marcin, Jakub, Mateusz, Adam, Kamil, Bartosz, Grzegorz]
+  surnames: [Nowak, Kowalski, Wiśniewski, Wójcik, Kowalczyk, Kamiński, Lewandowski, Zieliński, Szymański, Dąbrowski, Kozłowski, Jankowski]
+RO:
+  female: [Andreea, Elena, Ioana, Maria, Alexandra, Cristina, Mihaela, Raluca, Diana, Simona, Oana, Bianca]
+  male: [Andrei, Alexandru, Mihai, Ionuț, Bogdan, Adrian, Cristian, Florin, Răzvan, Vlad, Gabriel, Sorin]
+  surnames: [Popescu, Ionescu, Popa, Dumitru, Stoica, Stan, Gheorghe, Matei, Constantin, Rusu, Munteanu, Moldovan]
+IN:
+  female: [Priya, Ananya, Kavya, Neha, Pooja, Divya, Shreya, Aishwarya, Meera, Lakshmi, Ritu, Sneha]
+  male: [Arjun, Rahul, Vikram, Rohan, Aditya, Karthik, Sanjay, Amit, Nikhil, Siddharth, Rajesh, Varun]
+  surnames: [Sharma, Patel, Iyer, Reddy, Gupta, Nair, Singh, Menon, Rao, Mehta, Krishnan, Joshi]
+GB:
+  female: [Emma, Sophie, Charlotte, Hannah, Lucy, Rebecca, Laura, Amy, Katie, Rachel, Claire, Gemma]
+  male: [James, Thomas, Daniel, Oliver, Matthew, Benjamin, Samuel, Christopher, Luke, Adam, Andrew, Robert]
+  surnames: [Smith, Jones, Taylor, Brown, Williams, Wilson, Davies, Evans, Thomas, Roberts, Walker, Wright]
+RU:
+  female: [Anastasia, Ekaterina, Maria, Olga, Natalia, Yulia, Daria, Irina, Svetlana, Tatiana, Elena, Ksenia]
+  male: [Alexander, Dmitry, Sergey, Andrei, Mikhail, Ivan, Maxim, Nikolai, Pavel, Artem, Vladimir, Roman]
+  surnames: [Ivanov, Smirnov, Kuznetsov, Popov, Vasiliev, Petrov, Sokolov, Mikhailov, Novikov, Fedorov, Morozov, Volkov]
+SY:
+  female: [Lina, Rania, Nour, Yasmin, Reem, Hiba, Dana, Rasha, Lama, Maya, Aya, Huda]
+  male: [Omar, Ahmad, Khaled, Mohammad, Rami, Bassel, Samer, Tarek, Hassan, Fadi, Karim, Ziad]
+  surnames: [Haddad, Al-Khatib, Hamdan, Kassab, Nassar, Darwish, Haidar, Shami, Al-Masri, Kayyali, Barakat, Mansour]
+GR:
+  female: [Maria, Eleni, Katerina, Georgia, Sofia, Dimitra, Anna, Ioanna, Christina, Vasiliki, Eirini, Despina]
+  male: [Georgios, Dimitrios, Konstantinos, Ioannis, Nikolaos, Panagiotis, Christos, Vasileios, Athanasios, Michalis, Stavros, Alexandros]
+  surnames: [Papadopoulos, Papadakis, Georgiou, Nikolaou, Konstantinidis, Dimitriou, Ioannou, Vlachos, Antoniou, Makris, Karagiannis, Oikonomou]
+PK:
+  female: [Ayesha, Fatima, Sana, Hira, Mahnoor, Zainab, Amna, Sadia, Rabia, Mehwish, Iqra, Nida]
+  male: [Muhammad, Ali, Usman, Bilal, Hamza, Imran, Faisal, Asad, Kamran, Zeeshan, Waqas, Adnan]
+  surnames: [Khan, Ahmed, Malik, Hussain, Qureshi, Butt, Chaudhry, Raza, Iqbal, Siddiqui, Sheikh, Mirza]
+NG:
+  female: [Chiamaka, Ngozi, Funmilayo, Adaeze, Oluwaseun, Amaka, Blessing, Folake, Ifeoma, Temitope, Yetunde, Nkechi]
+  male: [Chukwuemeka, Oluwaseyi, Tunde, Emeka, Babajide, Ikenna, Olumide, Chidi, Adebayo, Obinna, Kunle, Ifeanyi]
+  surnames: [Okafor, Adeyemi, Okonkwo, Balogun, Eze, Adebayo, Nwosu, Ogunleye, Obi, Afolabi, Chukwu, Oyelaran]
+FR:
+  female: [Camille, Marie, Julie, Léa, Manon, Chloé, Pauline, Claire, Émilie, Sophie, Lucie, Mathilde]
+  male: [Thomas, Nicolas, Julien, Antoine, Maxime, Guillaume, Pierre, Alexandre, Romain, Hugo, Mathieu, Vincent]
+  surnames: [Martin, Bernard, Dubois, Thomas, Robert, Richard, Petit, Durand, Leroy, Moreau, Simon, Laurent]
+US:
+  female: [Jennifer, Jessica, Ashley, Emily, Sarah, Megan, Lauren, Rachel, Amanda, Brittany, Nicole, Kayla]
+  male: [Michael, Christopher, Joshua, Matthew, Tyler, Ryan, Brandon, Justin, Andrew, Kevin, Jason, Kyle]
+  surnames: [Johnson, Miller, Davis, Anderson, Martinez, Thompson, Clark, Lewis, Hall, Young, Allen, King]
+MX:
+  female: [María Fernanda, Guadalupe, Ximena, Daniela, Valeria, Mariana, Gabriela, Alejandra, Sofía, Andrea, Paulina, Fernanda]
+  male: [José Luis, Juan Carlos, Alejandro, Miguel Ángel, Jorge, Luis, Carlos, Ricardo, Eduardo, Fernando, Javier, Diego]
+  surnames: [Hernández, García, Martínez, López, González, Pérez, Rodríguez, Sánchez, Ramírez, Cruz, Flores, Gómez]
+CN:
+  female: [Wei, Fang, Jing, Li Na, Xiaoying, Mei, Yan, Hui, Lingling, Xin, Yuqing, Ting]
+  male: [Wei, Jun, Lei, Hao, Ming, Tao, Qiang, Jian, Yang, Bo, Zhiwei, Chen]
+  surnames: [Wang, Li, Zhang, Liu, Chen, Yang, Huang, Zhao, Wu, Zhou, Xu, Sun]
+PH:
+  female: [Maria Cristina, Kristine, Angelica, Jasmine, Rowena, Lovely, Princess, Mary Grace, Joanna, Camille, Erlinda, Liza]
+  male: [John Paul, Mark Anthony, Jerome, Rodel, Christian, Jayson, Ramil, Arnel, Michael John, Carlo, Dennis, Rommel]
+  surnames: [Santos, Reyes, Cruz, Bautista, Ocampo, Garcia, Mendoza, Torres, Tomas, Andrada, Castillo, Villanueva]
+VN:
+  female: [Linh, Lan, Huong, Thao, Trang, Ngoc, Mai, Phuong, Anh, Hanh, Thu, Hoa]
+  male: [Minh, Tuan, Duc, Hung, Long, Quang, Thanh, Hieu, Khanh, Nam, Phong, Dung]
+  surnames: [Nguyen, Tran, Le, Pham, Hoang, Phan, Vu, Dang, Bui, Do, Ngo, Duong]
+DZ:
+  female: [Amina, Yasmine, Sarah, Lina, Meriem, Imane, Nadia, Samira, Fatima Zohra, Lamia, Kenza, Souad]
+  male: [Mohamed, Karim, Yacine, Sofiane, Amine, Rachid, Mehdi, Nabil, Samir, Bilal, Walid, Hamza]
+  surnames: [Benali, Bouzid, Belkacem, Haddad, Mansouri, Boudiaf, Cherif, Hamidi, Saidi, Brahimi, Benaissa, Djebbar]
+MA:
+  female: [Fatima Zahra, Khadija, Salma, Imane, Hajar, Meryem, Nisrine, Siham, Hind, Loubna, Ghizlane, Zineb]
+  male: [Youssef, Mohamed, Hamza, Anas, Mehdi, Rachid, Hicham, Omar, Ayoub, Karim, Abdelilah, Nabil]
+  surnames: [El Amrani, Benjelloun, Alaoui, Berrada, El Idrissi, Bennani, Tazi, Chraibi, Ouazzani, El Fassi, Lahlou, Benkirane]
+PT:
+  female: [Ana, Mariana, Beatriz, Inês, Catarina, Joana, Sofia, Rita, Carolina, Margarida, Leonor, Marta]
+  male: [João, Pedro, Tiago, Rui, Miguel, Diogo, Ricardo, Nuno, André, Bruno, Gonçalo, Rafael]
+  surnames: [Silva, Santos, Ferreira, Pereira, Oliveira, Costa, Rodrigues, Martins, Sousa, Fernandes, Gonçalves, Carvalho]
+TN:
+  female: [Amira, Ines, Mariem, Rim, Sonia, Olfa, Nour, Asma, Sirine, Hela, Emna, Wafa]
+  male: [Mohamed Amine, Ahmed, Sami, Hichem, Walid, Mehdi, Anis, Karim, Skander, Aymen, Fares, Nizar]
+  surnames: [Ben Salah, Trabelsi, Gharbi, Jlassi, Hammami, Ben Ali, Bouazizi, Chaabane, Mejri, Ayari, Dridi, Khemiri]
+ES:
+  female: [Lucía, María, Carmen, Laura, Paula, Marta, Elena, Cristina, Sara, Raquel, Alba, Irene]
+  male: [Javier, Daniel, Pablo, Alejandro, David, Sergio, Adrián, Álvaro, Jorge, Carlos, Iván, Rubén]
+  surnames: [García, Fernández, González, Rodríguez, López, Martínez, Sánchez, Pérez, Gómez, Martín, Ruiz, Navarro]

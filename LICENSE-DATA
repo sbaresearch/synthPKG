@@ -1,0 +1,141 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 SBA Research
+
+The synthetic datasets distributed with SynthPKG (SynthPKG-60, released as
+synthpkg-60-v1.0.tar.gz; SynthPKG-2 under collections/synthpkg-2/; the sample
+under examples/) and the SynthPKG ontology under ontology/ are licensed under
+the Creative Commons Attribution 4.0 International licence, with the
+exceptions stated below and in NOTICE: data derived from OpenStreetMap
+(ODbL 1.0), six SNOMED CT code-to-term pairs (SNOMED International's terms),
+LOINC and RxNorm identifiers, and the vendored LLMP files.
+
+You are free to:
+  - Share  — copy and redistribute the material in any medium or format
+  - Adapt  — remix, transform, and build upon the material for any purpose,
+             even commercially
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+----------------------------------------------------------------------------
+THIRD-PARTY VOCABULARY NOTICES
+
+The CC-BY-4.0 licence above covers the synthetic data and this project's own
+vocabulary. It does not cover third-party code systems referenced by the data,
+which carry their own terms:
+
+LOINC
+  Ten LOINC codes and their long common names are used to align the observable
+  properties in ontology/synthpkg.ttl (steps, sleep, weight, BMI, resting
+  heart rate, systolic and diastolic blood pressure, GAD-7 total score, LDL
+  cholesterol, serum creatinine). Required notice:
+
+    This material may contain content from LOINC (https://loinc.org). The LOINC
+    table, LOINC codes, and LOINC panels and forms file are copyright
+    (c) 1995-2016, Regenstrief Institute, Inc. and the Logical Observation
+    Identifiers Names and Codes (LOINC) Committee, and are available at no cost
+    under the licence at https://loinc.org/license/.
+
+  The codes were verified against the NLM Clinical Table Search Service on
+  2026-09-20 (scripts/verify_loinc.py).
+
+SNOMED CT
+  Six SNOMED CT concept identifiers appear in ontology/background_kg.ttl, and
+  in the background_kg graph of every generated dataset, as fhir:code values
+  paired with an English label:
+
+    44054006  Type 2 Diabetes Mellitus      35489007  Depressive Disorder
+    38341003  Hypertension                  48694002  Anxiety Disorder
+    73583000  Migraine                      193462001 Insomnia
+
+  SNOMED CT is copyright (c) SNOMED International. Austria has been a Member
+  of SNOMED International since December 2018, and its Republic Licence makes
+  SNOMED CT available at no charge to all Austrian users, so the authors' use
+  of these identifiers in producing this work is covered; ELGA GmbH is the
+  Austrian National Release Centre.
+
+  What that licence does not do is travel with the data. Recipients in
+  non-Member territories need their own SNOMED CT Affiliate Licence (via
+  SNOMED International's MLDS), which may carry a fee. The CC-BY-4.0 grant
+  above therefore applies to this project's own content -- the generated data,
+  the privpkg vocabulary, the code -- and NOT to the six SNOMED CT
+  code-to-term pairs, which remain subject to SNOMED International's terms.
+  Redistributing or adapting the datasets is unaffected in every other
+  respect.
+
+  Nothing in the generator depends on SNOMED specifically: conditions are
+  referenced by whatever code the background graph supplies, and
+  ontology/background_kg.ttl is a replaceable input (SYNTHPKG_BACKGROUND_KG).
+  A reuser who needs a release with no third-party terminology at all can
+  substitute their own code system without touching any code.
+
+OPENSTREETMAP (ODbL 1.0)
+  Place names, street addresses, geographic coordinates, and commute and
+  travel routes (distances, durations) in the datasets are derived from
+  OpenStreetMap data, retrieved through the Overpass and Nominatim APIs, and
+  from routes computed by the OSRM demo server on OpenStreetMap data. The
+  OpenStreetMap extracts shipped in assets/osm_cache_mini/ are OpenStreetMap
+  data.
+
+    Map data (c) OpenStreetMap contributors, available under the Open
+    Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+    and https://www.openstreetmap.org/copyright
+
+  These OpenStreetMap-derived values, and the extracts in
+  assets/osm_cache_mini/, are licensed under ODbL 1.0, not under CC BY 4.0.
+  If you publicly use or redistribute them, you must attribute OpenStreetMap
+  contributors, and an adapted database of them must be offered under ODbL
+  1.0 (share-alike). The CC BY 4.0 grant covers the rest of the datasets.
+
+RxNorm
+  Nine RxNorm concept identifiers (RxCUIs) with their RxNorm names and term
+  types are listed in ontology/data/rxnorm_codes.csv and used to code the
+  medications of the background graph. They were retrieved through the NLM
+  RxNav REST API (scripts/fetch_rxnorm_codes.py); the RxNorm release version
+  is recorded per row in the source_date column.
+
+  RxNorm names and identifiers (RXCUI) are created by the U.S. National
+  Library of Medicine (NLM) and are public domain under NLM's terms
+  (https://www.nlm.nih.gov/research/umls/rxnorm/docs/termsofservice.html);
+  the full RxNorm release, which is not redistributed here, requires a UMLS
+  licence (https://uts.nlm.nih.gov/uts/license.html). This product uses
+  publicly available data courtesy of the U.S. National Library of Medicine
+  (NLM). NLM is not responsible for the product and does not endorse or
+  recommend it. RxNorm version 02-Nov-2026, retrieved via RxNav on
+  2026-12-03; it may not reflect the current RxNorm.
+
+LLMP (LLM Persona Ontology)
+  The files in ontology/external/llmp/ are vendored unmodified from
+  https://github.com/D2KLab/llm_persona_ontology (version 0.1.1) and are
+  licensed by their authors (Sillano, Lisena, Troncy, De Russis; EURECOM /
+  D2KLab) under CC BY 4.0 (dcterms:license in llmp-ontology.ttl), not by this project. Provenance, licence and file
+  checksums: ontology/external/llmp/SOURCE.md.
+
+FHIR
+  FHIR RDF class and property IRIs (hl7.org/fhir/) are used. FHIR specification
+  material is published by HL7 under CC0 1.0; "FHIR" is an HL7 trademark.
+
+Open vocabularies used without additional conditions: schema.org, FOAF,
+PROV-O, SOSA/SSN, OWL-Time, SKOS, DPV, SIOC, ODRL, Dublin SynthPKG-60 Terms.
+
+----------------------------------------------------------------------------
+PROVENANCE AND NATURE OF THE DATA
+
+These datasets are fully synthetic. They contain no real personal data: names
+are drawn from Faker n-gram models, places, coordinates and routes come from
+public OpenStreetMap data (ODbL 1.0, see above), employer names from public
+allowlists, and health conditions from population-level epidemiological
+profiles. No patient records or identifiable personal data were used at any
+stage.
+See the "Limitations" paragraph of the accompanying paper and README.md
+("Scope and limitations") for responsible-use guidance.
+
+When using these datasets, please cite the SynthPKG paper (see CITATION.cff
+and README.md).

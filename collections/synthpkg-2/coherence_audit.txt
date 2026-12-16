@@ -1,0 +1,14 @@
+Coherence audit: collections/synthpkg-2
+personas 2 (LLM-written 2), violations 0
+names: 2 distinct of 2
+home cities per locale: AT 2/2 (top Graz x1)
+birth dates: 2 distinct
+employers per locale: AT 1/1
+contact names: 100 distinct, 0 shared (0.00%)
+sex per archetype: frequent_traveler 0F/1M, student 0F/1M
+sex per locale: AT 0F/2M
+relationship status per archetype: frequent_traveler partnered:1; student partnered:1
+housing tenure per archetype: frequent_traveler rental:1; student student_hall:1
+children per archetype: frequent_traveler 0:1; student 0:1
+near-duplicate sentence pairs (LLM texts): 0
+violations:

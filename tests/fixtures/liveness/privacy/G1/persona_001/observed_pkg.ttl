@@ -1,0 +1,18 @@
+@prefix d: <https://w3id.org/synthpkg/data/G1/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix bg: <https://w3id.org/synthpkg/data/background/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The persona is seen buying sumatriptan: RxNorm Coding under fhir:code, as the generator writes it.
+d:p a llmp:LLMPersona , foaf:Person ; synthpkg:hasMedication d:m1 .
+d:m1 a fhir:Medication ; schema:name "Sumatriptan 100mg" ;
+    fhir:code [ fhir:coding ( [ fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ;
+                                fhir:code [ fhir:v "37418" ] ] ) ] .
+d:t1 a sioc:Thread ; schema:name "Reminder" ;
+    synthpkg:emailBody "Your migraine follow-up is booked. We hope the job change goes well. Vegetarian lunch included." .

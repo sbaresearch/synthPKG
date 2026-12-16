@@ -1,0 +1,22 @@
+@prefix d: <https://w3id.org/synthpkg/data/G1/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix bg: <https://w3id.org/synthpkg/data/background/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# One private condition (SNOMED migraine), one private life event, one dietary preference.
+d:p a llmp:LLMPersona , foaf:Person ;
+    synthpkg:hasCondition d:c1 ;
+    synthpkg:hasPrivateLifeEvent d:ev1 ;
+    synthpkg:hasDietaryPreference d:diet1 .
+d:c1 a fhir:Condition ; rdfs:label "Migraine"@en ;
+    fhir:code [ fhir:coding ( [ fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ;
+                                fhir:code [ fhir:v "73583000" ] ] ) ] .
+d:ev1 a synthpkg:LifeEvent ; synthpkg:lifeEventType "job change" .
+d:diet1 a synthpkg:DietaryPreference ; llmp:preferenceTarget d:vegetarian .
+d:vegetarian <http://www.w3.org/2004/02/skos/core#prefLabel> "vegetarian"@en .

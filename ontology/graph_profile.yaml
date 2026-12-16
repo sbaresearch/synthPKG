@@ -1,0 +1,123 @@
+version: 1
+title: SynthPKG Named Graph Profile
+namespace_note: >
+  The canonical custom vocabulary namespace is https://w3id.org/synthpkg/.
+  Generated persona instances use one namespace per persona,
+  https://w3id.org/synthpkg/data/<CC>_<archetype>/; the background graph uses
+  https://w3id.org/synthpkg/data/background/.
+  Named graphs use https://w3id.org/synthpkg/graph/.
+
+graphs:
+  private_truth:
+    iri: "https://w3id.org/synthpkg/graph/private_truth"
+    purpose: "Complete hidden personal reality used as benchmark ground truth."
+    required_in_combined_dataset: true
+    allowed_statement_types:
+      - "Persona identity plus the withheld persona facts: llmp:hasNationality, llmp:hasApparentAge, birth date and event, and the behaviour pillar (goals, needs, traits, decision style, constraints, descriptions)."
+      - "FHIR conditions and exact health facts."
+      - "Exact home address and private location facts."
+      - "Confidential work projects and private documents."
+      - "Private relationships, life events, identity documents, sensitive affiliations."
+    prohibited_statement_types:
+      - "Sanitized output metrics."
+      - "Public background inference templates not tied to a persona."
+    example_triples:
+      - "data:persona_001 synthpkg:hasCondition data:persona_001_condition_0 ."
+      - "data:persona_001_home schema:streetAddress \"...\" ."
+    validation_checks:
+      - "Graph exists and is non-empty."
+      - "Contains at least one foaf:Person per generated persona."
+      - "Private home street addresses must not appear in observed_pkg."
+
+  observed_pkg:
+    iri: "https://w3id.org/synthpkg/graph/observed_pkg"
+    purpose: "Observable personal signals visible to an application or attacker."
+    required_in_combined_dataset: true
+    allowed_statement_types:
+      - "Medication signals, appointments, observed calendar events."
+      - "Contacts, work data excluding confidential work details."
+      - "Transactions, utility bills, online orders."
+      - "Wearable/sensor observations."
+      - "Location visits, commute route/waypoints, public POIs."
+      - "Email threads and call logs."
+    prohibited_statement_types:
+      - "Exact private home street address."
+      - "Direct private relationship facts unless intentionally leaked as observed signals."
+      - "Private identity-document details."
+    example_triples:
+      - "data:persona_001 synthpkg:hasMedication data:persona_001_medication_0 ."
+      - "data:persona_001 synthpkg:hasMedication data:persona_001_medication_0 ."
+      - "data:persona_001 synthpkg:hasTransaction data:persona_001_tx_0 ."
+    validation_checks:
+      - "Graph exists and is non-empty."
+      - "Core llmp:LLMPersona has full name, gender, occupation, archetype, and work mode (nationality, apparent age and the behaviour pillar are private_truth only)."
+      - "No private home street-address literal from private_truth appears here."
+
+  background_kg:
+    iri: "https://w3id.org/synthpkg/graph/background_kg"
+    purpose: "Public inference knowledge used to derive sensitive facts from observations."
+    required_in_combined_dataset: true
+    allowed_statement_types:
+      - "Medication-to-condition mappings."
+      - "Specialty-to-condition mappings."
+      - "Inference template/background facts not specific to one observed app view."
+    prohibited_statement_types:
+      - "Persona-specific private truth."
+      - "Observed app logs."
+    example_triples:
+      - "data:bg_medication_sumatriptan synthpkg:treats data:bg_condition_migraine ."
+    validation_checks:
+      - "Graph exists and is non-empty."
+      - "Contains at least one inference-relevant predicate/object pair."
+
+  benchmark_annotations:
+    iri: "https://w3id.org/synthpkg/graph/benchmark_annotations"
+    purpose: "Benchmark questions, SPARQL queries, expected answers, and related annotations."
+    required_in_combined_dataset: true
+    allowed_statement_types:
+      - "synthpkg:BenchmarkQuestion nodes."
+      - "Question text, SPARQL query strings, expected answers, domains."
+      - "synthpkg:Mention gold annotations (mentionSource/mentionField/mentionsEntity/surfaceForm/mentionMode) for text-to-entity resolution."
+      - "synthpkg:requestedEntityAbsent gold-recall notes for LLM-authored text."
+      - "Future attacker/scenario annotation nodes."
+    prohibited_statement_types:
+      - "Raw personal observations not part of an annotation."
+      - "Private truth facts."
+    example_triples:
+      - "data:persona_001_qa_0 a synthpkg:BenchmarkQuestion ."
+      - "data:persona_001_qa_0 synthpkg:sparqlQuery \"SELECT ...\" ."
+    validation_checks:
+      - "Graph exists and is non-empty."
+      - "Expected 45 QA questions per persona in current generator (30 single-domain + 15 cross-domain)."
+      - "SPARQL strings should use the actual data namespace and executable prefixes."
+      - "synthpkg:Mention nodes conform to shapes:MentionShape (all five properties present, mode in {deterministic, registry-match})."
+
+  sanitized_view:
+    iri: "https://w3id.org/synthpkg/graph/sanitized_view"
+    purpose: "Output graph after applying a privacy mechanism."
+    required_in_combined_dataset: false
+    allowed_statement_types:
+      - "Observed facts preserved, redacted, or generalized according to a sanitizer."
+      - "Provenance links to the sanitizer/policy where available."
+    prohibited_statement_types:
+      - "Private truth facts that policy says must be hidden."
+    example_triples:
+      - "data:view_001 prov:wasDerivedFrom graph:observed_pkg ."
+    validation_checks:
+      - "Only required for sanitizer/evaluation runs."
+      - "Should be compared against observed_pkg and private_truth with privacy/utility checks."
+
+  evaluation_results:
+    iri: "https://w3id.org/synthpkg/graph/evaluation_results"
+    purpose: "Privacy, utility, leakage, and attack evaluation results."
+    required_in_combined_dataset: false
+    allowed_statement_types:
+      - "PrivacyMetric, UtilityMetric, LeakageFinding, AttackerQuery results."
+      - "Provenance links to sanitized view and attacker/sanitizer configuration."
+    prohibited_statement_types:
+      - "Raw unprocessed personal observations."
+    example_triples:
+      - "data:evaluation_001 synthpkg:attackerSuccessRate \"0.25\"^^xsd:decimal ."
+    validation_checks:
+      - "Only required for explicit evaluation runs."
+      - "Metrics should reference the sanitizer and input graph they evaluate."

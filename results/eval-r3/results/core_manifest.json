@@ -1,0 +1,923 @@
+{
+  "collection": "synthpkg-60",
+  "no_identity": false,
+  "strict_offline": true,
+  "cache_from": null,
+  "version": "1.0",
+  "seed": 2026,
+  "model_id": "gpt-6.1-sol",
+  "config_hash": "44136fa355b3678a",
+  "started": "2026-12-04T13:11:29.638467+00:00",
+  "usage_log": "collections/synthpkg-60/usage.jsonl",
+  "groups": {
+    "AT_academic_researcher": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:14:50.797553+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_academic_researcher": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:14:40.252014+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_academic_researcher": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:15:28.982763+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_academic_researcher": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:14:13.284526+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_academic_researcher": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:18:01.839704+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_remote_employee": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:19:25.038856+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_remote_employee": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:21:08.004878+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_remote_employee": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:21:20.249445+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_remote_employee": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:21:31.888187+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_remote_employee": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:25:38.185707+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_frequent_traveler": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:25:00.991433+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_frequent_traveler": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:24:18.138956+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_frequent_traveler": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:24:01.854267+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_frequent_traveler": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:26:47.913584+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_frequent_traveler": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:27:27.382969+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_student": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:28:23.984421+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_student": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:29:09.390818+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_student": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:30:29.619338+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_student": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:30:10.437964+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_student": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:32:00.194370+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_healthcare_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:33:52.297386+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_healthcare_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:32:10.324116+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_healthcare_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:32:00.445449+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_healthcare_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:36:11.052586+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_healthcare_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:33:45.070459+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_retiree": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:33:23.223022+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_retiree": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:34:15.724325+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_retiree": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:34:58.628883+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_retiree": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:35:02.366484+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_retiree": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:35:55.705399+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_freelancer": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:37:02.420057+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_freelancer": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:37:26.675342+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_freelancer": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:37:41.184826+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_freelancer": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:37:57.956537+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_freelancer": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:39:23.824289+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_gig_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:38:12.473905+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_gig_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:38:13.219208+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_gig_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:38:45.236679+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_gig_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:39:11.937286+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_gig_worker": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:38:57.176064+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_parent_caregiver": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:45:41.740920+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_parent_caregiver": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:44:15.203603+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_parent_caregiver": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:45:28.195008+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_parent_caregiver": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:44:32.281529+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_parent_caregiver": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:48:45.600332+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_tradesperson": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:45:55.761685+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_tradesperson": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:46:52.733687+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_tradesperson": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:47:04.610343+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_tradesperson": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:47:12.083628+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_tradesperson": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:48:14.977814+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_entrepreneur": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:50:09.303603+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_entrepreneur": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:50:35.852381+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_entrepreneur": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:50:53.576563+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_entrepreneur": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:52:00.807600+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_entrepreneur": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:54:31.782273+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "AT_expat": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:53:10.628557+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "DE_expat": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:53:48.898290+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "FR_expat": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:54:17.104774+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "GB_expat": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:55:07.070454+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    },
+    "US_expat": {
+      "planned": 1,
+      "built": 1,
+      "status": "ok",
+      "action": "built",
+      "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+      "built_at": "2026-12-04T13:56:43.996329+00:00",
+      "personas": {
+        "persona_001": {
+          "llm_story": true
+        }
+      },
+      "llm_fallback": 0
+    }
+  },
+  "git_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+  "group_commits": {
+    "AT_academic_researcher": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_academic_researcher": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_academic_researcher": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_academic_researcher": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_academic_researcher": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_remote_employee": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_remote_employee": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_remote_employee": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_remote_employee": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_remote_employee": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_frequent_traveler": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_frequent_traveler": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_frequent_traveler": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_frequent_traveler": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_frequent_traveler": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_student": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_student": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_student": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_student": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_student": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_healthcare_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_healthcare_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_healthcare_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_healthcare_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_healthcare_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_retiree": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_retiree": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_retiree": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_retiree": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_retiree": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_freelancer": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_freelancer": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_freelancer": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_freelancer": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_freelancer": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_gig_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_gig_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_gig_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_gig_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_gig_worker": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_parent_caregiver": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_parent_caregiver": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_parent_caregiver": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_parent_caregiver": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_parent_caregiver": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_tradesperson": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_tradesperson": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_tradesperson": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_tradesperson": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_tradesperson": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_entrepreneur": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_entrepreneur": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_entrepreneur": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_entrepreneur": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_entrepreneur": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "AT_expat": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "DE_expat": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "FR_expat": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "GB_expat": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+    "US_expat": "0d9371e9505c213a2143da8ce6f298a008cec9e8"
+  },
+  "manifest_written_at_commit": "0d9371e9505c213a2143da8ce6f298a008cec9e8",
+  "planned": 60,
+  "succeeded": 60,
+  "llm_fallback": 0,
+  "failed": 0,
+  "coherence_violations": 0
+}

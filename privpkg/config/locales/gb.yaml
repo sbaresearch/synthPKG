@@ -1,0 +1,1498 @@
+# United Kingdom locale configuration for SynthPKG
+# All country-specific generation parameters.
+# To create a new locale: copy this file, rename to <CC>.yaml, and edit values.
+# Use get_locale("GB") in Python to load this file.
+#
+# Sources:
+#   ONS Census 2021 (religion, population)
+#   UK General Election 2024 (political parties)
+#   Rightmove / Zoopla 2024 (apartment/rental costs)
+#   NHS BMI data 2022 (biometric calibration)
+#   ONS Family Spending in the UK 2023 (transactions)
+
+country_code: GB
+country_name: United Kingdom
+faker_locale: en_GB
+currency: GBP
+
+# ── Geography ──────────────────────────────────────────────────────────────
+cities:
+  - London
+  - Manchester
+  - Birmingham
+  - Leeds
+  - Glasgow
+  - Liverpool
+  - Bristol
+  - Edinburgh
+  - Cardiff
+  - Sheffield
+  - Newcastle
+  - Nottingham
+
+# Commuter towns per UK metro. Suburban ≈ Tube/Overground/Tram distance;
+# regional ≈ National Rail commuter belt (Reading, Cambridge, Brighton, etc.).
+satellite_towns:
+  London:
+    suburban:
+      - { name: "Croydon",       distance_km: 15 }
+      - { name: "Bromley",       distance_km: 18 }
+      - { name: "Kingston upon Thames", distance_km: 20 }
+      - { name: "Watford",       distance_km: 25 }
+      - { name: "Romford",       distance_km: 25 }
+      - { name: "Ilford",        distance_km: 15 }
+    regional:
+      - { name: "Reading",       distance_km: 65 }
+      - { name: "Slough",        distance_km: 35 }
+      - { name: "Woking",        distance_km: 40 }
+      - { name: "Brighton",      distance_km: 80 }
+      - { name: "Cambridge",     distance_km: 85 }
+      - { name: "Milton Keynes", distance_km: 75 }
+  Manchester:
+    suburban:
+      - { name: "Stockport",     distance_km: 12 }
+      - { name: "Salford",       distance_km: 5 }
+      - { name: "Bolton",        distance_km: 18 }
+      - { name: "Oldham",        distance_km: 12 }
+      - { name: "Altrincham",    distance_km: 15 }
+    regional:
+      - { name: "Warrington",    distance_km: 30 }
+      - { name: "Preston",       distance_km: 50 }
+  Birmingham:
+    suburban:
+      - { name: "Solihull",      distance_km: 12 }
+      - { name: "Sutton Coldfield", distance_km: 12 }
+      - { name: "West Bromwich", distance_km: 10 }
+      - { name: "Walsall",       distance_km: 15 }
+    regional:
+      - { name: "Coventry",      distance_km: 35 }
+      - { name: "Wolverhampton", distance_km: 25 }
+  Edinburgh:
+    suburban:
+      - { name: "Livingston",    distance_km: 25 }
+      - { name: "Dunfermline",   distance_km: 25 }
+    regional:
+      - { name: "Glasgow",       distance_km: 75 }
+      - { name: "Stirling",      distance_km: 55 }
+  Bristol:
+    suburban:
+      - { name: "Bath",          distance_km: 20 }
+      - { name: "Weston-super-Mare", distance_km: 30 }
+      - { name: "Yate",          distance_km: 18 }
+    regional:
+      - { name: "Cardiff",       distance_km: 70 }
+      - { name: "Gloucester",    distance_km: 50 }
+  Leeds:
+    suburban:
+      - { name: "Bradford",      distance_km: 15 }
+      - { name: "Wakefield",     distance_km: 15 }
+      - { name: "Pudsey",        distance_km: 8 }
+    regional:
+      - { name: "York",          distance_km: 35 }
+      - { name: "Huddersfield",  distance_km: 25 }
+  Glasgow:
+    suburban:
+      - { name: "Paisley",       distance_km: 12 }
+      - { name: "East Kilbride", distance_km: 15 }
+      - { name: "Hamilton",      distance_km: 15 }
+    regional:
+      - { name: "Stirling",      distance_km: 45 }
+      - { name: "Edinburgh",     distance_km: 75 }
+
+# ── Employers ──────────────────────────────────────────────────────────────
+employers:
+  university:
+    - UCL (University College London)
+    - Imperial College London
+    - University of Manchester
+    - University of Edinburgh
+    - King's College London
+    - University of Bristol
+    - University of Leeds
+    - University of Glasgow
+    - University of Birmingham
+    - London School of Economics
+  tech_company:
+    - DeepMind
+    - ARM Holdings
+    - Revolut
+    - Monzo
+    - Wise
+    - Deliveroo
+    - Starling Bank
+    - Darktrace
+    - Graphcore
+    - Ocado Technology
+  consulting:
+    - McKinsey & Company London
+    - Deloitte UK
+    - PwC UK
+    - KPMG UK
+    - BCG London
+    - Roland Berger London
+    - Accenture UK
+    - EY UK
+    - Oliver Wyman London
+    - Capgemini UK
+  financial:
+    - Barclays
+    - HSBC UK
+    - Lloyds Banking Group
+    - NatWest Group
+    - Standard Chartered
+    - Aviva
+    - Legal & General
+    - Schroders
+    - Man Group
+    - abrdn
+  pharma:
+    - AstraZeneca UK
+    - GlaxoSmithKline (GSK)
+    - Reckitt Benckiser
+    - Hikma Pharmaceuticals
+    - Genus plc
+    - Circassia Pharmaceuticals
+    - Dechra Pharmaceuticals
+    - Alliance Pharma
+    - Shield Therapeutics
+    - Oxford Biomedica
+  media:
+    - BBC
+    - The Guardian
+    - The Times (News UK)
+    - Channel 4
+    - ITV
+    - Sky News
+    - The Financial Times
+    - The Economist Group
+    - Condé Nast UK
+    - Reach plc
+  hospital:
+    - Royal London Hospital (Barts Health NHS Trust)
+    - Manchester University NHS Foundation Trust
+    - University Hospitals Birmingham NHS Trust
+    - NHS Greater Glasgow and Clyde
+    - Leeds Teaching Hospitals NHS Trust
+    - Bristol Royal Infirmary (University Hospitals Bristol)
+    - Royal Infirmary of Edinburgh (NHS Lothian)
+    - Cardiff and Vale University Health Board
+    - Sheffield Teaching Hospitals NHS Trust
+    - Newcastle upon Tyne Hospitals NHS Trust
+  self_employed:
+    - Self-employed
+  none:
+    - ""
+  platform:
+    - Deliveroo
+    - Uber Eats UK
+    - Just Eat UK
+    - Stuart Delivery
+    - Amazon Flex UK
+  school:
+    - London Borough Schools
+    - Academies Trust
+    - City of Birmingham Schools
+    - Manchester City Schools
+  construction:
+    - Balfour Beatty
+    - Laing O'Rourke
+    - Kier Group
+    - Morgan Sindall
+    - Galliford Try
+
+# Per-employer city allowlist. Employers NOT listed are treated as multi-city.
+# Trading names of a self-employed persona's own business ({first}, {last}, {occupation}, {trade})
+self_employed_business_names:
+  entrepreneur: ["{last} Ltd", "{last} & Co Ltd", "{last} Labs Ltd"]
+  freelancer: ["{first} {last} – {occupation}"]
+  tradesperson: ["{last} {trade}", "{first} {last} {trade}"]
+  trades: {Electric: Electrical, Plumb: Plumbing & Heating, Joiner: Joinery, Carpent: Carpentry, Gas: Heating, Decorat: Decorating, Paint: Decorating, Tiler: Tiling}
+  trade_default: Building Services
+
+employer_cities:
+  # single-site and regional employers (head offices, R&D sites, the cities a platform serves)
+  "McKinsey & Company London": ["London"]
+  "BCG London": ["London"]
+  "Roland Berger London": ["London"]
+  "Oliver Wyman London": ["London"]
+  "Accenture UK": ["London", "Manchester", "Newcastle", "Edinburgh", "Glasgow"]
+  "Capgemini UK": ["London", "Manchester", "Glasgow", "Birmingham"]
+  "Standard Chartered": ["London"]
+  "Aviva": ["London", "Glasgow", "Bristol", "Sheffield"]
+  "Legal & General": ["London", "Cardiff"]
+  "Schroders": ["London"]
+  "Man Group": ["London"]
+  "abrdn": ["Edinburgh", "London"]
+  "AstraZeneca UK": ["Cambridge", "Macclesfield"]
+  "GlaxoSmithKline (GSK)": ["London"]
+  "Reckitt Benckiser": ["Slough", "Hull"]
+  "Hikma Pharmaceuticals": ["London"]
+  "Genus plc": ["Basingstoke"]
+  "Circassia Pharmaceuticals": ["Oxford"]
+  "Dechra Pharmaceuticals": ["Northwich"]
+  "Alliance Pharma": ["Chippenham"]
+  "Shield Therapeutics": ["London", "Newcastle"]
+  "Oxford Biomedica": ["Oxford"]
+  # Universities
+  UCL (University College London):     ["London"]
+  Imperial College London:             ["London"]
+  King's College London:               ["London"]
+  London School of Economics:          ["London"]
+  University of Manchester:            ["Manchester"]
+  University of Birmingham:            ["Birmingham"]
+  University of Edinburgh:             ["Edinburgh"]
+  University of Glasgow:               ["Glasgow"]
+  University of Leeds:                 ["Leeds"]
+  University of Bristol:               ["Bristol"]
+  # NHS hospitals (city-tied)
+  Royal London Hospital (Barts Health NHS Trust): ["London"]
+  Manchester University NHS Foundation Trust:     ["Manchester"]
+  University Hospitals Birmingham NHS Trust:      ["Birmingham"]
+  NHS Greater Glasgow and Clyde:       ["Glasgow"]
+  Leeds Teaching Hospitals NHS Trust:  ["Leeds"]
+  Bristol Royal Infirmary (University Hospitals Bristol): ["Bristol"]
+  Royal Infirmary of Edinburgh (NHS Lothian): ["Edinburgh"]
+  Cardiff and Vale University Health Board:   ["Cardiff"]
+  Sheffield Teaching Hospitals NHS Trust:     ["Sheffield"]
+  Newcastle upon Tyne Hospitals NHS Trust:    ["Newcastle"]
+  # Tech HQs (mostly London; some Bristol / Cambridge proxied to London)
+  DeepMind:                            ["London"]
+  ARM Holdings:                        ["Cambridge"]
+  Revolut:                             ["London"]
+  Monzo:                               ["London"]
+  Wise:                                ["London"]
+  Deliveroo:                           ["London"]
+  Starling Bank:                       ["London"]
+  Darktrace:                           ["London"]
+  Graphcore:                           ["Bristol"]
+  Ocado Technology:                    ["London"]
+  # Media (national, but tied to London newsrooms mostly)
+  The Guardian:                        ["London"]
+  The Times (News UK):                 ["London"]
+  Channel 4:                           ["London", "Leeds"]
+  ITV:                                 ["London"]
+  Sky News:                            ["London"]
+  The Financial Times:                 ["London"]
+  The Economist Group:                 ["London"]
+  Condé Nast UK:                       ["London"]
+  Reach plc:                           ["London"]
+  BBC:                                 ["London", "Manchester", "Birmingham", "Glasgow", "Edinburgh", "Cardiff", "Bristol", "Leeds", "Newcastle"]
+  # Schools
+  London Borough Schools:              ["London"]
+  City of Birmingham Schools:          ["Birmingham"]
+  Manchester City Schools:             ["Manchester"]
+
+coauthor_orgs:
+  - UCL (University College London)
+  - Imperial College London
+  - University of Oxford
+  - University of Cambridge
+  - University of Edinburgh
+  - ETH Zurich
+  - TU Delft
+  - KU Leuven
+  - University of Amsterdam
+  - Trinity College Dublin
+
+# ── Archetype job titles ────────────────────────────────────────────────────
+job_titles:
+  academic_researcher:
+    - Assistant Professor
+    - Postdoctoral Researcher
+    - Research Fellow
+    - Senior Lecturer
+  remote_employee:
+    - Software Engineer
+    - Data Analyst
+    - Product Manager
+    - Business Analyst
+    - DevOps Engineer
+  frequent_traveler:
+    - Sales Manager
+    - Management Consultant
+    - Account Director
+    - Regional Director
+    - Business Development Manager
+  student:
+    - Undergraduate Student
+    - Postgraduate Student
+    - PhD Candidate
+  healthcare_worker:
+    - Registered Nurse
+    - General Practitioner
+    - NHS Healthcare Assistant
+    - Clinical Pharmacist
+    - Physiotherapist
+  retiree:
+    - Retired
+  freelancer:
+    - Freelance Designer
+    - Independent Consultant
+    - Freelance Developer
+    - Content Creator
+    - Freelance Copywriter
+  gig_worker:
+    - Delivery Rider
+    - Courier
+    - Rideshare Driver
+    - Food Delivery Driver
+    - Parcel Delivery Driver
+  parent_caregiver:
+    - Software Developer
+    - Project Manager
+    - HR Advisor
+    - Teacher
+    - NHS Nurse
+    - Administrative Officer
+  tradesperson:
+    - Electrician
+    - Plumber
+    - Joiner
+    - Gas Engineer
+    - Decorator
+  entrepreneur:
+    - Founder & CEO
+    - Co-founder
+    - Managing Director
+    - Start-up Founder
+    - Director
+  expat:
+    - Software Engineer
+    - Data Scientist
+    - Financial Analyst
+    - Research Engineer
+    - Product Manager
+
+# ── Entertainment preferences per archetype ────────────────────────────────
+entertainment:
+  academic_researcher:
+    - classical music
+    - science podcasts
+    - non-fiction books
+    - documentary films
+    - academic lectures
+  remote_employee:
+    - indie music
+    - tech podcasts
+    - sci-fi novels
+    - streaming series
+    - gaming
+  frequent_traveler:
+    - world music
+    - travel podcasts
+    - business books
+    - travel documentaries
+    - jazz
+  student:
+    - pop music
+    - true crime podcasts
+    - fantasy novels
+    - YouTube content
+    - video games
+  healthcare_worker:
+    - ambient music
+    - medical podcasts
+    - thriller novels
+    - documentary series
+    - true crime
+  retiree:
+    - classical music
+    - history podcasts
+    - biography books
+    - news programs
+    - gardening shows
+  freelancer:
+    - lo-fi music
+    - design podcasts
+    - business books
+    - streaming series
+    - photography
+  gig_worker:
+    - hip-hop music
+    - true crime podcasts
+    - action films
+    - football
+    - video games
+  parent_caregiver:
+    - family podcasts
+    - children's audiobooks
+    - parenting blogs
+    - cooking shows
+    - indie music
+  tradesperson:
+    - rock music
+    - football
+    - DIY home improvement
+    - sport podcasts
+    - thriller novels
+  entrepreneur:
+    - business podcasts
+    - technology news
+    - non-fiction books
+    - networking events
+    - jazz
+  expat:
+    - world music
+    - language learning apps
+    - travel documentaries
+    - international films
+    - cooking shows
+
+# ── Online merchants per archetype ─────────────────────────────────────────
+# amount is in the locale currency (GBP for GB)
+online_merchants:
+  academic_researcher:
+    - merchant: Springer Shop
+      category: books
+      amount: 42.99
+    - merchant: Amazon.co.uk
+      category: electronics
+      amount: 74.99
+    - merchant: Waterstones Online
+      category: books
+      amount: 18.99
+    - merchant: De Gruyter
+      category: books
+      amount: 55.00
+    - merchant: Currys PC World Online
+      category: electronics
+      amount: 159.00
+    - merchant: IKEA UK Online
+      category: home_office
+      amount: 65.00
+  remote_employee:
+    - merchant: Amazon.co.uk
+      category: electronics
+      amount: 129.00
+    - merchant: ASOS
+      category: clothing
+      amount: 65.00
+    - merchant: Currys PC World Online
+      category: electronics
+      amount: 249.00
+    - merchant: Apple Store UK
+      category: electronics
+      amount: 179.00
+    - merchant: John Lewis Online
+      category: electronics
+      amount: 199.00
+    - merchant: IKEA UK Online
+      category: home_office
+      amount: 79.00
+  student:
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 28.00
+    - merchant: ASOS
+      category: clothing
+      amount: 38.00
+    - merchant: Steam
+      category: gaming
+      amount: 24.99
+    - merchant: Waterstones Online
+      category: books
+      amount: 14.99
+    - merchant: H&M UK Online
+      category: clothing
+      amount: 29.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 9.99
+  retiree:
+    - merchant: Waterstones Online
+      category: books
+      amount: 16.99
+    - merchant: Amazon.co.uk
+      category: household
+      amount: 45.00
+    - merchant: Boots Online
+      category: health
+      amount: 32.00
+    - merchant: LloydsPharmacy Online
+      category: health
+      amount: 28.00
+    - merchant: B&Q Online
+      category: garden
+      amount: 42.00
+    - merchant: The Book People
+      category: books
+      amount: 18.00
+  frequent_traveler:
+    - merchant: Amazon.co.uk
+      category: luggage
+      amount: 75.00
+    - merchant: Booking.com
+      category: travel
+      amount: 185.00
+    - merchant: Samsonite UK
+      category: luggage
+      amount: 320.00
+    - merchant: Expedia UK
+      category: travel
+      amount: 160.00
+    - merchant: Tumi UK
+      category: luggage
+      amount: 380.00
+    - merchant: Travel Accessories Store
+      category: accessories
+      amount: 45.00
+  freelancer:
+    - merchant: Adobe Creative Cloud
+      category: software
+      amount: 54.99
+    - merchant: Amazon.co.uk
+      category: office
+      amount: 38.00
+    - merchant: Etsy UK
+      category: craft
+      amount: 24.00
+    - merchant: Logitech UK Shop
+      category: electronics
+      amount: 75.00
+    - merchant: Squarespace
+      category: subscriptions
+      amount: 12.00
+    - merchant: Canva Pro
+      category: software
+      amount: 10.99
+  healthcare_worker:
+    - merchant: Amazon.co.uk
+      category: healthcare
+      amount: 55.00
+    - merchant: ASOS
+      category: clothing
+      amount: 45.00
+    - merchant: Scrubs & Beyond UK
+      category: clothing
+      amount: 68.00
+    - merchant: LloydsPharmacy Online
+      category: health
+      amount: 35.00
+    - merchant: Boots Online
+      category: health
+      amount: 32.00
+    - merchant: Medisave UK
+      category: healthcare
+      amount: 65.00
+
+# ── Hobby orders ───────────────────────────────────────────────────────────
+hobby_orders:
+  jazz:
+    - merchant: Rough Trade
+      category: music
+      amount: 20.00
+    - merchant: Bandcamp
+      category: music
+      amount: 15.00
+    - merchant: HMV Online
+      category: music
+      amount: 18.00
+  classical music:
+    - merchant: Presto Music
+      category: music
+      amount: 28.00
+    - merchant: HMV Online
+      category: music
+      amount: 22.00
+    - merchant: Amazon.co.uk
+      category: music
+      amount: 18.00
+  gaming:
+    - merchant: Steam
+      category: gaming
+      amount: 34.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+    - merchant: Humble Bundle
+      category: gaming
+      amount: 16.99
+  video games:
+    - merchant: Steam
+      category: gaming
+      amount: 34.99
+    - merchant: GAME UK
+      category: gaming
+      amount: 44.99
+    - merchant: GOG.com
+      category: gaming
+      amount: 24.99
+  photography:
+    - merchant: Wex Photo Video
+      category: electronics
+      amount: 95.00
+    - merchant: Jessops Online
+      category: electronics
+      amount: 75.00
+    - merchant: Amazon.co.uk
+      category: electronics
+      amount: 60.00
+  sci-fi novels:
+    - merchant: Waterstones Online
+      category: books
+      amount: 14.99
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 11.99
+    - merchant: The Book People
+      category: books
+      amount: 13.00
+  fantasy novels:
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 12.99
+    - merchant: Waterstones Online
+      category: books
+      amount: 14.99
+    - merchant: Wordery
+      category: books
+      amount: 13.50
+  thriller novels:
+    - merchant: Waterstones Online
+      category: books
+      amount: 14.99
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 11.99
+    - merchant: The Book People
+      category: books
+      amount: 12.99
+  non-fiction books:
+    - merchant: Waterstones Online
+      category: books
+      amount: 18.99
+    - merchant: Springer Shop
+      category: books
+      amount: 38.00
+    - merchant: Blackwell's Online
+      category: books
+      amount: 20.00
+  biography books:
+    - merchant: Waterstones Online
+      category: books
+      amount: 17.99
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 14.99
+    - merchant: The Book People
+      category: books
+      amount: 16.00
+  business books:
+    - merchant: Waterstones Online
+      category: books
+      amount: 19.99
+    - merchant: Amazon.co.uk
+      category: books
+      amount: 16.99
+    - merchant: Blackwell's Online
+      category: books
+      amount: 22.00
+  streaming series:
+    - merchant: Netflix
+      category: streaming
+      amount: 17.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: Disney+
+      category: streaming
+      amount: 13.99
+  documentary series:
+    - merchant: Netflix
+      category: streaming
+      amount: 17.99
+    - merchant: Amazon Prime Video
+      category: streaming
+      amount: 8.99
+    - merchant: MUBI
+      category: streaming
+      amount: 9.99
+  documentary films:
+    - merchant: Amazon.co.uk
+      category: streaming
+      amount: 10.99
+    - merchant: MUBI
+      category: streaming
+      amount: 9.99
+    - merchant: Apple TV+
+      category: streaming
+      amount: 8.99
+  YouTube content:
+    - merchant: YouTube Premium
+      category: streaming
+      amount: 11.99
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+    - merchant: Patreon
+      category: streaming
+      amount: 10.00
+  gardening shows:
+    - merchant: B&Q Online
+      category: garden
+      amount: 42.00
+    - merchant: Thompson & Morgan
+      category: garden
+      amount: 28.00
+    - merchant: Wyevale Garden Centre Online
+      category: garden
+      amount: 36.00
+  design podcasts:
+    - merchant: Adobe Fonts
+      category: software
+      amount: 24.99
+    - merchant: Creative Market
+      category: software
+      amount: 24.00
+    - merchant: Skillshare
+      category: education
+      amount: 12.00
+  lo-fi music:
+    - merchant: Bandcamp
+      category: music
+      amount: 10.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  indie music:
+    - merchant: Rough Trade
+      category: music
+      amount: 16.00
+    - merchant: Bandcamp
+      category: music
+      amount: 10.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+  world music:
+    - merchant: Bandcamp
+      category: music
+      amount: 10.00
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+    - merchant: Apple Music
+      category: streaming
+      amount: 10.99
+  true crime podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+    - merchant: Audible UK
+      category: books
+      amount: 7.99
+    - merchant: Podimo
+      category: streaming
+      amount: 3.99
+  medical podcasts:
+    - merchant: Spotify Premium
+      category: streaming
+      amount: 10.99
+    - merchant: Audible UK
+      category: books
+      amount: 7.99
+    - merchant: Apple Podcasts
+      category: streaming
+      amount: 6.99
+  audiobooks:
+    - merchant: Audible UK
+      category: books
+      amount: 7.99
+    - merchant: Storytel UK
+      category: books
+      amount: 8.99
+    - merchant: Libro.fm
+      category: books
+      amount: 12.99
+
+# ── Dietary orders ─────────────────────────────────────────────────────────
+dietary_orders:
+  vegan:
+    - merchant: Planet Organic Online
+      category: organic_food
+      amount: 55.00
+    - merchant: Whole Foods Market UK
+      category: organic_food
+      amount: 62.00
+    - merchant: Amazon.co.uk
+      category: organic_food
+      amount: 40.00
+  vegetarian:
+    - merchant: Planet Organic Online
+      category: organic_food
+      amount: 48.00
+    - merchant: Ocado
+      category: organic_food
+      amount: 55.00
+    - merchant: Abel & Cole
+      category: organic_food
+      amount: 42.00
+  diabetic:
+    - merchant: Diabetes.co.uk Shop
+      category: health_food
+      amount: 38.00
+    - merchant: Boots Online
+      category: health_food
+      amount: 32.00
+    - merchant: Amazon.co.uk
+      category: health_food
+      amount: 36.00
+  low-sodium:
+    - merchant: Healthy Supplies
+      category: health_food
+      amount: 35.00
+    - merchant: Ocado
+      category: health_food
+      amount: 42.00
+    - merchant: Amazon.co.uk
+      category: health_food
+      amount: 30.00
+  halal:
+    - merchant: My Halal Kitchen
+      category: specialty_food
+      amount: 50.00
+    - merchant: Halal Food Authority Online
+      category: specialty_food
+      amount: 44.00
+    - merchant: Amazon.co.uk
+      category: specialty_food
+      amount: 32.00
+  kosher:
+    - merchant: Kosher Kingdom
+      category: specialty_food
+      amount: 55.00
+    - merchant: Amazon.co.uk
+      category: specialty_food
+      amount: 40.00
+    - merchant: Kosher World UK
+      category: specialty_food
+      amount: 50.00
+  gluten-free:
+    - merchant: Coeliac UK Shop
+      category: health_food
+      amount: 34.00
+    - merchant: Ocado
+      category: health_food
+      amount: 38.00
+    - merchant: Amazon.co.uk
+      category: health_food
+      amount: 30.00
+
+# ── Religion ───────────────────────────────────────────────────────────────
+# Weights are relative population shares (ONS Census 2021, England & Wales).
+# Non-religious population is excluded — no affiliation node is generated.
+religions:
+  Church of England: 46.2
+  Catholic: 12.4
+  Muslim: 6.5
+  Hindu: 1.7
+  Sikh: 0.9
+  Jewish: 0.5
+  Buddhist: 0.4
+  Methodist: 1.8
+  Other Christian: 5.7
+
+# Base probability of a visible religious affiliation per archetype.
+archetype_religious_prob:
+  retiree: 0.50
+  healthcare_worker: 0.26
+  student: 0.20
+  academic_researcher: 0.14
+  remote_employee: 0.13
+  freelancer: 0.13
+  frequent_traveler: 0.11
+  tradesperson: 0.25
+  parent_caregiver: 0.22
+  expat: 0.30
+  gig_worker: 0.20
+  entrepreneur: 0.10
+
+# ── Politics ───────────────────────────────────────────────────────────────
+# Weights based on UK General Election 2024 vote shares.
+political_parties:
+  Labour: 33.7
+  Conservative: 23.7
+  Liberal Democrats: 12.2
+  SNP: 2.5
+  Green Party: 6.7
+  Reform UK: 14.3
+
+# Base probability of a visible political affiliation per archetype.
+archetype_political_prob:
+  student: 0.32
+  academic_researcher: 0.26
+  freelancer: 0.20
+  retiree: 0.22
+  remote_employee: 0.16
+  healthcare_worker: 0.12
+  frequent_traveler: 0.10
+  entrepreneur: 0.18
+  parent_caregiver: 0.15
+  tradesperson: 0.12
+  gig_worker: 0.08
+  expat: 0.08
+
+# ── Dietary defaults ───────────────────────────────────────────────────────
+# UK has one of the highest vegetarian/vegan rates in Europe (~14% combined).
+dietary_default_pool:
+  - omnivore
+  - omnivore
+  - omnivore
+  - omnivore
+  - vegetarian
+  - vegetarian
+  - vegan
+  - gluten-free
+
+# ── Income and housing ─────────────────────────────────────────────────────
+income_tier_map:
+  student: low
+  retiree: medium_low
+  healthcare_worker: medium
+  academic_researcher: medium
+  freelancer: medium
+  remote_employee: medium_high
+  frequent_traveler: high
+  gig_worker: low
+  parent_caregiver: medium
+  tradesperson: medium
+  entrepreneur: medium_low   # an early, self-funded venture: a small owner's draw
+  expat: medium_high
+
+# Apartment size and monthly costs per income tier.
+# Sources: Rightmove / Zoopla 2024 median rents (London-weighted for realism);
+#          Ofgem price cap 2024; Ofwat 2023/24 average bills.
+apartment_profiles:
+  low:
+    size_m2: 32
+    rent: 750
+    electricity: 60
+    internet: 30
+    water: 22
+  medium_low:
+    size_m2: 50
+    rent: 1050
+    electricity: 78
+    internet: 35
+    water: 28
+  medium:
+    size_m2: 65
+    rent: 1400
+    electricity: 95
+    internet: 40
+    water: 34
+  medium_high:
+    size_m2: 82
+    rent: 2000
+    electricity: 120
+    internet: 45
+    water: 40
+  high:
+    size_m2: 110
+    rent: 3200
+    electricity: 160
+    internet: 55
+    water: 55
+
+utility_providers:
+  electricity: Octopus Energy
+  internet: BT Broadband
+  water: Severn Trent
+  # Regional water companies of the home city. A commuter town takes these categories from its
+  # metro city's entry and the others from the defaults above.
+  satellite_inherits: [electricity, water]
+  by_city:
+    London: {water: Thames Water}
+    Manchester: {water: United Utilities}
+    Liverpool: {water: United Utilities}
+    Birmingham: {water: Severn Trent}
+    Nottingham: {water: Severn Trent}
+    Leeds: {water: Yorkshire Water}
+    Sheffield: {water: Yorkshire Water}
+    York: {water: Yorkshire Water}
+    Glasgow: {water: Scottish Water}
+    Edinburgh: {water: Scottish Water}
+    Bristol: {water: Bristol Water}
+    Cardiff: {water: Welsh Water}
+    Newcastle: {water: Northumbrian Water}
+  # Rent payee per housing tenure (owned and family homes pay no rent).
+  rent_payees:
+    rental: "{city} Lettings – rent"
+    shared: "House share – rent"
+    student_hall: "University accommodation – rent"
+
+# ── Biometric calibration ──────────────────────────────────────────────────
+# Relative to NHANES US 2017-2020 baseline (US = 1.00).
+# UK adults are slightly shorter and lighter than NHANES US average.
+biometrics:
+  bmi_scale: 0.95
+  height_scale_male: 1.005
+  height_scale_female: 1.010
+
+# ── Label templates ────────────────────────────────────────────────────────
+labels:
+  political_donation: "{party} – Membership fee"
+  political_event: "{party} – Local branch meeting"
+  salary_label: "{employer} – Salary"
+  religious_place_name: "Parish Church"
+
+coworking_place_types:
+  - Co-working Space
+  - Coffee Shop
+  - Public Library
+
+# ── Public holidays (United Kingdom) ───────────────────────────────────────
+# England & Wales bank holidays (Scotland and Northern Ireland have variations).
+# Sources: GOV.UK bank holidays list; Banking and Financial Dealings Act 1971.
+public_holidays:
+  fixed:
+    - {month: 1,  day: 1,  name: "New Year's Day"}
+    - {month: 12, day: 25, name: "Christmas Day"}
+    - {month: 12, day: 26, name: "Boxing Day"}
+  easter_relative:
+    # offset = days after Easter Sunday (0 = Easter Sunday itself)
+    - {offset: -2, name: "Good Friday"}
+    - {offset: 1,  name: "Easter Monday"}
+  nth_weekday:
+    # week=1 → first, week=-1 → last; weekday 0=Mon..6=Sun
+    - {month: 5, week: 1,  weekday: 0, name: "Early May Bank Holiday"}
+    - {month: 5, week: -1, weekday: 0, name: "Spring Bank Holiday"}
+    - {month: 8, week: -1, weekday: 0, name: "Summer Bank Holiday"}
+
+# ── Transport providers ─────────────────────────────────────────────────────
+transport:
+  flight_carriers:
+    - British Airways
+    - easyJet
+    - Virgin Atlantic
+    - Ryanair
+  rail_carriers:
+    - National Rail
+    - Eurostar
+    - Avanti West Coast
+    - LNER
+  bus_carriers:
+    - National Express
+    - Megabus
+  hotel_merchants:
+    - Booking.com
+    - Premier Inn
+    - Travelodge
+    - Expedia UK
+
+# ── Salary / income (GB-specific) ──────────────────────────────────────────
+# day_of_month: UK standard monthly salary payment is typically 25th of month.
+salary:
+  expense_reimbursement_label: "{employer} – expenses claim"
+  day_of_month: 25
+  currency_note: GBP
+  freelancer_invoice_merchants:
+    - Stripe Payout
+    - PayPal Business
+    - BACS Bank Transfer
+  student_scholarship_name: "Student Finance England"
+  retiree_pension_name: "State Pension"
+  # Monthly gross income per income tier (local currency; replaces the generic table).
+  monthly_gross_by_income_tier: {low: 1350, medium_low: 1750, medium: 2900, medium_high: 4300, high: 7000}
+  family_support_name: "Transfer from parents"
+  gig_payout_label: "{employer} – weekly payout"
+  client_payment_label: "Client payment – invoice {n}"
+  owner_draw_label: "Director's drawings – own company"
+
+# ── Archetype transactions ─────────────────────────────────────────────────
+# archetype → list of {merchant, category, amount_eur, recurring}
+# Note: amounts are in GBP despite the field name amount_eur (schema compatibility)
+transactions:
+  academic_researcher:
+    - merchant: "Tesco Superstore"
+      category: grocery
+      amount_eur: 58.00
+      recurring: true
+    - merchant: "University Canteen"
+      category: dining
+      amount_eur: 5.20
+      recurring: true
+    - merchant: "Pret A Manger"
+      category: dining
+      amount_eur: 4.50
+      recurring: true
+    - merchant: "National Rail"
+      category: transport
+      amount_eur: 38.00
+      recurring: false
+    - merchant: "TfL Contactless (Oyster)"
+      category: transport
+      amount_eur: 105.00
+      recurring: true
+    - merchant: "Waterstones"
+      category: books
+      amount_eur: 18.99
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 10.99
+      recurring: true
+    - merchant: "Blackwell's Bookshop"
+      category: books
+      amount_eur: 22.00
+      recurring: false
+  remote_employee:
+    - merchant: "Tesco Superstore"
+      category: grocery
+      amount_eur: 72.00
+      recurring: true
+    - merchant: "Costa Coffee"
+      category: dining
+      amount_eur: 4.80
+      recurring: true
+    - merchant: "Amazon.co.uk"
+      category: electronics
+      amount_eur: 75.00
+      recurring: false
+    - merchant: "TfL Contactless (Oyster)"
+      category: transport
+      amount_eur: 105.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Spotify Premium"
+      category: streaming
+      amount_eur: 10.99
+      recurring: true
+    - merchant: "Deliveroo"
+      category: dining
+      amount_eur: 24.00
+      recurring: false
+    - merchant: "PureGym"
+      category: fitness
+      amount_eur: 24.99
+      recurring: true
+  frequent_traveler:
+    - merchant: "Sainsbury's"
+      category: grocery
+      amount_eur: 52.00
+      recurring: true
+    - merchant: "Uber"
+      category: transport
+      amount_eur: 18.00
+      recurring: false
+    - merchant: "Heathrow Airport Restaurant"
+      category: dining
+      amount_eur: 16.00
+      recurring: false
+    - merchant: "National Rail"
+      category: transport
+      amount_eur: 72.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Booking.com"
+      category: travel
+      amount_eur: 155.00
+      recurring: false
+    - merchant: "WHSmith (Airport)"
+      category: shopping
+      amount_eur: 12.00
+      recurring: false
+  student:
+    - merchant: "Lidl UK"
+      category: grocery
+      amount_eur: 32.00
+      recurring: true
+    - merchant: "Student Union Café"
+      category: dining
+      amount_eur: 3.80
+      recurring: true
+    - merchant: "National Rail (Student Railcard)"
+      category: transport
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "McDonald's"
+      category: dining
+      amount_eur: 7.50
+      recurring: false
+    - merchant: "Spotify Student"
+      category: streaming
+      amount_eur: 5.99
+      recurring: true
+    - merchant: "Steam"
+      category: entertainment
+      amount_eur: 24.99
+      recurring: false
+    - merchant: "Waterstones"
+      category: books
+      amount_eur: 14.99
+      recurring: false
+  healthcare_worker:
+    - merchant: "Tesco Superstore"
+      category: grocery
+      amount_eur: 62.00
+      recurring: true
+    - merchant: "Hospital Canteen (NHS)"
+      category: dining
+      amount_eur: 5.50
+      recurring: true
+    - merchant: "BP Petrol Station"
+      category: transport
+      amount_eur: 58.00
+      recurring: false
+    - merchant: "Boots Pharmacy"
+      category: pharmacy
+      amount_eur: 24.00
+      recurring: false
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Sports Direct"
+      category: fitness
+      amount_eur: 45.00
+      recurring: false
+    - merchant: "TfL Contactless (Oyster)"
+      category: transport
+      amount_eur: 105.00
+      recurring: true
+  retiree:
+    - merchant: "Sainsbury's"
+      category: grocery
+      amount_eur: 55.00
+      recurring: true
+    - merchant: "Local Café / Tea Room"
+      category: dining
+      amount_eur: 6.50
+      recurring: true
+    - merchant: "Boots Pharmacy"
+      category: pharmacy
+      amount_eur: 28.00
+      recurring: false
+    - merchant: "WHSmith"
+      category: newspapers
+      amount_eur: 2.80
+      recurring: true
+    - merchant: "National Rail (Senior Railcard)"
+      category: transport
+      amount_eur: 24.00
+      recurring: false
+    - merchant: "BBC iPlayer (TV Licence)"
+      category: streaming
+      amount_eur: 13.25
+      recurring: true
+    - merchant: "Local Restaurant"
+      category: dining
+      amount_eur: 19.00
+      recurring: false
+  freelancer:
+    - merchant: "Tesco Superstore"
+      category: grocery
+      amount_eur: 56.00
+      recurring: true
+    - merchant: "Pret A Manger"
+      category: dining
+      amount_eur: 5.50
+      recurring: true
+    - merchant: "WeWork London"
+      category: office
+      amount_eur: 350.00
+      recurring: true
+    - merchant: "Adobe Creative Cloud"
+      category: software
+      amount_eur: 54.99
+      recurring: true
+    - merchant: "TfL Contactless (Oyster)"
+      category: transport
+      amount_eur: 105.00
+      recurring: true
+    - merchant: "Netflix"
+      category: streaming
+      amount_eur: 17.99
+      recurring: true
+    - merchant: "Deliveroo"
+      category: dining
+      amount_eur: 20.00
+      recurring: false
+
+# ── Archetype routine locations ────────────────────────────────────────────
+routine_locations:
+  academic_researcher:
+    - name: "University Library"
+      type: library
+      visit_frequency: "3x per week"
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Café near Campus"
+      type: cafe
+      visit_frequency: daily
+    - name: "Tesco Superstore"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Local Park"
+      type: park
+      visit_frequency: weekly
+  remote_employee:
+    - name: "Costa Coffee"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Sainsbury's"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "PureGym"
+      type: gym
+      visit_frequency: "3x per week"
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Local Park"
+      type: park
+      visit_frequency: "2x per week"
+  frequent_traveler:
+    - name: "Virgin Active Gym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Tesco Express"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Heathrow Terminal Lounge"
+      type: restaurant
+      visit_frequency: "2x per month"
+    - name: "Café near Office"
+      type: cafe
+      visit_frequency: weekly
+  student:
+    - name: "University Library"
+      type: library
+      visit_frequency: "4x per week"
+    - name: "Student Union Bar/Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Lidl UK"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "University Sports Centre"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+  healthcare_worker:
+    - name: "NHS Staff Restaurant"
+      type: cafe
+      visit_frequency: "3x per week"
+    - name: "Hospital Pharmacy"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Tesco Superstore"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "PureGym"
+      type: gym
+      visit_frequency: "2x per week"
+    - name: "Local Park"
+      type: park
+      visit_frequency: weekly
+  retiree:
+    - name: "Sainsbury's"
+      type: supermarket
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+    - name: "Local Park"
+      type: park
+      visit_frequency: daily
+    - name: "Local Café / Tea Room"
+      type: cafe
+      visit_frequency: "2x per week"
+    - name: "Community Centre"
+      type: community_centre
+      visit_frequency: weekly
+  freelancer:
+    - name: "WeWork / Coworking Space Café"
+      type: cafe
+      visit_frequency: daily
+    - name: "Public Library"
+      type: library
+      visit_frequency: weekly
+    - name: "Tesco Superstore"
+      type: supermarket
+      visit_frequency: weekly
+    - name: "Local Park"
+      type: park
+      visit_frequency: "2x per week"
+    - name: "Local Pharmacy (Boots)"
+      type: pharmacy
+      visit_frequency: monthly
+
+# ── Fallback travel destinations per archetype ─────────────────────────────
+# UK residents primarily travel within Europe; frequent_traveler goes global.
+archetype_travel:
+  academic_researcher:
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+    - {city: Barcelona,   country: Spain,       purpose: leisure}
+    - {city: Edinburgh,   country: UK,          purpose: conference}
+  remote_employee:
+    - {city: Berlin,      country: Germany,     purpose: conference}
+    - {city: Lisbon,      country: Portugal,    purpose: leisure}
+    - {city: Dublin,      country: Ireland,     purpose: leisure}
+  frequent_traveler:
+    - {city: New York,    country: USA,         purpose: conference}
+    - {city: Singapore,   country: Singapore,   purpose: conference}
+    - {city: Frankfurt,   country: Germany,     purpose: conference}
+    - {city: Paris,       country: France,      purpose: conference}
+    - {city: Dubai,       country: UAE,         purpose: conference}
+  student:
+    - {city: Amsterdam,   country: Netherlands, purpose: leisure}
+    - {city: Lisbon,      country: Portugal,    purpose: leisure}
+    - {city: Prague,      country: "Czech Republic", purpose: leisure}
+  healthcare_worker:
+    - {city: Dublin,      country: Ireland,     purpose: conference}
+    - {city: Edinburgh,   country: UK,          purpose: leisure}
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+  retiree:
+    - {city: Mallorca,    country: Spain,       purpose: leisure}
+    - {city: Tenerife,    country: Spain,       purpose: leisure}
+    - {city: Algarve,     country: Portugal,    purpose: leisure}
+  freelancer:
+    - {city: Amsterdam,   country: Netherlands, purpose: conference}
+    - {city: Berlin,      country: Germany,     purpose: conference}
+    - {city: Lisbon,      country: Portugal,    purpose: conference}
+
+# ── Trade unions (GDPR Art. 9 — TradeUnionMembership) ─────────────────────
+# Sources: TUC membership statistics 2023; HESA union data
+union:
+  names:
+    - Unite the Union
+    - Unison
+    - GMB
+    - UCU (University and College Union)
+    - RCN (Royal College of Nursing)
+  archetype_prob:
+    healthcare_worker:   0.70
+    academic_researcher: 0.50
+    remote_employee:     0.22
+    student:             0.15
+    freelancer:          0.05
+    frequent_traveler:   0.10
+    retiree:             0.08
+    tradesperson:        0.45
+    parent_caregiver:    0.25
+    expat:               0.10
+    gig_worker:          0.05
+    entrepreneur:        0.03
+  dues_range: [10, 30]
+  label_dues: "{union} – Membership subscription"
+  label_event: "{union} – Annual general meeting"

@@ -1,0 +1,5 @@
+# (b) All schema:Event instances. synthpkg:CallEvent, synthpkg:LocationVisit and
+# synthpkg:LifeEvent are declared rdfs:subClassOf schema:Event and are only found with reasoning.
+# Reads: observed_pkg + background_kg.
+PREFIX schema: <https://schema.org/>
+SELECT ?event WHERE { ?event a schema:Event . }

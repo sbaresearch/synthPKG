@@ -1,0 +1,570 @@
+# World facts for SynthPKG locale FR.
+#
+# Generated from privpkg/config/locales/fr.yaml by
+# scripts/emit_locale_facts.py -- regenerate rather than editing by hand.
+# Only assertions about the world appear here; sampling parameters
+# (probabilities, salary bands, name pools) remain in the YAML.
+
+@prefix loc: <https://w3id.org/synthpkg/locale/> .
+@prefix pkgc: <https://w3id.org/synthpkg/config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+loc:FR a pkgc:Locale ;
+    rdfs:label "SynthPKG locale FR"@en ;
+    schema:containsPlace loc:FR_city_Bordeaux,
+        loc:FR_city_Lille,
+        loc:FR_city_Lyon,
+        loc:FR_city_Marseille,
+        loc:FR_city_Montpellier,
+        loc:FR_city_Nantes,
+        loc:FR_city_Nice,
+        loc:FR_city_Paris,
+        loc:FR_city_Strasbourg,
+        loc:FR_city_Toulouse ;
+    schema:currency "EUR"^^xsd:string ;
+    pkgc:countryCode "FR"^^xsd:string .
+
+loc:FR_holiday_Armistice a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Armistice" ;
+    pkgc:recursOnDay 11 ;
+    pkgc:recursOnMonth 11 .
+
+loc:FR_holiday_Ascension a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Ascension" ;
+    pkgc:easterOffsetDays 39 .
+
+loc:FR_holiday_Assomption a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Assomption" ;
+    pkgc:recursOnDay 15 ;
+    pkgc:recursOnMonth 8 .
+
+loc:FR_holiday_Fête-Nationale a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Fête Nationale" ;
+    pkgc:recursOnDay 14 ;
+    pkgc:recursOnMonth 7 .
+
+loc:FR_holiday_Fête-du-Travail a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Fête du Travail" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 5 .
+
+loc:FR_holiday_Jour-de-l-An a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Jour de l'An" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 1 .
+
+loc:FR_holiday_Lundi-de-Pentecôte a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Lundi de Pentecôte" ;
+    pkgc:easterOffsetDays 50 .
+
+loc:FR_holiday_Lundi-de-Pâques a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Lundi de Pâques" ;
+    pkgc:easterOffsetDays 1 .
+
+loc:FR_holiday_Noël a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Noël" ;
+    pkgc:recursOnDay 25 ;
+    pkgc:recursOnMonth 12 .
+
+loc:FR_holiday_Toussaint a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Toussaint" ;
+    pkgc:recursOnDay 1 ;
+    pkgc:recursOnMonth 11 .
+
+loc:FR_holiday_Victoire-1945 a pkgc:PublicHoliday ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Victoire 1945" ;
+    pkgc:recursOnDay 8 ;
+    pkgc:recursOnMonth 5 .
+
+loc:FR_org_ a schema:Organization ;
+    schema:name "" ;
+    pkgc:employerType "none"^^xsd:string .
+
+loc:FR_org_AP-HM-Hôpitaux-de-Marseille a schema:Organization ;
+    schema:name "AP-HM Hôpitaux de Marseille" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_AP-HP--Assistance-Publique---Hôpitaux-de-Paris- a schema:Organization ;
+    schema:name "AP-HP (Assistance Publique – Hôpitaux de Paris)" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_AXA-France a schema:Organization ;
+    schema:name "AXA France" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Académie-de-Bordeaux a schema:Organization ;
+    schema:name "Académie de Bordeaux" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:FR_org_Académie-de-Marseille a schema:Organization ;
+    schema:name "Académie de Marseille" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:FR_org_Académie-de-Paris a schema:Organization ;
+    schema:name "Académie de Paris" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:FR_org_Accenture-France a schema:Organization ;
+    schema:name "Accenture France" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Amazon-Flex-France a schema:Organization ;
+    schema:name "Amazon Flex France" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:FR_org_Amundi-Asset-Management a schema:Organization ;
+    schema:name "Amundi Asset Management" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_BCG-Paris a schema:Organization ;
+    schema:name "BCG Paris" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_BNP-Paribas a schema:Organization ;
+    schema:name "BNP Paribas" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Bayard-Presse a schema:Organization ;
+    schema:name "Bayard Presse" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Biomérieux a schema:Organization ;
+    schema:name "Biomérieux" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_BlaBlaCar a schema:Organization ;
+    schema:name "BlaBlaCar" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Boiron a schema:Organization ;
+    schema:name "Boiron" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Bouygues-Construction a schema:Organization ;
+    schema:name "Bouygues Construction" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:FR_org_CHU-de-Bordeaux a schema:Organization ;
+    schema:name "CHU de Bordeaux" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Lille a schema:Organization ;
+    schema:name "CHU de Lille" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Montpellier a schema:Organization ;
+    schema:name "CHU de Montpellier" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Nantes a schema:Organization ;
+    schema:name "CHU de Nantes" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Nice a schema:Organization ;
+    schema:name "CHU de Nice" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Strasbourg a schema:Organization ;
+    schema:name "CHU de Strasbourg" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CHU-de-Toulouse a schema:Organization ;
+    schema:name "CHU de Toulouse" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_CNRS a schema:Organization ;
+    schema:name "CNRS" .
+
+loc:FR_org_Capgemini-Invent a schema:Organization ;
+    schema:name "Capgemini Invent" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_CentraleSupélec a schema:Organization ;
+    schema:name "CentraleSupélec" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Contentsquare a schema:Organization ;
+    schema:name "Contentsquare" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Covéa a schema:Organization ;
+    schema:name "Covéa" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Criteo a schema:Organization ;
+    schema:name "Criteo" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Crédit-Agricole a schema:Organization ;
+    schema:name "Crédit Agricole" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Crédit-Mutuel a schema:Organization ;
+    schema:name "Crédit Mutuel" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Dassault-Systèmes a schema:Organization ;
+    schema:name "Dassault Systèmes" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Deliveroo-France a schema:Organization ;
+    schema:name "Deliveroo France" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:FR_org_Deloitte-France a schema:Organization ;
+    schema:name "Deloitte France" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Doctolib a schema:Organization ;
+    schema:name "Doctolib" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_EDF a schema:Organization ;
+    schema:name "EDF" ;
+    pkgc:utilityService "electricity"^^xsd:string .
+
+loc:FR_org_ENPC--École-des-Ponts-ParisTech- a schema:Organization ;
+    schema:name "ENPC (École des Ponts ParisTech)" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_ETH-Zurich a schema:Organization ;
+    schema:name "ETH Zurich" .
+
+loc:FR_org_EY-France a schema:Organization ;
+    schema:name "EY France" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Eiffage-Génie-Civil a schema:Organization ;
+    schema:name "Eiffage Génie Civil" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:FR_org_France-Télévisions a schema:Organization ;
+    schema:name "France Télévisions" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_GTM-Construction a schema:Organization ;
+    schema:name "GTM Construction" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:FR_org_Generali-France a schema:Organization ;
+    schema:name "Generali France" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Groupe-Canal- a schema:Organization ;
+    schema:name "Groupe Canal+" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Groupe-Reworld-Media a schema:Organization ;
+    schema:name "Groupe Reworld Media" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Guerbet a schema:Organization ;
+    schema:name "Guerbet" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Hospices-Civils-de-Lyon--HCL- a schema:Organization ;
+    schema:name "Hospices Civils de Lyon (HCL)" ;
+    pkgc:employerType "hospital"^^xsd:string .
+
+loc:FR_org_INRIA a schema:Organization ;
+    schema:name "INRIA" .
+
+loc:FR_org_INSA-Lyon a schema:Organization ;
+    schema:name "INSA Lyon" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Indépendant-e- a schema:Organization ;
+    schema:name "Indépendant(e)" ;
+    pkgc:employerType "self_employed"^^xsd:string .
+
+loc:FR_org_Ipsen a schema:Organization ;
+    schema:name "Ipsen" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Just-Eat-France a schema:Organization ;
+    schema:name "Just Eat France" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:FR_org_KPMG-France a schema:Organization ;
+    schema:name "KPMG France" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_KU-Leuven a schema:Organization ;
+    schema:name "KU Leuven" .
+
+loc:FR_org_L-Équipe a schema:Organization ;
+    schema:name "L'Équipe" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_La-Banque-Postale a schema:Organization ;
+    schema:name "La Banque Postale" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Le-Figaro a schema:Organization ;
+    schema:name "Le Figaro" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Le-Monde a schema:Organization ;
+    schema:name "Le Monde" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Ledger a schema:Organization ;
+    schema:name "Ledger" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Libération a schema:Organization ;
+    schema:name "Libération" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Mayoly-Spindler a schema:Organization ;
+    schema:name "Mayoly Spindler" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_McKinsey---Company-Paris a schema:Organization ;
+    schema:name "McKinsey & Company Paris" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Mirakl a schema:Organization ;
+    schema:name "Mirakl" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Natixis a schema:Organization ;
+    schema:name "Natixis" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_OVHcloud a schema:Organization ;
+    schema:name "OVHcloud" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Orange a schema:Organization ;
+    schema:name "Orange" ;
+    pkgc:utilityService "internet"^^xsd:string .
+
+loc:FR_org_ParisLyon a schema:Organization ;
+    schema:name "{'Paris': {'water': 'Eau de Paris'}, 'Lyon': {'water': 'Eau du Grand Lyon'}}" ;
+    pkgc:utilityService "by_city"^^xsd:string .
+
+loc:FR_org_Pierre-Fabre a schema:Organization ;
+    schema:name "Pierre Fabre" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Politecnico-di-Milano a schema:Organization ;
+    schema:name "Politecnico di Milano" .
+
+loc:FR_org_Prisma-Media a schema:Organization ;
+    schema:name "Prisma Media" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_PwC-France a schema:Organization ;
+    schema:name "PwC France" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Radio-France a schema:Organization ;
+    schema:name "Radio France" ;
+    pkgc:employerType "media"^^xsd:string .
+
+loc:FR_org_Roland-Berger-Paris a schema:Organization ;
+    schema:name "Roland Berger Paris" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_Sanofi a schema:Organization ;
+    schema:name "Sanofi" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Sciences-Po-Paris a schema:Organization ;
+    schema:name "Sciences Po Paris" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Servier a schema:Organization ;
+    schema:name "Servier" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Société-Générale a schema:Organization ;
+    schema:name "Société Générale" ;
+    pkgc:employerType "financial"^^xsd:string .
+
+loc:FR_org_Soitec a schema:Organization ;
+    schema:name "Soitec" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Sorbonne-Université a schema:Organization ;
+    schema:name "Sorbonne Université" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Spie-batignolles a schema:Organization ;
+    schema:name "Spie batignolles" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:FR_org_Stallergenes-Greer a schema:Organization ;
+    schema:name "Stallergenes Greer" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Stuart-France a schema:Organization ;
+    schema:name "Stuart France" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:FR_org_TU-Munich a schema:Organization ;
+    schema:name "TU Munich" .
+
+loc:FR_org_Talend a schema:Organization ;
+    schema:name "Talend" ;
+    pkgc:employerType "tech_company"^^xsd:string .
+
+loc:FR_org_Théa-Pharmaceutical a schema:Organization ;
+    schema:name "Théa Pharmaceutical" ;
+    pkgc:employerType "pharma"^^xsd:string .
+
+loc:FR_org_Uber-Eats-France a schema:Organization ;
+    schema:name "Uber Eats France" ;
+    pkgc:employerType "platform"^^xsd:string .
+
+loc:FR_org_Universitat-Pompeu-Fabra a schema:Organization ;
+    schema:name "Universitat Pompeu Fabra" .
+
+loc:FR_org_University-of-Amsterdam a schema:Organization ;
+    schema:name "University of Amsterdam" .
+
+loc:FR_org_Université-Aix-Marseille a schema:Organization ;
+    schema:name "Université Aix-Marseille" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Université-Claude-Bernard-Lyon-1 a schema:Organization ;
+    schema:name "Université Claude Bernard Lyon 1" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Université-Paris-Saclay a schema:Organization ;
+    schema:name "Université Paris-Saclay" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Université-de-Strasbourg a schema:Organization ;
+    schema:name "Université de Strasbourg" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Veolia-Eau a schema:Organization ;
+    schema:name "Veolia Eau" ;
+    pkgc:utilityService "water"^^xsd:string .
+
+loc:FR_org_Vinci-Construction a schema:Organization ;
+    schema:name "Vinci Construction" ;
+    pkgc:employerType "construction"^^xsd:string .
+
+loc:FR_org_Wavestone a schema:Organization ;
+    schema:name "Wavestone" ;
+    pkgc:employerType "consulting"^^xsd:string .
+
+loc:FR_org_electricitywater a schema:Organization ;
+    schema:name "['electricity', 'water']" ;
+    pkgc:utilityService "satellite_inherits"^^xsd:string .
+
+loc:FR_org_rentalshared- a schema:Organization ;
+    schema:name "{'rental': 'Agence immobilière – loyer', 'shared': 'Colocation – loyer', 'student_hall': 'CROUS – résidence universitaire'}" ;
+    pkgc:utilityService "rent_payees"^^xsd:string .
+
+loc:FR_org_École-Polytechnique a schema:Organization ;
+    schema:name "École Polytechnique" ;
+    pkgc:employerType "university"^^xsd:string .
+
+loc:FR_org_Éducation-Nationale-Lyon a schema:Organization ;
+    schema:name "Éducation Nationale Lyon" ;
+    pkgc:employerType "school"^^xsd:string .
+
+loc:FR_party_Europe-Écologie---Les-Verts a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Europe Écologie – Les Verts" .
+
+loc:FR_party_La-France-Insoumise--LFI- a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "La France Insoumise (LFI)" .
+
+loc:FR_party_Les-Républicains a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Les Républicains" .
+
+loc:FR_party_Parti-socialiste--PS- a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Parti socialiste (PS)" .
+
+loc:FR_party_RN--Rassemblement-National- a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "RN (Rassemblement National)" .
+
+loc:FR_party_Renaissance--Ensemble- a schema:PoliticalParty ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Renaissance (Ensemble)" .
+
+loc:FR_town_regional a schema:City ;
+    schema:containedInPlace loc:FR_city_Bordeaux,
+        loc:FR_city_Lille,
+        loc:FR_city_Lyon,
+        loc:FR_city_Marseille,
+        loc:FR_city_Nantes,
+        loc:FR_city_Paris,
+        loc:FR_city_Strasbourg,
+        loc:FR_city_Toulouse ;
+    schema:name "regional" .
+
+loc:FR_town_suburban a schema:City ;
+    schema:containedInPlace loc:FR_city_Bordeaux,
+        loc:FR_city_Lille,
+        loc:FR_city_Lyon,
+        loc:FR_city_Marseille,
+        loc:FR_city_Montpellier,
+        loc:FR_city_Nantes,
+        loc:FR_city_Paris,
+        loc:FR_city_Strasbourg,
+        loc:FR_city_Toulouse ;
+    schema:name "suburban" .
+
+loc:FR_city_Nice a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Nice" .
+
+loc:FR_city_Montpellier a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Montpellier" .
+
+loc:FR_city_Bordeaux a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Bordeaux" .
+
+loc:FR_city_Lille a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Lille" .
+
+loc:FR_city_Lyon a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Lyon" .
+
+loc:FR_city_Marseille a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Marseille" .
+
+loc:FR_city_Nantes a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Nantes" .
+
+loc:FR_city_Paris a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Paris" .
+
+loc:FR_city_Strasbourg a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Strasbourg" .
+
+loc:FR_city_Toulouse a schema:City ;
+    schema:addressCountry "FR"^^xsd:string ;
+    schema:name "Toulouse" .
+

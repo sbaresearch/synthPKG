@@ -1,0 +1,161 @@
+# City coordinates for trip distances and transport modes (approximate city centres, WGS84).
+# Covers every locale city and every configured travel destination. `island: true` marks a
+# destination without a rail or road link from the mainland (flight or ferry only).
+# `aliases` lists other spellings used in the locale files (French exonyms).
+countries:
+  # ISO code -> continent; trips between continents are flights.
+  AT: europe
+  BE: europe
+  CH: europe
+  CZ: europe
+  DE: europe
+  ES: europe
+  FR: europe
+  GB: europe
+  HR: europe
+  HU: europe
+  IE: europe
+  IT: europe
+  NL: europe
+  PL: europe
+  PT: europe
+  SI: europe
+  SK: europe
+  AE: middle_east
+  MA: africa
+  SG: asia
+  JP: asia
+  US: north_america
+  CA: north_america
+  MX: north_america
+# Country names used in the locale destination lists -> ISO code.
+country_names:
+  Austria: AT
+  Belgium: BE
+  Switzerland: CH
+  Czech Republic: CZ
+  Germany: DE
+  Spain: ES
+  France: FR
+  UK: GB
+  United Kingdom: GB
+  Croatia: HR
+  Hungary: HU
+  Ireland: IE
+  Italy: IT
+  Netherlands: NL
+  Poland: PL
+  Portugal: PT
+  Slovenia: SI
+  Slovakia: SK
+  UAE: AE
+  Morocco: MA
+  Singapore: SG
+  Japan: JP
+  USA: US
+  Canada: CA
+  Mexico: MX
+# Rail links across the Channel (Eurostar): GB <-> these cities only.
+channel_rail: [London, Paris, Lille, Brussels, Amsterdam]
+cities:
+  # Austria
+  Vienna: {lat: 48.21, lon: 16.37, cc: AT}
+  Graz: {lat: 47.07, lon: 15.44, cc: AT}
+  Salzburg: {lat: 47.80, lon: 13.04, cc: AT}
+  Linz: {lat: 48.31, lon: 14.29, cc: AT}
+  Innsbruck: {lat: 47.27, lon: 11.39, cc: AT}
+  Klagenfurt: {lat: 46.62, lon: 14.31, cc: AT}
+  Villach: {lat: 46.61, lon: 13.85, cc: AT}
+  Wels: {lat: 48.16, lon: 14.03, cc: AT}
+  Sankt Pölten: {lat: 48.20, lon: 15.63, cc: AT}
+  Dornbirn: {lat: 47.41, lon: 9.74, cc: AT}
+  Zell am See: {lat: 47.32, lon: 12.80, cc: AT}
+  # Germany
+  Berlin: {lat: 52.52, lon: 13.40, cc: DE}
+  Hamburg: {lat: 53.55, lon: 9.99, cc: DE}
+  Munich: {lat: 48.14, lon: 11.58, cc: DE}
+  Frankfurt: {lat: 50.11, lon: 8.68, cc: DE, aliases: [Francfort]}
+  Cologne: {lat: 50.94, lon: 6.96, cc: DE}
+  Stuttgart: {lat: 48.78, lon: 9.18, cc: DE}
+  Düsseldorf: {lat: 51.23, lon: 6.78, cc: DE}
+  Leipzig: {lat: 51.34, lon: 12.37, cc: DE}
+  Dortmund: {lat: 51.51, lon: 7.47, cc: DE}
+  Essen: {lat: 51.46, lon: 7.01, cc: DE}
+  Dresden: {lat: 51.05, lon: 13.74, cc: DE}
+  Bremen: {lat: 53.08, lon: 8.80, cc: DE}
+  # France
+  Paris: {lat: 48.86, lon: 2.35, cc: FR}
+  Lyon: {lat: 45.76, lon: 4.84, cc: FR}
+  Marseille: {lat: 43.30, lon: 5.37, cc: FR}
+  Toulouse: {lat: 43.60, lon: 1.44, cc: FR}
+  Nice: {lat: 43.70, lon: 7.27, cc: FR}
+  Nantes: {lat: 47.22, lon: -1.55, cc: FR}
+  Strasbourg: {lat: 48.57, lon: 7.75, cc: FR}
+  Montpellier: {lat: 43.61, lon: 3.88, cc: FR}
+  Bordeaux: {lat: 44.84, lon: -0.58, cc: FR}
+  Lille: {lat: 50.63, lon: 3.06, cc: FR}
+  # United Kingdom
+  London: {lat: 51.51, lon: -0.13, cc: GB}
+  Manchester: {lat: 53.48, lon: -2.24, cc: GB}
+  Birmingham: {lat: 52.49, lon: -1.89, cc: GB}
+  Leeds: {lat: 53.80, lon: -1.55, cc: GB}
+  Glasgow: {lat: 55.86, lon: -4.25, cc: GB}
+  Liverpool: {lat: 53.41, lon: -2.98, cc: GB}
+  Bristol: {lat: 51.45, lon: -2.59, cc: GB}
+  Edinburgh: {lat: 55.95, lon: -3.19, cc: GB}
+  Cardiff: {lat: 51.48, lon: -3.18, cc: GB}
+  Sheffield: {lat: 53.38, lon: -1.47, cc: GB}
+  Newcastle: {lat: 54.98, lon: -1.61, cc: GB}
+  Nottingham: {lat: 52.95, lon: -1.15, cc: GB}
+  York: {lat: 53.96, lon: -1.08, cc: GB}
+  # United States
+  New York: {lat: 40.71, lon: -74.01, cc: US}
+  Los Angeles: {lat: 34.05, lon: -118.24, cc: US}
+  Chicago: {lat: 41.88, lon: -87.63, cc: US}
+  Houston: {lat: 29.76, lon: -95.37, cc: US}
+  Phoenix: {lat: 33.45, lon: -112.07, cc: US}
+  Philadelphia: {lat: 39.95, lon: -75.17, cc: US}
+  San Antonio: {lat: 29.42, lon: -98.49, cc: US}
+  San Diego: {lat: 32.72, lon: -117.16, cc: US}
+  Dallas: {lat: 32.78, lon: -96.80, cc: US}
+  San Jose: {lat: 37.34, lon: -121.89, cc: US}
+  Austin: {lat: 30.27, lon: -97.74, cc: US}
+  Seattle: {lat: 47.61, lon: -122.33, cc: US}
+  Denver: {lat: 39.74, lon: -104.99, cc: US}
+  Boston: {lat: 42.36, lon: -71.06, cc: US}
+  Atlanta: {lat: 33.75, lon: -84.39, cc: US}
+  Miami: {lat: 25.76, lon: -80.19, cc: US}
+  Nashville: {lat: 36.16, lon: -86.78, cc: US}
+  Orlando: {lat: 28.54, lon: -81.38, cc: US}
+  San Francisco: {lat: 37.77, lon: -122.42, cc: US}
+  Honolulu: {lat: 21.31, lon: -157.86, cc: US, island: true}
+  # Other destinations
+  Amsterdam: {lat: 52.37, lon: 4.90, cc: NL}
+  Barcelona: {lat: 41.39, lon: 2.17, cc: ES, aliases: [Barcelone]}
+  Madrid: {lat: 40.42, lon: -3.70, cc: ES}
+  Mallorca: {lat: 39.57, lon: 2.65, cc: ES, island: true}
+  Tenerife: {lat: 28.29, lon: -16.63, cc: ES, island: true}
+  Bratislava: {lat: 48.15, lon: 17.11, cc: SK}
+  Budapest: {lat: 47.50, lon: 19.04, cc: HU}
+  Prague: {lat: 50.08, lon: 14.44, cc: CZ}
+  Kraków: {lat: 50.06, lon: 19.94, cc: PL}
+  Ljubljana: {lat: 46.06, lon: 14.51, cc: SI}
+  Dubrovnik: {lat: 42.65, lon: 18.09, cc: HR}
+  Lake Garda: {lat: 45.60, lon: 10.63, cc: IT}
+  Lignano: {lat: 45.68, lon: 13.11, cc: IT}
+  Rome: {lat: 41.90, lon: 12.50, cc: IT}
+  Lisbon: {lat: 38.72, lon: -9.14, cc: PT, aliases: [Lisbonne]}
+  Algarve: {lat: 37.02, lon: -7.93, cc: PT}
+  Zurich: {lat: 47.38, lon: 8.54, cc: CH}
+  Geneva: {lat: 46.20, lon: 6.14, cc: CH, aliases: [Genève]}
+  Brussels: {lat: 50.85, lon: 4.35, cc: BE, aliases: [Bruxelles]}
+  Dublin: {lat: 53.35, lon: -6.26, cc: IE, island: true}
+  Dubai: {lat: 25.20, lon: 55.27, cc: AE, aliases: [Dubaï]}
+  Marrakech: {lat: 31.63, lon: -7.99, cc: MA}
+  Singapore: {lat: 1.35, lon: 103.82, cc: SG, aliases: [Singapour]}
+  Tokyo: {lat: 35.68, lon: 139.69, cc: JP}
+  Toronto: {lat: 43.65, lon: -79.38, cc: CA}
+  Montréal: {lat: 45.50, lon: -73.57, cc: CA}
+  Vancouver: {lat: 49.28, lon: -123.12, cc: CA}
+  Cancún: {lat: 21.16, lon: -86.85, cc: MX}
+  Mexico City: {lat: 19.43, lon: -99.13, cc: MX}

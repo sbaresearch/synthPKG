@@ -1,0 +1,18 @@
+# Baseline for (c): the asserted classes (the schema:Trip subclasses the generator emits and the schema:Event subclasses) are named
+# directly, run without reasoning.
+# (c) Events (any schema:Event subclass) overlapping a trip interval.
+# synthpkg:Trip is a subclass of schema:Trip; day-level join: the data mixes xsd:date and xsd:dateTime (no time zones), so each
+# value is cut to its ISO day and typed with STRDT as xsd:date before comparing. An event without an end date is a point in time.
+# Reads: observed_pkg + background_kg.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX schema: <https://schema.org/>
+PREFIX synthpkg: <https://w3id.org/synthpkg/>
+SELECT DISTINCT ?trip ?event WHERE {
+  VALUES ?tc { synthpkg:Trip synthpkg:CommuteRoute }
+  ?trip a ?tc ; schema:startDate ?ts ; schema:endDate ?te .
+  VALUES ?ec { schema:Event synthpkg:CallEvent synthpkg:LocationVisit synthpkg:LifeEvent }
+  ?event a ?ec ; schema:startDate ?es .
+  OPTIONAL { ?event schema:endDate ?ee }
+  FILTER (STRDT(SUBSTR(STR(?es), 1, 10), xsd:date) <= STRDT(SUBSTR(STR(?te), 1, 10), xsd:date) &&
+          STRDT(SUBSTR(STR(COALESCE(?ee, ?es)), 1, 10), xsd:date) >= STRDT(SUBSTR(STR(?ts), 1, 10), xsd:date))
+}

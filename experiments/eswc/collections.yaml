@@ -1,0 +1,53 @@
+# ESWC release collections: synthpkg-60 (SynthPKG-60, 60 personas), synthpkg-60-alias (same personas, per-domain alias identities),
+# synthpkg-2 (SynthPKG-2: 2 SynthPKG-60 groups). One persona per group. Archetypes/locales are read from the generator config.
+# All released collections span 1 year; `years` below applies to every collection.
+seed: 2026
+locales: [AT, DE, FR, GB, US]
+# Writer model settings (no secrets: the key is read from the env var named here at run time).
+llm:
+  provider: azure
+  model: gpt-6.1-sol
+  config:
+    writer_refiner: &writer
+      api: responses
+      api_key_env: AZURE_API_KEY
+      deployment: gpt-6.1-sol
+      endpoint: https://<your-resource>.services.ai.azure.com/openai/v1
+      json_mode: true
+      model: gpt-6.1-sol
+      provider: azure
+      reasoning_effort: low
+    # The schema requires a critic; with --refine-iters 0 it is validated but never called.
+    critic: *writer
+    max_tokens: {biography: 12000, critic: 4096, refinement: 8000, story: 6000}
+    # Portrait photo backend (only read when a collection sets `portrait: photo`, i.e. mini).
+    # OpenAI Images API.
+    image:
+      provider: openai
+      model: gpt-image-2
+      api_key_env: OPENAI_API_KEY
+      size: 1024x1024
+collections:
+  synthpkg-60:
+    years: 1
+    portrait: none
+    grid: {archetypes: all, locales: all}
+  # Same 60 personas with --no-identity; narrative replayed from core's cache (zero LLM calls).
+  synthpkg-60-alias:
+    years: 1
+    portrait: none
+    grid: {archetypes: all, locales: all}
+    no_identity: true
+    strict_offline: true
+    cache_from: synthpkg-60
+  # Two core groups, same seeds as core, replayed offline from core's cache. Portraits are added
+  # later (override with --portrait none for tests).
+  # Choice: AT_frequent_traveler (high travel frequency + hypertension: exercises trips, booking,
+  # calendar and the medical/lab/medication domains together) contrasts with AT_student (low travel,
+  # anxiety, no employer, small budget: different work, finance and health structure).
+  synthpkg-2:
+    years: 1
+    portrait: photo
+    strict_offline: true
+    cache_from: synthpkg-60
+    groups: [[AT, frequent_traveler, 1], [AT, student, 1]]

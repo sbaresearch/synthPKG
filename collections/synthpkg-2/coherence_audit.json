@@ -1,0 +1,131 @@
+{
+  "collection": "collections/synthpkg-2",
+  "personas": 2,
+  "llm_written": 2,
+  "thresholds": {
+    "age_tolerance_years": 1,
+    "window_slack_days": 7,
+    "max_home_city_share": 0.34,
+    "min_distinct_home_city_ratio": 0.5,
+    "min_distinct_birthdate_ratio": 0.95,
+    "max_duplicate_names": 0,
+    "max_contact_collision_ratio": 0.01,
+    "shingle_size": 5,
+    "near_duplicate_jaccard": 0.6,
+    "min_sentence_words": 8,
+    "max_near_duplicate_pairs": 0,
+    "stock_phrase_share": 0.2,
+    "parent_age_at_child_birth": [
+      16,
+      55
+    ],
+    "min_group_for_attribute_checks": 4,
+    "max_single_value_share": 0.999,
+    "max_trip_length_share": 0.5
+  },
+  "violation_counts": {},
+  "personas_with_narrative_violations": 0,
+  "violations": [],
+  "metrics": {
+    "names": {
+      "personas": 2,
+      "distinct": 2,
+      "duplicates": {}
+    },
+    "home_cities": {
+      "AT": {
+        "personas": 2,
+        "distinct": 2,
+        "top": [
+          "Graz",
+          1
+        ]
+      }
+    },
+    "birth_dates": {
+      "distinct": 2,
+      "duplicates": {}
+    },
+    "employers": {
+      "AT": {
+        "employed": 1,
+        "distinct": 1,
+        "top": [
+          "Fresenius Kabi Austria",
+          1
+        ]
+      }
+    },
+    "contact_names": {
+      "distinct": 100,
+      "shared_across_personas": 0,
+      "ratio": 0.0,
+      "examples": {}
+    },
+    "stock_phrases": [],
+    "shared_hobbies": [],
+    "trip_nights": {
+      "2": 2,
+      "4": 3,
+      "5": 1,
+      "7": 1
+    },
+    "stock_patterns": [],
+    "near_duplicate_sentences": {
+      "llm_personas": 2,
+      "pairs": 0,
+      "examples": []
+    },
+    "age_by_archetype": {
+      "frequent_traveler": [
+        42
+      ],
+      "student": [
+        21
+      ]
+    },
+    "sex_balance": {
+      "frequent_traveler": {
+        "male": 1
+      },
+      "locale:AT": {
+        "male": 2
+      },
+      "student": {
+        "male": 1
+      }
+    },
+    "relationship_status_by_archetype": {
+      "frequent_traveler": {
+        "partnered": 1
+      },
+      "student": {
+        "partnered": 1
+      }
+    },
+    "tenure_by_archetype": {
+      "frequent_traveler": {
+        "rental": 1
+      },
+      "student": {
+        "student_hall": 1
+      }
+    },
+    "children_by_archetype": {
+      "frequent_traveler": {
+        "0": 1
+      },
+      "student": {
+        "0": 1
+      }
+    },
+    "nationality_by_archetype": {
+      "frequent_traveler": {
+        "AT": 1
+      },
+      "student": {
+        "AT": 1
+      }
+    }
+  }
+}

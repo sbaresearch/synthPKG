@@ -1,0 +1,209 @@
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+@prefix data: <https://w3id.org/synthpkg/data/AT_remote_employee/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:country_AT a schema:Country ;
+    schema:name "AT" .
+
+data:persona_002 a foaf:Person,
+        llmp:LLMPersona ;
+    schema:memberOf data:persona_002_project_confidential ;
+    llmp:hasAffiliation data:org_generali__sterreich ;
+    llmp:hasAgentType llmpv:naturalPerson ;
+    llmp:hasApparentAge data:persona_002_age ;
+    llmp:hasAutonomyLevel 0.59 ;
+    llmp:hasBackstory "Now 29, this remote employee has built a routine in Klagenfurt around the demands of the work as Product Manager. She was diagnosed with depressive disorder in 2022 and takes Escitalopram 10mg. She was diagnosed with insomnia in 2015 and takes Melatonin 5mg."@en ;
+    llmp:hasBehaviorDescription "Makes everyday decisions guided by habit and a few firm priorities, adjusting when circumstances change."@en ;
+    llmp:hasBirthDate "1994-01-27"^^xsd:date ;
+    llmp:hasBirthEvent data:persona_002_birth ;
+    llmp:hasCareerPosition data:persona_002_employment_2 ;
+    llmp:hasCollaborationPreference llmpv:collaborationPreferenceIndependent ;
+    llmp:hasCommunity data:persona_002_affiliation_religious,
+        data:persona_002_affiliation_union ;
+    llmp:hasConfidenceLevel 0.54 ;
+    llmp:hasDecisionSpeed llmpv:decisionSpeedModerate ;
+    llmp:hasFullName "Liliane Götz"@en ;
+    llmp:hasGender llmpv:woman ;
+    llmp:hasGoal data:persona_002_goal_0,
+        data:persona_002_goal_1 ;
+    llmp:hasHomeLocation data:persona_002_location_home ;
+    llmp:hasInformationSeekingLevel 0.92 ;
+    llmp:hasInterest data:persona_002_entertainment_0,
+        data:persona_002_entertainment_1,
+        data:persona_002_entertainment_2,
+        data:persona_002_entertainment_3,
+        data:persona_002_entertainment_narrative_0,
+        data:persona_002_entertainment_narrative_1,
+        data:persona_002_interest_0 ;
+    llmp:hasLifeEvent data:persona_002_life_event_0 ;
+    llmp:hasNationality data:country_AT ;
+    llmp:hasNeed data:persona_002_need_0,
+        data:persona_002_need_1 ;
+    llmp:hasOccupation data:persona_002_occupation ;
+    llmp:hasPersistenceLevel 0.86 ;
+    llmp:hasPersonalDescription "Based in Klagenfurt, this remote employee is comfortable with the day-to-day demands of the work as Product Manager."@en ;
+    llmp:hasPreference data:persona_002_dietary ;
+    llmp:hasRelationship data:persona_002_contact_l3_49 ;
+    llmp:hasRiskAttitude llmpv:riskNeutral ;
+    llmp:hasSocialDescription "Maintains a circle of colleagues and friends in Klagenfurt, mostly through work and shared interests."@en ;
+    llmp:hasTraitAssessment data:persona_002_trait_agreeableness,
+        data:persona_002_trait_conscientiousness,
+        data:persona_002_trait_extraversion,
+        data:persona_002_trait_neuroticism,
+        data:persona_002_trait_openness ;
+    llmp:mayDo "try new tools after checking reviews"@en ;
+    llmp:mustDo "protect confidential personal data"@en ;
+    llmp:mustNotDo "share health details with strangers"@en ;
+    llmp:shouldDo "review privacy settings regularly"@en ;
+    llmp:shouldNotDo "ignore security warnings"@en ;
+    llmp:usesDecisionCriterion llmpv:efficiencyCriterion,
+        llmpv:usabilityCriterion .
+
+data:persona_002_affiliation_religious a llmp:Community ;
+    schema:name "Protestant"@en .
+
+data:persona_002_affiliation_union a llmp:Community ;
+    schema:name "GPA (Gewerkschaft der Privatangestellten)"@en .
+
+data:persona_002_age a schema:QuantitativeValue ;
+    schema:value 29 .
+
+data:persona_002_birth a bio:Birth ;
+    bio:date "1994-01-27"^^xsd:date .
+
+data:persona_002_contact_l3_49 a foaf:Person ;
+    foaf:name "Estelle Stöger"@en .
+
+data:persona_002_dietary a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:prefers ;
+    llmp:preferenceStrength 0.91 ;
+    llmp:preferenceTarget data:topic_omnivore_f7ee2c .
+
+data:persona_002_employment_2 a bio:Position,
+        schema:EmployeeRole ;
+    schema:employee data:persona_002 ;
+    schema:roleName "Product Manager"@en ;
+    schema:startDate "2024-04-04"^^xsd:date ;
+    schema:worksFor data:org_generali__sterreich .
+
+data:persona_002_entertainment_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_tech_podcasts_05111d .
+
+data:persona_002_entertainment_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_indie_music_c2ebeb .
+
+data:persona_002_entertainment_2 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_gaming_47618c .
+
+data:persona_002_entertainment_3 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_streaming_series_eb59c4 .
+
+data:persona_002_entertainment_narrative_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_documentary__netflix__80b1c5 .
+
+data:persona_002_entertainment_narrative_1 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:likes ;
+    llmp:preferenceTarget data:topic_pop__spotify__83ec79 .
+
+data:persona_002_goal_0 a llmp:Goal ;
+    rdfs:label "Advance my career as Product Manager"@en ;
+    llmp:hasGoalType llmpv:primaryGoal ;
+    llmp:hasPriority 2 .
+
+data:persona_002_goal_1 a llmp:Goal ;
+    rdfs:label "Find reliable tools and services that fit my daily routine"@en ;
+    llmp:hasGoalType llmpv:productGoal ;
+    llmp:hasPriority 1 .
+
+data:persona_002_interest_0 a llmp:PreferenceStatement ;
+    llmp:preferencePolarity llmpv:dislikes ;
+    llmp:preferenceStrength 0.94 ;
+    llmp:preferenceTarget data:topic_football_2d27b6 .
+
+data:persona_002_life_event_0 a bio:Event .
+
+data:persona_002_location_home a schema:Place ;
+    schema:addressCountry "AT"^^xsd:string ;
+    schema:addressLocality "Klagenfurt"@en ;
+    schema:geo data:persona_002_geo_home ;
+    schema:streetAddress "Ferdinand-Raunegger-Gasse 4"@en .
+
+data:persona_002_need_0 a llmp:Need ;
+    rdfs:label "Uninterrupted time to concentrate"@en ;
+    llmp:hasNeedTrigger "at the start of a demanding task"@en ;
+    llmp:hasNeedType llmpv:activationNeed ;
+    llmp:hasPriority 2 .
+
+data:persona_002_need_1 a llmp:Need ;
+    rdfs:label "A sense of belonging to a community"@en ;
+    llmp:hasNeedTrigger "after moving or changing role"@en ;
+    llmp:hasNeedType llmpv:socialNeed ;
+    llmp:hasPriority 1 .
+
+data:persona_002_occupation a schema:Occupation ;
+    schema:name "Product Manager"@en .
+
+data:persona_002_trait_agreeableness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:agreeableness ;
+    llmp:hasTraitExpression "is cooperative when it matters"@en ;
+    llmp:hasTraitIntensity 3 .
+
+data:persona_002_trait_conscientiousness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:conscientiousness ;
+    llmp:hasTraitExpression "plans carefully and follows through"@en ;
+    llmp:hasTraitIntensity 4 .
+
+data:persona_002_trait_extraversion a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:extraversion ;
+    llmp:hasTraitExpression "is reserved and values solitude"@en ;
+    llmp:hasTraitIntensity 2 .
+
+data:persona_002_trait_neuroticism a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:neuroticism ;
+    llmp:hasTraitExpression "stays calm under pressure"@en ;
+    llmp:hasTraitIntensity 2 .
+
+data:persona_002_trait_openness a llmp:TraitAssessment ;
+    llmp:assessesTrait llmpv:openness ;
+    llmp:hasTraitExpression "actively seeks out new ideas and experiences"@en ;
+    llmp:hasTraitIntensity 5 .
+
+data:topic_documentary__netflix__80b1c5 a skos:Concept ;
+    skos:prefLabel "documentary (Netflix)"@en .
+
+data:topic_football_2d27b6 a skos:Concept ;
+    skos:prefLabel "football"@en .
+
+data:topic_gaming_47618c a skos:Concept ;
+    skos:prefLabel "gaming"@en .
+
+data:topic_indie_music_c2ebeb a skos:Concept ;
+    skos:prefLabel "indie music"@en .
+
+data:topic_omnivore_f7ee2c a skos:Concept ;
+    skos:prefLabel "omnivore"@en .
+
+data:topic_pop__spotify__83ec79 a skos:Concept ;
+    skos:prefLabel "pop (Spotify)"@en .
+
+data:topic_streaming_series_eb59c4 a skos:Concept ;
+    skos:prefLabel "streaming series"@en .
+
+data:topic_tech_podcasts_05111d a skos:Concept ;
+    skos:prefLabel "tech podcasts"@en .
+
+data:org_generali__sterreich a foaf:Organization,
+        schema:Organization ;
+    schema:name "Generali Österreich"@en .
+

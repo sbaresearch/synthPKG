@@ -1,0 +1,70 @@
+@prefix data: <https://w3id.org/synthpkg/data/AT_student/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix llmp: <https://w3id.org/llm-persona#> .
+@prefix llmpv: <https://w3id.org/llm-persona/vocab/> .
+@prefix synthpkg: <https://w3id.org/synthpkg/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:persona_001 a foaf:Person, llmp:LLMPersona ;
+    foaf:img data:persona_001_portrait ;
+    llmp:hasFullName "Alice Fixture"@en ;
+    synthpkg:hasCondition data:persona_001_condition_0 ;
+    synthpkg:hasTransaction data:persona_001_tx_0 .
+
+data:persona_001_condition_0 a fhir:Condition ;
+    fhir:code [ a fhir:CodeableConcept ; fhir:coding ( [ a fhir:Coding ; fhir:system [ fhir:v "http://hl7.org/fhir/sid/icd-10"^^xsd:anyURI ] ; fhir:code [ fhir:v "F41.1" ] ] ) ] ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+
+data:persona_003 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Carol PrivateOnly"@en ;
+    schema:nationality "AT" .
+
+
+# persona_004: private-only facts and the exact home address (never shown on the card).
+data:persona_004 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Dana Fixture"@en ;
+    llmp:hasOccupation data:persona_004_occupation ;
+    synthpkg:workMode "hybrid"^^xsd:string ;
+    schema:nationality "AT"^^xsd:string ;
+    llmp:hasHomeLocation data:persona_004_location_home .
+
+data:persona_004_location_home a schema:Place ;
+    schema:addressLocality "Graz"@en ;
+    schema:streetAddress "Fixture Gasse 4"@en .
+
+data:persona_002_visa_0 a synthpkg:Visa ;
+    schema:validFrom "2022-03-11"^^xsd:date ;
+    schema:validThrough "2024-12-31"^^xsd:date ;
+    synthpkg:visaType "residence_permit"^^xsd:string .
+
+# persona_005 (plan-viewer-analysis): geo-coded private home, a one-day sick leave, a job change.
+data:persona_005 a foaf:Person, llmp:LLMPersona ;
+    llmp:hasFullName "Eve Fixture"@en ;
+    llmp:hasHomeLocation data:persona_005_location_home ;
+    synthpkg:hasPrivateLifeEvent data:persona_005_life_event_0 .
+data:persona_005_location_home a schema:Place ;
+    schema:addressLocality "Villach"@en ;
+    schema:geo data:persona_005_geo_home ;
+    dpv:hasSensitivityLevel dpv:SensitivePersonalData .
+data:persona_005_geo_home a schema:GeoCoordinates ; schema:latitude 46.6100 ; schema:longitude 13.8600 .
+data:persona_005_sickleave_0 a synthpkg:SickLeave ;
+    schema:startDate "2024-06-05"^^xsd:date ;
+    schema:endDate "2024-06-05"^^xsd:date ;
+    synthpkg:sickLeaveReason "flu"^^xsd:string .
+data:persona_005_life_event_0 a synthpkg:LifeEvent ;
+    synthpkg:lifeEventType "job_change"^^xsd:string ;
+    synthpkg:lifeEventDate "2024-05-15"^^xsd:date .
+
+data:persona_004_occupation a schema:Occupation ;
+    schema:name "Accountant"@en .
+
+data:persona_004 llmp:hasApparentAge data:persona_004_age .
+data:persona_004_age a schema:QuantitativeValue ;
+    schema:value 34 .
+
+data:persona_001_portrait a foaf:Image ;
+    schema:contentUrl "persona_portrait.svg"^^xsd:string ;
+    schema:encodingFormat "image/svg+xml"^^xsd:string .

@@ -1,0 +1,34 @@
+{
+  "writer_refiner": {
+    "api": "responses",
+    "api_key_env": "AZURE_API_KEY",
+    "deployment": "gpt-6.1-sol",
+    "endpoint": "https://<your-resource>.services.ai.azure.com/openai/v1",
+    "json_mode": true,
+    "model": "gpt-6.1-sol",
+    "provider": "azure",
+    "reasoning_effort": "low"
+  },
+  "critic": {
+    "api": "responses",
+    "api_key_env": "AZURE_API_KEY",
+    "deployment": "gpt-6.1-sol",
+    "endpoint": "https://<your-resource>.services.ai.azure.com/openai/v1",
+    "json_mode": true,
+    "model": "gpt-6.1-sol",
+    "provider": "azure",
+    "reasoning_effort": "low"
+  },
+  "image": {
+    "api_key_env": "AZURE_API_KEY",
+    "endpoint": "https://<your-resource>.openai.azure.com",
+    "model": "gpt-image-2",
+    "provider": "azure"
+  },
+  "max_tokens": {
+    "biography": 12000,
+    "critic": 4096,
+    "refinement": 8000,
+    "story": 6000
+  }
+}

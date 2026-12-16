@@ -1,0 +1,10 @@
+slug,query,rxcui,name,tty,source_date,note
+rx_amlodipine,Amlodipine,17767,amlodipine,IN,02-Nov-2026,
+rx_aspirin_100,aspirin,1191,aspirin,IN,02-Nov-2026,KG label is 'Aspirin 100mg (OTC)'; strength/OTC stripped
+rx_escitalopram,Escitalopram,321988,escitalopram,IN,02-Nov-2026,
+rx_melatonin,Melatonin,6711,melatonin,IN,02-Nov-2026,
+rx_metformin,Metformin,6809,metformin,IN,02-Nov-2026,
+rx_omega3,omega-3 acid ethyl esters,484348,omega-3 acid ethyl esters (USP),IN,02-Nov-2026,KG label is 'Omega-3 Fish Oil'; RxNorm ingredient is the ethyl esters
+rx_sertraline,Sertraline,36437,sertraline,IN,02-Nov-2026,
+rx_sumatriptan,Sumatriptan,37418,sumatriptan,IN,02-Nov-2026,
+rx_vitamin_d,cholecalciferol,2418,cholecalciferol,IN,02-Nov-2026,KG label is 'Vitamin D3 2000IU'; ingredient is cholecalciferol

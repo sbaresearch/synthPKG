@@ -1,0 +1,1 @@
+{"note": "Pilot personas used to choose thresholds/methods; excluded from the test evaluation. Keys are persona_key(pdir) = <group>/<persona>; opt-in via --exclude pilot.", "personas": ["AT_academic_researcher/persona_001", "DE_remote_employee/persona_001", "US_remote_employee/persona_001"]}

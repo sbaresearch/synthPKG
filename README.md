@@ -220,7 +220,7 @@ mkdir -p out/eval
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
 | OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
 | Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `... coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
-| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` |
+| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` (`--qa <qa_results.json>` is optional and adds the LLM level; `cq6_precision` 134/192 is the same without it) |
 | Withheld facts found in text (`out/eval/withheld_evidence.json`) | `python scripts/withheld_evidence_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --json out/eval/withheld_evidence.json` |
 | SynthPKG-2 offline rebuild, identical hashes | `make reproduce` (see Datasets) |
 | ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `bash scripts/eval_drivers/er_run_r3.sh run`, then `agg` (needs `AZURE_API_KEY`; not bit-exact) |
@@ -235,7 +235,7 @@ To regenerate every paper macro and table (including cost and timing) from the s
 
 ```bash
 mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/
-ln -s "$PWD/data/synthpkg-60-v1.0/generator_output/synthpkg-60" collections/synthpkg-60
+ln -sfn "$PWD/data/synthpkg-60-v1.0/generator_output/synthpkg-60" collections/synthpkg-60
 python scripts/make_paper_numbers.py --data out/paper-data --paper out/paper --collect-eval results/eval-r3 \
   --prepare-eq1 --run-reproduce --blind-gold results/eval-r3/results/blind_gold_t45_48.json
 ```

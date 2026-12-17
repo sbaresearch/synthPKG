@@ -24,14 +24,7 @@ Section 8. Paths are relative to this directory; `results/` is `results/eval-r3/
   (`scripts/make_paper_numbers.py`, `llm_usage`), counting cached replays as logged. SynthPKG-60: 273 logged rows, about $0.18 per
   persona (its `usage.jsonl` ships in the archive); SynthPKG-2: $0.67 per persona.
 
-To regenerate every macro and table from these files:
-
-```bash
-mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/
-ln -s "$PWD/data/synthpkg-60-v1.0/generator_output/synthpkg-60" collections/synthpkg-60   # SynthPKG-60 in builder layout
-python scripts/make_paper_numbers.py --data out/paper-data --paper out/paper --collect-eval results/eval-r3 \
-  --prepare-eq1 --run-reproduce --blind-gold results/eval-r3/results/blind_gold_t45_48.json
-```
+To regenerate every macro and table from these files, see [Reproducing the paper](../../README.md#reproducing-the-paper) in the root README.
 
 `--prepare-eq1` rewrites `qa_gate*.json` and `blind_gold_t45_48.json` in `--data`, so never point `--data` at `results/eval-r3/results`.
 
@@ -50,7 +43,7 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 | `qa_sample.json` (the 1,500-question evaluated sample) | via `qa-subset-263/` only | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
 | `qa-audit-2026-12.md` | no | `python scripts/qa_audit.py` (audit data: `$EVAL/qa_audit/`) |
 | `hermit-summary.txt` | yes | `make ontology-checks` (ROBOT 1.9.8 / HermiT, run 2026-12-17): synthpkg, privpkg-config, calibration consistent, no unsatisfiable classes; OWL 2 DL profile OK |
-| `results/shacl_input_view.json` | yes | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root $SYNTHPKG_DATA --out $EVAL/results/shacl_input_view.json`, then `synthpkg-2 --root collections` with the same `--out` |
+| `results/shacl_input_view.json` | yes | command in [Reproducing the paper](../../README.md#reproducing-the-paper) (root README) |
 | `results/semantic_quality.json` | yes | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |
 | `results/audits.json` | yes | `scripts/eval_drivers/paper_inputs.py` from each collection's `coherence_audit.json`; re-run one with `python -m experiments.eswc.coherence_audit <collection dir> --out <dir>` |
 | `results/privacy.json` | yes | `python scripts/privacy_split_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --sq $EVAL/results/semantic_quality.json --sq-key synthpkg-60 --qa $EVAL/qa_results.json --out $EVAL/results/privacy.json` |

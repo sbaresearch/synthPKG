@@ -5,7 +5,7 @@ maintained, by whom, and for how long.
 
 ## Who
 
-Maintainers: the authors, SBA Research (contact: aekelhart@sba-research.org).
+Maintainers: the authors, SBA Research.
 Issues and pull requests: the GitHub repository. We plan to maintain and extend
 SynthPKG as part of research on agentic systems and neurosymbolic AI for
 cybersecurity within a Christian Doppler Laboratory at the University of Vienna,

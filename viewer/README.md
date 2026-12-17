@@ -71,7 +71,8 @@ A run folder holds one `out/` folder with a directory per persona:
     cp -n .env.example .env     # optional, fill in keys (-n keeps an existing .env)
     docker compose up -d viewer # http://localhost:8000 (stop with: docker compose down)
     docker compose run --rm --user "$(id -u):$(id -g)" generator generate --count 1 --no-llm --strict-offline -a retiree -l AT --seed 18 --output /data/out/demo
-    # then serve that folder: set SYNTHPKG_OUT_DIR=/data/out/demo for the viewer service (compose.yml), restart it
+    # then serve that folder with a run-time override (no edit of compose.yml needed):
+    docker compose run --rm --service-ports -e SYNTHPKG_OUT_DIR=/data/out/demo viewer
 
 The viewer service mounts `./out` read-only at `/data/out` and sets `SYNTHPKG_OUT_DIR=/data/out`, which opens in
 flat mode only when `./out` itself holds `observed_pkg.ttl`. A generated persona folder is flat: start the viewer

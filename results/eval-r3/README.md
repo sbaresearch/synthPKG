@@ -2,7 +2,7 @@
 
 **Read first:** the QA rows in [`docs/eval-reporting.md`](../../docs/eval-reporting.md) describe the full 1,500-question run. The paper's QA numbers (263 questions) come from [`qa-subset-263/`](qa-subset-263/).
 
-Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks; benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS`). Result files carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`).
+Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks; benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS`). `er_*.json`, `qa_results.json`, `qa_extra.json`, `semantic_quality.json` and `downstream.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
 
 ## Where the paper's numbers live
 
@@ -47,4 +47,4 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 
 ## Maintainer notes
 
-Maintainers only: `docs/eval-reporting.md` is derived by `python scripts/make_eval_reporting.py --eval results/eval-r3`. It needs the outputs of a full LLM evaluation run in `results/eval-r3` (not shipped in this form, so it fails on a plain checkout) and rewrites that tracked file.
+Maintainers only: `docs/eval-reporting.md` is derived by `python scripts/make_eval_reporting.py --eval results/eval-r3`. It needs the outputs of a full LLM evaluation run in `results/eval-r3`. The command runs on a plain checkout and rewrites that tracked file; to compare without touching it, use `--out out/eval-reporting.md`.

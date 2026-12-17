@@ -7,9 +7,8 @@ We evaluated a text-to-SPARQL baseline on **263 questions from nine templates** 
 | Personas | Questions | Schema only · mean F1 | Schema + 3 examples · mean F1 |
 |---|---:|---:|---:|
 | All 60 | 263 | 0.399 | 0.658 |
-| 12 test personas | 51 | 0.431 | 0.686 |
 
-The 51 test questions are included in the 263 questions. Each score is the mean over questions. Both settings use exactly the same questions.
+Each score is the mean over questions. Both settings use exactly the same questions.
 
 ## Questions and scores by template
 
@@ -27,23 +26,6 @@ The table preserves the question wording from the generator. `{name}` stands for
 | `t51` | Does `{name}` have a recurring meeting titled "`{arg}`"? | 41 | 0.341 | 0.732 |
 | `t56` | Does `{name}` have a medical appointment in the month "`{arg}`" (YYYY-MM) and a pharmacy transaction in that same month? | 49 | 0.490 | 0.531 |
 
-<details>
-<summary>Test results by template</summary>
-
-| ID | Topic | Test questions | Schema F1 | With examples F1 |
-|---|---|---:|---:|---:|
-| `t07` | Most frequent transaction category | 5 | 0.200 | 1.000 |
-| `t09` | Transaction currency | 5 | 0.600 | 1.000 |
-| `t18` | Contacts with the doctor role | 1 | 0.000 | 1.000 |
-| `t19` | Number of colleagues | 5 | 0.800 | 1.000 |
-| `t20` | Home city | 5 | 0.000 | 0.000 |
-| `t24` | Purposes of recorded visits | 5 | 0.600 | 1.000 |
-| `t35` | Contacts in the call log | 4 | 0.000 | 0.000 |
-| `t51` | Recurring meeting by title | 10 | 0.300 | 0.700 |
-| `t56` | Medical appointment and pharmacy transaction in the same month | 11 | 0.727 | 0.636 |
-
-</details>
-
 ## Evaluation
 
 **Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates. This is a retrospective analysis of saved runs, using the original prompts and development examples.
@@ -52,7 +34,7 @@ The table preserves the question wording from the generator. `{name}` stands for
 
 **Baseline.** We used DeepSeek-V4-Pro via Azure at the provider’s default temperature with a 4,096-token output limit. The first prompt included the question and a summary of the classes and properties in the graph. The second added three question–query pairs from development personas, ranked by word overlap. We excluded examples from the target persona or template family and used at most one example per family. The model did not receive the target reference query or answer.
 
-**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0. No response received partial credit in this subset, so the mean F1 scores equal the exact-match rates. The model matched 105 of 263 answers with the schema alone and 173 with examples. The corresponding test counts were 22 and 35 out of 51.
+**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0. No response received partial credit in this subset, so the mean F1 scores equal the exact-match rates. The model matched 105 of 263 answers with the schema alone and 173 with examples.
 
 ## Reference queries and worked examples
 
@@ -243,7 +225,7 @@ The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699
 1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
 3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to recover the split. Confirm that all 263 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
-4. Average the stored `f1` values separately for each condition. Repeat for the 51 pairs whose split is `test`.
+4. Average the stored `f1` values separately for each condition.
 
 The generator defines the question and query templates in `privpkg/generator/qa_benchmark.py`. The released dataset stores the populated questions and queries in `benchmark/qa/<group>/<persona>/qa_questions.json`.
 

@@ -19,7 +19,7 @@ The team is small; that is a real bus factor and is stated rather than hidden.
 
 | Component | Commitment |
 |---|---|
-| `ontology/synthpkg.ttl` and the two other modules | Term IRIs are stable. A term is never repurposed. A term that appeared in any release, query or axiom is deprecated with `owl:deprecated true` and `dcterms:isReplacedBy`, and kept; a term that no release, query or surviving axiom ever used may be deleted outright (see `docs/vocabulary_rationale.md`, "25 terms removed"). |
+| `ontology/synthpkg.ttl` and the two other modules (`ontology/calibration.ttl` and `ontology/privpkg-config.ttl`) | Term IRIs are stable. A term is never repurposed. A term that appeared in any release, query or axiom is deprecated with `owl:deprecated true` and `dcterms:isReplacedBy`, and kept; a term that no release, query or surviving axiom ever used may be deleted outright (see `docs/vocabulary_rationale.md`, "25 terms removed"). |
 | `https://w3id.org/synthpkg/` | The registered w3id PURL, which outlives any hosting choice. The redirect target can move without changing a single emitted triple. |
 | Released datasets | Archived with a DOI; the version that a paper cites stays downloadable at that DOI independently of the repository. |
 | Generator | Maintained by the authors (planned maintenance, see Who); the release tags remain installable from source regardless. |

@@ -38,7 +38,7 @@ Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key).
 
 ```bash
 # Download synthpkg-v1.0-source.zip from the Zenodo record (DOI above), or clone the repository
-cd synthPKG
+cd synthPKG        # or synthpkg-v1.0 when using the source zip
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,viewer]"
 python -m viewer collections/synthpkg-2

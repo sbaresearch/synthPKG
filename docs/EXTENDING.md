@@ -26,7 +26,7 @@ declared within one*. Only the first layer is small. The layers are kept apart:
    projection order and asserts isomorphic output.
 4. **The four named graphs** — observed / private truth / background /
    benchmark annotations. The IRIs are the same in every persona dataset; to load several
-   personas into one store, rename the graphs per persona (see "Combining personas" in the README).
+   personas into one store, rename the graphs per persona (see `scripts/combine_personas.py`).
 
 The persona itself is grounded in the LLM Persona Ontology (LLMP, vendored
 under `ontology/external/llmp/`): the core persona vocabulary is not a free
@@ -37,7 +37,7 @@ published by every instantiation, with the terms chosen per instance:
 
 - a cross-domain co-reference predicate set (`synthpkg:involvesEntity`,
   `schema:attendee`, `schema:sender`, …) — without it the cross-domain claim is
-  not measurable, and the identifier operator has no edge to cut;
+  not measurable;
 - derivation and gold-mention annotations (`prov:wasDerivedFrom`,
   `synthpkg:sourceProjection`, `synthpkg:mentionsEntity`);
 - a date predicate per time-bearing record, so temporal joins do not depend on
@@ -51,8 +51,7 @@ shapes in `ontology/shapes.ttl` (their count is in `scripts/vocab_closure.py --s
 contract covers, not which terms fill them.
 
 **Free choices:** which domains exist, the persona seed model, the
-vocabularies, the locales, the narrative source (rules or LLM), and the
-ablation operators you care about. A different instantiation keeps the
+vocabularies, the locales, the narrative source (rules or LLM). A different instantiation keeps the
 invariants, restates the obligations in its own terms, and replaces all of
 this.
 
@@ -62,13 +61,10 @@ IRIs — that is RDF merge, and it lets the isolation test
 shuffle projection order. The privacy split is a named graph, so "did this
 leak" is a query rather than a file convention. And SHACL supplies a notion of
 local validity independent of the generator, without which "locally valid,
-globally incoherent" — the counterfactual setting of the paper, cannot be
+globally incoherent" cannot be
 stated. A relational or JSON instantiation would have to hand-build all four
 and would lose the ability to express the privacy and coherence claims as
 queries.
-
-This matters for the paper: the contribution is the *architecture*, not the
-specific ten domains or the specific persona model.
 
 ---
 
@@ -97,8 +93,8 @@ python -m pytest -q tests/test_release_tree.py tests/test_paper_promises.py   # 
 Notes that save time:
 
 - **No API key is required.** Without one the generator uses the rule-based
-  narrative path; `--no-llm` forces it. LLM mode needs `ANTHROPIC_API_KEY` or
-  `OPENAI_API_KEY` and is enabled with `--llm-provider`.
+  narrative path; `--no-llm` forces it. LLM mode needs `AZURE_API_KEY`,
+  `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` and is enabled with `--llm-provider`.
 - **The first run may reach the network** for OpenStreetMap city data (cached
   afterwards in `.osm_cache/`). If that fails — no network, or
   `--strict-offline` — location grounding degrades to Faker-generated addresses
@@ -121,7 +117,7 @@ Three artifacts, and it is important to keep them apart:
 | `generation.yaml` | `config/generation.yaml` | 1,322 lines, 18 sections | the *distributions* every field is sampled from, plus per-domain volumes and parameters |
 | locale YAMLs | `config/locales/{at,de,fr,gb,us}.yaml` | 1,572 lines (AT) | holidays, cities, employers, name pools, salary scales, currency, geography |
 
-As of 0.5.0 the seed also samples the LLMP **behaviour pillar** (goals, needs,
+The seed also samples the LLMP **behaviour pillar** (goals, needs,
 interests, Big Five traits, decision style, levels, constraints, descriptions)
 after all other draws, from the `behaviour:` block of `generation.yaml`
 (`generator/behaviour.py`); the persona is emitted as an `llmp:LLMPersona`.
@@ -157,7 +153,7 @@ another, and as split emitters in a third. Making it one declared table is a
 pending improvement, not a claim this document makes.)
 
 The rest of this section is about which seed aspects surface in that view. It
-is decided per projection, explicitly, and most seed fields are *not* private. Measured on the released example (`examples/dataset.nq`, v1.0, v1.0; distinct predicate IRIs):
+is decided per projection, explicitly, and most seed fields are *not* private. Measured on the released example (`examples/dataset.nq`; distinct predicate IRIs):
 
 - **Private-truth-only predicates (60):** the clinical and financial
   facts (`hasCondition`, `diagnosisDate`, `conditionStatus`, `severityLevel`,
@@ -207,8 +203,7 @@ ground truth.
 ### Worked example: an inference target
 
 The home address is a *generalization* target (street → city). An inference
-target exercises all four graphs. From one released SynthPKG-60 persona (`AT_freelancer/persona_001`; the earlier
-`--no-llm` sample no longer contains a diabetic persona):
+target exercises all four graphs. From one released SynthPKG-60 persona (`AT_freelancer/persona_001`):
 
 ```
 private_truth      persona_001_condition_2
@@ -244,7 +239,7 @@ transaction categories, flare frequencies, income tiers, travel rates: all live
 in `generation.yaml`. Locale facts live in `config/locales/*.yaml`. Editing
 these changes the generated population with no Python involved.
 
-### Level 1b — add an archetype · **config only** (since 2026-09-16)
+### Level 1b — add an archetype · **config only**
 
 Archetype *parameters* are fully declarative (`generation.yaml:96-200`):
 
@@ -346,11 +341,7 @@ are Python.
 generation volumes lives in the constants and formulas of
 `privpkg/generator/grounding.py` (bands `LO`/`HI` = 0.6/1.5, visit band
 0.85/1.15, per-factor coefficients). Change a coefficient there and the
-`tests/test_grounding_*.py` sign tests show the effect. Caveat: any lever that
-changes an event count placed against the backbone (visits, meetings) changes
-how many events the real and decoy backbones drop or move, which can break the
-0.75% volume-invariance budget in `tests/test_operator_invariance.py`. Run that
-file and `tests/test_reproducibility.py` after touching such a lever.
+`tests/test_grounding_*.py` sign tests show the effect. Run `tests/test_reproducibility.py` after touching such a lever.
 
 ---
 
@@ -446,69 +437,3 @@ projection sees.
 - Want a **different data model entirely** (not personal data)? Keep backbone,
   registry, frozen state, and the four-graph split; replace the persona seed
   and all projections. That is the intended generalization path.
-
----
-
-## 7. The instantiation describes itself
-
-Added 2026-09-17. An instantiation now emits an RDF description of *itself*
-into `benchmark_annotations`, using `ontology/privpkg-config.ttl`.
-
-Until now the annotations graph recorded a `configHash` literal that resolved
-to nothing: you could tell two datasets came from different configurations, but
-not what either configuration was. The description closes that chain and makes
-four things queryable that were previously only prose:
-
-```sparql
-PREFIX pkgc: <https://w3id.org/synthpkg/config/>
-
-SELECT ?domain ?field WHERE {              # the cross-domain dependency structure
-  ?i pkgc:declaresDomain ?domain .
-  ?domain pkgc:consumesBackboneField ?field .
-}
-
-SELECT ?p WHERE {                          # what this dataset withholds
-  ?policy a pkgc:DisclosurePolicy ; pkgc:withholdsPredicate ?p .
-}
-```
-
-**What is described:** the declared domains and their projections, the
-disclosure policy (25 withheld predicate families and the sensitive-target
-category each protects), generalisation rules that expose a fact at reduced
-granularity rather than withholding it, the archetypes and the behavioural
-dimensions they vary along, the configured locales, and — in the annotations
-graph only — which counterfactual operator produced this arm.
-
-**What is deliberately not described:** sampling distributions. Probabilities,
-volumes, age ranges and name pools parameterise a process rather than asserting
-anything about a world; modelling them would produce a vocabulary of the
-generator's internals with no consumer, and would re-open the question of
-whether the persona seed is an ontological contribution. It is not, and §2
-still holds.
-
-### Locale world facts are published as RDF
-
-`ontology/locales/*.ttl` now carry each locale's *assertions about the world* —
-statutory holidays, cities and their satellite towns, employers, coauthor
-organisations, political parties, utility providers — generated from the locale
-YAML by `scripts/emit_locale_facts.py` and checked for drift by
-`--check` in the test suite. Sampling parameters stay in the YAML.
-
-One deliberate omission: party **vote shares**. In the YAML they are sampling
-weights; publishing them as RDF would assert an election result the generator
-never claims to model. Parties are published by name only.
-
-This completes the rule the background graph already followed: *every input
-that asserts something about the world is RDF; what remains in configuration is
-purely sampler parameters.*
-
-### Methodology status
-
-The vocabulary was derived competency-question-first
-(`ontology/config_competency_questions.md`, CCQ1–CCQ9), constrained by
-`ontology/shapes-config.ttl`, and each question is exercised against generated
-output by `tests/test_config_vocabulary.py` — including a test that fails if a
-term answers no competency question, which is how CCQ8 came to exist. A
-complete LOT process would add external expert review and a reuse evaluation
-with a second implementer; neither has been done. Describe it as proposed, not
-validated.

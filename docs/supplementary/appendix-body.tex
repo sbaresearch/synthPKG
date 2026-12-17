@@ -1,0 +1,172 @@
+\clearpage
+\appendix
+% Heading reads "Appendix A  SynthPKG Viewer"; \ref still gives "A".
+\makeatletter
+\renewcommand\@seccntformat[1]{Appendix~\csname the#1\endcsname\quad}
+\setlength\@fptop{0pt}% figure-only pages start at the top
+\setlength\@fpsep{8pt}\setlength\textfloatsep{8pt}\setlength\floatsep{6pt}\setlength\intextsep{6pt}
+\makeatother
+\newcommand{\tabsetup}{\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\section{SynthPKG Viewer}\label{app:viewer}
+% Screenshots go in images/. Until a file exists, a framed placeholder
+% is drawn so the paper still compiles.
+\newcommand{\viewershot}[1]{%
+  \IfFileExists{images/#1}%
+    {\includegraphics[width=\linewidth]{images/#1}}%
+    {\fbox{\parbox[c][0.8\linewidth][c]{0.95\linewidth}{\centering\footnotesize images/#1}}}}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering\viewershot{persona.png}\\[2pt]
+    {\footnotesize (a) Persona tab}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering\viewershot{graph.png}\\[2pt]
+    {\footnotesize (b) Graph tab}
+  \end{minipage}
+  \caption{The student persona of SynthPKG-2 in the viewer. (a)~Profile card
+    with portrait and the private-knowledge section. (b)~The persona linked to
+    its domain hubs, with the health hub expanded; private data (e.g., diagnosed
+    conditions) are shown in pink, observed data in white.}
+  \label{fig:viewer-a}
+\end{figure}
+
+\clearpage
+\section{Ontology Class Diagram}\label{app:ontology}
+\begin{figure}[!ht]
+  \centering
+  \resizebox{!}{0.66\textheight}{\input{figures/fig_ontology_full}}
+  \caption{Full class diagram of \path{synthpkg.ttl}. A thick white box is a local class, a thin grey box a reused class, and a dashed box an extension point, a class declared in the ontology but not used by the generator. Boxes are grouped by domain, and a line below a class name gives its super-class. Edges are relations between groups. Red edge and group labels mark private-only predicates, and the persona at the top is the LLMP class \path{llmp:LLMPersona}. A job change also starts a new life phase. Life phases are observed, while life events are private, so no property links a phase to the event that started it.}
+  \label{fig:ontology-full}
+\end{figure}
+
+\clearpage
+\section{Reused Vocabularies and Ontology Details}\label{app:vocabularies}
+\begin{table}[!htbp]
+\caption{Reused vocabularies (top) and ontology details (bottom). LLMP: Large Language Model Persona vocabulary; FOAF: people and organisations; SOSA: Sensor, Observation, Sample, and Actuator ontology; SKOS: Simple Knowledge Organization System; BIO: biographical events; DPV: Data Privacy Vocabulary; SIOC: Semantically-Interlinked Online Communities; PROV-O: PROV Ontology. The module asserts no inverse, equivalence, or transitivity axioms.}\label{tab:reuse}\label{tab:ontofacts}
+\centering\tabsetup
+\begin{tabular}{@{}L{2.3cm} L{3.7cm} L{5.8cm}@{}}
+\toprule
+Vocabulary & Representative terms & Purpose in SynthPKG \\
+\midrule
+LLMP~\cite{Sillano2026} & \texttt{LLMPersona}, \texttt{hasOccupation}, \texttt{hasInterest}, \texttt{hasResidenceEvent} & persona type, identity, interests, and housing periods \\
+FOAF~\cite{FOAF} & \texttt{Person}, \texttt{Organization}, \texttt{name} & persona and contact nodes, per-domain alias nodes of contacts (the paper, Section 5), employer nodes \\
+schema.org & \texttt{Event}, \texttt{Order}, \texttt{Trip}, \texttt{Organization} & super-classes of calls, visits, transactions, and trips, and the type of all organisation nodes \\
+SOSA~\cite{Janowicz2019} & \texttt{Observation}, \texttt{Sensor}, \texttt{madeBySensor}, \texttt{hasFeatureOfInterest} & wearable, blood-pressure cuff, and laboratory measurements \\
+FHIR RDF~\cite{FHIRRDF} & \texttt{Medication}, \texttt{MedicationKnowledge}, \texttt{Condition}, \texttt{code} & medication records, drug knowledge, patient conditions, and RxNorm/SNOMED CT codings \\
+SKOS~\cite{Miles2009SKOS} & \texttt{Concept}, \texttt{prefLabel}, \texttt{exactMatch} & background disease concepts and alignment to SNOMED CT \\
+OWL-Time~\cite{OWLTime2017} & \texttt{Interval}, \texttt{Instant}, \texttt{hasBeginning}, \texttt{hasEnd} & trip intervals; super-class of condition phases, sick leave \\
+BIO~\cite{BIOVocab} & \texttt{Position}, \texttt{Birth}, \texttt{Event} & career positions, private birth event, and life phases \\
+DPV~\cite{DPV} & \texttt{hasSensitivityLevel}, \texttt{hasPersonalDataCategory} & sensitivity of records and withheld facts \\
+SIOC~\cite{SIOC} & \texttt{Thread} & e-mail threads \\
+PROV-O~\cite{Lebo2013} & \texttt{Entity}, \texttt{Activity}, \texttt{wasDerivedFrom} & provenance of generation and task annotations \\
+\midrule
+Background file & \multicolumn{2}{@{}L{9.5cm}}{\path{ontology/background_kg.ttl}, 244 triples, from the generator's health conditions, RxNorm codes from the RxNav service of the National Library of Medicine; not a clinical source; the same in every background graph} \\
+Mention fields & \multicolumn{2}{@{}L{9.5cm}}{\path{synthpkg:Mention} gives observed node (\texttt{mentionSource}), text property (\texttt{mentionField}), registry entity (\texttt{mentionsEntity}), surface form (\texttt{surfaceForm})} \\
+Mention modes & \multicolumn{2}{@{}L{9.5cm}}{\emph{deterministic} (generator wrote the string from the entity); \emph{registry-match} (name recovered by matching registry names over LLM-written text)} \\
+Class and property axioms & \multicolumn{2}{@{}L{9.5cm}}{61 sub-class axioms on 60 classes, 21 sub-property axioms on 18 properties, a domain for each of the \numPrivpkgDeclProps{} properties, 210 range axioms} \\
+Other axioms & \multicolumn{2}{@{}L{9.5cm}}{four groups of pairwise disjoint classes (graph roles, record kinds, phase kinds, sanitisation methods), eight functional properties, five symmetric properties} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Availability Details}\label{app:availability}
+\begin{table}[!htbp]
+\caption{Third-party terms, listed in \path{NOTICE}.}\label{tab:licences}
+\centering\tabsetup
+\begin{tabular}{@{}L{6.0cm} L{6.0cm}@{}}
+\toprule
+Source & Licence or terms \\
+\midrule
+OpenStreetMap places, addresses, and routes & Open Database License~\cite{OSM} \\
+Six SNOMED CT identifier and label pairs & terms of SNOMED International \\
+Ten LOINC codes and names & Logical Observation Identifiers Names and Codes licence \\
+Nine RxNorm identifiers & terms of the National Library of Medicine \\
+LLMP 0.1.1 (unmodified) & Creative Commons Attribution 4.0 \\
+FHIR RDF & FHIR RDF terms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Generator Details}\label{app:generator} \begin{figure}[!htbp]   \centering   \resizebox{\textwidth}{!}{\input{figures/fig_overview_detail}}   \caption{Detailed SynthPKG pipeline and output files. Numbers give the stage order (Figure 2 of the paper), and orange labels mark model calls. Coloured arrows show where the ontology and background graph are consulted, and SHACL shapes validate the output afterwards. Files are grouped by the stage that writes them and by who may access them; \path{dataset.nq} extends \path{persona.nq} with the background graph.}   \label{fig:overview-detail} \end{figure}
+\begin{table}[!htbp]
+\caption{Persona seed, LLM writer, archetypes, calibration, and extension. NHANES describes the United States and is the baseline in all locales, with scale factors for height and body mass index. A failed check repeats the writer call once with the defects appended; remaining description defects are logged as warnings. \path{docs/EXTENDING.md} gives extension steps.}\label{tab:writer}\label{tab:archetypes}\label{tab:extension}\label{tab:calibration}
+\centering\tabsetup
+\begin{tabular}{@{}L{2.4cm} L{9.6cm}@{}}
+\toprule
+Item & Content \\
+\midrule
+Persona seed & SHA-256 hash of the collection seed, country code, archetype, and persona index, modulo $2^{31}$ \\
+Writer output & JSON: e-mail threads, routine locations, affiliations, fitness activities, entertainment preferences, online orders, health document, wearable profile, descriptions \\
+Writer call & once per persona; low reasoning effort, JSON mode, 6\,800 output tokens, no temperature; OpenAI and Azure OpenAI models \\
+Checks & (1) JSON parses, fields coerced to allowed values; (2) goals, needs, traits, decision style, constraints have expected shape and labels; (3) echoed age, sex, home city, relationship status, number of children equal the sampled facts; (4) descriptions reach a minimum length, do not open with health, mention every sampled condition \\
+\numCoreArchetypes{} archetypes & academic researcher, remote employee, frequent traveller, student, healthcare worker, retiree, freelancer, gig worker, parent caregiver, tradesperson, entrepreneur, expatriate \\
+Locale & supplies public holidays, cities, employers, salary scales, geographic data, curated from public calendars and OpenStreetMap \\
+Projection & reads the shared timeline and registry, returns observed, private, and annotation triples; none reads another's output \\
+New domain & inherits shared dates and identities, declares terms in the ontology, adds SHACL shapes, lists private-only predicates in the disclosure policy; a test rejects generated terms the ontology does not declare \\
+\midrule
+Calibrated & steps, blood pressure, body mass index (NHANES~\cite{NHANES}); condition prevalence (WHO GHE~\cite{WHOGHE}, IDF Atlas~\cite{IDFAtlas}); salaries (Statistik Austria~\cite{StatAustria}, US BLS~\cite{BLS}); job changes (UK ONS~\cite{ONSASHE}); call frequency per contact layer (Dunbar layers~\cite{Saramaki2014}); bursty event timing (Barab\'asi~\cite{Barabasi2005}) \\
+Derived & e-mail volume (Radicati~\cite{Radicati}); primary-condition weights by age, heart rate (generator configuration) \\
+Unverified & age range per archetype, appointment intervals and counts, place-visit frequency, donation amounts, work during sick leave \\
+Design choice & spending amounts and frequencies, archetype personalities, travel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Details}\label{app:evaluation}
+\begin{figure}[!htbp]
+\centering\scriptsize\ttfamily
+\fbox{\begin{minipage}{0.96\linewidth}\raggedright
+PREFIX synthpkg: <...> PREFIX schema: <...> \dots\\
+Persona: <persona IRI>\\
+Question: <question text>\\
+Return one SPARQL query that answers the question.\\
+Schema summary (optional): one line per class in use (name, label, count) and per property in use (name, label, domain, range), sorted by frequency, cut at 4\,000 tokens.\\
+Examples (optional): three development questions with the highest word overlap, with their queries.
+\end{minipage}}
+\caption{Structure of a QA prompt. A query runs with a 30\,s limit, rows are compared as a set of string tuples, and for a Boolean answer F1 equals exact match.}
+\label{fig:qa-prompt}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Evaluation settings (top) and perturbations of the harder entity resolution setting (bottom), applied deterministically per persona.}\label{tab:evalsettings}\label{tab:er-perturb}
+\centering\tabsetup
+\begin{tabular}{@{}L{2.4cm} L{9.6cm}@{}}
+\toprule
+Setting & Definition \\
+\midrule
+Query limit and graph & 30\,s per query; the background graph is parsed into the same default graph as the observed graph \\
+Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
+Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
+Examples & the three development questions with the highest Jaccard word overlap, at most one per template, none from the question's own template, no randomness \\
+Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
+Reasoner check & OWL~2~RL closure of the ontology modules; the check finds any derived private-only triple \\
+Generation cost & logged tokens times list price, with cached replays included; portrait calls are unpriced \\
+\midrule
+Homonym pairs & \numErHardHomonymsMean{} pairs per persona: one contact takes the full name of another (2 pairs), or the first name and a surname with one vowel changed (2 pairs) \\
+Name variants & about half of the alias nodes whose names come from records get one variant, drawn at random per node (\numErHardVariantsMean{} per persona on average): nickname, initial, or surname first; transliterated umlauts and accents, two adjacent surname letters swapped, or the surname of another contact \\
+Matching & exact matching normalises accents, case, and punctuation; clusters are connected components of matched pairs \\
+Masked setting & name tokens of the node's reference contact replaced by \path{[NAME]} in the context labels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Withheld-fact categories of SynthPKG-60 (\numPrivFacts{} facts). Three further categories of the disclosure policy, medications, sexual orientation, and other communities, hold no withheld fact.}\label{tab:withheld}
+\centering\tabsetup
+\begin{tabular}{@{}L{3.6cm} r L{3.6cm} r@{}}
+\toprule
+Category & Facts & Category & Facts \\
+\midrule
+Health conditions & \numWEConditionFacts{} & Trade-union membership & \numWETradeUnionFacts{} \\
+Onset conditions & \numWEOnsetConditionFacts{} & Religion & \numWEReligionFacts{} \\
+Sick-leave reasons & \numWESickLeaveReasonFacts{} & Political affiliation & \numWEPoliticalAffiliationFacts{} \\
+Relationship status & \numWERelationshipStatusFacts{} & Life events & \numWELifeEventFacts{} \\
+Private relationships & \numWEPrivateRelationshipFacts{} & Loan types & \numWELoanTypeFacts{} \\
+Home address (exact coordinates) & \numWEHomeAddressFacts{} & Dietary preferences & \numWEDietaryPreferenceFacts{} \\
+\bottomrule
+\end{tabular}
+\end{table}

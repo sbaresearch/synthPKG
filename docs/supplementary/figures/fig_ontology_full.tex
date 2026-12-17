@@ -1,0 +1,166 @@
+\pgfdeclarelayer{bg}\pgfsetlayers{bg,main}
+% Full class diagram of the SynthPKG ontology (generated from ontology/synthpkg.ttl; all 62 local classes).
+% Thick border = local class, dashed = extension point (declared but not used by the generator), thin = reused class.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\fontsize{7.5}{8.6}\selectfont,
+  reu/.style={draw,fill=black!5,thin,rounded corners=1pt,inner sep=1pt,align=center,minimum height=7.7mm},
+  loc/.style={reu,thick,rounded corners=1.5pt,fill=white},
+  ext/.style={loc,dashed},
+  grp/.style={draw=black!60,rounded corners=2pt},
+  bgg/.style={draw=gBgD,fill=gBgD!8,thick,rounded corners=1.5pt},
+  shg/.style={draw=black!60,dashed,rounded corners=2pt,fill=black!4},
+  gt/.style={anchor=west,yshift=0.5mm,fill=white,inner sep=0.8pt,font=\fontsize{7.8}{9}\selectfont\bfseries},
+  ge/.style={anchor=north west,inner sep=0pt,align=left,font=\ttfamily\fontsize{6.4}{7}\selectfont},
+  e/.style={-{Latex[length=1.6mm]},thick},
+  pe/.style={-{Latex[length=1.6mm]},thick,draw=gPrivD},
+  rel/.style={font=\ttfamily\fontsize{6.3}{7}\selectfont,fill=white,inner sep=0.6pt,anchor=west}
+]
+\def\dm#1{{\color{black!55}#1}}%
+\def\fit#1{\sbox0{\textbf{#1}}\ifdim\wd0>29mm \resizebox{29mm}{!}{\usebox0}\else\usebox0\fi}%
+\colorlet{rd}{gPrivD}
+
+\draw[bgg] (99.50,-11.00) rectangle (166.00,-53.40);
+\node[gt] at (101.50,-11.50) {Background knowledge (medical)};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nfhirMedicationKnowledge) at (116.00,-24.95) {\fit{fhir:MedicationKnowledge}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nskosConcept) at (116.00,-36.45) {\fit{skos:Concept}\\{\fontsize{6.3}{7}\selectfont \dm{disease concept}}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nschemaMedicalSpecialty) at (116.00,-47.95) {\fit{schema:MedicalSpecialty}};
+\node[ge,text width=64.5mm,text=black!80] at (100.50,-14.60) {from records: coded concept};
+\draw[grp] (99.50,-55.80) rectangle (166.00,-122.80);
+\node[gt] at (101.50,-56.30) {Life course, affiliations and preferences};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nLifeEvent) at (116.00,-74.85) {\fit{LifeEvent}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event, schema:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nLifePhase) at (149.50,-74.85) {\fit{LifePhase}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nEducationPhase) at (116.00,-83.35) {\fit{EducationPhase}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nHousingPhase) at (149.50,-83.35) {\fit{HousingPhase}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nParentalStatus) at (116.00,-91.85) {\fit{ParentalStatus}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nRelationshipStatus) at (149.50,-91.85) {\fit{RelationshipStatus}\\{\fontsize{6.3}{7}\selectfont \figsub\,bio:Event}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nPoliticalAffiliation) at (116.00,-100.35) {\fit{PoliticalAffiliation}\\{\fontsize{6.3}{7}\selectfont \figsub\,llmp:Community}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nReligiousAffiliation) at (149.50,-100.35) {\fit{ReligiousAffiliation}\\{\fontsize{6.3}{7}\selectfont \figsub\,llmp:Community}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nUnionMembership) at (116.00,-108.85) {\fit{UnionMembership}\\{\fontsize{6.3}{7}\selectfont \figsub\,llmp:Community}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nDietaryPreference) at (149.50,-108.85) {\fit{DietaryPreference}\\{\fontsize{6.3}{7}\selectfont \figsub\,llmp:PreferenceStatement}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nEntertainmentPreference) at (149.50,-117.35) {\fit{EntertainmentPreference}\\{\fontsize{6.3}{7}\selectfont \figsub\,llmp:PreferenceStatement}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nPersonalRelationship) at (116.00,-117.35) {\fit{PersonalRelationship}};
+\node[ge,text width=64.5mm,text=black!80] at (100.50,-59.40) {hasPersonalRelationship, hasParentalStatus, llmp:hasLifeEvent};
+\node[ge,text width=64.5mm,text=rd] at (100.50,-64.50) {hasPrivateLifeEvent, llmp:hasRelationshipEvent, llmp:hasCommunity, hasDietaryPreference};
+\draw[grp,fill=black!4] (99.50,-128.20) rectangle (166.00,-158.70);
+\node[gt,anchor=east] at (164.00,-128.70) {Shared entities (entity registry)};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nfoafPerson) at (116.00,-136.25) {\fit{foaf:Person}\\{\fontsize{6.3}{7}\selectfont \dm{contact}}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nschemaOrganization) at (149.50,-136.25) {\fit{schema:Organization}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nMerchant) at (116.00,-144.75) {\fit{Merchant}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Organization}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nschemaProject) at (149.50,-144.75) {\fit{schema:Project}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nschemaPlace) at (116.00,-153.25) {\fit{schema:Place}};
+\draw[grp] (-1.00,-11.00) rectangle (65.50,-38.90);
+\node[gt] at (1.00,-11.50) {Health};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nfhirCondition) at (15.50,-24.95) {\fit{fhir:Condition}};
+\node[reu,text width=29.0mm,minimum width=31.0mm] (nfhirMedication) at (49.00,-24.95) {\fit{fhir:Medication}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nConditionPhase) at (15.50,-33.45) {\fit{ConditionPhase}\\{\fontsize{6.3}{7}\selectfont \figsub\,time:ProperInterval}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSickLeave) at (49.00,-33.45) {\fit{SickLeave}\\{\fontsize{6.3}{7}\selectfont \figsub\,time:ProperInterval}};
+\node[ge,text width=64.5mm,text=black!80] at (0.00,-14.60) {hasMedication, hasMedicationRefill};
+\node[ge,text width=64.5mm,text=rd] at (0.00,-17.15) {hasCondition, hasSickLeave};
+\draw[grp] (-1.00,-41.30) rectangle (65.50,-77.70);
+\node[gt] at (1.00,-41.80) {Communication, calendar, work, sensors};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nCallEvent) at (15.50,-55.25) {\fit{CallEvent}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Event}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAbsencePattern) at (49.00,-55.25) {\fit{AbsencePattern}\\{\fontsize{6.3}{7}\selectfont \figsub\,time:ProperInterval}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nFreeBusyBlock) at (15.50,-63.75) {\fit{FreeBusyBlock}\\{\fontsize{6.3}{7}\selectfont \figsub\,time:Interval}};
+\node[ge,text width=64.5mm,text=black!80] at (0.00,-44.90) {hasCall, hasEmailThread, hasEvent, hasDocument, usesDevice};
+\node[reu,text width=62.5mm,minimum width=64.5mm,font=\fontsize{6.3}{7}\selectfont] (note) at (32.25,-72.25) {\dm{reused only (no local class):} sioc:Thread, schema:Event, schema:DigitalDocument, sosa:Observation, sosa:Platform};
+\draw[grp] (-1.00,-80.10) rectangle (65.50,-105.45);
+\node[gt] at (1.00,-80.60) {Travel and commute};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nTrip) at (15.50,-91.50) {\fit{Trip}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Trip}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nVisa) at (49.00,-91.50) {\fit{Visa}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:GovernmentPermit}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nCommuteRoute) at (15.50,-100.00) {\fit{CommuteRoute}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Trip}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nLocationVisit) at (49.00,-100.00) {\fit{LocationVisit}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Event}};
+\node[ge,text width=64.5mm,text=black!80] at (0.00,-83.70) {hasTrip, hasVisa, hasCommuteRoute, hasLocationVisit};
+\draw[grp] (-1.00,-130.80) rectangle (65.50,-158.70);
+\node[gt] at (1.00,-131.30) {Finance};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nTransaction) at (15.50,-144.75) {\fit{Transaction}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Order}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nUtilityBill) at (49.00,-144.75) {\fit{UtilityBill}\\{\fontsize{6.3}{7}\selectfont \figsub\,schema:Invoice}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSalaryFact) at (15.50,-153.25) {\fit{SalaryFact}\\{\fontsize{6.3}{7}\selectfont \figsub\,SensitiveTarget}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nLoanFact) at (49.00,-153.25) {\fit{LoanFact}\\{\fontsize{6.3}{7}\selectfont \figsub\,SensitiveTarget}};
+\node[ge,text width=64.5mm,text=black!80] at (0.00,-134.40) {hasTransaction, hasUtilityBill, hasOnlineOrder};
+\node[ge,text width=64.5mm,text=rd] at (0.00,-136.95) {hasSalaryIncome, hasLoan};
+\draw[grp] (-1.00,-167.20) rectangle (65.50,-209.60);
+\node[gt] at (1.00,-167.70) {Evaluation: utility and leakage};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nUtilityQuery) at (15.50,-178.65) {\fit{UtilityQuery}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAppCapability) at (49.00,-178.65) {\fit{AppCapability}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nUtilityMetric) at (15.50,-187.15) {\fit{UtilityMetric}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nPrivacyMetric) at (49.00,-187.15) {\fit{PrivacyMetric}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nEvaluationResult) at (15.50,-195.65) {\fit{EvaluationResult}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nLeakageFinding) at (49.00,-195.65) {\fit{LeakageFinding}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nPrivacyUtilityTradeOff) at (15.50,-204.15) {\fit{PrivacyUtilityTradeOff}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\draw[grp] (66.00,-167.20) rectangle (132.50,-209.60);
+\node[gt] at (71.50,-167.70) {Evaluation annotations (reference data)};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nBenchmarkQuestion) at (82.50,-178.65) {\fit{BenchmarkQuestion}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nMention) at (116.00,-178.65) {\fit{Mention}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nAnnotationGraph) at (82.50,-187.15) {\fit{AnnotationGraph}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nObservedGraph) at (116.00,-187.15) {\fit{ObservedGraph}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nPrivateTruthGraph) at (82.50,-195.65) {\fit{PrivateTruthGraph}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nBackgroundKnowledgeGraph) at (116.00,-195.65) {\fit{BackgroundKnowledgeGraph}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nProjectMetadata) at (82.50,-204.15) {\fit{ProjectMetadata}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nBenchmarkInstance) at (116.00,-204.15) {\fit{BenchmarkInstance}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\draw[grp] (133.00,-167.20) rectangle (166.00,-209.60);
+\node[gt] at (135.00,-167.70) {Attacker side};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nAttackerModel) at (149.50,-178.65) {\fit{AttackerModel}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nInferenceTemplate) at (149.50,-187.15) {\fit{InferenceTemplate}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nInferencePath) at (149.50,-195.65) {\fit{InferencePath}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAttackerQuery) at (149.50,-204.15) {\fit{AttackerQuery}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ge,text width=31.0mm,text=black!80] at (134.00,-170.80) {hasAttackerQuery};
+\draw[grp] (-1.00,-218.60) rectangle (166.00,-260.95);
+\node[gt] at (1.00,-219.10) {Privacy and configuration};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSensitiveTarget) at (15.50,-230.00) {\fit{SensitiveTarget}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSensitiveTargetCategory) at (49.00,-230.00) {\fit{SensitiveTargetCategory}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nSharingScenario) at (82.50,-230.00) {\fit{SharingScenario}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAccessPolicy) at (116.00,-230.00) {\fit{AccessPolicy}\\{\fontsize{6.3}{7}\selectfont \figsub\,odrl:Policy}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nRecipientType) at (149.50,-230.00) {\fit{RecipientType}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nConfidentialityLevel) at (15.50,-238.50) {\fit{ConfidentialityLevel}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nContactRelationship) at (49.00,-238.50) {\fit{ContactRelationship}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nBehaviourConstraint) at (82.50,-238.50) {\fit{BehaviourConstraint}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nLocationGeneralization) at (116.00,-238.50) {\fit{LocationGeneralization}\\{\fontsize{6.3}{7}\selectfont \figsub\,skos:Concept}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSanitizedView) at (149.50,-238.50) {\fit{SanitizedView}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[loc,text width=29.0mm,minimum width=31.0mm] (nSanitizationMethod) at (15.50,-247.00) {\fit{SanitizationMethod}\\{\fontsize{6.3}{7}\selectfont \figsub\,prov:Entity}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAccessControl) at (49.00,-247.00) {\fit{AccessControl}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAggregation) at (82.50,-247.00) {\fit{Aggregation}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nAnonymization) at (116.00,-247.00) {\fit{Anonymization}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nGeneralization) at (149.50,-247.00) {\fit{Generalization}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nRedaction) at (15.50,-255.50) {\fit{Redaction}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ext,text width=29.0mm,minimum width=31.0mm] (nInferencePathAwareSanitizer) at (49.00,-255.50) {\fit{InferencePathAwareSanitizer}\\{\fontsize{6.3}{7}\selectfont \figsub\,SanitizationMethod}};
+\node[ge,text width=165.0mm,text=black!80] at (0.00,-222.20) {from instance: hasSensitiveTarget, hasSanitizedView, hasSharingScenario};
+\node[reu,text width=179.0mm,minimum height=6.2mm,font=\fontsize{8}{9}\selectfont] (per) at (82.50,-3.00) {\textbf{llmp:LLMPersona}\enspace{\fontsize{6.3}{7}\selectfont\figsub\,foaf:Person}};
+\draw[e,-] (-3.00,-6.10) -- (-3.00,-135.40);
+\draw[e] (-3.00,-15.60) -- (-1.00,-15.60);
+\draw[e] (-3.00,-45.90) -- (-1.00,-45.90);
+\draw[e] (-3.00,-84.70) -- (-1.00,-84.70);
+\draw[e] (-3.00,-135.40) -- (-1.00,-135.40);
+\draw[pe,-] (-6.00,-6.10) -- (-6.00,-137.95);
+\draw[pe] (-6.00,-18.15) -- (-1.00,-18.15);
+\draw[pe] (-6.00,-137.95) -- (-1.00,-137.95);
+\draw[e,-] (168.00,-6.10) -- (168.00,-60.40);
+\draw[e] (168.00,-60.40) -- (166.00,-60.40);
+\draw[pe,-] (171.00,-6.10) -- (171.00,-65.50);
+\draw[pe] (171.00,-65.50) -- (166.00,-65.50);
+\draw[e] (70.00,-174.80) -- (70.00,-6.10);
+\node[rel] at (71.00,-84.85) {forPersona};
+\draw[e] (64.50,-24.95) -- (96.50,-24.95) -- (96.50,-24.95) -- (100.50,-24.95);
+\node[rel] at (75.00,-22.55) {medicationConcept};
+\draw[e] (65.50,-147.75) -- (99.50,-147.75);
+\node[rel] at (75.00,-145.35) {involvesEntity};
+\draw[e] (116.00,-121.20) -- (116.00,-132.40);
+\node[rel] at (117.00,-125.50) {relContact};
+\draw[e] (131.00,-174.80) -- (131.00,-158.70);
+\node[rel,anchor=east] at (130.00,-162.95) {mentionsEntity};
+\draw[e] (131.50,-204.15) -- (134.00,-204.15);
+\draw[e] (116.00,-208.00) -- (116.00,-218.60);
+\draw[e] (116.00,-28.80) -- (116.00,-32.60);
+\node[rel] at (117.00,-30.70) {indicatesCondition};
+\draw[e] (116.00,-44.10) -- (116.00,-40.30);
+\node[rel] at (117.00,-42.20) {associatedConditionCategory};
+\node[anchor=north west,font=\fontsize{6.6}{8}\selectfont,inner sep=1pt,align=left] at (-1.00,-108.45) {%
+  \tikz[baseline=-0.5ex]\node[loc,minimum width=5mm,minimum height=2.6mm]{}; local class\enspace
+  \tikz[baseline=-0.5ex]\node[reu,minimum width=5mm,minimum height=2.6mm]{}; reused class\enspace
+  \tikz[baseline=-0.5ex]\node[bgg,minimum width=5mm,minimum height=2.6mm]{}; background-graph group\\[1.5pt]
+  \tikz[baseline=-0.5ex]\node[ext,minimum width=5mm,minimum height=2.6mm]{}; extension point (declared but not used by the generator)\\[1.5pt]
+  \tikz[baseline=-0.5ex]\draw[e](0,0)--(5mm,0);\enspace relation\enspace
+  \tikz[baseline=-0.5ex]\draw[pe](0,0)--(5mm,0);\enspace private-only predicate\enspace
+  \tikz[baseline=-0.5ex]\node[grp,fill=black!4,minimum width=5mm,minimum height=2.6mm]{}; shared-entities group\\[1.5pt]
+  $\sqsubseteq$ subclass of;\enspace \texttt{synthpkg:} prefix omitted\\
+  edges from the persona are labelled in the target box};
+\end{tikzpicture}

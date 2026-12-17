@@ -179,6 +179,8 @@ Each persona folder:
 
 SPARQL competency queries: [`queries/competency-v2/`](queries/competency-v2/) (current CQ1-CQ8; earlier set in [`queries/competency/`](queries/competency/)). Extending the generator: [`docs/EXTENDING.md`](docs/EXTENDING.md).
 
+Supplementary material for the paper (appendix): [docs/supplementary-material.pdf](docs/supplementary-material.pdf)
+
 ## Ontology
 
 | File in [`ontology/`](ontology/) | Content |

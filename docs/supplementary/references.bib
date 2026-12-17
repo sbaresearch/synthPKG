@@ -1,0 +1,544 @@
+% References for the SynthPKG ESWC 2027 Resource Track paper (LNCS, splncs04).
+% Verified per docs/bib-verification.md. Plain-BibTeX safe: ASCII-escaped accents, braced acronyms.
+% Order: kept entries in first-draft order, then entries added for the resource paper.
+
+%% ---- Personal knowledge graphs -------------------------------------------------
+
+@article{Chakraborty2023,
+  author  = {Chakraborty, Prantika and Sanyal, Debarshi Kumar},
+  title   = {A Comprehensive Survey of Personal Knowledge Graphs},
+  journal = {WIREs Data Mining and Knowledge Discovery},
+  volume  = {13},
+  number  = {6},
+  pages   = {e1513},
+  year    = {2023},
+  doi     = {10.1002/widm.1513},
+  annote  = {Survey of personal knowledge graphs (PKGs), i.e. knowledge graphs holding details pertinent to one user but not generally useful to others. The authors categorise existing PKGs by application domain, discuss how conversational agents and recommender systems can use them for personalisation, and identify open challenges. It is a literature review and does not propose a new system.}
+}
+
+@inproceedings{Roeder2021,
+  author    = {R{\"o}der, Michael and Nguyen, Pham Thuy Sy and Conrads, Felix and Morim da Silva, Ana Alexandra and Ngonga Ngomo, Axel-Cyrille},
+  title     = {Lemming -- Example-based Mimicking of Knowledge Graphs},
+  booktitle = {2021 IEEE 15th International Conference on Semantic Computing (ICSC)},
+  pages     = {62--69},
+  year      = {2021},
+  doi       = {10.1109/ICSC50631.2021.00015},
+  annote    = {Lemming learns graph invariants from an input knowledge graph and feeds them to a stochastic generation model that produces graphs of arbitrary size resembling the input. Evaluated on three datasets of up to 3.4 million triples, storage-solution performance on synthetic graphs mostly mirrors performance on the real ones. Code is released; the focus is query-performance benchmarking, not domain semantics.}
+}
+
+%% ---- Graph and RDF generators, benchmarks --------------------------------------
+
+@inproceedings{Jovanovik2026,
+  author    = {Jovanovik, Milos and Vecovska, Marija and Jakubowski, Maxime and Hose, Katja},
+  title     = {{RDFGraphGen}: An {RDF} Graph Generator Based on {SHACL} Shapes},
+  booktitle = {Knowledge Graphs},
+  editor    = {Takeda, Hideaki and Tzitzikas, Yannis and Flouris, Giorgos and He, Shizhu and Plexousakis, Dimitris and Ferr{\'e}, S{\'e}bastien and Yu, Ran and Efthymiou, Vasilis and Ilkou, Eleni and Jim{\'e}nez-Ruiz, Ernesto and Wang, Xin},
+  pages     = {111--125},
+  publisher = {Springer Nature Singapore},
+  address   = {Singapore},
+  year      = {2026},
+  isbn      = {978-981-95-5009-8},
+  doi       = {10.1007/978-981-95-5009-8_8},
+  note      = {arXiv:2407.17941. Software: \url{https://github.com/etnc/RDFGraphGen} (MIT licence)},
+  annote    = {Open-source, domain-agnostic generator that produces synthetic RDF graphs from characteristics supplied as SHACL shapes, with configurable graph structure, value constraints and distributions, and predefined realistic values for popular schema.org classes and properties. The authors report that it scales to small, medium and large graphs. The arXiv preprint (2407.17941, 2024) is the earlier version of the same paper.}
+}
+
+@article{Janowicz2019,
+  author  = {Janowicz, Krzysztof and Haller, Armin and Cox, Simon J. D. and Le Phuoc, Danh and Lefran{\c{c}}ois, Maxime},
+  title   = {{SOSA}: A lightweight ontology for sensors, observations, samples, and actuators},
+  journal = {Journal of Web Semantics},
+  volume  = {56},
+  pages   = {1--10},
+  year    = {2019},
+  doi     = {10.1016/j.websem.2018.06.003},
+  annote  = {Describes SOSA, the lightweight core of the revised Semantic Sensor Network ontology, covering sensors, observations, samples and actuators with a minimal set of classes and properties designed for broad reuse. It is the basis of the W3C/OGC SSN-SOSA standard. Metadata verified through the DOI record; the abstract was not available there, so this summary reflects the title and the ontology's documented scope.}
+}
+
+@techreport{Knublauch2017,
+  author      = {Knublauch, Holger and Kontokostas, Dimitris},
+  title       = {Shapes Constraint Language ({SHACL})},
+  institution = {W3C},
+  type        = {{W3C} Recommendation},
+  year        = {2017},
+  note        = {\url{https://www.w3.org/TR/2017/REC-shacl-20170720/}},
+  annote      = {W3C Recommendation (20 July 2017) defining SHACL, a language for validating RDF graphs against conditions expressed as shapes in a shapes graph. Because shapes describe valid data, they can also drive user-interface building, code generation and data integration.}
+}
+
+@techreport{Lebo2013,
+  author      = {Lebo, Timothy and Sahoo, Satya and McGuinness, Deborah},
+  title       = {{PROV-O}: The {PROV} Ontology},
+  institution = {W3C},
+  type        = {{W3C} Recommendation},
+  year        = {2013},
+  note        = {\url{https://www.w3.org/TR/2013/REC-prov-o-20130430/}},
+  annote      = {W3C Recommendation (30 April 2013) mapping the PROV data model to OWL 2. It defines classes, properties and restrictions for representing and exchanging provenance information across systems, and can be extended for domain-specific provenance.}
+}
+
+@techreport{OWLTime2017,
+  author      = {Cox, Simon and Little, Chris},
+  title       = {Time Ontology in {OWL}},
+  institution = {W3C},
+  type        = {{W3C} Recommendation},
+  year        = {2017},
+  note        = {\url{https://www.w3.org/TR/2017/REC-owl-time-20171019/}},
+  annote      = {W3C Recommendation (19 October 2017) providing an OWL 2 DL ontology for the temporal properties of resources: ordering relations between instants and intervals, durations and temporal positions, expressible in the Gregorian calendar or other reference systems. A later Candidate Recommendation Draft (2022) exists; this entry cites the 2017 Recommendation.}
+}
+
+@article{Sweeney2002,
+  author  = {Sweeney, Latanya},
+  title   = {k-Anonymity: A Model for Protecting Privacy},
+  journal = {International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems},
+  volume  = {10},
+  number  = {5},
+  pages   = {557--570},
+  year    = {2002},
+  doi     = {10.1142/S0218488502001648},
+  annote  = {Introduces k-anonymity: a release is k-anonymous if each person's record cannot be distinguished from at least k-1 others in the release. The paper also examines re-identification attacks on such releases and the policies needed to deploy the model. Limited to quasi-identifier linkage; later work showed weaknesses under high dimensionality and background knowledge.}
+}
+
+@inproceedings{Narayanan2008,
+  author    = {Narayanan, Arvind and Shmatikov, Vitaly},
+  title     = {Robust De-anonymization of Large Sparse Datasets},
+  booktitle = {2008 IEEE Symposium on Security and Privacy (S\&P)},
+  pages     = {111--125},
+  year      = {2008},
+  doi       = {10.1109/SP.2008.33},
+  annote    = {Presents statistical de-anonymization attacks on high-dimensional sparse micro-data that tolerate perturbation and partial adversary knowledge. Applied to the Netflix Prize data with the Internet Movie Database as background knowledge, an adversary knowing little about a subscriber can identify the subscriber's record, exposing apparent political preferences and other sensitive information.}
+}
+
+@inproceedings{Balog2019,
+  author    = {Balog, Krisztian and Kenter, Tom},
+  title     = {Personal Knowledge Graphs: A Research Agenda},
+  booktitle = {Proceedings of the 2019 ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR '19)},
+  pages     = {217--220},
+  publisher = {ACM},
+  year      = {2019},
+  doi       = {10.1145/3341981.3344241},
+  annote    = {Position paper that introduces personal knowledge graphs as resources of structured information about entities personally related to the user, including entities that are not globally important. It discusses what separates PKGs from general knowledge graphs, the main challenges in constructing and using them, and a research agenda. No empirical evaluation.}
+}
+
+@article{Skjveland2024,
+  author  = {Skj{\ae}veland, Martin G. and Balog, Krisztian and Bernard, Nolwenn and {\L}ajewska, Weronika and Linjordet, Trond},
+  title   = {An Ecosystem for Personal Knowledge Graphs: A Survey and Research Roadmap},
+  journal = {AI Open},
+  volume  = {5},
+  pages   = {55--69},
+  year    = {2024},
+  doi     = {10.1016/j.aiopen.2024.01.003},
+  annote  = {Survey and roadmap proposing a definition of a PKG that emphasises data ownership by a single individual and personalised services as the primary purpose, and a unified framework in which the PKG is part of a larger ecosystem. The paper argues that a holistic view is needed to address the challenges to widespread adoption.}
+}
+
+@misc{Faker2012,
+  author       = {Faraglia, Daniele and contributors},
+  title        = {Faker: A {Python} Package That Generates Fake Data},
+  year         = {2012},
+  howpublished = {\url{https://github.com/joke2k/faker}},
+  note         = {Software under the MIT license. Repository created in 2012},
+  annote       = {Open-source Python library generating fake but plausible values (names, addresses and similar) with locale support. Cited as representative of attribute-level fake-data libraries; it has no relational, temporal or semantic model.}
+}
+
+@misc{Mimesis2016,
+  author       = {Uchakaev, Isaak and contributors},
+  title        = {Mimesis: Fake Data Generator for {Python}},
+  year         = {2016},
+  howpublished = {\url{https://github.com/lk-geimfari/mimesis}},
+  note         = {Software under the MIT license. Repository created in 2016},
+  annote       = {Open-source Python library for generating fake but realistic data in many languages and locales. Like Faker it provides attribute-level data providers rather than coherent, cross-domain personal data.}
+}
+
+@article{Walonoski2018,
+  author  = {Walonoski, Jason and Kramer, Mark and Nichols, Joseph and Quina, Andre and Moesel, Chris and Hall, Dylan and Duffett, Carlton and Dube, Kudakwashe and Gallagher, Thomas and McLachlan, Scott},
+  title   = {{Synthea}: An Approach, Method, and Software Mechanism for Generating Synthetic Patients and the Synthetic Electronic Health Care Record},
+  journal = {Journal of the American Medical Informatics Association},
+  volume  = {25},
+  number  = {3},
+  pages   = {230--238},
+  year    = {2018},
+  doi     = {10.1093/jamia/ocx079},
+  annote  = {Presents Synthea, an open-source package simulating patient lifespans, modelling the ten most frequent reasons for primary care encounters and the ten chronic conditions with the highest morbidity in the US. One million synthetic records are released in standard formats (e.g. HL7 FHIR) free of privacy and legal restrictions, and the system is extensible through disease modules. Health-domain only.}
+}
+
+@inproceedings{Hubert2024,
+  author    = {Hubert, Nicolas and Monnin, Pierre and d'Aquin, Mathieu and Monticolo, Davy and Brun, Armelle},
+  title     = {{PyGraft}: Configurable Generation of Synthetic Schemas and Knowledge Graphs at Your Fingertips},
+  booktitle = {The Semantic Web -- ESWC 2024},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {14664},
+  pages     = {3--20},
+  publisher = {Springer},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-60635-9_1},
+  annote    = {ESWC 2024 resource paper (reported as Best Resource Paper by the tool's project page). PyGraft is a Python tool generating highly customised, domain-agnostic schemas and knowledge graphs, with schemas covering various RDFS and OWL constructs, motivated by the limited availability of benchmark and domain data (e.g. education, medicine). Schema- and structure-level generation; no domain-specific personal semantics.}
+}
+
+@inproceedings{Yukhymenko2024,
+  author    = {Yukhymenko, Hanna and Staab, Robin and Vero, Mark and Vechev, Martin},
+  title     = {A Synthetic Dataset for Personal Attribute Inference},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},
+  pages     = {120735--120779},
+  publisher = {Curran Associates},
+  year      = {2024},
+  note      = {arXiv:2406.07217},
+  annote    = {Builds SynthPAI, a synthetic dataset (about 7,800 comments with personal-attribute labels) by simulating a Reddit-like platform with LLM agents seeded with synthetic personal profiles, because real personal data cannot be shared. A human study found humans barely beat random guessing at telling synthetic from real comments, and 18 LLMs gave similar conclusions on synthetic and real data. Text-based, not a knowledge-graph resource.}
+}
+
+@inproceedings{Staab2024,
+  author    = {Staab, Robin and Vero, Mark and Balunovi{\'c}, Mislav and Vechev, Martin},
+  title     = {Beyond Memorization: Violating Privacy via Inference with Large Language Models},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR 2024)},
+  year      = {2024},
+  url       = {https://iclr.cc/virtual/2024/poster/17964},
+  note      = {arXiv:2310.07298},
+  annote    = {First comprehensive study of whether pretrained LLMs can infer personal attributes (location, income, sex) from text given at inference time. On a dataset of real Reddit profiles, LLMs reach up to 85 percent top-1 and 95 percent top-3 accuracy at about 100 times lower cost and 240 times less time than humans; the authors also examine privacy-invasive chatbots and find current anonymisation and alignment ineffective.}
+}
+
+@article{Guha2016,
+  author  = {Guha, Ramanathan V. and Brickley, Dan and Macbeth, Steve},
+  title   = {Schema.org: Evolution of Structured Data on the Web},
+  journal = {Communications of the ACM},
+  volume  = {59},
+  number  = {2},
+  pages   = {44--51},
+  year    = {2016},
+  doi     = {10.1145/2844544},
+  annote  = {Overview article on the evolution of schema.org, the shared vocabulary for structured data markup on web pages, arguing that big data makes common schemas more necessary. The DOI record gives only a one-line abstract; this summary reflects the article's topic.}
+}
+
+@misc{SIOC,
+  author       = {Boj{\=a}rs, Uldis and Breslin, John G.},
+  title        = {{SIOC} Core Ontology Specification},
+  howpublished = {W3C Member Submission, 12 June 2007},
+  year         = {2007},
+  url          = {https://www.w3.org/submissions/2007/SUBM-sioc-spec-20070612/},
+  annote       = {W3C Member Submission specifying SIOC (Semantically-Interlinked Online Communities), an ontology for describing online community sites such as blogs and forums, their users, posts and containers. Editors are Bojars and Breslin; the submission lists additional authors.}
+}
+
+@misc{FOAF,
+  author       = {Brickley, Dan and Miller, Libby},
+  title        = {{FOAF} Vocabulary Specification 0.99},
+  howpublished = {Namespace Document, 14 January 2014 (Paddington Edition)},
+  year         = {2014},
+  url          = {http://xmlns.com/foaf/spec/20140114.html},
+  annote       = {Specification of the Friend of a Friend vocabulary for describing people, their activities and their relations to other people and objects. Version 0.99 of 14 January 2014 is the latest edition.}
+}
+
+@inproceedings{Gruninger1995,
+  author    = {Gr{\"u}ninger, Michael and Fox, Mark S.},
+  title     = {Methodology for the Design and Evaluation of Ontologies},
+  booktitle = {Proceedings of the IJCAI'95 Workshop on Basic Ontological Issues in Knowledge Sharing},
+  address   = {Montreal, Canada},
+  year      = {1995},
+  annote    = {Describes the methodology of the Enterprise Integration Laboratory (TOVE project) for designing and evaluating ontologies. Its central idea is the use of competency questions to define the scope of an ontology and to evaluate it, illustrated with activity and organisation ontologies. The first-draft entry listed only Gruninger as author; Fox is the second author.}
+}
+
+@techreport{Noy2001,
+  author      = {Noy, Natalya F. and McGuinness, Deborah L.},
+  title       = {Ontology Development 101: A Guide to Creating Your First Ontology},
+  institution = {Stanford Knowledge Systems Laboratory and Stanford Medical Informatics},
+  number      = {KSL-01-05 and SMI-2001-0880},
+  year        = {2001},
+  note        = {\url{https://protege.stanford.edu/publications/ontology_development/ontology101.pdf}},
+  annote      = {Practical, step-by-step guide to building a first ontology (defining classes, properties and facets, creating instances), motivated by reasons such as sharing common understanding and reusing domain knowledge. A methodological tutorial rather than a formal method.}
+}
+
+@misc{FHIRRDF,
+  author       = {{HL7 International}},
+  title        = {Resource Description Framework ({RDF}) Representation, {HL7 FHIR} Release 5 (v5.0.0)},
+  howpublished = {\url{https://hl7.org/fhir/R5/rdf.html}},
+  year         = {2023},
+  annote       = {FHIR specification page defining how FHIR resources are expressed as RDF graphs serialised in Turtle, including conventions for primitives, references and extensions and guidance on using OWL. The first-draft entry (2019) pointed to the unversioned page; this entry cites the R5 (v5.0.0, 2023) edition. Maintained by the HL7 FHIR RDF subgroup together with the W3C HCLS Interest Group.}
+}
+
+@misc{DPV,
+  author       = {{W3C Data Privacy Vocabularies and Controls Community Group}},
+  title        = {Data Privacy Vocabulary ({DPV}), version 2.3},
+  howpublished = {\url{https://w3id.org/dpv/}},
+  year         = {2026},
+  annote       = {Community Group specification of DPV, a vocabulary for machine-readable metadata about the use and processing of personal and other data, supporting legislative requirements such as the GDPR. The version cited here is 2.3 (published 2026-02-25, editor list headed by Harshvardhan J. Pandit); earlier versions exist and the version actually used by the resource must be stated in the paper.}
+}
+
+@misc{PKGVocab,
+  author       = {{IAI Group}},
+  title        = {Personal Knowledge Graph ({PKG}) Vocabulary},
+  howpublished = {\url{https://w3id.org/pkg/}},
+  year         = {2024},
+  note         = {Version 0.1.0. Sources at \url{https://github.com/iai-group/pkg-vocabulary}},
+  annote       = {RDF vocabulary for PKGs defined as SHACL shape patterns over established vocabularies: statements are RDF reification with provenance, authoring and versioning data (PAV) and optional preferences (Weighting Ontology), with complex values as SKOS concepts. Authorship attribution is to the GitHub organisation only; the first-draft attribution to Bernard and Balog could not be verified.}
+}
+
+@misc{OSM,
+  author       = {{OpenStreetMap contributors}},
+  title        = {{OpenStreetMap}},
+  howpublished = {\url{https://www.openstreetmap.org}},
+  note         = {Open geographic database under the Open Database License (ODbL)},
+  annote       = {Collaboratively maintained open geographic database of roads, buildings and points of interest, used as a source of real-world locations and routing data.}
+}
+
+@inproceedings{OSRM,
+  author    = {Luxen, Dennis and Vetter, Christian},
+  title     = {Real-time Routing with {OpenStreetMap} Data},
+  booktitle = {Proceedings of the 19th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (GIS '11)},
+  pages     = {513--516},
+  publisher = {ACM},
+  year      = {2011},
+  doi       = {10.1145/2093973.2094062},
+  annote    = {Describes the routing technique behind the Open Source Routing Machine (OSRM) for fast shortest-path queries on OpenStreetMap road networks, supporting ubiquitous web and hand-held routing services. The first-draft entry was a @misc pointing to project-osrm.org; the DOI-backed paper is the correct citation (key unchanged).}
+}
+
+%% ---- Added for the resource paper ----------------------------------------------
+
+@inproceedings{Sillano2026,
+  author    = {Sillano, Andrea and Lisena, Pasquale and Troncy, Rapha{\"e}l and De Russis, Luigi},
+  title     = {Formalising Personas for Large Language Models: An Ontological Approach},
+  booktitle = {25th International Semantic Web Conference (ISWC 2026), Posters and Demos Track},
+  address   = {Bari, Italy},
+  publisher = {CEUR-WS.org},
+  year      = {2026},
+  note      = {Ontology: \url{https://d2klab.github.io/llm_persona_ontology/}, namespace \url{https://w3id.org/llm-persona/}. Licensed under CC BY 4.0},
+  annote    = {Introduces the LLM Persona ontology (OWL), organised around two pillars, Identity and Behaviour, to specify personas for LLM-based simulation in a structured and portable way instead of ad hoc prompts. It proposes a downstream evaluation with PersonaGym to test whether ontology-based representations support persona enactment. Citation is the one given in the ontology repository (D2KLab) and EURECOM record; the ontology page states it is under development, and proceedings pages/publisher were not verified.}
+}
+
+@inproceedings{Tan2023,
+  author    = {Tan, Wang-Chiew and Dwivedi-Yu, Jane and Li, Yuliang and Mathias, Lambert and Saeidi, Marzieh and Yan, Jing Nathan and Halevy, Alon Y.},
+  title     = {{TimelineQA}: A Benchmark for Question Answering over Timelines},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2023},
+  pages     = {77--91},
+  publisher = {Association for Computational Linguistics},
+  address   = {Toronto, Canada},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.findings-acl.6},
+  annote    = {Presents TimelineQA, a benchmark for querying lifelogs, with a generator that produces lifelogs for imaginary people with different personas and question-answer pairs in English. For atomic queries an extractive QA system beats a retrieval-augmented one; for multi-hop aggregate queries the best result comes from table QA (Tapex, 59.0 percent) even when the needed episodes are given. The data are textual/tabular timelines rather than RDF.}
+}
+
+@misc{W3ID,
+  author       = {{W3C Permanent Identifier Community Group}},
+  title        = {{w3id.org}: Permanent Identifiers for the Web},
+  howpublished = {\url{https://w3id.org/}},
+  annote       = {Secure, permanent URL redirection service for the Web run by the W3C Permanent Identifier Community Group, intended for Linked Data applications that need stable URLs. Year omitted because the service has no single publication date in the sources consulted.}
+}
+
+@article{Wilkinson2016,
+  author  = {Wilkinson, Mark D. and Dumontier, Michel and Aalbersberg, IJsbrand Jan and Appleton, Gabrielle and Axton, Myles and Baak, Arie and Blomberg, Niklas and Boiten, Jan-Willem and others},
+  title   = {The {FAIR} Guiding Principles for Scientific Data Management and Stewardship},
+  journal = {Scientific Data},
+  volume  = {3},
+  pages   = {160018},
+  year    = {2016},
+  doi     = {10.1038/sdata.2016.18},
+  annote  = {Defines the FAIR Guiding Principles (Findable, Accessible, Interoperable, Reusable), a concise and measurable set of principles for improving the reuse of scholarly data by both humans and machines. The author list is truncated with "others" (more than fifty authors); an addendum exists (Scientific Data 6, 6, 2019).}
+}
+
+@inproceedings{Rossetto2020LifeGraph,
+  author    = {Rossetto, Luca and Baumgartner, Matthias and Ashena, Narges and Ruosch, Florian and Pernischov{\'a}, Romana and Bernstein, Abraham},
+  title     = {{LifeGraph}: A Knowledge Graph for Lifelogs},
+  booktitle = {Proceedings of the Third Annual Workshop on the Lifelog Search Challenge (LSC@ICMR 2020)},
+  publisher = {ACM},
+  year      = {2020},
+  pages     = {13--17},
+  doi       = {10.1145/3379172.3391717}
+}
+
+@misc{Ge2024PersonaHub,
+  author        = {Ge, Tao and Chan, Xin and Wang, Xiaoyang and Yu, Dian and Mi, Haitao and Yu, Dong},
+  title         = {Scaling Synthetic Data Creation with 1,000,000,000 Personas},
+  year          = {2024},
+  eprint        = {2406.20094},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2406.20094}
+}
+
+@misc{Selvam2026ProfileFoundry,
+  author       = {Selvam, Sriram and Ghosh, Anneswa},
+  title        = {{ProfileFoundry}: A Synthetic Person-Object Substrate for Privacy, Memory, and Tool-Use Evaluation in {LLM} Agent},
+  year         = {2026},
+  eprint       = {2606.26403},
+  archivePrefix= {arXiv},
+  howpublished = {\url{https://arxiv.org/abs/2606.26403}},
+  note         = {arXiv preprint arXiv:2606.26403}
+}
+
+@misc{Wang2026PersonaTrace,
+  author       = {Wang, Minjia and Wang, Yunfeng and Ma, Xiao and Lv, Dexin and Guo, Qifan and Zheng, Lynn and Wang, Benliang and Wang, Lei and Li, Jiannan and Xing, Yongwei and Xu, David and Sun, Zheng},
+  title        = {{PersonaTrace}: Synthesizing Realistic Digital Footprints with {LLM} Agents},
+  year         = {2026},
+  eprint       = {2603.11955},
+  archivePrefix= {arXiv},
+  howpublished = {\url{https://arxiv.org/abs/2603.11955}},
+  note         = {arXiv preprint arXiv:2603.11955. Comment: EACL 2026 Industry Track}
+}
+
+@misc{Taelman2023SolidBench,
+  author       = {Taelman, Ruben and Verborgh, Ruben},
+  title        = {Evaluation of Link Traversal Query Execution over Decentralized Environments with Structural Assumptions},
+  year         = {2023},
+  eprint       = {2302.06933},
+  archivePrefix= {arXiv},
+  howpublished = {\url{https://arxiv.org/abs/2302.06933}},
+  note         = {arXiv preprint arXiv:2302.06933. Introduces SolidBench}
+}
+
+@techreport{Miles2009SKOS,
+  author      = {Miles, Alistair and Bechhofer, Sean},
+  title       = {{SKOS} Simple Knowledge Organization System Reference},
+  institution = {W3C},
+  type        = {{W3C} Recommendation},
+  year        = {2009},
+  note        = {\url{https://www.w3.org/TR/skos-reference/}}
+}
+
+@article{McDonald2003LOINC,
+  author  = {McDonald, Clement J. and Huff, Stanley M. and Suico, Jeffrey G. and Hill, Gilbert and Leavelle, Dennis and Aller, Raymond and Forrey, Arden and Mercer, Kathy and DeMoor, Georges and Hook, John and Williams, Warren and Case, James and Maloney, Pat},
+  title   = {{LOINC}, a Universal Standard for Identifying Laboratory Observations: A 5-Year Update},
+  journal = {Clinical Chemistry},
+  volume  = {49},
+  number  = {4},
+  pages   = {624--633},
+  year    = {2003},
+  doi     = {10.1373/49.4.624}
+}
+
+@misc{BIOVocab,
+  author       = {Davis, Ian and Galbraith, David},
+  title        = {{BIO}: A Vocabulary for Biographical Information},
+  howpublished = {\url{https://vocab.org/bio/}},
+  year         = {2011}
+}
+
+@techreport{Noy2006Nary,
+  author      = {Noy, Natasha and Rector, Alan},
+  title       = {Defining N-ary Relations on the Semantic Web},
+  institution = {W3C},
+  type        = {{W3C} Working Group Note},
+  year        = {2006},
+  note        = {\url{https://www.w3.org/TR/swbp-n-aryRelations/}}
+}
+
+@misc{NHANES,
+  author = {{Centers for Disease Control and Prevention, National Center for Health Statistics}},
+  title  = {National Health and Nutrition Examination Survey ({NHANES}), 2017--March 2020 pre-pandemic cycle},
+  year   = {2021},
+  howpublished = {\url{https://wwwn.cdc.gov/nchs/nhanes/}}
+}
+
+@misc{WHOGHE,
+  author = {{World Health Organization}},
+  title  = {Global Health Estimates: incidence and prevalence of conditions},
+  howpublished = {\url{https://www.who.int/data/global-health-estimates}}
+}
+
+@book{IDFAtlas,
+  author    = {{International Diabetes Federation}},
+  title     = {{IDF} Diabetes Atlas},
+  edition   = {10th},
+  publisher = {International Diabetes Federation},
+  address   = {Brussels},
+  year      = {2021}
+}
+
+@misc{StatAustria,
+  author = {{Statistik Austria}},
+  title  = {Lohnsteuerstatistik, 2024 (gross salary distribution by occupation)},
+  year   = {2024}
+}
+
+@misc{BLS,
+  author = {{U.S. Bureau of Labor Statistics}},
+  title  = {Occupational Employment and Wage Statistics ({OES})},
+  year   = {2024}
+}
+
+@misc{ONSASHE,
+  author = {{UK Office for National Statistics}},
+  title  = {Annual Survey of Hours and Earnings ({ASHE}), 2024 (including job-change rate)},
+  year   = {2024}
+}
+
+@techreport{Radicati,
+  author      = {{The Radicati Group}},
+  title       = {Email Statistics Report},
+  year        = {2024},
+  institution = {The Radicati Group}
+}
+
+@article{Barabasi2005,
+  author  = {Barab{\'a}si, Albert-L{\'a}szl{\'o}},
+  title   = {The origin of bursts and heavy tails in human dynamics},
+  journal = {Nature},
+  volume  = {435},
+  number  = {7039},
+  pages   = {207--211},
+  year    = {2005},
+  doi     = {10.1038/nature03459}
+}
+
+@article{Saramaki2014,
+  author  = {Saram{\"a}ki, Jari and Leicht, E. A. and L{\'o}pez, Eduardo and Roberts, Sam G. B. and Reed-Tsochas, Felix and Dunbar, Robin I. M.},
+  title   = {Persistence of social signatures in human communication},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {111},
+  number  = {3},
+  pages   = {942--947},
+  year    = {2014},
+  doi     = {10.1073/pnas.1308540111}
+}
+
+%% ---- Related work additions (verified via Crossref, ACL Anthology, arXiv) -------
+
+@inproceedings{Sauermann2007PIMO,
+  author    = {Sauermann, Leo and van Elst, Ludger and Dengel, Andreas},
+  title     = {{PIMO} -- A Framework for Representing Personal Information Models},
+  booktitle = {Proceedings of I-MEDIA '07 and I-SEMANTICS '07},
+  address   = {Graz, Austria},
+  year      = {2007}
+}
+
+@inproceedings{Erling2015LDBC,
+  author    = {Erling, Orri and Averbuch, Alex and Larriba-Pey, Josep and Chafi, Hassan and Gubichev, Andrey and Prat, Arnau and Pham, Minh-Duc and Boncz, Peter},
+  title     = {The {LDBC} Social Network Benchmark: Interactive Workload},
+  booktitle = {Proceedings of the 2015 ACM SIGMOD International Conference on Management of Data},
+  pages     = {619--630},
+  year      = {2015},
+  doi       = {10.1145/2723372.2742786}
+}
+
+@misc{Shirai2021PHKG,
+  author       = {Shirai, Sola S. and Seneviratne, Oshani and McGuinness, Deborah L.},
+  title        = {Applying Personal Knowledge Graphs to Health},
+  howpublished = {arXiv:2104.07587},
+  year         = {2021}
+}
+
+@inproceedings{Du2024PerLTQA,
+  author    = {Du, Yiming and Wang, Hongru and Zhao, Zhengyi and Liang, Bin and Wang, Baojun and Zhong, Wanjun and Wang, Zezhong and Wong, Kam-Fai},
+  title     = {{PerLTQA}: A Personal Long-Term Memory Dataset for Memory Classification, Retrieval, and Fusion in Question Answering},
+  booktitle = {Proceedings of the 10th SIGHAN Workshop on Chinese Language Processing (SIGHAN-10)},
+  pages     = {152--164},
+  year      = {2024}
+}
+
+@inproceedings{Maharana2024LoCoMo,
+  author    = {Maharana, Adyasha and Lee, Dong-Ho and Tulyakov, Sergey and Bansal, Mohit and Barbieri, Francesco and Fang, Yuwei},
+  title     = {Evaluating Very Long-Term Conversational Memory of {LLM} Agents},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {13851--13870},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.acl-long.747}
+}
+
+@inproceedings{Bernard2024PKGAPI,
+  author    = {Bernard, Nolwenn and Kostric, Ivica and {\L}ajewska, Weronika and Balog, Krisztian and Galu{\v{s}}{\v{c}}{\'a}kov{\'a}, Petra and Setty, Vinay and Skj{\ae}veland, Martin G.},
+  title     = {{PKG} {API}: A Tool for Personal Knowledge Graph Management},
+  booktitle = {Companion Proceedings of the ACM Web Conference 2024},
+  pages     = {1051--1054},
+  year      = {2024},
+  doi       = {10.1145/3589335.3651247}
+}
+@inproceedings{SuarezFigueroa2009,
+  author    = {Su{\'a}rez-Figueroa, Mari Carmen and G{\'o}mez-P{\'e}rez, Asunci{\'o}n and Villaz{\'o}n-Terrazas, Boris},
+  title     = {How to Write and Use the Ontology Requirements Specification Document},
+  booktitle = {On the Move to Meaningful Internet Systems: OTM 2009},
+  series    = {LNCS},
+  publisher = {Springer},
+  year      = {2009},
+  doi       = {10.1007/978-3-642-05151-7_16}
+}

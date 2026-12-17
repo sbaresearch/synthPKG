@@ -1,8 +1,9 @@
 # Evaluation outputs of the paper runs (eval-r3)
 
 Results of the evaluation of the released data (`data-freeze-12`, archive `synthpkg-60-v1.0.tar.gz`, sha256
-`6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`, the complete archive; earlier `7b22b02b3d5823f3cee61a2f675d3f66dbd7d2968f364258d39fb978506e43c8`; the result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks, which added `NOTICE`, the current `LICENSE-DATA` and the remaining generator outputs. Benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS` lists their digests). Differences are limited to `README.md`, `LICENSE`, `LICENSE-DATA`, `CITATION.cff`, the repository URL in `void.ttl`, and the narrative-cache story entries, whose Azure endpoint was replaced by a placeholder (cache key renamed accordingly).). `docs/eval-reporting.md` lists, per task, n, scoring
-rule, example selection, splits, 95% CIs and the exact model configurations. Result files carry `git_commit`, `git_dirty`
+`6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`, the complete archive; earlier `7b22b02b3d5823f3cee61a2f675d3f66dbd7d2968f364258d39fb978506e43c8`; the result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks, which added `NOTICE`, the current `LICENSE-DATA` and the remaining generator outputs. Benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS` lists their digests). Differences are limited to `README.md`, `LICENSE`, `LICENSE-DATA`, `CITATION.cff`, the repository URL in `void.ttl`, and the narrative-cache story entries, whose Azure endpoint was replaced by a placeholder (cache key renamed accordingly).). `docs/eval-reporting.md` and `scripts/make_paper_numbers.py` produce the paper's ER, privacy and data-quality numbers
+(per task: n, scoring rule, example selection, splits, 95% CIs, model configurations). Its QA rows and "paper table" marks
+describe the full 1,500-question run, not the paper: the paper's QA numbers (263 questions) come only from `qa-subset-263/`. Result files carry `git_commit`, `git_dirty`
 and `data_sha256` (top level, `meta` or `provenance`); `provenance-check.txt` is the output of the check below.
 
 Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTHPKG_DATA=<extracted synthpkg-60-v1.0>
@@ -14,6 +15,8 @@ EVAL_DIR=<run dir>` (see `scripts/eval_drivers/README.txt`). `$EVAL` below is th
 | `er_hard_mask_results.json` (masked neighbour labels) | same run, `ER_HARD=1 ER_MASK=1 er_agg.py` |
 | `er_results.json` (standard reference setting) | same run, `er_agg.py` |
 | `qa_results.json`, `qa_extra.json` | `scripts/eval_drivers/qa_run_r3.sh run` then `agg` (`qa_agg.py`, `qa_extra.py`) |
+| `qa-subset-263/` (QA subset reported in the paper: 263 questions, 0.399 / 0.658) | derived from the files above; check with `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` (see its `README.md`) |
+| `hermit-summary.txt` | HermiT consistency check of the released ontologies (`make ontology-checks`, ROBOT 1.9.8, 2026-12-17): synthpkg, privpkg-config, calibration consistent, no unsatisfiable classes |
 | `qa_sample.json` | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
 | `qa-audit-2026-12.md` | `python scripts/qa_audit.py` (audit data: `$EVAL/qa_audit/`) |
 | `results/semantic_quality.json` | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |
@@ -26,9 +29,20 @@ EVAL_DIR=<run dir>` (see `scripts/eval_drivers/README.txt`). `$EVAL` below is th
 | `provenance-check.txt` | `python scripts/check_eval_provenance.py [--sidecar] results/eval-r3/*.json results/eval-r3/results/*.json` |
 | `er-mask-spotcheck.txt` | `python scripts/er_mask_spotcheck.py DE_expat/persona_001` (one persona's masked prompt: `[NAME]` present, no gold name token left, prompt hash is in the run's LLM cache) |
 
-Derived (not stored here): `docs/eval-reporting.md` = `python scripts/make_eval_reporting.py`; the paper's macros and tables
+Derived (not stored here): `docs/eval-reporting.md` = `python scripts/make_eval_reporting.py`; the paper's ER, privacy and data-quality macros and tables
 = `python scripts/make_paper_numbers.py --collect-eval $EVAL --data $EVAL/results --paper <out>` (`--collect-eval` copies
 the ER/QA files into `--data`); old-vs-new macro diff = `python scripts/diff_paper_numbers.py <old tables> <new tables>`.
 Copying this directory from a run: `python scripts/ship_eval_results.py` (files over 10 MB would be gzipped; none is).
 
 Skipped: `privacy.pre-qa.json` (privacy report before the QA results were filled in; superseded by `privacy.json`).
+
+## Where the paper's numbers live
+
+- ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0, rows of `er_hard_results.json`: context off 0.584, context on 0.657.
+  With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
+- Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.
+- Numbering: `cq6*` in `privacy.json`, "CQ6-rule" and the `cq_*` fields of `results/semantic_quality.json` use the old numbering
+  (`queries/competency/cq6.rq`); the paper reports this query as CQ7 (`queries/competency-v2/` numbering).
+- Cost: per-persona cost = `collections/<id>/usage.jsonl` x `experiments/eswc/lib/prices.yaml` / personas
+  (`scripts/make_paper_numbers.py`, `llm_usage`), counting cached replays as logged. SynthPKG-60: 273 logged rows, about $0.18 per
+  persona (its `usage.jsonl` ships in the archive); SynthPKG-2: $0.67 per persona.

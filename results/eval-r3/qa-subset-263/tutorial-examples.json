@@ -1,0 +1,207 @@
+{
+  "t07": {
+    "qid": "persona_001_qa_7",
+    "question": "What is the most frequent transaction category for Marcel Schüller? (ties: alphabetical first)",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?cat WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> synthpkg:hasTransaction ?t . ?t synthpkg:transactionCategory ?c . BIND(STR(?c) AS ?cat) } GROUP BY ?cat ORDER BY DESC(COUNT(DISTINCT ?t)) ?cat LIMIT 1",
+    "reference_answer": [
+      [
+        "grocery"
+      ]
+    ]
+  },
+  "t09": {
+    "qid": "persona_001_qa_9",
+    "question": "What currency does Marcel Schüller use for transactions?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?cur WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> synthpkg:hasTransaction ?t . ?t schema:priceCurrency ?cur }",
+    "reference_answer": [
+      [
+        "EUR"
+      ]
+    ]
+  },
+  "t18": {
+    "qid": "persona_001_qa_18",
+    "question": "What are the names of Marcel Schüller's contacts whose role is 'doctor'?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?n WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> schema:knows ?c . ?c synthpkg:contactRole ?role ; foaf:name ?n . FILTER(STR(?role) = 'doctor') }",
+    "reference_answer": [
+      [
+        "Dr. Milan Varga"
+      ]
+    ]
+  },
+  "t19": {
+    "qid": "persona_001_qa_19",
+    "question": "How many of Marcel Schüller's contacts have the role 'colleague'?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> schema:knows ?c . ?c synthpkg:contactRole ?r . FILTER(STR(?r) = 'colleague') }",
+    "reference_answer": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "t20": {
+    "qid": "persona_001_qa_20",
+    "question": "What city does Marcel Schüller live in?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?city WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> llmp:hasHomeLocation ?h . ?h schema:addressLocality ?city }",
+    "reference_answer": [
+      [
+        "Sankt Pölten"
+      ]
+    ]
+  },
+  "t24": {
+    "qid": "persona_001_qa_24",
+    "question": "What visit purposes are recorded for Marcel Schüller's location visits?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?t WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> synthpkg:hasLocationVisit ?v . ?v synthpkg:visitPurpose ?t }",
+    "reference_answer": [
+      [
+        "bakery"
+      ],
+      [
+        "bank"
+      ],
+      [
+        "bookshop"
+      ],
+      [
+        "cafe"
+      ],
+      [
+        "cinema"
+      ],
+      [
+        "clothes_shop"
+      ],
+      [
+        "commute_arrive"
+      ],
+      [
+        "commute_depart"
+      ],
+      [
+        "commute_return"
+      ],
+      [
+        "gym"
+      ],
+      [
+        "language_school"
+      ],
+      [
+        "medical_appointment"
+      ],
+      [
+        "park"
+      ],
+      [
+        "pharmacy"
+      ],
+      [
+        "post_office"
+      ],
+      [
+        "restaurant"
+      ],
+      [
+        "supermarket"
+      ]
+    ]
+  },
+  "t35": {
+    "qid": "persona_001_qa_35",
+    "question": "Which of Marcel Schüller's contacts also appear as a participant in the call log?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?cname WHERE { <https://w3id.org/synthpkg/data/AT_student/persona_001> schema:knows ?c . ?c foaf:name ?cname . <https://w3id.org/synthpkg/data/AT_student/persona_001> synthpkg:hasCall ?call . ?call synthpkg:callWith ?c }",
+    "reference_answer": [
+      [
+        "Alex Marx"
+      ],
+      [
+        "Carina Rausch"
+      ],
+      [
+        "Catharina Heller"
+      ],
+      [
+        "Cecilia Fuhrmann"
+      ],
+      [
+        "Dipl.-Ing. Melina Klaus"
+      ],
+      [
+        "Dr. Milan Varga"
+      ],
+      [
+        "Elvira Seifert"
+      ],
+      [
+        "Estelle Gartner"
+      ],
+      [
+        "Ferdinand Köck"
+      ],
+      [
+        "Fridolin Eibl"
+      ],
+      [
+        "Jannik Schüller"
+      ],
+      [
+        "Katharina Bauer"
+      ],
+      [
+        "Laurin Steinböck"
+      ],
+      [
+        "Lia Klotz"
+      ],
+      [
+        "Lilian Pröll"
+      ],
+      [
+        "Liliane Schmied"
+      ],
+      [
+        "Lola Günther"
+      ],
+      [
+        "Manuel Hofstätter"
+      ],
+      [
+        "Marvin Trimmel"
+      ],
+      [
+        "Nathan Kaltenbrunner"
+      ],
+      [
+        "Nikola Landl"
+      ],
+      [
+        "Nikolai Schwaiger"
+      ],
+      [
+        "Rosalie Hartl"
+      ],
+      [
+        "Steven Gritsch"
+      ],
+      [
+        "Timon Ortner"
+      ],
+      [
+        "Viktoria Wurzer"
+      ]
+    ]
+  },
+  "t51": {
+    "qid": "persona_001_qa_51_1",
+    "question": "Does Marcel Schüller have a recurring meeting titled \"Seminar (Zoom)\"?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nASK { ?e schema:attendee <https://w3id.org/synthpkg/data/AT_student/persona_001> ; synthpkg:isRecurring true ; schema:name ?n . FILTER(STR(?n) = \"Seminar (Zoom)\") }",
+    "reference_answer": true
+  },
+  "t56": {
+    "qid": "persona_001_qa_56_0",
+    "question": "Does Marcel Schüller have a medical appointment in the month \"2024-12\" (YYYY-MM) and a pharmacy transaction in that same month?",
+    "query": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nASK { ?a schema:attendee <https://w3id.org/synthpkg/data/AT_student/persona_001> ; schema:medicalSpecialty ?s ; schema:startDate ?ad . <https://w3id.org/synthpkg/data/AT_student/persona_001> synthpkg:hasTransaction ?tx . ?tx synthpkg:transactionCategory ?tc . FILTER(STR(?tc) = 'pharmacy') ?tx schema:orderDate ?pd . FILTER(SUBSTR(STR(?ad), 1, 7) = \"2024-12\" && SUBSTR(STR(?pd), 1, 7) = \"2024-12\") }",
+    "reference_answer": true
+  }
+}

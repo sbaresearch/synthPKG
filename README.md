@@ -28,6 +28,8 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | QA / ER benchmark | 3,674 questions, entity-resolution gold, incomplete variants | `benchmark/` in the SynthPKG-60 archive; [`results/eval-r3/`](results/eval-r3/) | JSON |
 | Viewer | read-only web viewer (Persona, Graph, Timeline, Map, Analysis) | [`viewer/`](viewer/README.md) | Python, JS |
 
+The QA evaluation reported in the paper uses a 263-question, nine-template subset of the evaluated sample (two conditions, F1 0.399 and 0.658), documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
+
 Availability: all components are archived together in one Zenodo record, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); see [`CITATION.cff`](CITATION.cff).
 
 Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTICE`](NOTICE).
@@ -198,7 +200,7 @@ python scripts/vocab_closure.py --summary
 
 ### Reproducing the paper
 
-Offline SynthPKG-2 rebuild plus published outputs in [`results/eval-r3/`](results/eval-r3/); configurations in [`docs/eval-reporting.md`](docs/eval-reporting.md).
+Offline SynthPKG-2 rebuild plus published outputs in [`results/eval-r3/`](results/eval-r3/). Entity-resolution, privacy and data-quality numbers: configurations in [`docs/eval-reporting.md`](docs/eval-reporting.md) and `scripts/make_paper_numbers.py`; the QA numbers are in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/). [`results/eval-r3/README.md`](results/eval-r3/README.md) lists where each paper number lives.
 
 ```bash
 # SynthPKG-2 offline rebuild (make reproduce): see Datasets
@@ -210,7 +212,13 @@ python -m experiments.eswc.er_benchmark --collections data/synthpkg-60-v1.0 \
   --out out/eval/er_results.json --resolvers exact_label,fuzzy_label,tfidf
 ```
 
-The four commands above need no key (the first takes over 15 min). The next two need `AZURE_API_KEY` and are optional:
+The four commands above need no key (the first takes over 15 min). The QA numbers of the paper (263 questions, 0.399 / 0.658) are checked offline against the saved run, also without a key (prints 263 / 0.399 / 0.658):
+
+```bash
+python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3
+```
+
+The next two need `AZURE_API_KEY` and are optional. Re-running the `qa_benchmark` LLM calls will not reproduce the paper's QA scores exactly:
 
 ```bash
 python -m experiments.eswc.qa_benchmark --benchmark data/synthpkg-60-v1.0/benchmark \

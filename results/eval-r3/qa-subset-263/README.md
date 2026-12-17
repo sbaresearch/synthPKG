@@ -238,7 +238,7 @@ ASK {
 
 ## Reproducing the scores
 
-The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added in the commit that follows it on `main`.
+The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added after it on `main`.
 
 1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.

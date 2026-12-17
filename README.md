@@ -214,13 +214,13 @@ python -m experiments.eswc.er_benchmark --collections data/synthpkg-60-v1.0 \
   --out out/eval/er_results.json --resolvers exact_label,fuzzy_label,tfidf
 ```
 
-The four commands above need no key (the first takes over 15 min). The QA numbers of the paper (263 questions, 0.399 / 0.658) are checked offline against the saved run, also without a key (prints 263 / 0.399 / 0.658):
+The four commands above need no key (the first takes over 15 min). The `er_benchmark` command with `exact_label,fuzzy_label,tfidf` yields the non-LLM baselines only, not the paper's ER rows (LLM resolver: 0.584 / 0.657 / 0.576). For those, run `bash scripts/eval_drivers/er_run_r3.sh run` then `agg` (needs `AZURE_API_KEY`; not bit-exact). The QA numbers of the paper (263 questions, 0.399 / 0.658) are checked offline against the saved run, also without a key (prints 263 / 0.399 / 0.658):
 
 ```bash
 python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3
 ```
 
-The next two need `AZURE_API_KEY` and are optional. Re-running the `qa_benchmark` LLM calls will not reproduce the paper's QA scores exactly:
+The next two need `AZURE_API_KEY` and are optional. LLM re-runs are not bit-exact. The `qa_benchmark` defaults below are not the paper's run (which uses conditions `schema` and `schema+fewshot`, rate 0); the paper's QA run is `bash scripts/eval_drivers/qa_run_r3.sh run` then `agg`, after which `verify.py --source` derives the 263-question subset:
 
 ```bash
 python -m experiments.eswc.qa_benchmark --benchmark data/synthpkg-60-v1.0/benchmark \
@@ -244,7 +244,7 @@ No telemetry.
 
 ### Maintenance
 
-The authors maintain this repository.
+The authors maintain this repository. See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
 
 ### Notes
 

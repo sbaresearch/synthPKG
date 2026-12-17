@@ -47,4 +47,4 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 
 ## Maintainer notes
 
-Derived (not stored here): `docs/eval-reporting.md` = `python scripts/make_eval_reporting.py --eval results/eval-r3`.
+Maintainers only: `docs/eval-reporting.md` is derived by `python scripts/make_eval_reporting.py --eval results/eval-r3`. It needs the outputs of a full LLM evaluation run in `results/eval-r3` (not shipped in this form, so it fails on a plain checkout) and rewrites that tracked file.

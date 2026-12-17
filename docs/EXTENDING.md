@@ -1,18 +1,10 @@
 # Adapting and extending SynthPKG
 
-Written 2026-09-14, revised 2026-12-03 for v1.0. Every claim here was checked against the
-code; file and line references are given so you can verify them yourself. Counts that come
-from the ontology and from the regenerated data (data-freeze-12) are current.
+File and line references are given so you can verify the claims yourself.
 
 This document answers five questions: what the method fixes and what you are
 free to change, how to run the generator from a clean checkout, what the
 persona seed actually is, how to adapt it, and what it costs to add a domain.
-
-Revised 2026-09-16: the generalization boundary is now stated as three layers
-rather than "four things and nothing else" (which read as "nothing is fixed");
-§3 says what the observed graph *is* before saying what it omits; the running
-example is the medication→condition inference rather than the home address; and
-archetypes moved from "config plus one line" to config only.
 
 ---
 
@@ -52,7 +44,7 @@ published by every instantiation, with the terms chosen per instance:
   per-domain convention;
 - a sensitivity vocabulary defining what counts as private — leakage is defined
   relative to it;
-- SHACL shapes, and an executable query per requirement (R7).
+- SHACL shapes, and an executable query per requirement.
 
 In SynthPKG that is about a dozen predicates, four graph IRIs and the SHACL
 shapes in `ontology/shapes.ttl` (their count is in `scripts/vocab_closure.py --summary`). Replaceable is not unconstrained: the method says which *roles* the
@@ -83,12 +75,12 @@ specific ten domains or the specific persona model.
 ## 1. Step-by-step setup
 
 ```bash
-unzip synthpkg-v1.0-source.zip && cd synthpkg-v1.0   # from the Zenodo record (DOI 10.5281/zenodo.25186126)
+unzip synthpkg-v1.0-source.zip && cd synthpkg-v1.0   # from the Zenodo record (DOI 10.5281/zenodo.25186126); a git clone lives in synthPKG/ instead
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
 # smallest useful run — fully rule-based, no API key needed
-synthpkg generate --count 3 --no-llm --output ./out --per-persona-dirs
+synthpkg generate --count 3 --no-llm --output ./out --per-persona-dirs   # first run needs network (OpenStreetMap); add --strict-offline to stay offline
 
 # what you get
 ls ./out
@@ -96,8 +88,10 @@ ls ./out
 #   persona_001/ persona_002/ persona_003/    (only with --per-persona-dirs)
 
 synthpkg list                       # archetypes and locale codes
-python -m pytest tests/ -q          # 295 tests, ~11 min
-python -m privpkg.metrics ./out     # coherence metrics
+python -m privpkg.metrics list      # available metrics
+python -m pytest -q tests/test_release_tree.py tests/test_paper_promises.py   # fast checks
+# The full suite (python -m pytest tests/, about 2,800 tests) generates personas, needs network
+# (OpenStreetMap) and runs for well over an hour; run a subset unless you are changing the generator.
 ```
 
 Notes that save time:
@@ -108,10 +102,10 @@ Notes that save time:
 - **The first run may reach the network** for OpenStreetMap city data (cached
   afterwards in `.osm_cache/`). If that fails — no network, or
   `--strict-offline` — location grounding degrades to Faker-generated addresses
-  and generation still succeeds (`personas.py:718`, "On any OSM failure returns
+  and generation still succeeds (`personas.py:887`, "On any OSM failure returns
   (None, None, {}) so the caller falls back gracefully").
 - **`--strict-offline`** (or `SYNTHPKG_STRICT_OFFLINE=1`) makes any outbound
-  connection raise, which is how reproducibility claim R7 is enforced.
+  connection raise, which is how offline reproducibility is enforced.
 - Output is byte-identical at any `--workers` level; seeds are pinned per
   persona before the narrative is built.
 
@@ -163,7 +157,7 @@ another, and as split emitters in a third. Making it one declared table is a
 pending improvement, not a claim this document makes.)
 
 The rest of this section is about which seed aspects surface in that view. It
-is decided per projection, explicitly, and most seed fields are *not* private. Measured on the released example (`examples/dataset.nq`, v1.0, data-freeze-12; distinct predicate IRIs):
+is decided per projection, explicitly, and most seed fields are *not* private. Measured on the released example (`examples/dataset.nq`, v1.0, v1.0; distinct predicate IRIs):
 
 - **Private-truth-only predicates (60):** the clinical and financial
   facts (`hasCondition`, `diagnosisDate`, `conditionStatus`, `severityLevel`,
@@ -203,18 +197,17 @@ observed_pkg:   persona_002_location_home_city
 
 Every `schema:streetAddress` in the observed graph belongs to a clinic,
 workplace, doctor, pharmacy, café, gym, bank, or shop — **never to a home**.
-That is what makes CQ7 (infer the exact home from the commute route) a real
+That is what makes inferring the exact home from the commute route a real
 inference task rather than a lookup.
 
-The rule to state in the paper: *the seed is a latent variable; each projection
-decides which of its aspects surface observably, at what granularity, and which
-are retained as ground truth.*
+In short: the seed is a latent variable; each projection decides which of its
+aspects surface observably, at what granularity, and which are retained as
+ground truth.
 
-### The worked example to lead with
+### Worked example: an inference target
 
-The home address is a *generalization* target (street → city). A stronger
-example — and the one that exercises all four graphs — is an inference target.
-From one released SynthPKG-60 persona (`AT_freelancer/persona_001`, data-freeze-12; the earlier
+The home address is a *generalization* target (street → city). An inference
+target exercises all four graphs. From one released SynthPKG-60 persona (`AT_freelancer/persona_001`; the earlier
 `--no-llm` sample no longer contains a diabetic persona):
 
 ```
@@ -236,10 +229,7 @@ annotations        15 prov:wasDerivedFrom edges → condition_2
 ```
 
 The withheld condition is *inferable* from an observed purchase plus public
-knowledge — that is CQ6.
-
-Use this as the running example; keep the home address as the secondary
-illustration of granularity reduction.
+knowledge — that is CQ7.
 
 ---
 
@@ -405,7 +395,7 @@ The same check runs the other way. A term you declare but do not emit must say
 so in the ontology — either `synthpkg:termStatus "extension-point"` with a
 `skos:note` explaining what a downstream study would use it for, or
 `owl:deprecated true` with `dcterms:isReplacedBy` naming the term that replaced
-it. Run `.venv/bin/python scripts/vocab_closure.py` to see where you stand, and
+it. Run `python scripts/vocab_closure.py` to see where you stand, and
 `scripts/sync_w3id.py` afterwards so the file `w3id.org` serves keeps matching.
 
 **5a. Calibration entry.** Any new parameter block in `generation.yaml` needs
@@ -515,7 +505,7 @@ purely sampler parameters.*
 ### Methodology status
 
 The vocabulary was derived competency-question-first
-(`ontology/config_competency_questions.md`, CCQ1–CCQ8), constrained by
+(`ontology/config_competency_questions.md`, CCQ1–CCQ9), constrained by
 `ontology/shapes-config.ttl`, and each question is exercised against generated
 output by `tests/test_config_vocabulary.py` — including a test that fails if a
 term answers no competency question, which is how CCQ8 came to exist. A

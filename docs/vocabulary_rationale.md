@@ -36,7 +36,7 @@ node shapes: 10 in shapes-config.ttl, 6 in shapes-llmp-card.ttl, 40 in shapes.tt
 - **deprecated**: none. The 34 terms deprecated in earlier releases (10 classes, 24 properties, each superseded by a term the generator emits, mostly an LLMP term) were removed from the ontology on 2026-12-11, so a reader of the ontology meets no superseded term.
 
 The number of terms that occur in the released sample is data-derived and is reported by
-`vocab_closure.py` ("released sample exercises N"): 201 of the 378 declared terms in the v1.0 example (`examples/dataset.nq`, data-freeze-12).
+`vocab_closure.py` ("released sample exercises N"): 201 of the 378 declared IRIs (the 368 terms above plus the 10 node shapes of `shapes-config.ttl`) in the v1.0 example (`examples/dataset.nq`).
 
 This split explains why a vocabulary of
 several hundred terms appears in a dataset that uses a smaller part of it. Part of the vocabulary is

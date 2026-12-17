@@ -51,17 +51,7 @@ pattern* (Sensor hosted on Platform, the person as FeatureOfInterest) for wearab
 does not claim to implement the full FHIR or SSN/SOSA models: no `fhir:Encounter`,
 `fhir:MedicationStatement`, `Medication.dosage` or `fhir:Observation` is emitted.
 
-**Usage**:
-```bash
-# Load into Apache Jena
-./tdbload --loc /path/to/store synthpkg.ttl
-
-# Or with Virtuoso
-isql <dsn> < /path/to/load.sql
-
-# Or with GraphDB
-POST /repositories/ontology/import to import the file
-```
+**Usage**: `synthpkg.ttl` is plain Turtle; load it with any RDF store or library (for example `rdflib`).
 
 **Structure**:
 - Integrates external vocabularies (LLMP, BIO, REL, PKG, PROV-O, DPV, schema.org, FOAF, OWL-Time, FHIR R5 RDF, SOSA)
@@ -73,7 +63,7 @@ POST /repositories/ontology/import to import the file
 - Cross-domain entity links and gold mention annotations (see below)
 - Evaluation metrics
 
-### Cross-domain entity links and gold mentions (v0.2.x additions)
+### Cross-domain entity links and gold mentions
 
 - `synthpkg:involvesEntity` — uniform cross-domain link from an evidence item
   (`schema:Event`, `sioc:Thread`, `schema:DigitalDocument`,
@@ -198,36 +188,19 @@ How sensitive information can be inferred from observable data:
 
 ### Named Graphs
 
-Each benchmark instance uses 6 named graphs:
+Each persona dataset uses 4 named graphs:
 
 ```
 graph/private_truth       Complete hidden personal world (ground truth)
 graph/observed_pkg        Facts visible to the app (after access policy)
 graph/background_kg       Public knowledge for inference (frozen)
 graph/benchmark_annotations Experiment metadata (targets, paths, queries, policies, gold Mentions)
-graph/sanitized_view      Output after privacy mechanism applied
-graph/evaluation_results  Privacy & utility metrics and findings
 ```
 
+A downstream study may add further graphs of its own (for example a sanitized view or
+evaluation results); the generator does not emit them.
+
 ## Quick Start
-
-### Load Ontology
-
-1. **Apache Jena TDB2**:
-   ```bash
-   tdbload --loc /path/to/store synthpkg.ttl
-   tdbquery --loc /path/to/store "SELECT * WHERE { ?s a llmp:LLMPersona }"
-   ```
-
-2. **Virtuoso**:
-   ```sql
-   SPARQL LOAD <file:///path/to/synthpkg.ttl> into graph <http://synthpkg/ontology>;
-   SPARQL SELECT * WHERE { ?s a llmp:LLMPersona }
-   ```
-
-3. **GraphDB**:
-   - Upload TTL file via web interface
-   - Query via SPARQL endpoint
 
 ### Create a Benchmark Instance
 
@@ -283,11 +256,7 @@ ex:path_med_to_condition a synthpkg:InferencePath ;
 ### OWL Validation
 
 ```bash
-# Using Hermit reasoner
-java -jar hermit.jar synthpkg.ttl
-
-# Using Pellet
-pellet consistency synthpkg.ttl
+make ontology-checks     # ROBOT and HermiT in Docker; report in out/ontology-checks/
 ```
 
 ### SPARQL Validation

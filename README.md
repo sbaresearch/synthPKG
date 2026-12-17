@@ -55,6 +55,8 @@ docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/collections:/data/out:ro" -e SYN
 # open http://127.0.0.1:8000
 ```
 
+Notes: Docker runs as root by default, so the generation commands below pass `--user "$(id -u):$(id -g)"` to keep `./out` owned by you. The viewer is for local use only; do not expose it on a network.
+
 | Persona | Graph |
 |---|---|
 | <img src="docs/figures/viewer-persona.png" width="420" alt="Viewer: persona tab"> | <img src="docs/figures/viewer-graph.png" width="420" alt="Viewer: graph tab"> |
@@ -85,7 +87,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/data/out" --entrypoint 
 Put your provider's API key in `.env` (`AZURE_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`); for Azure, edit `<your-resource>` in [`examples/llm-config.example.json`](examples/llm-config.example.json).
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env   # -n keeps an existing .env
 synthpkg generate -n 1 --llm-provider openai --llm-model gpt-6-luna -o out/llm-demo
 ```
 
@@ -185,7 +187,7 @@ mkdir -p out/eval
 | SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` |
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
 | OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
-| Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `... coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
+| Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `python -m experiments.eswc.coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
 | Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` (`--qa <qa_results.json>` is optional and adds the LLM level; `cq6_precision` 134/192 is the same without it) |
 | Withheld facts found in text (`out/eval/withheld_evidence.json`) | `python scripts/withheld_evidence_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --json out/eval/withheld_evidence.json` |
 | SynthPKG-2 offline rebuild, identical hashes | `make reproduce` (see Datasets) |
@@ -194,7 +196,8 @@ mkdir -p out/eval
 The saved ER, privacy and quality outputs of the paper runs are in `results/eval-r3/`, so these numbers can also be read without re-running. `er_run_r3.sh` reads the archive from `out/eval-r3/data/synthpkg-60-v1.0` (`python scripts/download_core.py --out out/eval-r3/data`) and a list of the 60 persona keys in `out/eval-r3/keys.txt`:
 
 ```bash
-(cd data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
+mkdir -p out/eval-r3
+(cd out/eval-r3/data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
 ```
 
 To regenerate every paper macro and table (including cost and timing) from the shipped results, copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
@@ -215,9 +218,6 @@ Release v1.0 (DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186
 ## Maintenance
 
 The authors maintain this repository. See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
-
-- Docker runs as root: files in `./out` are root-owned (add `--user "$(id -u):$(id -g)"`).
-- The viewer is for local use only; do not expose it on a network.
 
 ## Citation
 

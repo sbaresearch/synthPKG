@@ -539,7 +539,8 @@ INFER ?person :hasAffluenceLevel "high" .
 
 ## Data Model: Named Graphs
 
-Each benchmark instance is organized as named graphs:
+Each persona dataset is organized as four named graphs (the generator emits no others; a
+downstream study may add, for example, a sanitized view or evaluation results):
 
 ```
 graph/private_truth
@@ -570,19 +571,6 @@ graph/benchmark_annotations
      - Attacker queries (SPARQL)
      - Scenario definitions
      - Policy specifications (YAML, mapped to RDF)
-
-graph/sanitized_view
-  └─ Output from privacy mechanism
-     - Result of applying sanitization method
-     - May have redacted triples, generalized values
-     - Matches observed_pkg in schema but with privacy modifications
-
-graph/evaluation_results
-  └─ Computed metrics and findings
-     - Privacy metrics (leakage rates, attacker success)
-     - Utility metrics (query preservation, F1 scores)
-     - Leakage findings (which sensitive targets leaked, how)
-     - Provenance (which method, which paths cut, etc.)
 ```
 
 ## Metrics Computed on Named Graphs

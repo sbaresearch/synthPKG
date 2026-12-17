@@ -22,7 +22,7 @@ they go, who do they talk to, what is sensitive) and an auditor (is the generate
 
     pip install -e ".[viewer]"   # includes pyshacl
     python -m viewer             # starts empty
-    python -m viewer collections/synthpkg-60   # suggests a released collection (core, synthpkg-60-alias, mini); press Load
+    python -m viewer collections/synthpkg-2    # the bundled two-persona collection; press Load
     # open http://localhost:8000
 
 ## Start-up flow
@@ -67,9 +67,10 @@ A run folder holds one `out/` folder with a directory per persona:
 
 ## Run with Docker
 
-    cp .env.example .env        # optional, fill in keys
-    docker compose up viewer    # http://localhost:8000
-    docker compose run --rm generator generate --count 1 --no-llm --output /data/out/demo
+    mkdir -p out cache .osm_cache   # create them yourself: compose would create them root-owned
+    cp -n .env.example .env     # optional, fill in keys (-n keeps an existing .env)
+    docker compose up -d viewer # http://localhost:8000 (stop with: docker compose down)
+    docker compose run --rm --user "$(id -u):$(id -g)" generator generate --count 1 --no-llm --strict-offline -a retiree -l AT --seed 18 --output /data/out/demo
     # then serve that folder: set SYNTHPKG_OUT_DIR=/data/out/demo for the viewer service (compose.yml), restart it
 
 The viewer service mounts `./out` read-only at `/data/out` and sets `SYNTHPKG_OUT_DIR=/data/out`, which opens in

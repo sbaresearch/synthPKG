@@ -240,9 +240,9 @@ ASK {
 
 The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added after it on `main`.
 
-1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` and the conditions `schema` and `schema+fewshot`.
+1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
-3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to recover the split. Confirm that all 263 pairs have matching reference answers and are answerable from the observed graph.
+3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to recover the split. Confirm that all 263 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
 4. Average the stored `f1` values separately for each condition. Repeat for the 51 pairs whose split is `test`.
 
 The generator defines the question and query templates in `privpkg/generator/qa_benchmark.py`. The released dataset stores the populated questions and queries in `benchmark/qa/<group>/<persona>/qa_questions.json`.

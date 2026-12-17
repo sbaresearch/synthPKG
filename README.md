@@ -28,7 +28,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | QA / ER benchmark | 3,674 questions, entity-resolution gold, incomplete variants | `benchmark/` in the SynthPKG-60 archive; [`results/eval-r3/`](results/eval-r3/) | JSON |
 | Viewer | read-only web viewer (Persona, Graph, Timeline, Map, Analysis) | [`viewer/`](viewer/README.md) | Python, JS |
 
-The QA evaluation reported in the paper uses a 263-question, nine-template subset of the evaluated sample (two conditions, F1 0.399 and 0.658), documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
+The QA evaluation reported in the paper uses a 263-question, nine-template subset of the 1,500-question QA sample ([`qa_sample.json`](results/eval-r3/qa_sample.json)); two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
 Availability: all components are archived together in one Zenodo record, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); see [`CITATION.cff`](CITATION.cff).
 
@@ -37,8 +37,6 @@ Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTIC
 ## Quickstart
 
 Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key).
-
-Open http://127.0.0.1:8000, click load button and pick a persona from the list.
 
 ### Local
 
@@ -50,6 +48,8 @@ pip install -e ".[dev,viewer]"
 python -m viewer collections/synthpkg-2
 # VIEWER_HOST / VIEWER_PORT change the address
 ```
+
+Then open http://127.0.0.1:8000, click the load button and pick a persona from the list.
 
 ### Docker
 
@@ -202,34 +202,58 @@ python scripts/vocab_closure.py --summary
 
 ### Reproducing the paper
 
-Offline SynthPKG-2 rebuild plus published outputs in [`results/eval-r3/`](results/eval-r3/). Entity-resolution, privacy and data-quality numbers: configurations in [`docs/eval-reporting.md`](docs/eval-reporting.md) and `scripts/make_paper_numbers.py`; the QA numbers are in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/). [`results/eval-r3/README.md`](results/eval-r3/README.md) lists where each paper number lives.
+Before using [`docs/eval-reporting.md`](docs/eval-reporting.md): its QA rows and "paper table" marks describe the full 1,500-question run, not the paper. The paper's QA numbers (263 questions) come only from [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/). [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 8 result, and which result files are not in the paper.
+
+Run from the repository root. Most commands need SynthPKG-60 and no key:
 
 ```bash
-# SynthPKG-2 offline rebuild (make reproduce): see Datasets
+python scripts/download_core.py --out data     # SHA-256 checked, unpacks to data/synthpkg-60-v1.0/
+# From a local copy of the archive (file:// URLs need --sha256):
+python scripts/download_core.py --url "file:///path/to/synthpkg-60-v1.0.tar.gz" --out data --sha256 6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7
 mkdir -p out/eval
-python scripts/download_core.py --out data           # SynthPKG-60, SHA-256 checked
-python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval
-python scripts/privacy_inference_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --json out/eval/privacy_inference.json
+```
+
+| Paper result | Command (output) |
+|---|---|
+| QA, 263 questions: F1 0.399 / 0.658, test 0.431 / 0.686 (checks the shipped scores against the saved run, offline; prints 263 / 0.399 / 0.658) | `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` |
+| SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` |
+| HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
+| OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
+| Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `... coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
+| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` |
+| Withheld facts found in text (`out/eval/withheld_evidence.json`) | `python scripts/withheld_evidence_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --json out/eval/withheld_evidence.json` |
+| SynthPKG-2 offline rebuild, identical hashes | `make reproduce` (see Datasets) |
+| ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `bash scripts/eval_drivers/er_run_r3.sh run`, then `agg` (needs `AZURE_API_KEY`; not bit-exact) |
+
+The saved ER, privacy and quality outputs of the paper runs are in `results/eval-r3/`, so these numbers can also be read without re-running. `er_run_r3.sh` reads the archive from `out/eval-r3/data/synthpkg-60-v1.0` (`python scripts/download_core.py --out out/eval-r3/data`) and a list of the 60 persona keys in `out/eval-r3/keys.txt`:
+
+```bash
+(cd data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
+```
+
+To regenerate every paper macro and table (including cost and timing) from the shipped results, copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
+
+```bash
+mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/
+ln -s "$PWD/data/synthpkg-60-v1.0/generator_output/synthpkg-60" collections/synthpkg-60
+python scripts/make_paper_numbers.py --data out/paper-data --paper out/paper --collect-eval results/eval-r3 \
+  --prepare-eq1 --run-reproduce --blind-gold results/eval-r3/results/blind_gold_t45_48.json
+```
+
+Driver chain: [`scripts/eval_drivers/README.txt`](scripts/eval_drivers/README.txt).
+
+#### Other runs (not in the paper)
+
+These are not the paper's runs. The `er_benchmark` command gives the non-LLM baselines only; `qa_benchmark` uses its default conditions, not the paper's `schema` and `schema+fewshot` at rate 0 (rate = share of observed records removed; 0 keeps the graph complete). `qa_benchmark` needs `AZURE_API_KEY`; LLM re-runs are not bit-exact.
+
+```bash
 python -m experiments.eswc.er_benchmark --collections data/synthpkg-60-v1.0 \
   --out out/eval/er_results.json --resolvers exact_label,fuzzy_label,tfidf
-```
-
-The four commands above need no key (the first takes over 15 min). The `er_benchmark` command with `exact_label,fuzzy_label,tfidf` yields the non-LLM baselines only, not the paper's ER rows (LLM resolver: 0.584 / 0.657 / 0.576). For those, run `bash scripts/eval_drivers/er_run_r3.sh run` then `agg` (needs `AZURE_API_KEY`; not bit-exact). The QA numbers of the paper (263 questions, 0.399 / 0.658) are checked offline against the saved run, also without a key (prints 263 / 0.399 / 0.658):
-
-```bash
-python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3
-```
-
-The next two need `AZURE_API_KEY` and are optional. LLM re-runs are not bit-exact. The `qa_benchmark` defaults below are not the paper's run (which uses conditions `schema` and `schema+fewshot`, rate 0); the paper's QA run is `bash scripts/eval_drivers/qa_run_r3.sh run` then `agg`, after which `verify.py --source` derives the 263-question subset:
-
-```bash
 python -m experiments.eswc.qa_benchmark --benchmark data/synthpkg-60-v1.0/benchmark \
   --collections data/synthpkg-60-v1.0 --out out/eval/qa_results.json --workers 8
 python -m experiments.eswc.build_collections --collection synthpkg-60 --out collections --jobs 12 \
   --cache-from data/synthpkg-60-v1.0/narrative_cache
 ```
-
-Driver chain for all paper numbers: [`scripts/eval_drivers/README.txt`](scripts/eval_drivers/README.txt).
 
 ### Availability and FAIR
 

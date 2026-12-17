@@ -61,7 +61,7 @@ docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/collections:/data/out:ro" -e SYN
 
 ## Generate personas
 
-Options: `synthpkg list all`, `synthpkg generate --help`. Files land in `./out`.
+Options: `synthpkg list all`, `synthpkg generate --help`. Docker needs `docker build -t synthpkg .` once; files land in `./out`.
 
 ### Without an LLM
 
@@ -70,6 +70,14 @@ No key needed. `--strict-offline` uses only bundled data and never touches the n
 ```bash
 # Fully offline example (same output on every machine)
 synthpkg generate -n 1 -a retiree -l AT --seed 18 --no-llm --strict-offline -o out/demo
+```
+
+```bash
+mkdir -p out   # created by you, so it is not root-owned
+# Docker. Fully offline example
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg generate -n 1 -a retiree -l AT --seed 18 --no-llm --strict-offline -o /data/out/demo
+# Docker. Any archetype/locale (needs network)
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg generate -n 1 --no-llm -o /data/out/demo
 ```
 
 ### With an LLM narrative
@@ -81,12 +89,40 @@ cp .env.example .env
 synthpkg generate -n 1 --llm-provider openai --llm-model gpt-6-luna -o out/llm-demo
 ```
 
+```bash
+mkdir -p out
+# Docker. OpenAI
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg \
+  generate -n 1 --llm-provider openai --llm-model gpt-6-luna -o /data/out/llm-demo
+# Docker. Anthropic
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg \
+  generate -n 1 --llm-provider anthropic --llm-model claude-haiku-4-5 -o /data/out/llm-demo
+# Docker. Azure
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
+  generate -n 1 --llm-provider azure --llm-config /data/examples/llm-config.example.json -o /data/out/llm-demo
+```
+
 `--portrait photo` additionally calls an image API, so its key must also be in `.env`.
+
+```bash
+mkdir -p out
+# Docker. OpenAI for narrative and image
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
+  generate -n 1 --portrait photo --llm-config /data/examples/llm-config.openai.example.json -o /data/out/demo
+# Docker. Azure for narrative and image
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
+  generate -n 1 --llm-provider azure --portrait photo --llm-config /data/examples/llm-config.example.json -o /data/out/demo
+# Docker. Azure narrative + OpenAI image
+docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
+  generate -n 1 --llm-provider azure --portrait photo --llm-config /data/examples/llm-config.azure-openai.example.json -o /data/out/demo
+```
 
 ### View your generated personas
 
 ```bash
 python -m viewer out/demo
+# Docker, then open http://127.0.0.1:8000
+docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/out:/data/out:ro" -e SYNTHPKG_OUT_DIR=/data/out/demo synthpkg
 ```
 
 ## Datasets
@@ -180,7 +216,8 @@ Release v1.0 (DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186
 
 The authors maintain this repository. See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
 
-The viewer is for local use only; do not expose it on a network.
+- Docker runs as root: files in `./out` are root-owned (add `--user "$(id -u):$(id -g)"`).
+- The viewer is for local use only; do not expose it on a network.
 
 ## Citation
 

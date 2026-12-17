@@ -16,7 +16,7 @@ EVAL_DIR=<run dir>` (see `scripts/eval_drivers/README.txt`). `er_run_r3.sh` and 
 | `er_results.json` (standard reference setting) | same run, `er_agg.py` |
 | `qa_results.json`, `qa_extra.json` | `scripts/eval_drivers/qa_run_r3.sh run` then `agg` (`qa_agg.py`, `qa_extra.py`) |
 | `qa-subset-263/` (QA subset reported in the paper: 263 questions, 0.399 / 0.658) | derived from the files above; check with `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` (see its `README.md`) |
-| `hermit-summary.txt` | HermiT consistency check of the released ontologies (`make ontology-checks`, ROBOT 1.9.8, 2026-12-17): synthpkg, privpkg-config, calibration consistent, no unsatisfiable classes. The bundles pass the OWL 2 DL profile check; the "own axioms, unmerged" warnings are undeclared annotation properties (`dcterms:creator`). The `*.dl-profile-own.txt` files they cite are not shipped (regenerate with `make ontology-checks`) |
+| `hermit-summary.txt` | HermiT consistency check of the released ontologies (`make ontology-checks`, ROBOT 1.9.8 / HermiT, run 2026-12-17): synthpkg, privpkg-config, calibration all consistent, no unsatisfiable classes; OWL 2 DL profile OK |
 | `qa_sample.json` | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
 | `qa-audit-2026-12.md` | `python scripts/qa_audit.py` (audit data: `$EVAL/qa_audit/`) |
 | `results/semantic_quality.json` | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |

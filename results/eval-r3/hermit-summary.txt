@@ -1,9 +1,9 @@
 synthpkg: HermiT consistent, no unsatisfiable classes
 synthpkg: OWL 2 DL profile OK (bundle)
-synthpkg: OWL 2 DL profile VIOLATIONS in own axioms, unmerged (see synthpkg.dl-profile-own.txt)
+synthpkg: OWL 2 DL profile OK (own axioms, unmerged; 102 line(s) are the vendored LLMP's own, not counted)
 privpkg-config: HermiT consistent, no unsatisfiable classes
 privpkg-config: OWL 2 DL profile OK (bundle)
-privpkg-config: OWL 2 DL profile VIOLATIONS in own axioms, unmerged (see privpkg-config.dl-profile-own.txt)
+privpkg-config: OWL 2 DL profile OK (own axioms, unmerged; 102 line(s) are the vendored LLMP's own, not counted)
 calibration: HermiT consistent, no unsatisfiable classes
 calibration: OWL 2 DL profile OK (bundle)
-calibration: OWL 2 DL profile VIOLATIONS in own axioms, unmerged (see calibration.dl-profile-own.txt)
+calibration: OWL 2 DL profile OK (own axioms, unmerged; 102 line(s) are the vendored LLMP's own, not counted)

@@ -136,6 +136,7 @@ dcterms:created a owl:AnnotationProperty .
 dcterms:modified a owl:AnnotationProperty .
 dcterms:publisher a owl:AnnotationProperty .
 dcterms:rights a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 vann:preferredNamespaceUri a owl:AnnotationProperty .
 # Birth date is carried twice on purpose. schema:birthDate (xsd:gMonthDay, e.g. --01-08)

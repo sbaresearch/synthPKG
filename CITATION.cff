@@ -21,7 +21,7 @@ date-released: "2026-12-14"
 license: [MIT, CC-BY-4.0]
 doi: 10.5281/zenodo.25186126
 # Data (SynthPKG-60, SynthPKG-2, examples) and ontology: CC-BY-4.0, with the third-party terms in LICENSE-DATA
-# (OpenStreetMap ODbL 1.0, SNOMED CT, LOINC, RxNorm, LLMP). One Zenodo record covers the whole artifact.
+# (OpenStreetMap ODbL 1.0, SNOMED CT, LOINC, RxNorm, LLMP). SynthPKG-60 is archived on Zenodo; code, ontology, SynthPKG-2 and evaluation results are on GitHub (tag v1.0).
 keywords:
   - personal knowledge graph
   - synthetic data generation

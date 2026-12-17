@@ -26,7 +26,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 
 The QA evaluation reported in the paper uses 263 questions from nine templates; two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
-Availability: all components are archived together in one Zenodo record, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); see [`CITATION.cff`](CITATION.cff).
+Availability: SynthPKG-60 is archived on Zenodo, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); the code, ontology, SynthPKG-2 and evaluation results are in the [GitHub repository](https://github.com/sbaresearch/synthPKG) (tag `v1.0`); see [`CITATION.cff`](CITATION.cff).
 
 Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTICE`](NOTICE).
 
@@ -37,8 +37,8 @@ Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key).
 ### Local
 
 ```bash
-# Download synthpkg-v1.0-source.zip from the Zenodo record (DOI above), or clone the repository
-cd synthPKG        # or synthpkg-v1.0 when using the source zip
+git clone https://github.com/sbaresearch/synthPKG   # tag v1.0 is the release
+cd synthPKG
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,viewer]"
 python -m viewer collections/synthpkg-2
@@ -129,7 +129,7 @@ docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/out:/data/out:ro" -e SYNTHPKG_OU
 
 ## Datasets
 
-SynthPKG-2 is in this repository; SynthPKG-60 is distributed with the Zenodo record.
+SynthPKG-2 is in this repository; SynthPKG-60 is archived on Zenodo (DOI above).
 
 ```bash
 python scripts/download_core.py --out data     # SynthPKG-60, unpacks to data/synthpkg-60-v1.0/
@@ -213,7 +213,7 @@ Driver chain: [`scripts/eval_drivers/README.txt`](scripts/eval_drivers/README.tx
 
 ## Availability
 
-Release v1.0 (DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); [`CITATION.cff`](CITATION.cff)) provides the generator, ontology and datasets. Code: MIT; ontology and datasets: CC BY 4.0 ([`NOTICE`](NOTICE)). The vocabulary is served at https://w3id.org/synthpkg/ (version IRI `https://w3id.org/synthpkg/1.0`).
+Release v1.0 (DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); [`CITATION.cff`](CITATION.cff)) provides the generator, ontology and datasets (code, ontology, SynthPKG-2 and evaluation results on GitHub, tag `v1.0`; SynthPKG-60 on Zenodo). Code: MIT; ontology and datasets: CC BY 4.0 ([`NOTICE`](NOTICE)). The vocabulary is served at https://w3id.org/synthpkg/ (version IRI `https://w3id.org/synthpkg/1.0`).
 
 ## Maintenance
 

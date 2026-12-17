@@ -71,7 +71,7 @@ queries.
 ## 1. Step-by-step setup
 
 ```bash
-unzip synthpkg-v1.0-source.zip && cd synthpkg-v1.0   # from the Zenodo record (DOI 10.5281/zenodo.25186126); a git clone lives in synthPKG/ instead
+git clone https://github.com/sbaresearch/synthPKG && cd synthPKG   # tag v1.0 is the release
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 

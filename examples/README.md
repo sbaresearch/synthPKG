@@ -26,5 +26,5 @@ access. For example, a larger batch (network needed, still written under `out/`)
 synthpkg generate --count 50 --no-llm --workers 4 --output out/my_dataset
 ```
 
-The LLM-enriched datasets SynthPKG-60 (release asset, Zenodo) and SynthPKG-2 (`collections/synthpkg-2/`) are
+The LLM-enriched datasets SynthPKG-60 (Zenodo) and SynthPKG-2 (`collections/synthpkg-2/`) are
 described in the top-level `README.md`. Each persona has its own IRI namespace, `https://w3id.org/synthpkg/data/<CC>_<archetype>/`.

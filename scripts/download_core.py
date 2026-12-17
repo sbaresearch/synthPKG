@@ -6,8 +6,8 @@
 One tarball: the full dataset (all graphs and generator outputs per persona, plus the synthpkg-60-alias
 view), the benchmark metadata (QA, ER gold, splits, incomplete variants, domain subsets) and the LLM
 narrative cache. private_truth/benchmark_annotations are the withheld answers: a system under test must
-only be given observed_pkg + background_kg. SynthPKG-2 is fetched the same way with
---url <record-files-url>/synthpkg-2-v1.0.tar.gz?download=1 (its digest is pinned too).
+only be given observed_pkg + background_kg. SynthPKG-2 is not on the Zenodo record; it is in the GitHub repository
+(collections/synthpkg-2/).
 
 The expected digest comes from --sha256, else from the digest pinned in this script for the v1.0
 archive, else from the `<url>.sha256` file published next to the tarball. The tarball is never extracted when the digest does not match. `--url` also accepts a

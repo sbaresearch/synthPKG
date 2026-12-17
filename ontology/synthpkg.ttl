@@ -54,7 +54,7 @@ synthpkg: a owl:Ontology ;
     owl:versionIRI <https://w3id.org/synthpkg/1.0> ;
     # The import is the LLMP versionIRI. Offline tools (ROBOT, HermiT) resolve it
     # through a catalog: pass `--catalog` mapping it to ontology/external/llmp/llmp-ontology.ttl.
-    owl:imports <https://w3id.org/llm-persona/0.1.1> ;
+    owl:imports <https://w3id.org/llm-persona> ;
     rdfs:seeAlso <https://doi.org/10.5281/zenodo.25186126> ,
         <https://github.com/sbaresearch/synthPKG> ,
         <https://hl7.org/fhir/R5/rdf.html> ;

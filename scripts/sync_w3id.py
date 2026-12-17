@@ -63,19 +63,6 @@ def _pylode_source(src: Path, tmp: Path) -> Path:
     return out
 
 
-#: owl:imports target that upstream never published (404); keep it in the ontology
-#: but show it as plain text in the generated docs.
-UNPUBLISHED_IMPORT = "https://w3id.org/llm-persona/0.1.1"
-
-
-def _unlink_import(html_path: Path) -> None:
-    """Replace <a href=UNPUBLISHED_IMPORT>text</a> by <code>text</code> (not clickable)."""
-    html = html_path.read_text(encoding="utf-8")
-    html = re.sub(r'<a\s[^>]*href="%s"[^>]*>(.*?)</a>' % re.escape(UNPUBLISHED_IMPORT),
-                  r"<code>\1</code>", html, flags=re.S)
-    html_path.write_text(html, encoding="utf-8")
-
-
 #: Reuse note shown in the WIDOCO description (not stored as a triple in synthpkg.ttl).
 EXTERNAL_PROPERTIES_NOTE = (
     "External properties (FOAF, schema.org, SKOS, PROV, LLMP) are reused as published, "
@@ -116,7 +103,6 @@ def build_docs() -> list[str]:
             if r.returncode != 0:
                 out.append(f"pylode failed for {src}: {r.stderr.strip()[:200]}")
                 continue
-            _unlink_import(target)
             if dst == "index.html":
                 _link_widoco(target)
             out.append(f"  {src} -> docs/w3id/{dst}")
@@ -140,7 +126,6 @@ def build_widoco(jar: Path) -> list[str]:
     shutil.rmtree(outdir, ignore_errors=True)
     shutil.copytree(work / "doc", outdir)
     shutil.rmtree(work)
-    _unlink_import(outdir / "index-en.html")
     _add_external_note(outdir / "index-en.html")
     return ["  ontology/synthpkg.ttl -> docs/w3id/widoco/index-en.html"]
 

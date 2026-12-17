@@ -89,7 +89,7 @@ def test_observable_properties_are_declared():
         f"undeclared observable properties: {sorted(observed - set(declared))}")
 
 
-LLMP_IRI = "https://w3id.org/llm-persona/0.1.1"
+LLMP_IRI = "https://w3id.org/llm-persona"
 LLMP_NS = "https://w3id.org/llm-persona#"
 BIO_NS = "http://purl.org/vocab/bio/0.1/"
 REL_NS = "http://purl.org/vocab/relationship/"

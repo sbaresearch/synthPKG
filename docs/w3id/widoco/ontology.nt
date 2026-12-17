@@ -1,6 +1,6 @@
 <https://w3id.org/synthpkg/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
 <https://w3id.org/synthpkg/> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/synthpkg/1.0> .
-<https://w3id.org/synthpkg/> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/llm-persona/0.1.1> .
+<https://w3id.org/synthpkg/> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/llm-persona> .
 <https://w3id.org/synthpkg/> <http://purl.org/dc/terms/alternative> "SynthPKG ontology"@en .
 <https://w3id.org/synthpkg/> <http://purl.org/dc/terms/created> "2026-06-28"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/synthpkg/> <http://purl.org/dc/terms/creator> <https://orcid.org/0000-0003-3682-1364> .

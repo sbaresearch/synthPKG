@@ -760,7 +760,7 @@
     "@id" : "https://hl7.org/fhir/R5/rdf.html"
   } ],
   "http://www.w3.org/2002/07/owl#imports" : [ {
-    "@id" : "https://w3id.org/llm-persona/0.1.1"
+    "@id" : "https://w3id.org/llm-persona"
   } ],
   "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/synthpkg/1.0"

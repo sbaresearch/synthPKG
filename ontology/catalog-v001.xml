@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Offline resolution of owl:imports for ROBOT/HermiT (scripts/run_ontology_checks_docker.sh).
-     URIs are relative to this file. synthpkg.ttl imports the LLMP versionIRI,
+     URIs are relative to this file. synthpkg.ttl imports the LLMP ontology IRI,
      which maps to the vendored copy ontology/external/llmp/llmp-ontology.ttl. -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-  <uri name="https://w3id.org/llm-persona/0.1.1" uri="external/llmp/llmp-ontology.ttl"/>
+  <uri name="https://w3id.org/llm-persona" uri="external/llmp/llmp-ontology.ttl"/>
   <uri name="https://w3id.org/synthpkg/" uri="synthpkg.ttl"/>
   <uri name="https://w3id.org/synthpkg/config/" uri="privpkg-config.ttl"/>
 </catalog>

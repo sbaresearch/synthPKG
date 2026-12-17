@@ -18,7 +18,7 @@ authors:
 url: "https://doi.org/10.5281/zenodo.25186126"
 version: "1.0"
 date-released: "2026-12-14"
-license: MIT
+license: [MIT, CC-BY-4.0]
 doi: 10.5281/zenodo.25186126
 # Data (SynthPKG-60, SynthPKG-2, examples) and ontology: CC-BY-4.0, with the third-party terms in LICENSE-DATA
 # (OpenStreetMap ODbL 1.0, SNOMED CT, LOINC, RxNorm, LLMP). One Zenodo record covers the whole artifact.

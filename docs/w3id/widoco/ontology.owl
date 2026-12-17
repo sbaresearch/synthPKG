@@ -12,7 +12,7 @@
      xmlns:synthpkg="https://w3id.org/synthpkg/">
     <owl:Ontology rdf:about="https://w3id.org/synthpkg/">
         <owl:versionIRI rdf:resource="https://w3id.org/synthpkg/1.0"/>
-        <owl:imports rdf:resource="https://w3id.org/llm-persona/0.1.1"/>
+        <owl:imports rdf:resource="https://w3id.org/llm-persona"/>
         <terms:alternative xml:lang="en">SynthPKG ontology</terms:alternative>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-06-28</terms:created>
         <terms:creator rdf:resource="https://orcid.org/0000-0003-3682-1364"/>

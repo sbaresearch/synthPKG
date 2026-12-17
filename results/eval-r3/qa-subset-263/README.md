@@ -48,7 +48,7 @@ The table preserves the question wording from the generator. `{name}` stands for
 
 **Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates. This is a retrospective analysis of saved runs, using the original prompts and development examples.
 
-**Reference answers.** The generator fills the question and SPARQL templates with persona-specific values. The authors developed the templates and reference queries with assistance from Claude Opus 5.5. Claude Sonnet generated alternative queries without seeing the originals. The benchmark retains questions when the two queries agree on a non-empty result or the same Boolean answer. Both yes and no are valid answers.
+**Reference answers.** The generator fills the question and SPARQL templates with persona-specific values. The authors developed the templates and reference queries with assistance from Claude Opus 5.5. Claude Sonnet 5.5 generated alternative queries without seeing the originals. The benchmark retains questions when the two queries agree on a non-empty result or the same Boolean answer. Both yes and no are valid answers.
 
 **Baseline.** We used DeepSeek-V4-Pro via Azure at the provider’s default temperature with a 4,096-token output limit. The first prompt included the question and a summary of the classes and properties in the graph. The second added three question–query pairs from development personas, ranked by word overlap. We excluded examples from the target persona or template family and used at most one example per family. The model did not receive the target reference query or answer.
 
@@ -238,7 +238,7 @@ ASK {
 
 ## Reproducing the scores
 
-The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added after it on `main`.
+The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added to the repository after that revision.
 
 1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
@@ -273,7 +273,8 @@ python results/eval-r3/qa-subset-263/verify.py
 The saved scoring records identify each question by persona and ID. To add the original wording and reference SPARQL for every instance from an extracted SynthPKG-60 release, run the command below. `--dataset` requires the extracted full `synthpkg-60-v1.0` archive, which contains `benchmark/qa/`; this repository has no `benchmark/` folder. `scripts/download_core.py` extracts it to `data/synthpkg-60-v1.0` by default. The script verifies the source checksums before writing a new file. The saved results do not contain the generated model queries or predicted result rows.
 
 ```sh
-python results/eval-r3/qa-subset-263/verify.py --dataset data/synthpkg-60-v1.0 --out questions-with-text.json
+mkdir -p out
+python results/eval-r3/qa-subset-263/verify.py --dataset data/synthpkg-60-v1.0 --out out/questions-with-text.json
 ```
 
 ## Attribution

@@ -13,10 +13,6 @@
 SynthPKG generates fictional people with a year of multi-domain records as four RDF named graphs (observed, private, background, annotation). Rules build the structure; an optional LLM writes only narrative text, cached for offline rebuilds.
 
 
-<a href="docs/figures/fig_overview.svg"><img src="docs/figures/fig_overview.png" width="900" alt="SynthPKG pipeline overview"></a>
-
-*Pipeline of the SynthPKG generator, from persona sampling to the serialised graphs and checks.*
-
 ## Components
 
 | Component | What | Where | Format |
@@ -25,10 +21,10 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | Ontology | `synthpkg:` vocabulary, SHACL shapes, reuse of LLMP, FHIR, SOSA, schema.org | [`ontology/`](ontology/), https://w3id.org/synthpkg/ ([WIDOCO docs](docs/w3id/widoco/index-en.html)) | OWL/Turtle |
 | SynthPKG-60 | 60 personas: 12 archetypes, 5 locales (AT, DE, FR, GB, US), one year each | Zenodo record, `synthpkg-60-v1.0.tar.gz` | Turtle, N-Quads |
 | SynthPKG-2 | 2 personas for tutorials and offline reproduction | [`collections/synthpkg-2/`](collections/synthpkg-2/) | Turtle, N-Quads |
-| QA / ER benchmark | 3,674 questions, entity-resolution gold, incomplete variants | `benchmark/` in the SynthPKG-60 archive; [`results/eval-r3/`](results/eval-r3/) | JSON |
-| Viewer | read-only web viewer (Persona, Graph, Timeline, Map, Analysis) | [`viewer/`](viewer/README.md) | Python, JS |
+| QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
+| Viewer | read-only persona viewer that runs locally | [`viewer/`](viewer/README.md) | Python, JS |
 
-The QA evaluation reported in the paper uses a 263-question, nine-template subset of the 1,500-question QA sample ([`qa_sample.json`](results/eval-r3/qa_sample.json)); two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
+The QA evaluation reported in the paper uses 263 questions from nine templates; two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
 Availability: all components are archived together in one Zenodo record, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); see [`CITATION.cff`](CITATION.cff).
 
@@ -65,89 +61,32 @@ docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/collections:/data/out:ro" -e SYN
 
 ## Generate personas
 
-Options: `synthpkg list all`, `synthpkg generate --help`. Docker needs `docker build -t synthpkg .` once; files land in `./out`.
+Options: `synthpkg list all`, `synthpkg generate --help`. Files land in `./out`.
 
 ### Without an LLM
 
-No key needed. `--strict-offline` uses only bundled data and never touches the network. Without `--seed`, a random seed is drawn and printed (`seed N (random; pass --seed N to reproduce)`), so each run gives different personas; pass `--seed` to repeat one.
+No key needed. `--strict-offline` uses only bundled data and never touches the network. Without `--seed`, a random seed is drawn and printed, so pass `--seed` to repeat a run.
 
 ```bash
-# Local. Fully offline example (same output on every machine); progress goes to stderr (-q silences it), the first run is slower
+# Fully offline example (same output on every machine)
 synthpkg generate -n 1 -a retiree -l AT --seed 18 --no-llm --strict-offline -o out/demo
-# Local. Any archetype/locale (downloads OpenStreetMap places on first use)
-synthpkg generate -n 1 --no-llm -o out/demo
-```
-
-```bash
-mkdir -p out   # created by you, so it is not root-owned
-# Docker. Fully offline example
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg generate -n 1 -a retiree -l AT --seed 18 --no-llm --strict-offline -o /data/out/demo
-# Docker. Any archetype/locale (needs network)
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg generate -n 1 --no-llm -o /data/out/demo
 ```
 
 ### With an LLM narrative
 
-Put your provider's API key in `.env` (`AZURE_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`). For Azure, edit `<your-resource>` in [`examples/llm-config.example.json`](examples/llm-config.example.json).
+Put your provider's API key in `.env` (`AZURE_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`); for Azure, edit `<your-resource>` in [`examples/llm-config.example.json`](examples/llm-config.example.json).
 
 ```bash
 cp .env.example .env
-
-# Local. OpenAI
 synthpkg generate -n 1 --llm-provider openai --llm-model gpt-6-luna -o out/llm-demo
-# Local. Anthropic
-synthpkg generate -n 1 --llm-provider anthropic --llm-model claude-haiku-4-5 -o out/llm-demo
-# Local. Azure
-synthpkg generate -n 1 --llm-provider azure --llm-config examples/llm-config.example.json -o out/llm-demo
 ```
 
-```bash
-mkdir -p out
-# Docker. OpenAI
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg \
-  generate -n 1 --llm-provider openai --llm-model gpt-6-luna -o /data/out/llm-demo
-# Docker. Anthropic
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" --entrypoint synthpkg synthpkg \
-  generate -n 1 --llm-provider anthropic --llm-model claude-haiku-4-5 -o /data/out/llm-demo
-# Docker. Azure 
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
-  generate -n 1 --llm-provider azure --llm-config /data/examples/llm-config.example.json -o /data/out/llm-demo
-```
-
-### With a photo portrait
-
-`--portrait photo` calls an image API. These examples also generate the LLM narrative, so the keys must be in `.env`.
-
-```bash
-# Local. OpenAI for narrative and image (OPENAI_API_KEY in .env)
-synthpkg generate -n 1 --portrait photo --llm-config examples/llm-config.openai.example.json -o out/demo
-# Local. Azure for narrative and image (AZURE_API_KEY in .env, <your-resource> set in both endpoints)
-synthpkg generate -n 1 --llm-provider azure --portrait photo --llm-config examples/llm-config.example.json -o out/demo
-# Local. Azure narrative + OpenAI image (both keys in .env)
-synthpkg generate -n 1 --llm-provider azure --portrait photo --llm-config examples/llm-config.azure-openai.example.json -o out/demo
-```
-
-```bash
-mkdir -p out
-# Docker. OpenAI for narrative and image
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
-  generate -n 1 --portrait photo --llm-config /data/examples/llm-config.openai.example.json -o /data/out/demo
-# Docker. Azure for narrative and image
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
-  generate -n 1 --llm-provider azure --portrait photo --llm-config /data/examples/llm-config.example.json -o /data/out/demo
-# Docker. Azure narrative + OpenAI image
-docker run --rm --user "$(id -u):$(id -g)" --env-file .env -v "$PWD/out:/data/out" -v "$PWD/examples:/data/examples:ro" --entrypoint synthpkg synthpkg \
-  generate -n 1 --llm-provider azure --portrait photo --llm-config /data/examples/llm-config.azure-openai.example.json -o /data/out/demo
-```
+`--portrait photo` additionally calls an image API, so its key must also be in `.env`.
 
 ### View your generated personas
 
-Start the viewer on the folder below, or run `python -m viewer`, type `out/demo` in the "Run folder" box at the top left and click **Load**.
-
 ```bash
 python -m viewer out/demo
-# Docker, then open http://127.0.0.1:8000
-docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/out:/data/out:ro" -e SYNTHPKG_OUT_DIR=/data/out/demo synthpkg
 ```
 
 ## Datasets
@@ -165,19 +104,14 @@ Each persona folder:
 
 | File | What it is |
 |---|---|
-| `observed_pkg.ttl` | observed graph: what a PKG application can read |
-| `private_truth.ttl` | private graph: withheld facts |
-| `background_kg.ttl` | public knowledge |
-| `source_projection.ttl` | source records |
+| `observed_pkg.ttl` | observed graph |
+| `private_truth.ttl` | private graph |
+| `background_kg.ttl` | background graph |
 | `dataset.nq` | all four named graphs, including the QA questions |
-| `policy_report.json` | policy report |
-| `persona_card.ttl` | persona summary (flat runs: in `<persona_id>/`) |
-| `persona.nq` (collections only) | this persona's merged graphs |
-| `qa_gate.json` (collections only) | quality-gate report |
-| `llm_trace/` (LLM runs only) | LLM prompts and answers per persona |
-| `.narrative_cache/` (LLM runs only, hidden folder) | saved LLM answers; copy it to replay the run offline with `--strict-offline` (Finder hides dot-folders: Cmd+Shift+. shows them) |
+| `persona_card.ttl` | persona card |
+| `.narrative_cache/` (LLM runs only, hidden folder) | saved LLM answers; copy it to replay the run offline with `--strict-offline` |
 
-SPARQL competency queries: [`queries/competency-v2/`](queries/competency-v2/) (current CQ1-CQ8; earlier set in [`queries/competency/`](queries/competency/)). Extending the generator: [`docs/EXTENDING.md`](docs/EXTENDING.md).
+SPARQL competency queries: [`queries/competency-v2/`](queries/competency-v2/) (CQ1-CQ8). Extending the generator: [`docs/EXTENDING.md`](docs/EXTENDING.md).
 
 Supplementary material for the paper (appendix): [docs/supplementary-material.pdf](docs/supplementary-material.pdf)
 
@@ -186,23 +120,19 @@ Supplementary material for the paper (appendix): [docs/supplementary-material.pd
 | File in [`ontology/`](ontology/) | Content |
 |---|---|
 | `synthpkg.ttl` | the vocabulary (62 classes, 209 properties) |
-| `privpkg-config.ttl` | instantiation vocabulary |
 | `shapes*.ttl` | SHACL shapes |
 | `background_kg.ttl` | background graph |
 | `external/llmp` | vendored LLMP 0.1.1 |
 
-Namespace `https://w3id.org/synthpkg/`, version IRI `https://w3id.org/synthpkg/1.0`. Documentation: https://w3id.org/synthpkg/ (pyLODE) and [`docs/w3id/widoco/`](docs/w3id/widoco/index-en.html) (WIDOCO). Design rationale: [`docs/vocabulary_rationale.md`](docs/vocabulary_rationale.md).
+Namespace `https://w3id.org/synthpkg/`, version IRI `https://w3id.org/synthpkg/1.0`. Documentation: https://w3id.org/synthpkg/ and [`docs/w3id/widoco/`](docs/w3id/widoco/index-en.html).
 
 ```bash
-make ontology-checks     # ROBOT + HermiT consistency and OWL 2 DL profile (Docker), report in out/ontology-checks/
-python scripts/vocab_closure.py --summary
+make ontology-checks     # HermiT consistency check (Docker), report in out/ontology-checks/
 ```
 
-## For reviewers and advanced use
+## Reproducing the paper
 
-### Reproducing the paper
-
-Before using [`docs/eval-reporting.md`](docs/eval-reporting.md): its QA rows and "paper table" marks describe the full 1,500-question run, not the paper. The paper's QA numbers (263 questions) come only from [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/). [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 8 result, and which result files are not in the paper.
+The paper's QA numbers (263 questions) come from [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); the QA rows of [`docs/eval-reporting.md`](docs/eval-reporting.md) describe a larger run. [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
 
 Run from the repository root. Most commands need SynthPKG-60 and no key:
 
@@ -215,7 +145,7 @@ mkdir -p out/eval
 
 | Paper result | Command (output) |
 |---|---|
-| QA, 263 questions: F1 0.399 / 0.658, test 0.431 / 0.686 (checks the shipped scores against the saved run, offline; prints 263 / 0.399 / 0.658) | `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` |
+| QA, 263 questions: F1 0.399 / 0.658 (checks the shipped scores against the saved run, offline; prints 263 / 0.399 / 0.658) | `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` |
 | SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` |
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
 | OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
@@ -242,39 +172,15 @@ python scripts/make_paper_numbers.py --data out/paper-data --paper out/paper --c
 
 Driver chain: [`scripts/eval_drivers/README.txt`](scripts/eval_drivers/README.txt).
 
-#### Other runs (not in the paper)
+## Availability
 
-These are not the paper's runs. The `er_benchmark` command gives the non-LLM baselines only; `qa_benchmark` uses its default conditions, not the paper's `schema` and `schema+fewshot` at rate 0 (rate = share of observed records removed; 0 keeps the graph complete). `qa_benchmark` needs `AZURE_API_KEY`; LLM re-runs are not bit-exact.
+Release v1.0 (DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); [`CITATION.cff`](CITATION.cff)) provides the generator, ontology and datasets. Code: MIT; ontology and datasets: CC BY 4.0 ([`NOTICE`](NOTICE)). The vocabulary is served at https://w3id.org/synthpkg/ (version IRI `https://w3id.org/synthpkg/1.0`).
 
-```bash
-python -m experiments.eswc.er_benchmark --collections data/synthpkg-60-v1.0 \
-  --out out/eval/er_results.json --resolvers exact_label,fuzzy_label,tfidf
-python -m experiments.eswc.qa_benchmark --benchmark data/synthpkg-60-v1.0/benchmark \
-  --collections data/synthpkg-60-v1.0 --out out/eval/qa_results.json --workers 8
-python -m experiments.eswc.build_collections --collection synthpkg-60 --out collections --jobs 12 \
-  --cache-from data/synthpkg-60-v1.0/narrative_cache
-```
-
-### Availability and FAIR
-
-| | |
-|---|---|
-| Findable | namespace https://w3id.org/synthpkg/; DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); [`CITATION.cff`](CITATION.cff) |
-| Accessible | Zenodo record (DOI above); `SHA256SUMS` in every archive |
-| Interoperable | RDF 1.1 (Turtle, N-Quads), OWL, SHACL; reuse of LLMP, FHIR R5, SOSA, schema.org |
-| Reusable | MIT code, CC BY 4.0 data and ontology, [`NOTICE`](NOTICE); VoID description in `void.ttl` of each collection |
-
-No telemetry.
-
-### Maintenance
+## Maintenance
 
 The authors maintain this repository. See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
 
-### Notes
-
-- Docker runs as root: files in `./out` are root-owned (add `--user "$(id -u):$(id -g)"`).
-- The viewer is for local use only; do not expose it on a network.
-- `make reproduce` runs on the host only; `--strict-offline` (or `SYNTHPKG_STRICT_OFFLINE=1`) blocks all network access.
+The viewer is for local use only; do not expose it on a network.
 
 ## Citation
 

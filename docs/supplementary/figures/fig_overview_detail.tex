@@ -34,24 +34,22 @@
 \node[stage=29mm] (s3) at (95.4mm,0) {};
 \node[anchor=north west,text width=25.2mm,inner sep=2.2pt,align=left] at (s3.north west) {\hspace*{1.6mm}\textbf{Domain projections}\\
   \figdesc{rules build the shared state and a preference policy; one projection per domain (optional alias nodes)}};
-\node[stage=\Ha] (s6) at (31.8mm,\RB) {\hspace*{1.6mm}\textbf{Serialisation}\\
-  writes persona files and optional portrait, then group files with the background graph};
-\node[stage=\Ha] (s5) at (63.6mm,\RB) {\hspace*{1.6mm}\textbf{Task builder}\\
-  questions, reference queries, and answers};
+\node[stage=\Ha,text width=57mm] (s5) at (31.8mm,\RB) {\hspace*{1.6mm}\textbf{Dataset assembly}\\
+  questions, reference queries, and answers; then persona files, optional portrait, and group files with the background graph};
 \node[stage=\Ha] (s4) at (95.4mm,\RB) {\hspace*{1.6mm}\textbf{Disclosure policy}\\
   52 private-only predicates; none may reach the observed graph};
 \node[aim,anchor=north east] at ([xshift=-0.5mm,yshift=-0.8mm]s2.north east) {LLM text};
-\node[aim,anchor=center] at ([xshift=-5.8mm]s6.south east) {LLM image};
+\node[aim,anchor=center] at ([xshift=-5.8mm]s5.south east) {LLM image};
 % shared state inside stage 3
 \node[draw,thin,rounded corners=1.5pt,anchor=south west,inner sep=0pt,minimum width=24mm,
       minimum height=10.4mm] (ss) at ([xshift=1.2mm,yshift=1.2mm]s3.south west) {};
 \node[sbox,anchor=south west] (tl) at ([xshift=0.7mm,yshift=0.7mm]ss.south west) {event timeline};
 \node[sbox,anchor=south east] (er) at ([xshift=-0.7mm,yshift=0.7mm]ss.south east) {entity registry};
 \node[font=\fontsize{6}{7}\selectfont\bfseries,anchor=north] at ([yshift=-0.2mm]ss.north) {shared state};
-\foreach \s/\n in {s1/1,s2/2,s3/3,s4/4,s5/5,s6/6} \node[num] at (\s.north west) {\n};
+\foreach \s/\n in {s1/1,s2/2,s3/3,s4/4,s5/5} \node[num] at (\s.north west) {\n};
 \draw[arrow] (in) -- (s1);\draw[arrow] (s1) -- (s2);\draw[arrow] (s2) -- (s3.west |- s2.east);
 \draw[arrow] (s3.south |- 0,-29mm) -- (s4.north);
-\draw[arrow] (s4) -- (s5);\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s4) -- (s5);
 
 % ---------------- the ten domains: fan out of the shared state, converge into stage 4 ----------------
 \foreach \d [count=\i from 0] in {health,contacts,calendar,work,finance,sensors,travel,commute,communication,lifestyle}
@@ -72,12 +70,10 @@
 \node[res={gBgD}{36mm}] (bg) at (3mm,-19.5mm) {\figdesc{\textbf{Background graph}\\general knowledge shared by all personas (e.g., medications, conditions)}};
 \node[res={ontD}{23mm}] (on) at (46mm,-19.5mm) {\figdesc{\textbf{SynthPKG ontology}\\with reused vocabularies}};
 \draw[bgl] (35mm,-19.5mm) -- (35mm,-15.5mm);                          % bg -> 1
-\draw[bgl] (35mm,-28.5mm) -- (35mm,\RB);                                % bg -> 6
-\draw[bgl,-] (35mm,-31mm) -- (48.8mm,-31mm);                            % bg -> 5 (bridge over ont -> 6)
-\draw[bgl] (51.2mm,-31mm) -- (70mm,-31mm) -- (70mm,\RB);
+\draw[bgl] (35mm,-28.5mm) -- (35mm,\RB);                                % bg -> 5
 \draw[ont] (66mm,-19.5mm) -- (66mm,-15.5mm);                            % ont -> 2
 \draw[ont] (70mm,-24mm) -- (95.4mm,-24mm);                              % ont -> 3
-\draw[ont] (50mm,-28.5mm) -- (50mm,\RB);                                % ont -> 6
+\draw[ont] (50mm,-28.5mm) -- (50mm,\RB);                                % ont -> 5
 
 % ---------------- generated files: one outer box, two sub-boxes by writing stage ----------------
 \def\FH{-6.1mm}\def\Y{-66mm}
@@ -104,11 +100,11 @@
       fit={(gA)(gB)(gC)($(gA.north)+(0,3mm)$)}] (o6) {};
 \node[draw=black!60,rounded corners=2pt,inner sep=1.5mm,
       fit={(tr)(nc)($(tr.north)+(0,3mm)$)}] (o2) {};
-\node[glab,anchor=south east] at ([xshift=-1mm,yshift=-1.4mm]o6.north east) {written by stage 6};
+\node[glab,anchor=south east] at ([xshift=-1mm,yshift=-1.4mm]o6.north east) {written by stage 5};
 \node[glab,anchor=south west] at ([xshift=1mm,yshift=-1.4mm]o2.north west) {written by stage 2};
 \node[draw=black!70,very thick,rounded corners=3pt,inner sep=1.6mm,fit={(o2)(o6)($(o6.north)+(0,3.5mm)$)}] (out) {};
 \node[glab,font=\small\bfseries,anchor=west] at ([xshift=2mm]out.north west) {Generated files};
-\draw[arrow] (s6.south) -- (s6.south |- o6.north);
+\draw[arrow] (s5.south) -- (s5.south |- o6.north);
 \draw[arrow] (s2.north) -- (s2.north |- 0,7mm) -- (-5mm,7mm) -- (-5mm,0 |- o2.west) -- (o2.west);
 
 % ---------------- after generation (not part of the generator) ----------------

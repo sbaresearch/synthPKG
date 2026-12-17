@@ -124,8 +124,8 @@ PREFIX synthpkg: <...> PREFIX schema: <...> \dots\\
 Persona: <persona IRI>\\
 Question: <question text>\\
 Return one SPARQL query that answers the question.\\
-Schema summary (optional): one line per class in use (name, label, count) and per property in use (name, label, domain, range), sorted by frequency, cut at 4\,000 tokens.\\
-Examples (optional): three development questions with the highest word overlap, with their queries.
+Schema summary: one line per class in use (name, label, count) and per property in use (name, label, domain, range), sorted by frequency, cut at 4\,000 tokens.\\
+Examples (second condition only): three development questions with the highest word overlap, with their queries.
 \end{minipage}}
 \caption{Structure of a QA prompt. A query runs with a 30\,s limit, rows are compared as a set of string tuples, and for a Boolean answer F1 equals exact match.}
 \label{fig:qa-prompt}
@@ -143,8 +143,6 @@ Answer rows & tuples of strings (IRI as full IRI, literal as lexical form withou
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
 Examples & the three development questions with the highest Jaccard word overlap, at most one per template, none from the question's own template, no randomness \\
 Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
-Reasoner check & OWL~2~RL closure of the ontology modules; the check finds any derived private-only triple \\
-Generation cost & logged tokens times list price, with cached replays included; portrait calls are unpriced \\
 \midrule
 Homonym pairs & \numErHardHomonymsMean{} pairs per persona: one contact takes the full name of another (2 pairs), or the first name and a surname with one vowel changed (2 pairs) \\
 Name variants & about half of the alias nodes whose names come from records get one variant, drawn at random per node (\numErHardVariantsMean{} per persona on average): nickname, initial, or surname first; transliterated umlauts and accents, two adjacent surname letters swapped, or the surname of another contact \\

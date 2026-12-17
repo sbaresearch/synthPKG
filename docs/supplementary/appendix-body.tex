@@ -39,21 +39,21 @@
 \begin{figure}[!ht]
   \centering
   \resizebox{!}{0.66\textheight}{\input{figures/fig_ontology_full}}
-  \caption{Full class diagram of \path{synthpkg.ttl}. A thick white box is a local class, a thin grey box a reused class, and a dashed box an extension point, a class declared in the ontology but not used by the generator. Boxes are grouped by domain, and a line below a class name gives its super-class. Edges are relations between groups. Red edge and group labels mark private-only predicates, and the persona at the top is the LLMP class \path{llmp:LLMPersona}. A job change also starts a new life phase. Life phases are observed, while life events are private, so no property links a phase to the event that started it.}
+  \caption{Full class diagram of \path{synthpkg.ttl} with all 62 SynthPKG classes. A thick white box is a local class, a thin grey box a reused class, and a dashed box an extension point, a class declared in the ontology but not used by the generator. Boxes are grouped by domain, and a line below a class name gives its super-class. Edges are relations between groups. Red edge and group labels mark private-only predicates, and the persona at the top is the LLMP class \path{llmp:LLMPersona}. A job change also starts a new life phase. Life phases are observed, while life events are private, so no property links a phase to the event that started it.}
   \label{fig:ontology-full}
 \end{figure}
 
 \clearpage
 \section{Reused Vocabularies and Ontology Details}\label{app:vocabularies}
 \begin{table}[!htbp]
-\caption{Reused vocabularies (top) and ontology details (bottom). LLMP: Large Language Model Persona vocabulary; FOAF: people and organisations; SOSA: Sensor, Observation, Sample, and Actuator ontology; SKOS: Simple Knowledge Organization System; BIO: biographical events; DPV: Data Privacy Vocabulary; SIOC: Semantically-Interlinked Online Communities; PROV-O: PROV Ontology. The module asserts no inverse, equivalence, or transitivity axioms.}\label{tab:reuse}\label{tab:ontofacts}
+\caption{Reused vocabularies (top) and ontology details (bottom). LLMP: LLM Persona Ontology; FOAF: people and organisations; SOSA: Sensor, Observation, Sample, and Actuator ontology; SKOS: Simple Knowledge Organization System; BIO: biographical events; DPV: Data Privacy Vocabulary; SIOC: Semantically-Interlinked Online Communities; PROV-O: PROV Ontology. The module asserts no inverse, equivalence, or transitivity axioms.}\label{tab:reuse}\label{tab:ontofacts}
 \centering\tabsetup
 \begin{tabular}{@{}L{2.3cm} L{3.7cm} L{5.8cm}@{}}
 \toprule
 Vocabulary & Representative terms & Purpose in SynthPKG \\
 \midrule
 LLMP~\cite{Sillano2026} & \texttt{LLMPersona}, \texttt{hasOccupation}, \texttt{hasInterest}, \texttt{hasResidenceEvent} & persona type, identity, interests, and housing periods \\
-FOAF~\cite{FOAF} & \texttt{Person}, \texttt{Organization}, \texttt{name} & persona and contact nodes, per-domain alias nodes of contacts (the paper, Section 5), employer nodes \\
+FOAF~\cite{FOAF} & \texttt{Person}, \texttt{Organization}, \texttt{name} & persona and contact nodes, per-domain alias nodes of contacts (the paper, Section 6.3), employer nodes \\
 schema.org & \texttt{Event}, \texttt{Order}, \texttt{Trip}, \texttt{Organization} & super-classes of calls, visits, transactions, and trips, and the type of all organisation nodes \\
 SOSA~\cite{Janowicz2019} & \texttt{Observation}, \texttt{Sensor}, \texttt{madeBySensor}, \texttt{hasFeatureOfInterest} & wearable, blood-pressure cuff, and laboratory measurements \\
 FHIR RDF~\cite{FHIRRDF} & \texttt{Medication}, \texttt{MedicationKnowledge}, \texttt{Condition}, \texttt{code} & medication records, drug knowledge, patient conditions, and RxNorm/SNOMED CT codings \\
@@ -67,7 +67,7 @@ PROV-O~\cite{Lebo2013} & \texttt{Entity}, \texttt{Activity}, \texttt{wasDerivedF
 Background file & \multicolumn{2}{@{}L{9.5cm}}{\path{ontology/background_kg.ttl}, 244 triples, from the generator's health conditions, RxNorm codes from the RxNav service of the National Library of Medicine; not a clinical source; the same in every background graph} \\
 Mention fields & \multicolumn{2}{@{}L{9.5cm}}{\path{synthpkg:Mention} gives observed node (\texttt{mentionSource}), text property (\texttt{mentionField}), registry entity (\texttt{mentionsEntity}), surface form (\texttt{surfaceForm})} \\
 Mention modes & \multicolumn{2}{@{}L{9.5cm}}{\emph{deterministic} (generator wrote the string from the entity); \emph{registry-match} (name recovered by matching registry names over LLM-written text)} \\
-Class and property axioms & \multicolumn{2}{@{}L{9.5cm}}{61 sub-class axioms on 60 classes, 21 sub-property axioms on 18 properties, a domain for each of the \numPrivpkgDeclProps{} properties, 210 range axioms} \\
+Class and property axioms & \multicolumn{2}{@{}L{9.5cm}}{61 sub-class axioms on 60 of the 62 classes, 21 sub-property axioms on 18 properties, a domain for each of the \numPrivpkgDeclProps{} properties, 210 range axioms} \\
 Other axioms & \multicolumn{2}{@{}L{9.5cm}}{four groups of pairwise disjoint classes (graph roles, record kinds, phase kinds, sanitisation methods), eight functional properties, five symmetric properties} \\
 \bottomrule
 \end{tabular}
@@ -141,7 +141,8 @@ Setting & Definition \\
 Query limit and graph & 30\,s per query; the background graph is parsed into the same default graph as the observed graph \\
 Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
-Examples & the three development questions with the highest Jaccard word overlap, at most one per template, none from the question's own template, no randomness \\
+Question answering & 263 questions from nine templates, answered by DeepSeek-V4-Pro in two conditions: schema summary, and schema summary plus three examples \\
+Examples & three question--query pairs from the 12 development personas, excluding the question's own persona and template; the three with the highest Jaccard word overlap, at most one per template, no randomness \\
 Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
 \midrule
 Homonym pairs & \numErHardHomonymsMean{} pairs per persona: one contact takes the full name of another (2 pairs), or the first name and a surname with one vowel changed (2 pairs) \\

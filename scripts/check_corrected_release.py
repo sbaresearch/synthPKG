@@ -103,6 +103,8 @@ def qa_sample(src: Path, dst: Path, personas: int, per_template: int) -> dict:
     alt_diffs, gold_alt_diffs = [], []
     for a in chosen:
         qs = json.loads((src / "benchmark/qa" / a / "persona_001/qa_questions.json").read_text())
+        alt_d = {q["qid"]: q.get("alt_query") for q in json.loads(
+            (dst / "benchmark/qa" / a / "persona_001/qa_questions.json").read_text())}
         pd_s, pd_d = (r / "generator_output/synthpkg-60" / a / "persona_001" for r in (src, dst))
         ds_s, ds_d = load_persona_dataset(pd_s), load_persona_dataset(pd_d)
         iri_s, iri_d = persona_iri(ds_s), persona_iri(ds_d)
@@ -125,7 +127,7 @@ def qa_sample(src: Path, dst: Path, personas: int, per_template: int) -> dict:
             alt = q.get("alt_query")
             if alt:
                 as_, ae_ = _run(ds_s, alt, iri_s, 120)
-                ad, ae2 = _run(ds_d, alt, iri_d, 120)
+                ad, ae2 = _run(ds_d, alt_d[q["qid"]], iri_d, 120)
                 if ae_ or ae2:
                     errors.append((a, q["qid"], ae_, ae2))
                 else:

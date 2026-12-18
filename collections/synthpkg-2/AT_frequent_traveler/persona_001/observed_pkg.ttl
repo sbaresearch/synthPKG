@@ -16,7 +16,7 @@
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-data:persona_001_labobs_00001 a sosa:Observation ;
+data:persona_001_lab_anxiety_0_0 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 12.1 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -26,7 +26,7 @@ data:persona_001_labobs_00001 a sosa:Observation ;
     synthpkg:resultDate "2024-01-24"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_labobs_00002 a sosa:Observation ;
+data:persona_001_lab_anxiety_0_1 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 5.63 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -36,7 +36,7 @@ data:persona_001_labobs_00002 a sosa:Observation ;
     synthpkg:resultDate "2024-04-24"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_labobs_00003 a sosa:Observation ;
+data:persona_001_lab_anxiety_0_2 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 2.22 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -46,7 +46,7 @@ data:persona_001_labobs_00003 a sosa:Observation ;
     synthpkg:resultDate "2024-07-24"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_labobs_00004 a sosa:Observation ;
+data:persona_001_lab_anxiety_0_3 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 1.42 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -56,7 +56,7 @@ data:persona_001_labobs_00004 a sosa:Observation ;
     synthpkg:resultDate "2024-10-23"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_labobs_00005 a sosa:Observation ;
+data:persona_001_lab_anxiety_0_4 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 18.21 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -66,7 +66,7 @@ data:persona_001_labobs_00005 a sosa:Observation ;
     synthpkg:resultDate "2025-01-22"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_labobs_00006 a sosa:Observation ;
+data:persona_001_lab_hypertension_0_0 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 2.63 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -76,7 +76,7 @@ data:persona_001_labobs_00006 a sosa:Observation ;
     synthpkg:resultDate "2024-01-24"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-data:persona_001_labobs_00007 a sosa:Observation ;
+data:persona_001_lab_hypertension_0_1 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 3.24 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -86,7 +86,7 @@ data:persona_001_labobs_00007 a sosa:Observation ;
     synthpkg:resultDate "2024-04-24"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-data:persona_001_labobs_00008 a sosa:Observation ;
+data:persona_001_lab_hypertension_0_2 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 4.27 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -96,7 +96,7 @@ data:persona_001_labobs_00008 a sosa:Observation ;
     synthpkg:resultDate "2024-07-24"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-data:persona_001_labobs_00009 a sosa:Observation ;
+data:persona_001_lab_hypertension_0_3 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 5.17 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -106,7 +106,7 @@ data:persona_001_labobs_00009 a sosa:Observation ;
     synthpkg:resultDate "2024-10-23"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-data:persona_001_labobs_00010 a sosa:Observation ;
+data:persona_001_lab_hypertension_0_4 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 3.38 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -116,7 +116,7 @@ data:persona_001_labobs_00010 a sosa:Observation ;
     synthpkg:resultDate "2025-01-22"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-data:persona_001_labobs_00011 a sosa:Observation ;
+data:persona_001_lab_hypertension_1_0 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 77.1 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -126,7 +126,7 @@ data:persona_001_labobs_00011 a sosa:Observation ;
     synthpkg:resultDate "2024-01-24"^^xsd:date ;
     synthpkg:unit "µmol/L"^^xsd:string .
 
-data:persona_001_labobs_00012 a sosa:Observation ;
+data:persona_001_lab_hypertension_1_1 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 88.23 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -136,7 +136,7 @@ data:persona_001_labobs_00012 a sosa:Observation ;
     synthpkg:resultDate "2024-04-24"^^xsd:date ;
     synthpkg:unit "µmol/L"^^xsd:string .
 
-data:persona_001_labobs_00013 a sosa:Observation ;
+data:persona_001_lab_hypertension_1_2 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 124.87 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -146,7 +146,7 @@ data:persona_001_labobs_00013 a sosa:Observation ;
     synthpkg:resultDate "2024-07-24"^^xsd:date ;
     synthpkg:unit "µmol/L"^^xsd:string .
 
-data:persona_001_labobs_00014 a sosa:Observation ;
+data:persona_001_lab_hypertension_1_3 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 86.51 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -156,7 +156,7 @@ data:persona_001_labobs_00014 a sosa:Observation ;
     synthpkg:resultDate "2024-10-23"^^xsd:date ;
     synthpkg:unit "µmol/L"^^xsd:string .
 
-data:persona_001_labobs_00015 a sosa:Observation ;
+data:persona_001_lab_hypertension_1_4 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 78.59 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -11489,7 +11489,8 @@ data:persona_001_addr_supermarket_5 a schema:PostalAddress ;
     schema:postalCode "8045"^^xsd:string ;
     schema:streetAddress "Rotmoosweg 40"^^xsd:string .
 
-data:persona_001_appt_0_3 a schema:Event ;
+data:persona_001_appt_0_3 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2025-01-02T08:15:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;
@@ -11497,7 +11498,8 @@ data:persona_001_appt_0_3 a schema:Event ;
     schema:name "Neurology – Headache Diary Review"@en ;
     schema:startDate "2025-01-02T07:30:00"^^xsd:dateTime .
 
-data:persona_001_appt_2_3 a schema:Event ;
+data:persona_001_appt_2_3 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2025-01-14T14:20:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -35957,7 +35959,8 @@ data:topic_tennis_interviews__spoti_60e6f2 a skos:Concept ;
 data:topic_travel_podcasts_7d934d a skos:Concept ;
     skos:prefLabel "travel podcasts"@en .
 
-data:persona_001_appt_1_2 a schema:Event ;
+data:persona_001_appt_1_2 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-11-26T13:15:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Cardiovascular ;
@@ -36834,7 +36837,8 @@ data:persona_001_utility_9_3 a synthpkg:UtilityBill ;
 data:persona_001_wearable a sosa:Platform ;
     synthpkg:deviceModel "Garmin Forerunner 265"@en .
 
-data:persona_001_appt_0_0 a schema:Event ;
+data:persona_001_appt_0_0 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-02-13T12:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;
@@ -36842,7 +36846,8 @@ data:persona_001_appt_0_0 a schema:Event ;
     schema:name "Neurology – Routine Check"@en ;
     schema:startDate "2024-02-13T11:45:00"^^xsd:dateTime .
 
-data:persona_001_appt_1_1 a schema:Event ;
+data:persona_001_appt_1_1 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-10-21T09:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Cardiovascular ;
@@ -36850,7 +36855,8 @@ data:persona_001_appt_1_1 a schema:Event ;
     schema:name "Cardiology – Follow-up"@en ;
     schema:startDate "2024-10-21T09:00:00"^^xsd:dateTime .
 
-data:persona_001_appt_2_1 a schema:Event ;
+data:persona_001_appt_2_1 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-09-24T09:20:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -36858,7 +36864,8 @@ data:persona_001_appt_2_1 a schema:Event ;
     schema:name "Psychiatry – Review"@en ;
     schema:startDate "2024-09-24T08:30:00"^^xsd:dateTime .
 
-data:persona_001_appt_2_2 a schema:Event ;
+data:persona_001_appt_2_2 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-09-25T11:20:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -36890,7 +36897,8 @@ data:persona_001_contact_l3_32 a foaf:Person ;
     synthpkg:contactRole "travel companion" ;
     synthpkg:interactionWeight 0.007 .
 
-data:persona_001_nutritionist_0 a schema:Event ;
+data:persona_001_nutritionist_0 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-04-04T09:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_DietNutrition ;
@@ -37337,7 +37345,8 @@ data:persona_001_utility_6_3 a synthpkg:UtilityBill ;
     schema:priceCurrency "EUR"^^xsd:string ;
     synthpkg:utilityCategory "water"^^xsd:string .
 
-data:persona_001_appt_0_1 a schema:Event ;
+data:persona_001_appt_0_1 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-02-28T10:00:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;
@@ -37345,7 +37354,8 @@ data:persona_001_appt_0_1 a schema:Event ;
     schema:name "Neurology – Follow-up"@en ;
     schema:startDate "2024-02-28T09:15:00"^^xsd:dateTime .
 
-data:persona_001_appt_1_0 a schema:Event ;
+data:persona_001_appt_1_0 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-03-27T10:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Cardiovascular ;
@@ -37353,7 +37363,8 @@ data:persona_001_appt_1_0 a schema:Event ;
     schema:name "Cardiology – Blood Pressure Check"@en ;
     schema:startDate "2024-03-27T10:00:00"^^xsd:dateTime .
 
-data:persona_001_appt_2_0 a schema:Event ;
+data:persona_001_appt_2_0 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-04-03T11:50:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -37445,7 +37456,8 @@ data:persona_001_utility_8_3 a synthpkg:UtilityBill ;
     schema:priceCurrency "EUR"^^xsd:string ;
     synthpkg:utilityCategory "water"^^xsd:string .
 
-data:persona_001_wellness_0 a schema:Event ;
+data:persona_001_wellness_0 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-10-17T14:05:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic ;
@@ -37484,7 +37496,8 @@ data:persona_001_place_post_office_17 a schema:Place ;
     synthpkg:distanceFromHomeM 1644 ;
     synthpkg:placeType "post_office"^^xsd:string .
 
-data:persona_001_appt_0_2 a schema:Event ;
+data:persona_001_appt_0_2 a schema:Event,
+        schema:MedicalClinic ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-06-17T09:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;

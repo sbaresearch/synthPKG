@@ -199,3 +199,17 @@ def test_failed_run_leaves_no_partial_dst(src, tmp_path, monkeypatch):
         cs.correct_tree(src, dst)
     assert not dst.exists()
     assert [p.name for p in tmp_path.iterdir()] == ["src"]
+
+
+def test_check_script_flags_clinic_queries(tmp_path):
+    spec = importlib.util.spec_from_file_location("chk", ROOT / "scripts" / "check_corrected_release.py")
+    chk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chk)
+    d = tmp_path / "benchmark/qa/AT_a/persona_001"
+    d.mkdir(parents=True)
+    (d / "qa_questions.json").write_text(json.dumps(_OLD_QS[1:2] and [
+        {"qid": "q", "template_id": "t03", "gold_query": "x", "alt_query": _OLD_QS[1]["alt_query"]}]))
+    assert chk.check_no_clinic_queries(tmp_path) == ["benchmark/qa/AT_a/persona_001/qa_questions.json:q:alt_query"]
+    (d / "qa_questions.json").write_text(json.dumps([
+        {"qid": "q", "gold_query": "x", "alt_query": cs.rewrite_qa_queries(_OLD_QS[1]["alt_query"])}]))
+    assert chk.check_no_clinic_queries(tmp_path) == []

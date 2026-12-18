@@ -153,6 +153,19 @@ SPARQL competency queries: [`queries/competency-v2/`](queries/competency-v2/) (C
 
 Supplementary material for the paper (appendix): [docs/supplementary-material.pdf](docs/supplementary-material.pdf)
 
+## Correcting the archived SynthPKG-60 dataset
+
+The SynthPKG-60 v1.0 archive on Zenodo has two defects: lab-observation identifiers embedded the condition name (so the
+identifier revealed a withheld diagnosis), and 460 appointments were typed as `schema:MedicalClinic` as well as `schema:Event`.
+The generator is fixed; for the already published data, a standard-library script writes a corrected copy (the Zenodo DOI is unchanged):
+
+```bash
+python scripts/correct_synthpkg60.py --src <zenodo_tree> --dst <out>
+bash scripts/verify_release.sh --src <zenodo_tree>   # end-to-end verification of the correction
+```
+
+Details: [`docs/correcting-synthpkg60.md`](docs/correcting-synthpkg60.md).
+
 ## Ontology
 
 | File in [`ontology/`](ontology/) | Content |

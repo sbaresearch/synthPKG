@@ -24,7 +24,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
 | Viewer | read-only persona viewer that runs locally | [`viewer/`](viewer/README.md) | Python, JS |
 
-The QA evaluation reported in the paper uses 263 questions from nine templates; two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
+The QA evaluation reported in the paper uses 214 questions from nine templates over 48 evaluation personas; two conditions, mean F1 0.407 and 0.654 (87 and 140 exact matches), documented in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/). The 12 dev personas are the few-shot example pool and are not evaluated; the 36 train and 12 test personas are evaluated together (the split file `benchmark/splits.json` is part of the archived dataset). An earlier setup that also scored the dev personas (263 questions) is kept in [`results/eval-r3/archive/qa-subset-263/`](results/eval-r3/archive/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
 Availability: SynthPKG-60 is archived on Zenodo, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); the code, ontology, SynthPKG-2 and evaluation results are in the [GitHub repository](https://github.com/sbaresearch/synthPKG) (tag `v1.0`); see [`CITATION.cff`](CITATION.cff).
 
@@ -170,7 +170,7 @@ make ontology-checks     # HermiT consistency check (Docker), report in out/onto
 
 ## Reproducing the paper
 
-The paper's QA numbers (263 questions) come from [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); the QA rows of [`docs/eval-reporting.md`](docs/eval-reporting.md) describe a larger run. [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
+The paper's QA numbers (214 questions, 48 personas) come from [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/); the QA rows of [`docs/eval-reporting.md`](docs/eval-reporting.md) describe a larger run. [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
 
 Run from the repository root. Most commands need SynthPKG-60 and no key:
 
@@ -183,7 +183,7 @@ mkdir -p out/eval
 
 | Paper result | Command (output) |
 |---|---|
-| QA, 263 questions: F1 0.399 / 0.658 (checks the shipped scores against the saved run, offline; prints 263 / 0.399 / 0.658) | `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` |
+| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654) | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
 | SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` |
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
 | OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |

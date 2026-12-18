@@ -141,7 +141,7 @@ Setting & Definition \\
 Query limit and graph & 30\,s per query; the background graph is parsed into the same default graph as the observed graph \\
 Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
-Question answering & 263 questions from nine templates, answered by DeepSeek-V4-Pro in two conditions: schema summary, and schema summary plus three examples \\
+Question answering & 214 questions from nine templates over 48 personas (the 12 development personas are excluded), answered by DeepSeek-V4-Pro in two conditions: schema summary, and schema summary plus three examples \\
 Examples & three question--query pairs from the 12 development personas, excluding the question's own persona and template; the three with the highest Jaccard word overlap, at most one per template, no randomness \\
 Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
 \midrule

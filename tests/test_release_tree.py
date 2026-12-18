@@ -14,7 +14,8 @@ EXCLUDED_PREFIXES = (
     "scripts/upload_to_huggingface.py", "queries/competency/legacy_14/",
 )
 ALLOWED = ("collections/synthpkg-2/",   # the tutorial dataset is the only tracked collection
-           "results/eval-r3/")         # shipped evaluation outputs (scripts/ship_eval_results.py)
+           "results/eval-r3/",         # shipped evaluation outputs (scripts/ship_eval_results.py)
+           "results/cq-review/")       # shipped competency-question review (commit 4b0e236)
 
 
 def _tracked():

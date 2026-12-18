@@ -332,3 +332,18 @@ Code: MIT (`LICENSE`). Data and the ontology under `ontology/`: CC BY 4.0 (`LICE
 ## Questions?
 
 See `profile.md` for detailed explanations and `mappings.md` for property references.
+
+## At a glance
+
+| File | Content |
+|---|---|
+| `synthpkg.ttl` | the vocabulary (62 classes, 209 properties) |
+| `shapes*.ttl` | SHACL shapes |
+| `background_kg.ttl` | background graph |
+| `external/llmp` | vendored LLMP 0.1.1 |
+
+Namespace `https://w3id.org/synthpkg/`, version IRI `https://w3id.org/synthpkg/1.0`. Documentation: https://w3id.org/synthpkg/ and [`docs/w3id/widoco/`](../docs/w3id/widoco/index-en.html).
+
+```bash
+make ontology-checks     # HermiT consistency check (Docker), report in out/ontology-checks/
+```

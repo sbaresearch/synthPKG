@@ -30,3 +30,18 @@ personas as in SynthPKG-60, built by `experiments/eswc/build_collections.py --co
     make reproduce        # or: python scripts/reproduce.py
 
 Rebuilds SynthPKG-2 offline from the caches and compares every hash and metric; exit 0 means identical.
+
+## Files per persona
+
+Files in each generated persona folder (default `synthpkg generate` output):
+
+| File | What it is |
+|---|---|
+| `observed_pkg.ttl` | observed graph |
+| `private_truth.ttl` | private graph |
+| `background_kg.ttl` | background graph |
+| `dataset.nq` | all four named graphs, including the QA questions |
+| `persona_card.ttl` | persona card |
+| `.narrative_cache/` (LLM runs only, hidden folder) | saved LLM answers; copy it to replay the run offline with `--strict-offline` |
+
+SPARQL competency queries: [`queries/competency-v2/`](../../queries/competency-v2/) (CQ1-CQ8).

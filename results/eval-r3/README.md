@@ -20,7 +20,7 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
   (`queries/competency/cq6.rq`); the paper reports this query as CQ7 (`queries/competency-v2/` numbering).
 - Cost (Section 7, Availability): generating the narrative text of SynthPKG-60 took one LLM call per persona and cost about $2.36 at published list prices ($0.04 per persona); a full 60-persona writer run took about 9 minutes with 12 parallel jobs. SynthPKG-2 reuses these texts for its two personas and adds one portrait image per persona (gpt-image-2, 1024x1024), which was not priced. At the same list prices, the evaluation runs cost about $47 for the full question answering run and $4 per entity resolution run. The reported cost is the LLM usage recorded in `meta.llm` of `qa_results.json` for the saved question answering run. Prices: `experiments/eswc/lib/prices.yaml`.
 
-To regenerate every macro and table from these files, see [Reproducing the paper](../../README.md#reproducing-the-paper) in the root README.
+To regenerate every macro and table from these files, see [Reproducing the paper](#reproducing-the-paper) below.
 
 `--prepare-eq1` rewrites `qa_gate*.json` and `blind_gold_t45_48.json` in `--data`, so never point `--data` at `results/eval-r3/results`.
 
@@ -38,10 +38,55 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 | `qa-eval-48/` (214 questions, 0.407 / 0.654) | yes | derived from `qa_results.json` and `qa_sample.json`; check with `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
 | `qa_sample.json` (the sampled questions from which the 214 are selected; read by `verify.py --source`) | via `qa-eval-48/` only | `scripts/qa_sample.py` (seed 0; sha256 recorded in `qa_results.json` `meta.sample`) |
 | `hermit-summary.txt` | yes | `make ontology-checks` (HermiT): synthpkg consistent, no unsatisfiable classes |
-| `results/shacl_input_view.json` | yes | command in [Reproducing the paper](../../README.md#reproducing-the-paper) (root README) |
+| `results/shacl_input_view.json` | yes | command in [Reproducing the paper](#reproducing-the-paper) below |
 | `results/semantic_quality.json` | yes | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |
 | `results/audits.json` | yes | `scripts/eval_drivers/paper_inputs.py` from each collection's `coherence_audit.json`; re-run one with `python -m experiments.eswc.coherence_audit <collection dir> --out <dir>` |
 | `results/privacy.json` | yes | `python scripts/privacy_split_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --sq $EVAL/results/semantic_quality.json --sq-key synthpkg-60 --out $EVAL/results/privacy.json` |
 | `results/cq_v2.json` | yes | `python scripts/cq_applicability.py $SYNTHPKG_DATA/dataset/synthpkg-60 --out $EVAL/results/cq_v2.json` |
 | `results/stats.json`, `vocab_counts.json`, `core_manifest.json` | yes (sizes, vocabulary, writer model) | `scripts/eval_drivers/paper_inputs.py` |
 | `results/{language_tags,withheld_evidence,timings,qa_gate,qa_gate_mini}.json`, `er-mask-spotcheck.txt` | no | inputs of `scripts/make_paper_numbers.py` and internal checks; not reported in the paper |
+
+## Reproducing the paper
+
+One script per result (bash, run from the repository root; `--help` on each): [`scripts/reproduce/`](../../scripts/reproduce/README.md). `bash scripts/reproduce/all.sh` runs all offline checks and prints a summary table. The commands below are what the scripts wrap.
+
+**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407) and schema plus three examples (mean F1 0.654). The 214 questions split into 154 single-domain questions (0.435 / 0.766) and 60 cross-domain questions (0.333 / 0.367). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The 12 example personas are listed in `meta.dev_personas` of `qa_results.json`. Results and a verification script are in [`qa-eval-48/`](qa-eval-48/).
+
+Run from the repository root. Most commands need SynthPKG-60 and no key:
+
+```bash
+python scripts/download_core.py --out data     # SHA-256 checked, unpacks to data/synthpkg-60-v1.0/
+# From a local copy of the archive (file:// URLs need --sha256):
+python scripts/download_core.py --url "file:///path/to/synthpkg-60-v1.0.tar.gz" --out data --sha256 6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7
+mkdir -p out/eval
+```
+
+| Paper result | Script | Command (output) |
+|---|---|---|
+| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654, single-domain 154 / 0.435 / 0.766, cross-domain 60 / 0.333 / 0.367, and the QA rows of the paper's results table: Schema summary 0.407, Summary and three examples 0.654) | `qa.sh` | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
+| SHACL, 24 and 40 shapes, 0 violations | `validation.sh` | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` (results for both collections are merged into the same file) |
+| HermiT consistent | `validation.sh` | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
+| OWL 2 RL (disjoint classes, `owl:sameAs`) on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `privacy.sh --recompute` (first step) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
+| Competency questions CQ1-CQ8 (`queries/competency-v2/`): CQ1 applicable to 55 personas, 475 applicable persona-question combinations, all non-empty (about 2 min; `out/eval/cq_v2.json`, `total`) | `competency_questions.sh` | `python scripts/cq_applicability.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --out out/eval/cq_v2.json` |
+| Cross-domain consistency, 0 violations | (not scripted) | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `python -m experiments.eswc.coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
+| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first, or pass the saved `results/eval-r3/results/semantic_quality.json` as `--sq` instead of running `semantic_quality --full`; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `privacy.sh` | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` |
+| SynthPKG-2 offline rebuild, identical hashes | `synthpkg2.sh` | `make reproduce` (5-10 min, host only; last line `REPRODUCTION OK: all hashes and metrics match`) |
+| ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `entity_resolution.sh` (saved results); `--rerun` (paid) | `bash scripts/eval_drivers/er_run_r3.sh run` (aggregates at the end; `agg` re-aggregates; needs `AZURE_API_KEY`; about $4 per run; not bit-exact) |
+
+The saved ER, privacy and quality outputs of the paper runs are in this directory, so these numbers can also be read without re-running. `er_run_r3.sh` reads the archive from `out/eval-r3/data/synthpkg-60-v1.0` (`python scripts/download_core.py --out out/eval-r3/data`) and a list of the 60 persona keys in `out/eval-r3/keys.txt`:
+
+```bash
+mkdir -p out/eval-r3
+(cd out/eval-r3/data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
+```
+
+To regenerate every paper macro and table (including cost) from the shipped results (the command also writes some tables the paper does not use), copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
+
+```bash
+mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/
+ln -sfn "$PWD/data/synthpkg-60-v1.0/generator_output/synthpkg-60" collections/synthpkg-60
+python scripts/make_paper_numbers.py --data out/paper-data --paper out/paper --collect-eval results/eval-r3 \
+  --prepare-eq1 --run-reproduce --blind-gold results/eval-r3/results/blind_gold_t45_48.json
+```
+
+Driver chain: [`scripts/eval_drivers/README.txt`](../../scripts/eval_drivers/README.txt).

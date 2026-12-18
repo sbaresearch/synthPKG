@@ -44,6 +44,9 @@ def qa_rows(qa: dict) -> list[dict]:
     from experiments.eswc.lib.bootstrap import cluster_ci
     m = qa["meta"]
     cid = llm_config_id(m["sample"]["model_config"]["model"], m["sample"]["model_config"]["prompt_template_sha256"])
+    if not m.get("dev_personas"):
+        raise SystemExit("qa_results.json meta lacks `dev_personas` (the example personas to exclude); regenerate it with "
+                         "scripts/eval_drivers/qa_agg.py instead of scoring the example personas as evaluation personas")
     example = set(m["dev_personas"])
     by_cond: dict[str, dict] = {}
     for run in qa["per_persona"]:

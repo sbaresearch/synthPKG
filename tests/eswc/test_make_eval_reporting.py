@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.make_eval_reporting import config_registry, eq2_rows, eq2_table, render_markdown
+from scripts.make_eval_reporting import config_registry, eq2_rows, eq2_table, qa_rows, render_markdown
 
 LLM = {"model": "M", "deployment": "M", "provider": "p", "endpoint": "e", "api": "a", "max_tokens": 1, "temperature": None,
        "temperature_note": "not sent", "attempts": 3, "backoff_s": 2.0, "seed": 0, "seed_use": "x",
@@ -19,11 +19,14 @@ def _er(f_on, f_off, setting):
 
 
 def _qa():
-    def row(c, f, n):
-        return {"condition": c, "rate": 0.0, "n": n, "n_nonempty": n - 5, "f1_nonempty": f, "f1_nonempty_ci": [f - .02, f + .02]}
-    rows = lambda n, a, b: [row("none", a, n), row("schema+fewshot", b, n)]
-    return {"rows": rows(1500, .3, .8), "rows_test": rows(291, .31, .79),
-            "meta": {"sample": {"n": 1500, "split_counts": {"test": 291}, "seed": 0, "population": 3674, "n_strata": 47,
+    def run(persona, cond, f):
+        return {"persona": persona, "condition": cond, "rate": 0.0,
+                "results": [{"f1": f, "answerable_by_condition": True, "gold_empty": False}] * 3}
+    per = [run(p, c, f) for p in ("p1", "p2", "p3") for c, f in (("none", .3), ("schema+fewshot", .8))]
+    per += [run("ex1", c, 0.0) for c in ("none", "schema+fewshot")]  # example persona: must be excluded
+    return {"per_persona": per,
+            "meta": {"dev_personas": ["ex1"],
+                     "sample": {"n": 1500, "split_counts": {"dev": 5, "test": 291}, "seed": 0, "population": 3674, "n_strata": 47,
                                 "model_config": {"model": "M", "prompt_template_sha256": "q" * 64, "temperature": None,
                                                  "max_tokens": 4096, "spec": {}}}}}
 
@@ -45,15 +48,29 @@ def rows():
 def test_every_row_has_n_metric_ci_config(rows):
     assert rows
     for r in rows:
-        assert r["n"] and r["metric"] and r["config"] and r["split"] in ("all", "test")
+        assert r["n"] and r["metric"] and r["config"] and r["split"] in ("all", "test", "48 evaluation personas")
         assert len(r["ci"]) == 2 and r["ci"][0] <= r["value"] <= r["ci"][1] or r["value"] is None
 
 
 def test_best_qa_and_er_resolver_chosen(rows):
-    qa = [r for r in rows if r["task"].startswith("QA") and r["split"] == "all" and r["compact"]]
-    assert len(qa) == 1 and "schema+fewshot" in qa[0]["task"] and qa[0]["value"] == .8
+    qa = [r for r in rows if r["task"].startswith("QA") and r["compact"]]
+    assert len(qa) == 1 and "schema+fewshot" in qa[0]["task"] and qa[0]["value"] == pytest.approx(.8)
     er = [r for r in rows if r["task"].startswith("ER") and r["split"] == "test" and r["compact"]]
     assert {r["resolver"] for r in er} == {"llm"}
+
+
+def test_qa_rows_exclude_example_personas(rows):
+    qa = {r["task"]: r for r in rows if r["task"].startswith("QA")}
+    assert set(qa) == {"QA none", "QA schema+fewshot"}
+    assert all(r["n"] == 9 for r in qa.values())  # 3 evaluation personas x 3 questions; ex1 excluded
+    assert qa["QA none"]["value"] == pytest.approx(.3)
+
+
+def test_qa_rows_fail_fast_without_dev_personas():
+    qa = _qa()
+    del qa["meta"]["dev_personas"]
+    with pytest.raises(SystemExit, match="dev_personas"):
+        qa_rows(qa)
 
 
 def test_privacy_counts(rows):

@@ -4,7 +4,7 @@
     python scripts/make_eval_reporting.py [--eval out/eval-r3] [--results out/eval-r3/results] [--out out/eval-reporting.md]
 
 Reads er_hard_results.json (ER with name variants and homonyms), er_hard_mask_results.json (masked neighbour labels),
-qa_results.json and results/privacy.json. Per task and split (all personas / test personas): n, metric with its 95% CI, config id; the exact model
+qa_results.json and results/privacy.json. Per task: n, metric with its 95% CI, config id: n, metric with its 95% CI, config id; the exact model
 configurations are listed once per config id.
 """
 from __future__ import annotations

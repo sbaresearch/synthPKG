@@ -222,7 +222,7 @@ ASK {
 
 ## Reproducing the scores
 
-1. In `results/eval-r3/qa_results.json`, drop the 12 example personas (`meta.dev_personas`) and filter `per_persona` to `rate = 0` (the complete graphs) and the conditions `schema` and `schema+fewshot`.
+1. In `results/eval-r3/qa_results.json`, drop the 12 example personas (`meta.dev_personas`) and filter `per_persona` to `rate = 0` (the released graphs) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
 3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to confirm that the example personas are excluded. Confirm that all 214 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
 4. Average the stored `f1` values separately for each condition.

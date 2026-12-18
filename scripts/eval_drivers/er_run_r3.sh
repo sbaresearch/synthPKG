@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# ER on SynthPKG-60 v1.0: the harder ER setting (ER_HARD=1) and the masked setting (ER_HARD=1 ER_MASK=1; a standard
-# setting is also run and is not reported in the paper). Modes: dry | run | agg. Resumable (per-persona result files, prompt-keyed LLM cache).
+# ER on SynthPKG-60 v1.0 (name variants and homonyms), context off/on and masked; the run also executes a standard
+# setting that the paper does not report (each setting costs about $4). Modes: dry | run | agg. Resumable (per-persona result files, prompt-keyed LLM cache).
 # Run from the repo root: scripts/eval_drivers/er_run_r3.sh run
 set -u
 MODE="${1:-run}"; PAR="${ER_PAR:-4}"
@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 export PYTHONPATH="$PWD"
 PY="${PY:-python}"
 export EVAL_DIR="$PWD/out/eval-r3" SYNTHPKG_DATA="$PWD/out/eval-r3/data/synthpkg-60-v1.0"
-export SYNTHPKG_DATA_TARBALL="$PWD/out/eval-r3/release/synthpkg-60-v1.0.tar.gz"
+export SYNTHPKG_DATA_TARBALL="$PWD/out/eval-r3/data/synthpkg-60-v1.0.tar.gz"
 mkdir -p "$EVAL_DIR/logs"
 # setting -> (env, result dir)
 SETTINGS="hard:ER_HARD=1:er_hard mask:ER_HARD=1,ER_MASK=1:er_hard_mask std:ER_STD=1:er"

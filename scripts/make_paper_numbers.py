@@ -785,7 +785,7 @@ def main() -> None:
                     help="dir with summary.txt of the ontology checks (HermiT verdict)")
     ap.add_argument("--repo", type=Path, default=REPO, help="checkout holding ontology/ and collections/*/usage.jsonl")
     ap.add_argument("--blind-gold", type=Path, default=REPO / "out" / "blind-gold-t45-48.json")
-    ap.add_argument("--prepare-eq1", action="store_true", help="first (re)create the EQ1 input files in --data")
+    ap.add_argument("--prepare-eq1", action="store_true", help="first (re)create the ontology and QA-gate input files in --data")
     ap.add_argument("--run-reproduce", action="store_true", help="with --prepare-eq1: also re-run scripts/reproduce.py")
     ap.add_argument("--collect-eval", type=Path, metavar="EVAL_DIR",
                     help="first copy the ER/QA result files of the run (out/eval-r3) into --data")

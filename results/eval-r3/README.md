@@ -13,7 +13,7 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
 - Competency questions CQ1-CQ8 (`queries/competency-v2/`) executed on SynthPKG-60: `results/cq_v2.json`, `total.applicable` = 475 and `total.nonempty` = 475; `per_cq.cq1.applicable` = 55. Reproduce with `python scripts/cq_applicability.py <extracted synthpkg-60-v1.0>/dataset/synthpkg-60 --out out/eval/cq_v2.json`.
 - Manual review of 24 query results by an ontology engineer: not released; the repository holds no review record.
 - QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`; `python qa-eval-48/verify.py --source .` also prints the single-domain (154 questions: 0.435 / 0.766) and cross-domain (60 questions: 0.333 / 0.367) scores. See [`qa-eval-48/README.md`](qa-eval-48/README.md).
-- ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (the complete graphs), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
+- ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (the released graphs), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
   With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
 - Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.
 - Numbering: cq6 in the result files = CQ7 in the paper. `cq6*` in `privacy.json`, "CQ6-rule" and the `cq_*` fields of `results/semantic_quality.json` use the old numbering

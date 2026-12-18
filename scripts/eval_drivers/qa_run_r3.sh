@@ -11,7 +11,7 @@ cd "$(dirname "$0")/../.."
 export PYTHONPATH="$PWD"
 PY="${PY:-python}"
 export EVAL_DIR="$PWD/out/eval-r3" SYNTHPKG_DATA="$PWD/out/eval-r3/data/synthpkg-60-v1.0"
-export SYNTHPKG_DATA_TARBALL="$PWD/out/eval-r3/release/synthpkg-60-v1.0.tar.gz"
+export SYNTHPKG_DATA_TARBALL="$PWD/out/eval-r3/data/synthpkg-60-v1.0.tar.gz"
 export QA_SAMPLE="$EVAL_DIR/qa_sample.json"
 mkdir -p "$EVAL_DIR/logs"
 persona_pass() { xargs -P "$PAR" -I{} "$PY" scripts/eval_drivers/qa_one.py {} "$WORKERS" < "$EVAL_DIR/keys.txt"; }

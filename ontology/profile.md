@@ -18,10 +18,9 @@ The SynthPKG ontology represents synthetic personal knowledge graphs across life
 
 ## Core Design Principles
 
-1. **Reuse-First**: Leverage PKG Vocabulary, PROV-O, DPV, schema.org, FOAF, OWL-Time, FHIR RDF, and SOSA/SSN rather than inventing new concepts.
-2. **Experiment-Focused**: Custom classes describe the benchmark infrastructure, not the world.
-3. **Privacy-Centric**: Track sensitive targets, inference paths, leakage, and sanitization explicitly.
-4. **Scenario-Driven**: Support purpose-bound access with app-specific utility and protection requirements.
+1. **Reuse-First**: Leverage PROV-O, DPV, schema.org, FOAF, OWL-Time, FHIR RDF, and SOSA/SSN rather than inventing new concepts.
+2. **Privacy-Centric**: Track sensitive targets, inference paths, leakage, and sanitization explicitly.
+3. **Scenario-Driven**: Support purpose-bound access with app-specific utility and protection requirements.
 
 ## Key Vocabularies & Integration Points
 

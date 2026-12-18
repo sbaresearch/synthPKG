@@ -14,7 +14,7 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
 - Cross-domain consistency (age and city in text, gross pay band, reimbursement after trips): `results/audits.json`, `<collection>.violations` = 0 for 60 and 2 personas. It counts the `violations` of each collection's `coherence_audit.json` (`generator_output/synthpkg-60/` in the archive, `collections/synthpkg-2/` here); the rules are in `experiments/eswc/consistency_audit.py`.
 - Competency questions executed on SynthPKG-60: `results/semantic_quality.json`, `synthpkg-60.checks.cq_executable` (60/60) and `.checks.cq_nonempty.per_cq_nonempty` (personas with a non-empty result, per CQ).
 - Manual review of 24 query results by an ontology engineer: not released; the repository holds no review record.
-- QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`, see [`qa-eval-48/README.md`](qa-eval-48/README.md). Earlier 263-question setup: `archive/qa-subset-263/`.
+- QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`, see [`qa-eval-48/README.md`](qa-eval-48/README.md).
 - ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (no observed records removed), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
   With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
 - Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.

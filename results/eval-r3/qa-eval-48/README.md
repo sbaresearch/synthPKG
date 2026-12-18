@@ -10,7 +10,7 @@ We evaluated a text-to-SPARQL baseline on **214 questions from nine templates** 
 
 Each score is the mean over questions. Both settings use exactly the same questions: 87 of 214 answers match exactly with the schema alone and 140 with three examples.
 
-**Which personas are evaluated.** The benchmark splits the 60 personas into 36 train, 12 dev and 12 test (`benchmark/splits.json` in the archived dataset). The 12 dev personas are the pool from which the three few-shot examples are drawn, so they are not evaluated. The 48 train and test personas are evaluated together. The 12 test personas alone (51 questions) score 0.431 and 0.686. An earlier setup that also scored the dev personas (263 questions, 0.399 / 0.658) is kept in [`../archive/qa-eval-48/`](../archive/qa-eval-48/).
+**Which personas are evaluated.** The benchmark splits the 60 personas into 36 train, 12 dev and 12 test (`benchmark/splits.json` in the archived dataset). The 12 dev personas are the pool from which the three few-shot examples are drawn, so they are not evaluated. The 48 train and test personas are evaluated together. The 12 test personas alone (51 questions) score 0.431 and 0.686. An earlier setup that also scored the dev personas (263 questions, 0.399 / 0.658) is kept in [`../archive/qa-subset-263/`](../archive/qa-subset-263/).
 
 ## Questions and scores by template
 

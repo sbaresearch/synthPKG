@@ -74,6 +74,8 @@ Other axioms & \multicolumn{2}{@{}L{9.5cm}}{four groups of pairwise disjoint cla
 \end{table}
 
 \section{Availability Details}\label{app:availability}
+The repository provides a preprocessing script (\path{scripts/correct_synthpkg60.py}) that replaces condition-dependent laboratory identifiers with neutral identifiers (for example \path{persona_001_labobs_00001}) and corrects the classification of medical appointments (460 appointments): an appointment is a \texttt{schema:Event} with \texttt{schema:location} pointing to a \texttt{schema:MedicalClinic} facility and a \texttt{schema:medicalSpecialty}. The Zenodo dataset DOI \releaseDOI{} is unchanged.
+
 \begin{table}[!htbp]
 \caption{Third-party terms, listed in \path{NOTICE}.}\label{tab:licences}
 \centering\tabsetup
@@ -138,10 +140,10 @@ Examples (second condition only): three development questions with the highest w
 \toprule
 Setting & Definition \\
 \midrule
-Query limit and graph & 30\,s per query; the background graph is parsed into the same default graph as the observed graph \\
+Query limit and graph & 30\,s per query; queries run on the observed graph \\
 Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
-Question answering & 214 questions from nine templates over 48 personas (the 12 development personas are excluded), answered by DeepSeek-V4-Pro in two conditions: schema summary, and schema summary plus three examples \\
+Question answering & 214 questions from nine templates over 48 personas (the 12 development personas serve only as the example pool; the training and test personas are evaluated together), answered by DeepSeek-V4-Pro in two conditions: schema summary only (mean F1 0.407, 87 of 214 exact), and schema summary plus three examples (mean F1 0.654, 140 of 214 exact) \\
 Examples & three question--query pairs from the 12 development personas, excluding the question's own persona and template; the three with the highest Jaccard word overlap, at most one per template, no randomness \\
 Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
 \midrule

@@ -15,7 +15,7 @@
 @prefix synthpkg: <https://w3id.org/synthpkg/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_depression_0_0> a sosa:Observation ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00001> a sosa:Observation ;
     sosa:hasFeatureOfInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     sosa:hasSimpleResult 19.1 ;
     sosa:madeBySensor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> ;
@@ -25,7 +25,7 @@
     synthpkg:resultDate "2024-02-27"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_0_0> a sosa:Observation ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00002> a sosa:Observation ;
     sosa:hasFeatureOfInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     sosa:hasSimpleResult 7.58 ;
     sosa:madeBySensor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> ;
@@ -35,7 +35,7 @@
     synthpkg:resultDate "2024-02-27"^^xsd:date ;
     synthpkg:unit "%"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_1_0> a sosa:Observation ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00003> a sosa:Observation ;
     sosa:hasFeatureOfInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     sosa:hasSimpleResult 4.7 ;
     sosa:madeBySensor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> ;
@@ -45,7 +45,7 @@
     synthpkg:resultDate "2024-02-27"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_0_0> a sosa:Observation ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00004> a sosa:Observation ;
     sosa:hasFeatureOfInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     sosa:hasSimpleResult 4.63 ;
     sosa:madeBySensor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> ;
@@ -55,7 +55,7 @@
     synthpkg:resultDate "2024-02-27"^^xsd:date ;
     synthpkg:unit "mmol/L"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_1_0> a sosa:Observation ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00005> a sosa:Observation ;
     sosa:hasFeatureOfInterest <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     sosa:hasSimpleResult 98.99 ;
     sosa:madeBySensor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_sensor_lab> ;
@@ -7597,8 +7597,7 @@ data:persona_002_utility_0_3 a synthpkg:UtilityBill ;
 data:persona_002_wearable a sosa:Platform ;
     synthpkg:deviceModel "Fitbit Charge 6"@en .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_0> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_0> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-02-28T10:55:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Endocrine> ;
@@ -7606,8 +7605,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Endocrinology – HbA1c Check"@en ;
     schema:startDate "2024-02-28T10:15:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_1> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_0_1> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-15T11:55:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Endocrine> ;
@@ -7615,8 +7613,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Endocrinology – Diabetes Review"@en ;
     schema:startDate "2024-03-15T11:15:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_0> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_0> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-07T09:15:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Cardiovascular> ;
@@ -7624,8 +7621,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Cardiology – Blood Pressure Check"@en ;
     schema:startDate "2024-03-07T08:45:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_1> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_1_1> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-04-02T13:00:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Cardiovascular> ;
@@ -7633,8 +7629,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Cardiology – Follow-up"@en ;
     schema:startDate "2024-04-02T12:30:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_0> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_0> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-12T10:50:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> ;
@@ -7642,8 +7637,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Psychiatry – Depression Assessment"@en ;
     schema:startDate "2024-03-12T10:00:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_1> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_1> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-13T12:05:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> ;
@@ -7651,8 +7645,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Psychiatry – Therapy Session"@en ;
     schema:startDate "2024-03-13T11:15:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_2> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_2> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-14T12:50:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> ;
@@ -7660,8 +7653,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Psychiatry – Medication Review"@en ;
     schema:startDate "2024-03-14T12:00:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_3> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_3> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-25T14:05:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> ;
@@ -7669,8 +7661,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:name "Psychiatry – Progress Check"@en ;
     schema:startDate "2024-03-25T13:15:00"^^xsd:dateTime .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_4> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_appt_2_4> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-04-02T09:20:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic_Psychiatric> ;
@@ -7790,8 +7781,7 @@ data:persona_002_wearable a sosa:Platform ;
     synthpkg:refillsFor <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_medication_2> ;
     synthpkg:transactionCategory "pharmacy"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_wellness_0> a schema:Event,
-        schema:MedicalClinic ;
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_wellness_0> a schema:Event ;
     schema:attendee <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001> ;
     schema:endDate "2024-03-13T12:35:00"^^xsd:dateTime ;
     schema:location <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_location_clinic> ;
@@ -7800,8 +7790,7 @@ data:persona_002_wearable a sosa:Platform ;
     schema:startDate "2024-03-13T12:15:00"^^xsd:dateTime ;
     synthpkg:involvesEntity <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_contact_doctor> .
 
-data:persona_002_appt_0_1 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_002_appt_0_1 a schema:Event ;
     schema:attendee data:persona_002 ;
     schema:endDate "2024-04-10T10:15:00"^^xsd:dateTime ;
     schema:location data:persona_002_location_clinic_Neurologic ;
@@ -7809,8 +7798,7 @@ data:persona_002_appt_0_1 a schema:Event,
     schema:name "Neurology – Follow-up"@en ;
     schema:startDate "2024-04-10T09:30:00"^^xsd:dateTime .
 
-data:persona_002_appt_0_2 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_002_appt_0_2 a schema:Event ;
     schema:attendee data:persona_002 ;
     schema:endDate "2024-04-19T16:30:00"^^xsd:dateTime ;
     schema:location data:persona_002_location_clinic_Neurologic ;
@@ -7873,8 +7861,7 @@ data:persona_002_refill_0_0 a synthpkg:Transaction ;
     synthpkg:refillsFor data:persona_002_medication_0 ;
     synthpkg:transactionCategory "pharmacy"^^xsd:string .
 
-data:persona_002_wellness_0 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_002_wellness_0 a schema:Event ;
     schema:attendee data:persona_002 ;
     schema:endDate "2024-04-03T08:35:00"^^xsd:dateTime ;
     schema:location data:persona_002_location_clinic ;
@@ -7983,8 +7970,7 @@ data:persona_002_wellness_0 a schema:Event,
     synthpkg:distanceFromHomeM 1214 ;
     synthpkg:placeType "restaurant"^^xsd:string .
 
-data:persona_002_appt_0_0 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_002_appt_0_0 a schema:Event ;
     schema:attendee data:persona_002 ;
     schema:endDate "2024-04-03T09:45:00"^^xsd:dateTime ;
     schema:location data:persona_002_location_clinic_Neurologic ;

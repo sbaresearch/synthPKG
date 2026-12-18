@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Correct an archived SynthPKG-60 v1.0 tree (e.g. the Zenodo download) into a corrected copy.
+
+    python scripts/correct_synthpkg60.py --src <zenodo_tree> --dst <out_dir> [--no-verify]
+
+Two corrections (the source tree is never modified; the output is a new directory):
+
+1. Lab-observation IRIs ``persona_NNN_lab_<condition-slug>_<n>_<m>`` embedded the condition name. They are renamed to
+   neutral ``persona_NNN_labobs_<k:05d>``; ``k`` counts the old IRIs of one persona in one archetype directory in
+   sorted order, from 1. (Persona ids repeat across archetype directories, so the mapping is per archetype directory.)
+2. Appointments (nodes typed both ``schema:Event`` and ``schema:MedicalClinic``) lose the ``schema:MedicalClinic``
+   type. Facilities that are only typed ``schema:MedicalClinic`` are untouched.
+
+All ``.ttl``, ``.nq``, ``.json`` and ``.jsonl`` files are scanned; only the exact IRI pattern is replaced, so unrelated
+``_lab_`` strings (``benchmark_lab_protocol.md`` ...) are left alone. Other files are copied byte for byte. With
+verification (default) ``SHA256SUMS`` and ``EVALUATED-SHA256SUMS`` of the source are checked first and the run aborts on
+any mismatch. The output gets regenerated checksum files (same path lists) and ``lab_iri_mapping.csv``.
+
+Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shutil
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+SUMS_FILES = ("SHA256SUMS", "EVALUATED-SHA256SUMS")
+TEXT_SUFFIXES = {".ttl", ".nq", ".json", ".jsonl"}
+ARCH_RE = re.compile(r"^[A-Z]{2}_[A-Za-z0-9_]+$")
+
+LAB_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(persona_\d+)_lab_([a-z][a-z0-9_]*?_\d+_\d+)(?![A-Za-z0-9_])")
+_TYPE = r"(?:<[^>\s]*>|[A-Za-z][\w-]*:[\w-]*)"
+TYPE_STMT_RE = re.compile(rf"(?m)^(\S+)([ \t]+a[ \t]+)({_TYPE}(?:\s*,\s*{_TYPE})*)(?=\s*[;.])")
+EVENT = {"schema:Event", "<https://schema.org/Event>", "<http://schema.org/Event>"}
+CLINIC = {"schema:MedicalClinic", "<https://schema.org/MedicalClinic>", "<http://schema.org/MedicalClinic>"}
+NQ_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
+
+
+class ChecksumError(RuntimeError):
+    pass
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_sums(p: Path) -> list[tuple[str, str]]:
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            digest, _, rel = line.partition("  ")
+            out.append((digest, rel.strip()))
+    return out
+
+
+def verify_sums(root: Path) -> int:
+    """Check every entry of SHA256SUMS / EVALUATED-SHA256SUMS in ``root``; raise ChecksumError on any problem."""
+    bad, n = [], 0
+    for name in SUMS_FILES:
+        sums = root / name
+        if not sums.is_file():
+            raise ChecksumError(f"missing {name} in {root}")
+        for digest, rel in read_sums(sums):
+            n += 1
+            f = root / rel
+            if not f.is_file():
+                bad.append(f"{name}: missing {rel}")
+            elif sha256_file(f) != digest:
+                bad.append(f"{name}: mismatch {rel}")
+    if bad:
+        raise ChecksumError(f"{len(bad)} checksum problem(s), e.g. {bad[:5]}")
+    return n
+
+
+def archetype_of(rel: Path) -> str:
+    for part in rel.parts[:-1]:
+        if ARCH_RE.match(part):
+            return part
+    return ""
+
+
+def _is_text(rel: Path) -> bool:
+    return rel.suffix in TEXT_SUFFIXES
+
+
+def collect_labs(files: list[tuple[Path, Path]]) -> dict[tuple[str, str], list[str]]:
+    """(archetype, persona) -> sorted unique old local names ``persona_001_lab_<slug>_<n>_<m>``."""
+    found: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for src, rel in files:
+        if not _is_text(rel):
+            continue
+        arch = archetype_of(rel)
+        for m in LAB_RE.finditer(src.read_text(encoding="utf-8")):
+            found[(arch, m.group(1))].add(m.group(0))
+    return {k: sorted(v) for k, v in found.items()}
+
+
+def build_mapping(labs: dict[tuple[str, str], list[str]]) -> dict[tuple[str, str], str]:
+    """(archetype, old local name) -> new local name."""
+    mapping = {}
+    for (arch, persona), olds in sorted(labs.items()):
+        for k, old in enumerate(olds, 1):
+            mapping[(arch, old)] = f"{persona}_labobs_{k:05d}"
+    return mapping
+
+
+def _drop_clinic_ttl(text: str, retyped: set[str]) -> str:
+    def repl(m: re.Match) -> str:
+        types = re.split(r"\s*,\s*", m.group(3))
+        if not (set(types) & EVENT and set(types) & CLINIC):
+            return m.group(0)
+        retyped.add(m.group(1))
+        kept = [t for t in types if t not in CLINIC]
+        return f"{m.group(1)}{m.group(2)}{', '.join(kept)}"
+    return TYPE_STMT_RE.sub(repl, text)
+
+
+def _drop_clinic_nq(text: str, retyped: set[str]) -> str:
+    lines = text.splitlines(keepends=True)
+    events: set[tuple[str, str]] = set()  # (subject, graph) typed Event
+    parsed = []
+    for ln in lines:
+        parts = ln.split(None, 3)
+        parsed.append(parts)
+        if len(parts) == 4 and parts[1] == NQ_TYPE and parts[2].strip("<>") in {t.strip("<>") for t in EVENT}:
+            events.add((parts[0], parts[3].rsplit(".", 1)[0].strip()))
+    out = []
+    for ln, parts in zip(lines, parsed):
+        if (len(parts) == 4 and parts[1] == NQ_TYPE and parts[2] in CLINIC
+                and (parts[0], parts[3].rsplit(".", 1)[0].strip()) in events):
+            retyped.add(parts[0])
+            continue
+        out.append(ln)
+    return "".join(out)
+
+
+def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], retyped: set[str]) -> tuple[str, int]:
+    arch = archetype_of(rel)
+    n_lab = 0
+
+    def sub(m: re.Match) -> str:
+        nonlocal n_lab
+        n_lab += 1
+        return mapping[(arch, m.group(0))]
+
+    new = LAB_RE.sub(sub, text)
+    if rel.suffix == ".ttl":
+        new = _drop_clinic_ttl(new, retyped)
+    elif rel.suffix == ".nq":
+        new = _drop_clinic_nq(new, retyped)
+    elif rel.suffix in (".json", ".jsonl") and new != text:
+        # Values are ASCII IRIs, so a textual replacement equals parse -> replace -> dump; keep the file layout and
+        # check that the result still parses.
+        if rel.suffix == ".json":
+            json.loads(new)
+        else:
+            for ln in new.splitlines():
+                if ln.strip():
+                    json.loads(ln)
+    return new, n_lab
+
+
+def correct_tree(src: Path, dst: Path, verify: bool = True) -> dict:
+    src, dst = Path(src), Path(dst)
+    if not src.is_dir():
+        raise FileNotFoundError(src)
+    if dst.exists() and any(dst.iterdir()):
+        raise FileExistsError(f"{dst} exists and is not empty (never overwritten)")
+    if verify:
+        verify_sums(src)
+    files = [(p, p.relative_to(src)) for p in sorted(src.rglob("*")) if p.is_file()]
+    labs = collect_labs(files)
+    mapping = build_mapping(labs)
+
+    retyped_nodes: set[tuple[str, str]] = set()
+    lab_tokens = rewritten = 0
+    for p, rel in files:
+        out = dst / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if rel.as_posix() in SUMS_FILES or not _is_text(rel):
+            shutil.copy2(p, out)
+            continue
+        text = p.read_text(encoding="utf-8")
+        local: set[str] = set()
+        new, n = rewrite_text(rel, text, mapping, local)
+        lab_tokens += n
+        retyped_nodes |= {(archetype_of(rel), re.split(r'[/:#]', s.strip('<>'))[-1]) for s in local}
+        if new != text:
+            rewritten += 1
+            out.write_text(new, encoding="utf-8")
+        else:
+            shutil.copy2(p, out)
+
+    # post-conditions (fail fast)
+    for _, rel in files:
+        if _is_text(rel):
+            t = (dst / rel).read_text(encoding="utf-8")
+            if LAB_RE.search(t):
+                raise RuntimeError(f"lab IRI left in {rel}")
+
+    with (dst / "lab_iri_mapping.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["archetype_dir", "old_iri", "new_iri"])
+        for (arch, old), new in sorted(mapping.items()):
+            w.writerow([arch, old, new])
+
+    # regenerate checksums over the same path lists (EVALUATED first: SHA256SUMS lists it)
+    for name in ("EVALUATED-SHA256SUMS", "SHA256SUMS"):
+        s = src / name
+        if s.is_file():
+            lines = [f"{sha256_file(dst / rel)}  {rel}" for _, rel in read_sums(s)]
+            (dst / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    return {"lab_iris_renamed": len(mapping), "appointments_retyped": len(retyped_nodes),
+            "files_rewritten": rewritten}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--src", required=True, type=Path)
+    ap.add_argument("--dst", required=True, type=Path)
+    ap.add_argument("--no-verify", action="store_true", help="skip the SHA256SUMS check of the source")
+    a = ap.parse_args(argv)
+    try:
+        counts = correct_tree(a.src, a.dst, verify=not a.no_verify)
+    except (ChecksumError, FileExistsError, FileNotFoundError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(counts))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

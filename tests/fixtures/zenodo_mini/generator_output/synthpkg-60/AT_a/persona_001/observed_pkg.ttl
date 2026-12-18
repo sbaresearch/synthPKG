@@ -1,0 +1,23 @@
+@prefix data: <https://w3id.org/synthpkg/data/AT_a/> .
+@prefix schema: <https://schema.org/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+data:persona_001_lab_anxiety_0_0 a sosa:Observation ;
+    schema:name "lab anxiety_0_0" .
+
+data:persona_001_lab_anxiety_0_1 a sosa:Observation ;
+    schema:name "lab anxiety_0_1" .
+
+data:persona_001_lab_diabetes_0_0 a sosa:Observation ;
+    schema:name "lab diabetes_0_0" .
+
+data:persona_001_appt_0_0 a schema:Event,
+        schema:MedicalClinic ;
+    schema:location data:persona_001_location_clinic_X .
+
+data:persona_001_appt_0_1 a schema:Event,
+        schema:MedicalClinic ;
+    schema:location data:persona_001_location_clinic_X .
+
+data:persona_001_location_clinic_X a schema:MedicalClinic .
+data:persona_001_email_1 schema:about data:persona_001_appt_0_0 .

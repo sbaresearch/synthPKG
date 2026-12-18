@@ -123,3 +123,18 @@ def test_export_never_touches_siblings(viewer_run, tmp_path):
     export(viewer_run, out)
     assert sibling.read_text(encoding="utf-8") == "keep"
     assert not (out / "stale.txt").exists() and (out / "index.html").is_file()
+
+
+def test_personas_order_and_validation(viewer_run, tmp_path):
+    (pid,) = _pids(viewer_run)
+    export(viewer_run, tmp_path / "o", personas=[pid])
+    assert json.loads((tmp_path / "o/data/index.json").read_text(encoding="utf-8"))["order"] == [pid]
+    with pytest.raises(ValueError, match="unknown: \\['nope'\\]"):
+        export(viewer_run, tmp_path / "bad", personas=[pid, "nope"])
+    with pytest.raises(ValueError, match="omitted"):
+        export(viewer_run, tmp_path / "bad", personas=[])
+
+
+def test_default_index_has_no_order(built):
+    _, out, _ = built
+    assert "order" not in json.loads((out / "data/index.json").read_text(encoding="utf-8"))

@@ -69,7 +69,7 @@ export function createLoader(root, { api, onRun, onPersona, onError }) {
   };
 
   function renderChips() {
-    $("#persona-chips").innerHTML = personasHtml(groupPersonas(personaInfo, $("#persona-filter").value), selected);
+    $("#persona-chips").innerHTML = personasHtml(groupPersonas(personaInfo, $("#persona-filter").value, api.getPersonaOrder()), selected);
     $("#persona-hint").hidden = !(personas.length && !selected);   // "click a persona" only while none is open
   }
   function setSelected(pid) { selected = pid; renderChips(); }

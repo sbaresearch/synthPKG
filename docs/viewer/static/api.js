@@ -44,6 +44,7 @@ export function focusUrl({ node, domain, sources, offset = 0, limit = 50 }) {
   return "/focus?" + q;
 }
 export const statsUrl = (persona) => "/stats?" + new URLSearchParams({ personas: persona, depth: "1" });
+export const getPersonaOrder = () => (staticIndex && staticIndex.order) || null;   // static export only
 export const getStatus = () => staticIndex ? staticIndex.status : get("/status");
 export const getPersonas = () => staticIndex ? staticIndex.personas : get("/personas");
 export const getStats = (persona) => get(staticIndex ? dataUrl(persona, "stats") : statsUrl(persona));

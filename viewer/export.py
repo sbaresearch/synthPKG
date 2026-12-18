@@ -35,8 +35,11 @@ def _get(client: TestClient, url: str):
     return r
 
 
-def export(collection: Path, out: Path) -> dict:
-    """Write the static build of ``collection`` to ``out`` (replacing ``out`` itself, nothing around it)."""
+def export(collection: Path, out: Path, personas: list[str] | None = None) -> dict:
+    """Write the static build of ``collection`` to ``out`` (replacing ``out`` itself, nothing around it).
+
+    ``personas`` (optional) fixes the order the static viewer lists them in: it must name every persona of the
+    collection exactly once. It is written as ``order`` in index.json; without it the viewer sorts as usual."""
     collection, out = Path(collection).resolve(), Path(out).resolve()
     if out == collection or out in collection.parents:
         raise ValueError(f"--out {out} would overwrite the collection {collection}")
@@ -45,16 +48,21 @@ def export(collection: Path, out: Path) -> dict:
     if r.status_code != 200:
         raise RuntimeError(f"cannot open {collection}: {r.status_code} {r.text}")
     pids = r.json()["personas"]
+    if personas is not None:
+        unknown, missing = sorted(set(personas) - set(pids)), sorted(set(pids) - set(personas))
+        if unknown or missing or len(set(personas)) != len(personas):
+            raise ValueError(f"--personas must list every persona of the collection exactly once (unknown: {unknown}, omitted: {missing}, duplicates: {len(personas) != len(set(personas))})")
+        pids = list(personas)
     run = open_run(collection)
 
     files: dict[str, bytes] = {}
-    personas, warnings, statuses = [], {}, []
+    infos, warnings, statuses = [], {}, []
     for pid in pids:
         r = client.post(f"/run/persona/{pid}")
         if r.status_code != 200:
             raise RuntimeError(f"cannot load persona {pid}: {r.status_code} {r.text}")
         warnings[pid] = r.json()["warnings"]
-        personas += _get(client, "/personas").json()
+        infos += _get(client, "/personas").json()
         statuses.append(_get(client, "/status").json())
         base = f"data/{pid}/"
         files[base + "card.json"] = _dump(_get(client, f"/persona/{pid}/card").json())
@@ -73,7 +81,10 @@ def export(collection: Path, out: Path) -> dict:
         files[base + "graph.json"] = _dump(export_graph(load_persona(run, pid), pid))
     if any(s != statuses[0] for s in statuses):
         raise RuntimeError("personas disagree on /status; the static build has one status")
-    files["data/index.json"] = _dump({"personas": personas, "status": statuses[0], "warnings": warnings})
+    index = {"personas": infos, "status": statuses[0], "warnings": warnings}
+    if personas is not None:
+        index["order"] = pids
+    files["data/index.json"] = _dump(index)
 
     if out.exists():
         if any(out.iterdir()) and not (out / "data/index.json").is_file():
@@ -93,8 +104,10 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="python -m viewer.export", description=__doc__.splitlines()[0])
     ap.add_argument("--collection", required=True, type=Path, help="collection or run folder, e.g. collections/synthpkg-2")
     ap.add_argument("--out", required=True, type=Path, help="folder to (re)write, e.g. docs/viewer")
+    ap.add_argument("--personas", type=lambda v: [x.strip() for x in v.split(",") if x.strip()],
+                    help="comma-separated persona ids: the order the static viewer lists them in (must name all of them)")
     args = ap.parse_args(argv)
-    s = export(args.collection, args.out)
+    s = export(args.collection, args.out, args.personas)
     print(f"{s['personas']} personas, {s['files']} files, {s['bytes'] / 1e6:.1f} MB -> {args.out}")
 
 

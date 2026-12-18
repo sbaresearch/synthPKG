@@ -90,4 +90,4 @@ label to the ontology title.
 
 ## Static viewer
 
-`docs/viewer/` is the GitHub Pages copy of the viewer for SynthPKG-2. Re-run `python -m viewer.export --collection collections/synthpkg-2 --out docs/viewer` and commit the result whenever SynthPKG-2 or `viewer/static` changes.
+`docs/viewer/` is the GitHub Pages copy of the viewer for SynthPKG-2. Re-run `python -m viewer.export --collection collections/synthpkg-2 --out docs/viewer --personas AT_student,AT_frequent_traveler` and commit the result whenever SynthPKG-2 or `viewer/static` changes.

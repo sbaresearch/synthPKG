@@ -881,15 +881,15 @@ synthpkg:crossPersonaLink synthpkg:emittedBy "network"^^xsd:string .
 
 <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab> synthpkg:sourceProjection "health"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_depression_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00001> synthpkg:sourceProjection "health"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00002> synthpkg:sourceProjection "health"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_diabetes_1_0> synthpkg:sourceProjection "health"^^xsd:string .
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00003> synthpkg:sourceProjection "health"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_0_0> synthpkg:sourceProjection "health"^^xsd:string .
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00004> synthpkg:sourceProjection "health"^^xsd:string .
 
-<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_lab_hypertension_1_0> synthpkg:sourceProjection "health"^^xsd:string .
+<https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_labobs_00005> synthpkg:sourceProjection "health"^^xsd:string .
 
 <https://w3id.org/synthpkg/data/AT_frequent_traveler/persona_001_life_event_0> synthpkg:sourceProjection "core"^^xsd:string .
 

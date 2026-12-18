@@ -4089,35 +4089,35 @@ data:persona_001_interest_1 synthpkg:sourceProjection "core"^^xsd:string .
 
 data:persona_001_lab synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_0 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00001 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_1 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00002 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_2 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00003 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_3 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00004 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_4 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00005 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_0_0 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00006 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_0_1 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00007 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_0_2 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00008 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_0_3 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00009 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_0_4 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00010 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_1_0 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00011 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_1_1 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00012 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_1_2 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00013 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_1_3 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00014 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_lab_hypertension_1_4 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_labobs_00015 synthpkg:sourceProjection "health"^^xsd:string .
 
 data:persona_001_life_event_0 synthpkg:sourceProjection "core"^^xsd:string .
 

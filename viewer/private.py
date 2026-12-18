@@ -144,7 +144,12 @@ def _life_event(store, g, node) -> dict | None:
     own = store._label(node)
     kind = _str(_first(g, node, PRIVPKG.lifeEventType))
     day = _str(_first(g, node, PRIVPKG.lifeEventDate))
-    parts = [kind.replace("_", " ").capitalize() if kind else None, iso_day(day) or day]
+    if kind == "condition_onset":
+        cond = _str(_first(g, node, PRIVPKG.onsetCondition))
+        what = f"Health condition began: {cond}" if cond else "Health condition began"
+    else:
+        what = kind.replace("_", " ").capitalize() if kind else None
+    parts = [what, iso_day(day) or day]
     detail = " \u00b7 ".join(p for p in parts if p) or None
     if own is None and detail is None:
         return None

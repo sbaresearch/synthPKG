@@ -79,7 +79,16 @@ def test_life_events_show_only_real_information(store, tmp_path):
     private.write_text(_LIFE_EVENT_TTL)
     s = GraphStore.from_paths(StorePaths(observed=store.paths.observed, private=private))
     items = [i for grp in private_knowledge(s, "persona_001") if grp["group"] == "Other" for i in grp["items"]]
-    assert items == [{"label": "Life event", "detail": "Condition onset · 2024-11-15", "since": None}]
+    assert items == [{"label": "Life event", "detail": "Health condition began · 2024-11-15", "since": None}]
+
+
+def test_condition_onset_event_names_the_condition(store, tmp_path):
+    private = tmp_path / "private_truth.ttl"
+    private.write_text(_LIFE_EVENT_TTL.replace(
+        'synthpkg:lifeEventType "condition_onset" ;', 'synthpkg:lifeEventType "condition_onset" ; synthpkg:onsetCondition "insomnia" ;'))
+    s = GraphStore.from_paths(StorePaths(observed=store.paths.observed, private=private))
+    items = [i for grp in private_knowledge(s, "persona_001") if grp["group"] == "Other" for i in grp["items"]]
+    assert items[0]["detail"] == "Health condition began: insomnia · 2024-11-15"
 
 
 def test_life_event_without_information_leaves_no_group(store, tmp_path):

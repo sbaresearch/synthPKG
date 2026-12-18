@@ -55,7 +55,7 @@ def test_old_vendor_files_gone(client, name):
 def test_page_loads_main_module_versioned(client):
     html = client.get("/").text
     digest = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(STATIC.glob("*.js")))).hexdigest()[:12]
-    assert f'<script type="module" src="/static/main.js?v={digest}"></script>' in html
+    assert f'<script type="module" src="static/main.js?v={digest}"></script>' in html
     assert client.get(f"/static/main.js?v={digest}").status_code == 200
 
 
@@ -229,8 +229,8 @@ def test_leaflet_vendored(client, name, min_size):
 
 def test_leaflet_loaded_before_main_and_tiles_only_in_map_js(client):
     html = client.get("/").text
-    assert '<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">' in html
-    assert html.index('src="/static/vendor/leaflet/leaflet.js"') < html.index('src="/static/main.js')
+    assert '<link rel="stylesheet" href="static/vendor/leaflet/leaflet.css">' in html
+    assert html.index('src="static/vendor/leaflet/leaflet.js"') < html.index('src="static/main.js')
     assert "tile.openstreetmap.org" not in html
     assert "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in (STATIC / "map.js").read_text()
     assert "leaflet 1.9.4" in (STATIC / "vendor" / "VERSIONS.txt").read_text()
@@ -244,8 +244,8 @@ def test_uplot_vendored(client, name, min_size):
 
 def test_uplot_loaded_before_main(client):
     html = client.get("/").text
-    assert '<link rel="stylesheet" href="/static/vendor/uplot/uPlot.min.css">' in html
-    assert html.index('src="/static/vendor/uplot/uPlot.iife.min.js"') < html.index('src="/static/main.js')
+    assert '<link rel="stylesheet" href="static/vendor/uplot/uPlot.min.css">' in html
+    assert html.index('src="static/vendor/uplot/uPlot.iife.min.js"') < html.index('src="static/main.js')
     assert "uplot 1.6.31" in (STATIC / "vendor" / "VERSIONS.txt").read_text()
 
 

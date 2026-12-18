@@ -28,6 +28,7 @@ export function timelineUrl({ persona, from, to }) {
   return "/timeline?" + q;
 }
 export const getTimeline = (persona) => get(timelineUrl({ persona }));
+export const portraitUrl = (id) => `portrait/${id}`;
 
 /* the analysis endpoints share one shape: ?persona=&sources= */
 export function viewUrl(path, persona, sources) {

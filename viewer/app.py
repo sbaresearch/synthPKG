@@ -203,7 +203,7 @@ def create_app(out_dir: Path | None = None, *, suggested_path: str | None = None
         # Version the entry module by the content of every module so a stale cached script never matches.
         html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
         digest = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(STATIC_DIR.glob("*.js")))).hexdigest()[:12]
-        html = html.replace('src="/static/main.js"', f'src="/static/main.js?v={digest}"')
+        html = html.replace('src="static/main.js"', f'src="static/main.js?v={digest}"')
         return HTMLResponse(html)
 
     @app.get("/personas")

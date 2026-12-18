@@ -3,7 +3,7 @@
   "wall_s": 545,
   "personas": 60,
   "jobs": 12,
-  "source": "last full Core writer-LLM run (data-freeze-3, run 1: 60 groups in 12 parallel jobs, 59 built + 1 re-run later); later builds regenerate only changed stories"
+  "source": "SynthPKG-60 writer run: 60 personas in 12 parallel jobs"
  },
  "core_rebuild": {
   "wall_s": 2799.7,

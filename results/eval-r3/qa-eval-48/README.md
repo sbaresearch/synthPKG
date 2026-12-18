@@ -235,9 +235,9 @@ The generator defines the question and query templates in `privpkg/generator/qa_
 |---|---|
 | `templates.json` | All nine question templates and reference SPARQL templates from the generator. The strings follow Python’s `str.format` syntax. Use the persona IRI for `pid` and an escaped, quoted SPARQL string for `arg`. |
 | `question-results.json` | All 214 paired records with persona, question ID, template ID, reference answer, F1, exact match and failure flags for each setting. |
-| `summary.json` | Overall and per-template scores (unrounded mean F1 and exact-match counts). |
+| `summary.json` | Overall and per-template scores (unrounded mean F1 and further counts). |
 | `tutorial-examples.json` | One populated question, reference query and verified answer per template from SynthPKG-2. |
-| `verify.py` | Python 3 script that recalculates both tables without network access or model calls. |
+| `verify.py` | Python 3 script that recalculates the overall, per-template and single-/cross-domain scores without network access or model calls. |
 | `question-files.sha256` | Checksums for the 48 evaluated persona question files, taken from `EVALUATED-SHA256SUMS`. |
 
 Run the following command from the repository root to compare all 214 records with the original saved runs in `results/eval-r3/` (`qa_results.json` and `qa_sample.json`).

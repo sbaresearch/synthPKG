@@ -4,7 +4,7 @@
     python scripts/download_core.py [--out data] [--sha256 HEX] [--url URL]
 
 One tarball: the full dataset (all graphs and generator outputs per persona, plus the synthpkg-60-alias
-view), the benchmark metadata (QA, ER gold, splits, incomplete variants, domain subsets) and the LLM
+view), the benchmark metadata (QA questions, ER gold and further benchmark files) and the LLM
 narrative cache. private_truth/benchmark_annotations are the withheld answers: a system under test must
 only be given observed_pkg + background_kg. SynthPKG-2 is not on the Zenodo record; it is in the GitHub repository
 (collections/synthpkg-2/).

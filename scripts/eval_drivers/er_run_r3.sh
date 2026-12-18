@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ER on SynthPKG-60 v1.0: the harder ER setting (ER_HARD=1) and the masked setting (ER_HARD=1 ER_MASK=1; a standard
-# setting is also run). Modes: dry | run | agg. Resumable (per-persona result files, prompt-keyed LLM cache).
+# setting is also run and is not reported in the paper). Modes: dry | run | agg. Resumable (per-persona result files, prompt-keyed LLM cache).
 # Run from the repo root: scripts/eval_drivers/er_run_r3.sh run
 set -u
 MODE="${1:-run}"; PAR="${ER_PAR:-4}"

@@ -96,7 +96,7 @@ def enrich(rows, root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", type=Path, help="Directory with qa_results.json and qa_sample.json")
     parser.add_argument("--dataset", type=Path, help="Extracted dataset directory containing benchmark/qa/")
     parser.add_argument("--out", type=Path, help="New file for the optional questions with populated slots")

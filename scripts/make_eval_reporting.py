@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""EQ2 reporting ("What can researchers do with the resource?"): out/eval-reporting.md and the rows of tables/eq2.tex.
+"""Evaluation reporting summary: writes out/eval-reporting.md.
 
     python scripts/make_eval_reporting.py [--eval out/eval-r3] [--results out/eval-r3/results] [--out out/eval-reporting.md]
 
-Reads er_hard_results.json (headline "harder ER setting"), er_hard_mask_results.json (masked neighbour labels),
-qa_results.json and results/privacy.json. Per task and split (all personas / test personas): n, metric with its 95% CI,
-config id; the exact model configurations are listed once per config id. ``eq2_rows`` / ``eq2_table`` are also used by
-scripts/make_paper_numbers.py (the paper's tables/eq2.tex).
+Reads er_hard_results.json (ER with name variants and homonyms), er_hard_mask_results.json (masked neighbour labels),
+qa_results.json and results/privacy.json. Per task and split (all personas / test personas): n, metric with its 95% CI, config id; the exact model
+configurations are listed once per config id.
 """
 from __future__ import annotations
 

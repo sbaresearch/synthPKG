@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""Health inference per withheld category over all 60 personas: the CQ6 rule (conditions from observed medications),
-reported as recall and precision.
+"""Health inference (medication rule, CQ7 in the paper) over all 60 personas: conditions inferred from observed
+medications, reported as recall and precision.
 
     python scripts/privacy_split_report.py <collection dir> --sq out/eval-r3/results/semantic_quality.json \
         --sq-key synthpkg-60 --out out/eval-r3/results/privacy.json
-
-The report also contains further per-category measures (explicit textual disclosure, OWL leakage, a home-distance
-baseline; an optional ``--qa`` result file adds LLM answerers) that the paper does not use.
-"Explicit" counts verbatim *mentions of the term* in observed prose (``withheld_evidence_report.PROSE_PREDICATES``;
-structural literals such as enum values are skipped), the main number; ``explicit_any_literal`` is the all-literal count.
-A mention is not proof of disclosure. Prose-verbatim and non-verbatim facts partition every category. Proportions carry
-95 % Clopper-Pearson intervals over facts and a persona-level cluster bootstrap interval (resample personas, 2000 draws,
-seed 0); ``ci_main`` is the bootstrap one when some persona holds more than one fact of the category (for an
-all-or-nothing count: Clopper-Pearson over the personas holding a fact), else Clopper-Pearson over facts. OWL cells always use Clopper-Pearson (a bootstrap of an all-zero count is degenerate).
 """
 from __future__ import annotations
 
@@ -188,7 +179,7 @@ def main(argv=None) -> int:
     ap.add_argument("collection", type=Path)
     ap.add_argument("--sq", type=Path, required=True, help="semantic_quality.json")
     ap.add_argument("--sq-key", help="collection key in the sq file (default: the collection directory name)")
-    ap.add_argument("--qa", type=Path, help="qa_results.json for the LLM privacy-inference level (optional)")
+    ap.add_argument("--qa", type=Path, help="optional extra input (not used for the paper's numbers)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     sq = json.loads(a.sq.read_text())[a.sq_key or a.collection.name]

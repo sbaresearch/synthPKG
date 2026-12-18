@@ -192,7 +192,7 @@ mkdir -p out/eval
 | Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `python -m experiments.eswc.coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
 | Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first, or pass the saved `results/eval-r3/results/semantic_quality.json` as `--sq` instead of running `semantic_quality --full`; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` |
 | SynthPKG-2 offline rebuild, identical hashes | `make reproduce` (see Datasets) |
-| ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `bash scripts/eval_drivers/er_run_r3.sh run`, then `agg` (needs `AZURE_API_KEY`; not bit-exact) |
+| ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `bash scripts/eval_drivers/er_run_r3.sh run` (aggregates at the end; `agg` re-aggregates; needs `AZURE_API_KEY`; not bit-exact) |
 
 The saved ER, privacy and quality outputs of the paper runs are in `results/eval-r3/`, so these numbers can also be read without re-running. `er_run_r3.sh` reads the archive from `out/eval-r3/data/synthpkg-60-v1.0` (`python scripts/download_core.py --out out/eval-r3/data`) and a list of the 60 persona keys in `out/eval-r3/keys.txt`:
 
@@ -201,7 +201,7 @@ mkdir -p out/eval-r3
 (cd out/eval-r3/data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
 ```
 
-To regenerate every paper macro and table (including cost) from the shipped results, copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
+To regenerate every paper macro and table (including cost) from the shipped results (the command also writes some tables the paper does not use), copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
 
 ```bash
 mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/

@@ -10,7 +10,7 @@ qa_gate.json, audits.json, withheld_evidence.json from scripts/withheld_evidence
 (scripts/privacy_split_report.py) and privacy_inference.json from scripts/privacy_inference_report.py).
 The ER/QA result files of the evaluation run live in ``out/eval-r3/``; ``--collect-eval out/eval-r3`` copies them into
 ``--data`` (er_results, er_hard_results, er_hard_mask_results, qa_results, qa_extra) before the macros are built.
-EQ1 also needs four files that no evaluation driver writes; ``--prepare-eq1`` (re-runnable) creates the first three in
+The ontology and QA-gate numbers also need four files that no evaluation driver writes; ``--prepare-eq1`` (re-runnable) creates the first three in
 ``--data``: qa_gate.json / qa_gate_mini.json (``scripts/eval_drivers/qa_gate_summary.py`` over collections/synthpkg-60 and
 -2), blind_gold_t45_48.json (a copy of ``--blind-gold``, the output of
 ``python -m experiments.eswc.qa_gold_check --only t45,t46,t47,t48``). The fourth, reproduce.log, is a one-off run that
@@ -851,9 +851,6 @@ def main() -> None:
         (tdir / "er_hard_paper.tex").write_text(er_table(er_hard))
     if er_mask:
         (tdir / "er_hard_mask_paper.tex").write_text(er_table(er_mask))
-    if er_hard and er_mask and pr:
-        from scripts.make_eval_reporting import eq2_rows, eq2_table
-        (tdir / "eq2.tex").write_text(eq2_table(eq2_rows(er_hard, er_mask, qa, pr)))
     if "privacy_inference" in qa:
         (tdir / "privacy_inference.tex").write_text(pi_table(qa))
     (tdir / "qa.tex").write_text(qa_table(qa))

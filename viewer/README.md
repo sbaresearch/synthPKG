@@ -18,6 +18,11 @@ they go, who do they talk to, what is sensitive) and an auditor (is the generate
   instants, count bubbles where ticks crowd. Wheel to zoom (whole span to one day), drag to pan, click an
   item to focus it in the Graph tab.
 
+## Online copy
+
+A read-only static copy of SynthPKG-2 (both personas, no Load or Run controls) is published at
+<https://sbaresearch.github.io/synthPKG/viewer/>. It is generated from this viewer by `python -m viewer.export`; the full viewer runs locally.
+
 ## Run locally
 
     pip install -e ".[viewer]"   # includes pyshacl

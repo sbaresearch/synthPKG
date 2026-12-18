@@ -1,5 +1,6 @@
 /* Side panel: persona list, filters, stats table, selected node. DOM access only inside functions. */
 import { colorOf, esc, displayLabel, mapLinkHtml } from "./graph.js";
+import { portraitUrl } from "./api.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -74,7 +75,7 @@ export function profileHtml(p) {
   const home = p.home ? [p.home.city, p.home.country].filter(Boolean).join(", ") : null;
   const rows = [["Sex", p.sex], ["Archetype", p.archetype], ["Birthday", formatBirth(p.birth)], ["Home", home]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-  const img = p.portrait ? `<img class="portrait" src="${esc(p.portrait)}" alt="">` : "";
+  const img = p.portrait ? `<img class="portrait" src="${esc(portraitUrl(p.id))}" alt="">` : "";
   return `${img}<h2 class="profile-name">${esc(p.name)}</h2><dl>${rows}</dl>`;
 }
 export function renderProfile(p) { $("#profile-body").innerHTML = profileHtml(p); $("#profile").hidden = false; }

@@ -37,9 +37,9 @@ def test_portrait_route_rejects_traversal(client):
 
 def test_panel_renders_img():
     got = run_js("""
-out([P.profileHtml({name: "X", portrait: "/portrait/persona_001", private_fields: [], hubs: []}),
+out([P.profileHtml({id: "persona_001", name: "X", portrait: "/portrait/persona_001", private_fields: [], hubs: []}),
      P.profileHtml({name: "X", portrait: null, private_fields: [], hubs: []})]);
 """, P="panel.js")
-    assert '<img class="portrait" src="/portrait/persona_001"' in got[0]
+    assert '<img class="portrait" src="portrait/persona_001"' in got[0]   # relative: the server's "/portrait/.." would 404 under a sub-path
     assert got[0].index("<img") < got[0].index("<h2")
     assert "portrait" not in got[1]

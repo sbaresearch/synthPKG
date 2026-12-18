@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKG viewer</title>
+<link rel="stylesheet" href="static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="static/vendor/uplot/uPlot.min.css">
+<style>
+  /* ---- tokens: 4/8/12/16 spacing, 13px UI font, one accent, 6px radii ---- */
+  :root {
+    --bg:#ffffff; --fg:#1f2328; --fg-2:#4b5563; --muted:#8a919a;
+    --panel:#dfe3e9; --card:#ffffff; --line:#e4e7eb; --line-strong:#cfd4da;
+    --ok:#2e8b57; --ok-weak:#e6f4ec; --danger:#d9a3ad;
+    --accent:#2563eb; --accent-hover:#1d4ed8; --accent-weak:#e8efff;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --r:6px;
+    --font:system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; font:13px/1.45 var(--font); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+  #app { display:grid; grid-template-columns:340px 1fr; height:100%; }
+  #graph { position:relative; background:var(--bg); display:flex; flex-direction:column; min-width:0; }
+  #tabs { display:flex; gap:var(--s1); padding:var(--s2) var(--s3) 0; border-bottom:1px solid var(--line); background:var(--bg); }
+  #tabs .tab { font:inherit; font-size:12.5px; font-weight:500; padding:6px 12px; border:1px solid transparent; border-bottom:0;
+               border-radius:var(--r) var(--r) 0 0; background:none; color:var(--fg-2); cursor:pointer; margin-bottom:-1px; }
+  #tabs .tab.active { background:var(--bg); border-color:var(--line); color:var(--fg); }
+  .tab-count { color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+  #views { position:relative; flex:1 1 auto; min-height:0; }
+  #canvas, #timeline { position:absolute; inset:0; }
+  [hidden] { display: none !important; }   /* the hidden attribute must beat .btn and other display rules */
+  #graph-overlays { position:absolute; right:var(--s3); top:var(--s3); bottom:var(--s3); z-index:5; display:flex; flex-direction:column; align-items:flex-end; gap:var(--s2);
+                    max-width:calc(100% - 2*var(--s3)); pointer-events:none; }
+  #graph-overlays > * { pointer-events:auto; }
+  #graph-toolbar { flex:0 0 auto; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; gap:var(--s1);
+                   padding:var(--s2); background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r); box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  #graph-toolbar .btn { white-space:nowrap; }
+  #graph-toolbar .btn:hover { background:var(--accent-weak); border-color:var(--accent); color:var(--accent); }
+  #graph-toolbar .ico { display:inline-block; width:1.2em; text-align:center; }
+  #filters-panel { flex:0 1 auto; min-height:0; width:240px; max-width:100%; display:flex; flex-direction:column;
+                   background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r); box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  #filters-panel .filters-head { display:flex; justify-content:space-between; align-items:center; width:100%; padding:var(--s2); font:inherit; background:none; border:0; color:inherit; cursor:pointer; }
+  #filters-panel .chev { color:var(--muted); transition:transform .15s; }
+  #filters-panel.collapsed .chev { transform:rotate(-90deg); }
+  #filters-body { padding:0 var(--s2) var(--s2); overflow-y:auto; min-height:0; }
+  #filters-panel.collapsed #filters-body { display:none; }
+  #canvas[hidden], #timeline[hidden] { display:none; }
+  #timeline { overflow:hidden; }
+  #timeline canvas { display:block; }
+  #timeline .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #ccc; padding:4px 6px; font-size:12px;
+                   max-width:320px; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+  #timeline .tip[hidden], #timeline .pop[hidden] { display:none; }
+  #persona { position:absolute; inset:0; overflow:auto; padding:var(--s3) var(--s4); }
+  #persona .card-head { display:flex; gap:var(--s4); align-items:center; margin:0 0 var(--s4); }
+  #persona .card-name { font-size:18px; font-weight:650; margin:0 0 var(--s1); }
+  #persona .portrait { width:96px; height:96px; border-radius:12px; object-fit:cover; flex:none; }
+  #persona .portrait.placeholder { display:flex; align-items:center; justify-content:center; background:var(--accent-weak); color:var(--accent); font-size:28px; font-weight:600; }
+  #persona .card-sec { margin:0 0 var(--s4); }
+  #persona .two { display:grid; grid-template-columns:1fr 1fr; gap:0 var(--s4); }
+  #persona h4 { margin:var(--s2) 0 var(--s1); font-size:12px; color:var(--fg-2); }
+  #persona p { margin:0 0 var(--s2); }
+  #persona ul { margin:0; padding-left:var(--s4); }
+  #persona ul.plain { list-style:none; padding:0; }
+  #persona ul.plain li { margin:0 0 var(--s1); }
+  #persona .badge { display:inline-block; min-width:22px; text-align:center; font-size:11px; border-radius:var(--r); background:var(--accent-weak); color:var(--accent); padding:0 var(--s1); }
+  #persona .empty { text-align:center; margin-top:20vh; font-size:13px; }
+  #persona .chips { display:flex; flex-wrap:wrap; gap:var(--s1); }
+  #persona .chip { opacity:calc(0.45 + 0.55 * var(--strength, 1)); cursor:default; }
+  #persona .chip.like { background:var(--ok-weak); color:var(--ok); border-color:var(--ok); }
+  #persona .chip.dislike { background:var(--panel); color:var(--muted); }
+  #persona .chip.prefers { background:var(--accent-weak); color:var(--fg-2); }
+  #persona .trait { display:grid; grid-template-columns:150px auto 1fr; gap:var(--s3); align-items:center; margin:0 0 var(--s1); }
+  .meter { display:inline-flex; gap:2px; }
+  .meter i { width:10px; height:10px; border-radius:2px; background:var(--line-strong); }
+  .meter i.on { background:var(--accent); }
+  #persona .level { display:grid; grid-template-columns:150px 200px; gap:var(--s3); align-items:center; margin:0 0 var(--s1); }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--accent); }
+  #persona .private { margin:0 0 var(--s4); padding-left:var(--s3); border-left:3px solid var(--danger); }
+  #persona .private .card { padding:var(--s2) var(--s3); margin:0 0 var(--s2); }
+  #persona .private .lock { margin-right:var(--s1); }
+  #persona .since { color:var(--muted); font-size:11.5px; margin-left:var(--s1); }
+  #map, #analysis { position:absolute; inset:0; }
+  #map[hidden], #analysis[hidden] { display:none; }
+  #map { display:grid; grid-template-columns:1fr 260px; }
+  #map-canvas { position:relative; min-width:0; min-height:0; }
+  #map-side { overflow:auto; padding:var(--s3); border-left:1px solid var(--line); font-size:12px; }
+  #analysis { overflow:auto; padding:var(--s3) var(--s4); }
+  .analysis-bar { display:flex; gap:var(--s2); align-items:center; margin-bottom:var(--s3); max-width:420px; }
+  .analysis-bar label { color:var(--muted); font-size:12px; white-space:nowrap; }
+  table.grid { border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; margin:0 0 var(--s3); }
+  table.grid th, table.grid td { padding:3px var(--s2); border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  table.grid th:first-child, table.grid td:first-child { text-align:left; }
+  table.grid th { color:var(--fg-2); font-weight:600; background:var(--panel); position:sticky; top:0; }
+  table.grid th[data-sort] { cursor:pointer; }
+  table.grid tr[data-id] { cursor:pointer; }
+  table.grid tr[data-id]:hover td { background:var(--accent-weak); }
+  .sensors-tip { min-height:1.4em; margin:var(--s2) 0; }
+  .rhythm-row { margin:0 0 var(--s4); }
+  .rhythm-bars { display:flex; gap:6px; align-items:flex-end; height:84px; }
+  .rhythm-bar { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:32px; height:84px; font-size:10.5px; color:var(--muted); }
+  .rhythm-bar span { display:block; width:22px; background:#2563eb; border-radius:2px 2px 0 0; }
+  .rhythm-bar em { font-style:normal; }
+  .chip { display:inline-block; padding:0 6px; border-radius:8px; color:#fff; font-size:11px; }
+  table.grid tr.cross td { background:#fff7ed; }
+  table.grid.exposure-table td { white-space:normal; text-align:left; vertical-align:top; max-width:360px; overflow-wrap:anywhere; }
+  .odd-empty { color:var(--muted); }
+  #timeline .pop { position:absolute; z-index:2; width:250px; background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r);
+                   padding:var(--s1); box-shadow:0 4px 12px rgba(0,0,0,.15); display:flex; flex-direction:column; max-height:240px; overflow:auto; }
+  #timeline .pop button { flex:none; font:inherit; font-size:12px; text-align:left; background:none; border:0; border-radius:4px; padding:4px var(--s2);
+                          color:var(--fg); cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #timeline .pop button:hover { background:var(--panel); }
+
+  /* ---- sidebar: scrolls on its own, thin scrollbar ---- */
+  aside { display:flex; flex-direction:column; gap:var(--s3); padding:0 var(--s3) var(--s4); overflow-y:auto; overflow-x:hidden;
+          border-right:1px solid var(--line-strong); background:var(--panel); box-shadow:2px 0 10px rgba(0,0,0,.10); position:relative; z-index:2; scrollbar-width:thin; scrollbar-color:#c9ced5 transparent; }
+  aside::-webkit-scrollbar { width:8px; }
+  aside::-webkit-scrollbar-thumb { background:#c9ced5; border-radius:8px; border:2px solid var(--panel); }
+  aside::-webkit-scrollbar-track { background:transparent; }
+
+  /* header */
+  .hdr { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:var(--s2);
+         margin:0 calc(-1 * var(--s3)); padding:var(--s3) var(--s3) var(--s2); background:var(--panel);
+         border-bottom:1px solid var(--line); }
+  .hdr-title { font-size:14px; font-weight:650; letter-spacing:-0.01em; line-height:1.2; }
+  .hdr-meta { font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; min-height:1.2em; }
+
+  /* sections */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:var(--s3); box-shadow:0 1px 2px rgba(16,24,40,.03); }
+  .sec-title, legend { font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+  .sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s2); margin:0 0 var(--s2); }
+  .sec-head .sec-title { margin:0; min-width:0; }
+  .sec-head .run-name { display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; text-transform:none; letter-spacing:0; font-weight:600; font-size:12px; color:var(--fg); }
+  .sec-title .hint { display:block; margin-top:1px; }
+  .hint { font-weight:500; letter-spacing:0; text-transform:none; color:var(--muted); font-size:11px; }
+  fieldset { border:0; margin:0; padding:0; min-width:0; }
+  legend { float:left; width:100%; padding:0; margin:0 0 var(--s2); display:flex; align-items:baseline; justify-content:space-between; gap:var(--s2); }
+  legend .sub { margin-left:var(--s1); }
+  .sel { display:inline-flex; gap:var(--s1); align-items:baseline; letter-spacing:0; text-transform:none; }
+  .sel .sep { color:var(--line-strong); }
+  #sources { margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line); }
+  #domains { display:grid; grid-template-columns:1fr 1fr; gap:1px var(--s2); }
+  #domains > legend { grid-column:1 / -1; }
+
+  /* checkbox rows (filled by panel.js) */
+  label.row { display:flex; gap:var(--s2); align-items:center; padding:3px var(--s1); margin:0; border-radius:4px; cursor:pointer; user-select:none;
+              white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--fg); }
+  label.row:hover { background:var(--panel); }
+  label.row input { margin:0; width:14px; height:14px; flex:0 0 14px; accent-color:var(--accent); }
+  label.row[hidden] { display:none; }   /* the hidden attribute alone loses to display:flex */
+  .swatch { width:10px; height:10px; border-radius:50%; display:inline-block; flex:0 0 10px; vertical-align:-1px;
+            box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); }
+
+  /* controls */
+  .input { width:100%; font:inherit; font-size:13px; padding:6px var(--s2); color:var(--fg); background:var(--card);
+           border:1px solid var(--line-strong); border-radius:var(--r); outline:none; transition:border-color .12s, box-shadow .12s; }
+  .input::placeholder { color:var(--muted); }
+  .input:focus, .input:focus-visible { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-weak); }
+  select.input[size] { height:168px; padding:var(--s1); margin:var(--s2) 0; scrollbar-width:thin; }
+  select.input option { padding:4px 6px; border-radius:4px; }
+  select.input option:checked { background:linear-gradient(var(--accent-weak), var(--accent-weak)); color:var(--fg); }
+  .field { position:relative; }
+  .field .count { position:absolute; right:var(--s2); top:50%; transform:translateY(-50%); font-size:11px; color:var(--muted);
+                  font-variant-numeric:tabular-nums; pointer-events:none; }
+  .field:has(.count:not(:empty)) .input { padding-right:88px; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; font:inherit; font-size:12.5px; font-weight:500; line-height:1;
+         padding:7px 10px; margin:0; color:var(--fg); background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r);
+         cursor:pointer; box-shadow:0 1px 2px rgba(16,24,40,.05); transition:background .12s, border-color .12s; }
+  .btn:hover { background:var(--panel); border-color:#b8bfc7; }
+  .btn:active { background:#eef0f3; }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn-primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+  .btn-primary:active { background:#1e40af; }
+  .btn-icon { width:28px; height:28px; padding:0; color:var(--fg-2); background:transparent; border-color:transparent; box-shadow:none; }
+  .btn-icon:hover { background:#e9ecf0; color:var(--fg); border-color:transparent; }
+  .btn-row { display:flex; gap:var(--s2); margin-bottom:var(--s2); }
+  .btn-row .btn { flex:1; }
+  .link { font:inherit; font-size:11.5px; font-weight:500; color:var(--accent); background:none; border:0; padding:0; margin:0; cursor:pointer;
+          letter-spacing:0; text-transform:none; }
+  .link:hover { text-decoration:underline; }
+  .link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:2px; }
+  .links { display:flex; gap:var(--s2); align-items:baseline; }
+  .links .sep { color:var(--line-strong); }
+  .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+  /* notices */
+  .pref-row { margin:0 0 var(--s2); }
+  .pref-row summary { cursor:pointer; }
+  .pref-actions { margin:var(--s2) 0 0 16px; padding:0; }
+  .notice { margin:0 0 var(--s2); padding:var(--s2) 10px; font-size:12px; line-height:1.4; border-radius:var(--r); border:1px solid; }
+  #provenance-banner { color:#92400e; background:#fffbeb; border-color:#fde68a; }
+  #warn { display:none; color:#991b1b; background:#fef2f2; border-color:#fecaca; margin:0; }
+
+  #profile[hidden] { display:none; }
+  #profile .profile-name { font-size:15px; font-weight:650; margin:0 0 var(--s2); }
+  #profile .portrait { display:block; max-width:160px; border-radius:12px; margin:0 0 var(--s2); }
+  #profile dl { display:grid; grid-template-columns:auto 1fr; gap:2px var(--s3); margin:0; font-size:12.5px; }
+  #profile dt { color:var(--muted); }
+  #profile dd { margin:0; }
+
+  /* stats */
+  #count { font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #stats { isolation:isolate; overflow:auto; max-height:280px; border:1px solid var(--line); border-radius:var(--r); scrollbar-width:thin; }
+  #stats:empty { display:none; }
+  #stats table { border-collapse:separate; border-spacing:0; min-width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
+  #stats th, #stats td { padding:0 var(--s2); height:24px; line-height:24px; text-align:right; white-space:nowrap; }
+  #stats th { position:sticky; z-index:1; background:var(--panel); color:var(--fg-2); font-weight:600; font-size:11px;
+              box-shadow:inset 0 -1px 0 var(--line); }
+  #stats tr:first-child th { top:0; letter-spacing:.02em; }
+  #stats tr:first-child th:not(:first-child) { text-align:center; box-shadow:inset 0 -1px 0 var(--line), inset 1px 0 0 var(--line); }
+  #stats tr:nth-child(2) th { top:24px; color:var(--muted); font-weight:500; text-transform:uppercase; letter-spacing:.05em; font-size:10px; }
+  #stats tr:nth-child(2) th:nth-child(3n+2) { box-shadow:inset 0 -1px 0 var(--line), inset 1px 0 0 var(--line); }
+  #stats td:nth-child(3n+2) { box-shadow:inset 1px 0 0 var(--line); }
+  #stats th:first-child, #stats td:first-child { text-align:left; position:sticky; left:0; z-index:2; background:var(--card); }
+  #stats tr:first-child th:first-child, #stats tr:nth-child(2) th:first-child { z-index:3; background:var(--panel); }
+  #stats tr:nth-child(2n+1) td { background:var(--panel); }
+  #stats td:first-child .swatch { margin-right:var(--s1); }
+  #stats tfoot tr td { position:sticky; bottom:0; z-index:1; font-weight:700; background:var(--card); box-shadow:inset 0 1px 0 var(--line); }
+  #stats tfoot tr td:first-child { z-index:2; }
+  .link-ish { display:flex; margin:0 0 var(--s2); align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:pointer; white-space:nowrap; }
+  .link-ish input { margin:0; }
+  #stats tr:hover td { background:var(--accent-weak); }
+
+  /* selected node */
+  #node-info-body b { display:block; font-weight:600; font-size:13px; margin-bottom:var(--s1); overflow-wrap:anywhere; }
+  #node-info-body br { display:none; }
+  #node-info-body .meta { display:block; font-size:12px; color:var(--muted, #666); }
+  #node-info-body .id { display:block; font-size:11px; color:var(--muted, #888); overflow-wrap:anywhere; margin:var(--s1) 0; }
+  #node-info-body a { color:var(--accent); text-decoration:none; font-size:12px; font-weight:500; }
+  #node-info-body a:hover { text-decoration:underline; }
+
+  /* legend / help */
+  details.card { padding:0; }
+  details.card summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:10px var(--s3); user-select:none; }
+  details.card summary::-webkit-details-marker { display:none; }
+  details.card summary::after { content:""; width:7px; height:7px; border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted);
+                                transform:rotate(45deg); transition:transform .15s; margin-right:3px; }
+  details.card[open] summary::after { transform:rotate(-135deg); margin-top:3px; }
+  details.card[open] summary { border-bottom:1px solid var(--line); }
+  .lg-body { padding:var(--s3); display:flex; flex-direction:column; gap:var(--s2); }
+  #help .lg { display:flex; gap:var(--s2); align-items:flex-start; margin:0; font-size:12px; color:var(--fg-2); }
+  #help .lg b { color:var(--fg); font-weight:600; }
+  #help .lg svg { flex:0 0 44px; margin-top:2px; }
+  #help .lg .note { padding-top:var(--s1); border-top:1px dashed var(--line); width:100%; color:var(--muted); }
+  /* help tab */
+  #help { position:absolute; inset:0; overflow:auto; padding:var(--s3) var(--s4); max-width:860px; }
+  #help h1 { font-size:18px; font-weight:650; margin:0 0 var(--s2); }
+  #help h2 { font-size:15px; font-weight:650; margin:0 0 var(--s2); padding-top:var(--s2); border-top:1px solid var(--line); }
+  #help h3 { font-size:12px; font-weight:600; color:var(--fg-2); margin:var(--s3) 0 var(--s1); }
+  #help p, #help li { font-size:13px; margin:0 0 var(--s2); color:var(--fg-2); }
+  #help ul { margin:0 0 var(--s2); padding-left:var(--s4); }
+  #help b { color:var(--fg); font-weight:600; }
+  #help .help-sec { margin:0 0 var(--s4); }
+  #help .help-toc { display:flex; flex-wrap:wrap; gap:var(--s2) var(--s3); align-items:center; margin:var(--s3) 0 var(--s4); font-size:12px; }
+  #help .help-toc a { color:var(--accent); text-decoration:none; font-weight:500; }
+  #help .help-toc a:hover { text-decoration:underline; }
+  #help .help-legend { display:flex; flex-direction:column; gap:var(--s2); margin:0 0 var(--s2); padding:var(--s3); border:1px solid var(--line); border-radius:var(--r); }
+  /* run loader */
+  .static-mode #reload, .static-mode .run-row, .static-mode #run-error, .static-mode #run-panel { display:none; }   /* the Pages build is one fixed run */
+  .run-row { display:flex; gap:var(--s1); }
+  .run-row .input { flex:1; min-width:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:var(--s1); margin-top:var(--s2); }
+  .chip { font:inherit; font-size:12px; padding:3px 9px; border:1px solid var(--line-strong); border-radius:999px; background:var(--card); color:var(--fg); cursor:pointer; }
+  .chip:hover { border-color:var(--accent); background:var(--accent-weak); }
+  #persona-chips { display:block; margin-top:var(--s2); }
+  #persona-chips details { margin-top:var(--s2); }
+  #persona-chips details details { margin-left:var(--s3); }
+  #persona-chips summary { cursor:pointer; font-size:12px; font-weight:600; color:var(--fg-2); }
+  .chip.on { background:var(--accent-weak); border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .kv-title { font-size:11px; font-weight:600; color:var(--muted); margin:var(--s2) 0 2px; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:1px var(--s2); margin:0; font-size:12px; }
+  .kv dt { color:var(--muted); } .kv dd { margin:0; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <header class="hdr">
+      <div>
+        <div class="hdr-title">PKG viewer</div>
+      </div>
+      <button id="reload" class="btn btn-icon" title="Reload data" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span class="sr-only">Reload data</span>
+      </button>
+    </header>
+
+    <div class="run-row">
+      <input id="run-path" class="input" placeholder="Run folder (absolute path)" aria-label="Run folder" spellcheck="false">
+      <button id="browse" class="btn" type="button">Browse</button>
+      <span id="browse-hint" class="hint" hidden>type the run folder path</span>
+      <button id="load-run" class="btn" type="button">Load</button>
+    </div>
+    <div id="run-error" class="notice" hidden></div>
+
+    <div id="warn" class="notice"></div>
+
+    <section class="card">
+      <div class="sec-head"><h2 class="sec-title">Personas</h2></div>
+      <p id="provenance-banner" class="notice" hidden style="margin-top:8px">No projection map found; regenerate with synthpkg 0.4.1 or later.</p>
+      <p id="persona-hint" class="hint" hidden style="margin-top:8px">Click a persona to open it</p>
+      <input id="persona-filter" class="input" type="search" placeholder="Filter personas" aria-label="Filter personas" spellcheck="false" style="margin-top:8px">
+      <div id="persona-chips" class="chips"></div>
+    </section>
+
+    <section id="profile" class="card" hidden><div id="profile-body"></div></section>
+
+
+    <section id="graph-actions" class="card">
+      <div class="sec-head"><h2 class="sec-title">Search</h2></div>
+      <div class="field"><input id="search" class="input" placeholder="Search circles…"><span id="search-count" class="count"></span></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head"><h2 class="sec-title">Triples per domain <span class="hint">direct relations</span></h2><div id="count"></div></div>
+      <div id="stats"></div>
+    </section>
+
+    <fieldset id="node-info" class="card" style="display:none"><legend>Selected node</legend><div id="node-info-body"></div></fieldset>
+
+    <section id="run-panel" class="card" hidden>
+      <div class="sec-head"><h2 class="sec-title">Run <span id="run-name" class="run-name"></span></h2><button id="run-panel-toggle" class="link" type="button" aria-expanded="true">show / hide</button></div>
+      <div id="run-panel-body"></div>
+    </section>
+  </aside>
+  <div id="graph">
+    <nav id="tabs" role="tablist">
+      <button type="button" class="tab" data-tab="persona">Persona</button>
+      <button type="button" class="tab active" data-tab="graph">Graph</button>
+      <button type="button" class="tab" data-tab="timeline">Timeline <span id="timeline-count" class="tab-count"></span></button>
+      <button type="button" class="tab" data-tab="map">Map</button>
+      <button type="button" class="tab" data-tab="analysis">Analysis</button>
+      <button type="button" class="tab" data-tab="help">How to use this</button>
+    </nav>
+    <div id="views">
+      <div id="persona" class="view" hidden></div>
+      <div id="canvas"></div>
+      <div id="graph-overlays">
+      <div id="graph-toolbar" role="toolbar" aria-label="Graph actions">
+        <button type="button" id="reset-layout" class="btn" title="Recompute the layout and fit the view"><span class="ico" aria-hidden="true">&#10021;</span>Tidy up</button>
+        <button type="button" id="fit-view" class="btn" title="Refit the camera"><span class="ico" aria-hidden="true">&#8689;</span>Fit to view</button>
+        <button type="button" id="close-all" class="btn" title="Fold every open branch"><span class="ico" aria-hidden="true">&#8855;</span>Close all</button>
+        <button type="button" id="close-branch" class="btn" hidden title="Close the selected branch"><span class="ico" aria-hidden="true">&#8854;</span>Close branch</button>
+      </div>
+      <div id="filters-panel">
+        <button type="button" id="filters-toggle" class="filters-head" aria-expanded="true" aria-controls="filters-body"><span class="sec-title">Filters</span><span class="chev" aria-hidden="true">&#9662;</span></button>
+        <div id="filters-body">
+          <fieldset id="domains"><legend><span>Domains <span class="hint">colour</span></span><span class="sel"><button type="button" class="link" data-select="all">all</button><span class="sep">·</span><button type="button" class="link" data-select="none">none</button></span></legend></fieldset>
+          <fieldset id="sources"><legend><span>Sources <span class="hint">line style</span></span></legend></fieldset>
+        </div>
+      </div>
+      </div>
+      <div id="timeline" hidden><canvas></canvas><div class="tip" hidden></div><div class="pop" hidden></div></div>
+      <div id="map" hidden><div id="map-canvas"></div><div id="map-side"></div></div>
+      <div id="analysis" hidden>
+        <div class="analysis-bar"><label for="analysis-view">View</label><select id="analysis-view" class="input"></select></div>
+        <div id="analysis-body"></div>
+      </div>
+      <div id="help" class="view" hidden>
+        <h1>How to use this viewer</h1>
+        <p>A synthetic personal knowledge graph (PKG) describes one made-up person as a network of facts. Each fact is a <b>relation</b> between two <b>circles</b> (people, places, events, things). Pick a persona on the left, then explore it with the tabs above.</p>
+        <nav class="help-toc" aria-label="Contents">
+          <b>Jump to</b>
+          <a href="#help-persona">Persona</a><a href="#help-graph">Graph</a><a href="#help-timeline">Timeline</a><a href="#help-map">Map</a><a href="#help-analysis">Analysis</a><a href="#help-sidebar">Sidebar cards</a>
+        </nav>
+
+        <section id="help-persona" class="help-sec">
+          <h2>Persona tab</h2>
+          <h3>What it shows</h3>
+          <p>The persona as a profile card: a portrait (or initials), the name, then a line with gender, age, nationality, home, job and birth date. Below it come the description (personal, backstory, behaviour, social), goals and needs, interests and preferences, personality, decision style, levels, constraints and a "Private knowledge" block. Sections with no data are left out.</p>
+          <h3>How to read it</h3>
+          <p>Age is counted at the simulated year, not today. A P1, P2 badge is the priority of a goal or need. A chip is an interest or preference; green means liked, grey means disliked, and a fainter chip is a weaker one. In Personality, five dots show how strong a trait is. In Levels, a bar shows a value from 0 to 100 percent, or "n/a". The private block lists hidden facts in groups, with a "since" date when there is one.</p>
+          <h3>How to use it</h3>
+          <p>Start here to learn who the persona is. Nothing on this tab is clickable. If the run has no persona card, the tab says so and shows only the private block.</p>
+        </section>
+
+        <section id="help-graph" class="help-sec">
+          <h2>Graph tab</h2>
+          <h3>What it shows</h3>
+          <p>The persona's facts as circles joined by lines. It opens on the persona and a few domain hubs (work, health, finance, ...). You open more by hand.</p>
+          <h3>How to read it</h3>
+          <p>Solid tree lines show the path you opened. Faint lines are other relations between circles on screen. The key below explains line styles, colours and badges.</p>
+          <div class="help-legend">
+            <div class="lg"><svg width="44" height="12"><line x1="2" y1="6" x2="42" y2="6" stroke="#555" stroke-width="2"/></svg><span><b>Solid line</b>: relation in the <b>observed</b> data (what an app or attacker can see)</span></div>
+            <div class="lg"><svg width="44" height="12"><line x1="2" y1="6" x2="42" y2="6" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/></svg><span><b>Dashed line</b>: relation only in the <b>private truth</b> (hidden facts the benchmark protects)</span></div>
+            <div class="lg"><svg width="44" height="12"><line x1="2" y1="6" x2="42" y2="6" stroke="#cccccc" stroke-width="1"/></svg><span><b>Grey line</b>: <b>background</b> knowledge (world facts, not personal data).</span></div>
+            <div class="lg"><svg width="44" height="16"><circle cx="22" cy="8" r="5" fill="#f4f4f4" stroke="#e41a1c" stroke-width="2"/></svg><span><b>Circle outline colour</b>: the domain of the entity or class; <b>line colour</b>: the domain of the relation; private-truth nodes are filled pink</span></div>
+            <div class="lg"><svg width="44" height="16"><circle cx="22" cy="8" r="7" fill="#fff7e0" stroke="#b45309" stroke-width="1"/><text x="18" y="11" font-size="7" fill="#7c2d12">+k</text></svg><span><b>Orange badge</b>: k more relations; click to load the next 50.</span></div>
+            <div class="lg"><svg width="44" height="16"><circle cx="22" cy="8" r="7" fill="#f4f4f4" stroke="#888" stroke-width="1.5"/><text x="31" y="6" font-size="7" fill="#222">+N</text></svg><span><b>Grey +N badge</b>: the circle has N relations in total; click it to open them.</span></div>
+          </div>
+          <h3>How to use it</h3>
+          <ul>
+            <li>Click a circle to select it and open its branch. Its details appear in the Selected node card.</li>
+            <li>Relations load 50 at a time. Click an open circle again to close it. A double-click also just opens it.</li>
+            <li>Drag a circle to move it together with its branch. Scroll to zoom. Drag the background to pan.</li>
+            <li>Overlapping circles are pushed apart for you. <b>Tidy up</b> redoes the layout and fits the view.</li>
+            <li>Use the Filters panel to hide domains or sources. Search (in the sidebar) finds circles that are on screen.</li>
+          </ul>
+          <h3>Filters panel</h3>
+          <p><b>What it shows:</b> a panel on the right of the graph, below the toolbar, only on the Graph tab, with checkboxes for Domains (colour) and Sources (line style: observed, private truth, background).</p>
+          <p><b>How to use it:</b> untick a domain or source to hide it. "all" and "none" switch every domain at once. Empty domains are not listed. Click the Filters title to fold the panel; it remembers its state. A source you untick also applies in the Map and Analysis tabs.</p>
+          <h3>Graph toolbar</h3>
+          <p>The toolbar in the upper right of the graph shows only on the Graph tab.</p>
+          <ul>
+            <li><b>Tidy up</b>: recompute the layout, remove overlaps and fit the view.</li>
+            <li><b>Fit to view</b>: only refit the camera. Circles stay where they are.</li>
+            <li><b>Close all</b>: fold every open branch back to the start.</li>
+            <li><b>Close branch</b>: appears when you select an open circle other than the persona, and closes its branch.</li>
+          </ul>
+        </section>
+
+        <section id="help-timeline" class="help-sec">
+          <h2>Timeline tab</h2>
+          <h3>What it shows</h3>
+          <p>Every dated item of the persona, one row (lane) per domain, laid out along a time axis. The tab shows how many items are dated.</p>
+          <h3>How to read it</h3>
+          <p>Left is earlier, right is later. A short upright mark is one moment. A bar is an item with a start and an end. A round bubble with a number is several items that are close in time. Dashed outlines and marks are private items. The lane colour is the domain colour.</p>
+          <h3>How to use it</h3>
+          <ul>
+            <li>Hover a mark or bubble for a tip. Scroll to zoom in time. Drag to pan.</li>
+            <li>Click a bubble to zoom into it, or to list its items when they cannot be split further.</li>
+            <li>Click a mark or bar to jump to it in the Graph tab.</li>
+          </ul>
+        </section>
+
+        <section id="help-map" class="help-sec">
+          <h2>Map tab</h2>
+          <h3>What it shows</h3>
+          <p>The places the persona visited, as circles on a map, with lines for the trips between them. The side panel has the replay controls, a key to place types, the visits, and places that have no coordinates ("Not on map").</p>
+          <h3>How to read it</h3>
+          <p>A bigger circle means more visits. A colour is a place type. Private places have a dark red dashed outline. During a replay, only places visited up to the replay date are shown, with a red ring on the latest one. If the map tiles cannot load, a note appears and the places are drawn on a blank background.</p>
+          <h3>How to use it</h3>
+          <ul>
+            <li>Click a circle for its name, type and visit dates. "Show visits" lists the visits there, and "All places" goes back. "Focus in graph" opens the place in the Graph tab.</li>
+            <li>Press Play to replay the visits over time, or drag the time slider. Choose the speed: 1 day, 1 week or 1 month per second.</li>
+            <li>Click an entry under "Not on map" to open that place in the Graph tab.</li>
+          </ul>
+        </section>
+
+        <section id="help-analysis" class="help-sec">
+          <h2>Analysis tab</h2>
+          <p>Six views of the same persona, chosen with the View menu. In every view, clicking an item opens the Graph tab with the path persona, domain hub, ..., item drawn.</p>
+
+          <h3>Sensors</h3>
+          <p><b>What it shows:</b> a table, then daily charts for steps, sleep, resting heart rate and weight, when the persona has them. Coloured bands mark gym days, sports purchases, trips, sick leave and condition phases.</p>
+          <p><b>How to read it:</b> each table cell reads "before · during · after", and n is the number of cases. An arrow after the middle value means it differs from "before" by more than 10 percent. Sick leave and condition phases are private, so their bands have a dashed outline. Hover a chart to see which bands cover that day.</p>
+          <p><b>How to use it:</b> look for a band where the line changes. That is how a hidden event can show in ordinary sensor data. Click a band to open that event in the Graph tab.</p>
+
+          <h3>Rhythm</h3>
+          <p><b>What it shows:</b> when things happen. Calls and events get a heat map of weekday against hour. Messages, visits and transactions get one bar per weekday. Each block is headed by its kind, its total and its busiest slot.</p>
+          <p><b>How to read it:</b> in a heat map, the colour runs from light grey (none) to dark blue (the most). Hours run left to right, weekdays top to bottom.</p>
+          <p><b>How to use it:</b> hover a heat-map cell or a bar for its exact count. Compare blocks to see habits.</p>
+
+          <h3>Finance</h3>
+          <p><b>What it shows:</b> spending per category by month, income against spending, salary deposits with job changes, and a table of top merchants.</p>
+          <p><b>How to read it:</b> the stacked bars show the eight biggest categories; the rest are folded into "other". In the salary strip, green dots are salary deposits (hover for the amount) and purple dashed lines are job changes. The two charts share one time axis.</p>
+          <p><b>How to use it:</b> click Count or Sum to sort the merchants. Click a merchant to open it in the Graph tab.</p>
+
+          <h3>Social</h3>
+          <p><b>What it shows:</b> a table of contacts: name, layer (close, friend, family, acquaintance, weak tie or doctor), role, activity, calls, threads, events, relationships and domains.</p>
+          <p><b>How to read it:</b> activity is calls plus threads plus events. "Cross-persona" marks a contact also linked to another persona. In Domains, the coloured squares are the domains the contact appears in, and the number counts them.</p>
+          <p><b>How to use it:</b> click a heading to sort; numbers sort high to low. Click a contact to open it in the Graph tab.</p>
+
+          <h3>Exposure</h3>
+          <p><b>What it shows:</b> the benchmark questions about this persona, grouped by verdict. Each row gives the question, its domain, the answer from observed data, the full answer and the entities involved. A second table lists private facts that observed entities were derived from.</p>
+          <p><b>How to read it:</b> "exposed" means the observed answer equals the full answer. "Partial" means it is incomplete or differs. "Hidden" means only the private data answers. "Empty" means neither answers, and "error" means the query failed. The selector shows the counts.</p>
+          <p><b>How to use it:</b> click an entity name to open it in the Graph tab. If the run has no benchmark file (dataset.nq), the view says so.</p>
+
+          <h3>Preferences</h3>
+          <p><b>What it shows:</b> the preference policy: each preference with the observed actions it led to, the intents, what the policy did not use, and counts of benchmark questions written or skipped.</p>
+          <p><b>How to read it:</b> a preference line gives its facet, polarity and keys, then its text and the number of actions. An intent marked "unrealised" never became an action. "Not used" lists preferences that were not mapped and activity tags that were dropped.</p>
+          <p><b>How to use it:</b> open a preference to list its actions, then click an action to see it in the Graph tab. The private source must be on, and older runs may have no policy report; the view says which.</p>
+        </section>
+
+        <section id="help-sidebar" class="help-sec">
+          <h2>Sidebar cards</h2>
+          <h3>Personas</h3>
+          <p><b>What it shows:</b> every persona in the run, grouped by country, then archetype, then name. Personas whose id cannot be read are under "Other".</p>
+          <p><b>How to use it:</b> click a name to open that persona. Type in "Filter personas" to match a country, archetype or name.</p>
+          <h3>Profile</h3>
+          <p><b>What it shows:</b> the open persona's portrait, name, sex, archetype, birthday and home city. Only facts that exist are listed.</p>
+          <h3>Search</h3>
+          <p><b>What it shows:</b> a text field that highlights the circles on screen that match, and how many matched.</p>
+          <p><b>How to use it:</b> type part of a circle's label. Only circles currently on screen are searched.</p>
+          <h3>Triples per domain</h3>
+          <p><b>What it shows:</b> a table of fact counts for the open persona, by domain. A triple is one fact: subject, relation, object. The columns are obs (observed), priv (private truth) and bg (background).</p>
+          <p><b>How to read it:</b> the heading shows how many circles and relations are on screen now. The bottom row adds up all domains.</p>
+          <h3>Selected node</h3>
+          <p><b>What it shows:</b> the circle you clicked: its name, type, domain and id. A map link appears when the circle has a place.</p>
+          <h3>Run details</h3>
+          <p><b>What it shows:</b> facts about the loaded run folder. Use "show / hide" to fold it.</p>
+          <p><b>How to use it:</b> to load another run, paste its folder path at the top and press Load, or use Browse.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="static/vendor/force-graph.min.js"></script>
+<script src="static/vendor/leaflet/leaflet.js"></script>
+<script src="static/vendor/uplot/uPlot.iife.min.js"></script>
+<script type="module" src="static/main.js"></script>
+</body>
+</html>

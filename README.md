@@ -22,7 +22,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | SynthPKG-60 | 60 personas: 12 archetypes, 5 locales (AT, DE, FR, GB, US), one year each | Zenodo record, `synthpkg-60-v1.0.tar.gz` | Turtle, N-Quads |
 | SynthPKG-2 | 2 personas for tutorials and offline reproduction | [`collections/synthpkg-2/`](collections/synthpkg-2/) | Turtle, N-Quads |
 | QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
-| Viewer | read-only persona viewer that runs locally | [`viewer/`](viewer/README.md) | Python, JS |
+| Viewer | read-only persona viewer that runs locally; a [static copy of SynthPKG-2](https://sbaresearch.github.io/synthPKG/viewer/) is online | [`viewer/`](viewer/README.md) | Python, JS |
 
 The QA evaluation reported in the paper uses 263 questions from nine templates; two conditions, mean F1 0.399 and 0.658, documented in [`results/eval-r3/qa-subset-263/`](results/eval-r3/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
@@ -32,7 +32,7 @@ Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTIC
 
 ## Quickstart
 
-Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key).
+Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key). A read-only copy of SynthPKG-2 is also online at <https://sbaresearch.github.io/synthPKG/viewer/> (no Load or Run; the full viewer runs locally).
 
 ### Local
 

@@ -87,3 +87,7 @@ skips that step. The run rewrites the tracked `docs/w3id/` files and the whole `
 (a WIDOCO `readme.md` boilerplate file may reappear there; it is not needed and can be deleted). pyLODE is fed a temporary copy of the ontology without the
 `skos:ConceptScheme` type on archetype scheme, otherwise it appends the scheme's
 label to the ontology title.
+
+## Static viewer
+
+`docs/viewer/` is the GitHub Pages copy of the viewer for SynthPKG-2. Re-run `python -m viewer.export --collection collections/synthpkg-2 --out docs/viewer` and commit the result whenever SynthPKG-2 or `viewer/static` changes.

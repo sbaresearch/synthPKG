@@ -345,6 +345,7 @@ function wire() {
 }
 
 (async function main() {
+  if (await api.initMode() === "static") document.body.classList.add("static-mode");   // CSS hides the run controls
   makeGraph();
   loader = createLoader(document, { api, onRun, onPersona: openPersona, onError: P.showError });
   wire();

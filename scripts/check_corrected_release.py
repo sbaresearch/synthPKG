@@ -9,6 +9,8 @@
    appointments, nothing was dropped except the retyping triples: the difference equals the retyped nodes);
 4. QA gold queries give identical answers on both trees (lab IRIs of the original answers mapped to the new ones).
    A sample is checked: N personas spread over the sorted archetype list, up to K questions per template and persona.
+5. ``alt_query`` answers are identical on both trees, and gold vs alt answers agree on the corrected tree, for the
+   same sample; no query text of the corrected tree uses schema:MedicalClinic together with schema:medicalSpecialty.
 Exit status 1 on any failure.
 """
 from __future__ import annotations
@@ -74,6 +76,18 @@ def check_types_and_links(src: Path, dst: Path) -> dict:
     return out
 
 
+def check_no_clinic_queries(dst: Path) -> list[str]:
+    """Query texts (gold/alt) of qa_questions.json that still detect appointments through MedicalClinic."""
+    bad = []
+    for p in sorted((dst / "benchmark/qa").glob("*/*/qa_questions.json")):
+        for q in json.loads(p.read_text(encoding="utf-8")):
+            for k in ("gold_query", "alt_query"):
+                t = q.get(k) or ""
+                if "MedicalClinic" in t and "medicalSpecialty" in t:
+                    bad.append(f"{p.relative_to(dst)}:{q.get('qid')}:{k}")
+    return bad
+
+
 def qa_sample(src: Path, dst: Path, personas: int, per_template: int) -> dict:
     from experiments.eswc.gold_check import normalise
     from experiments.eswc.lib.layout import load_persona_dataset
@@ -86,8 +100,11 @@ def qa_sample(src: Path, dst: Path, personas: int, per_template: int) -> dict:
     step = max(1, len(archs) // personas)
     chosen = archs[::step][:personas]
     seen_templates, n, diffs, errors = set(), 0, [], []
+    alt_diffs, gold_alt_diffs = [], []
     for a in chosen:
         qs = json.loads((src / "benchmark/qa" / a / "persona_001/qa_questions.json").read_text())
+        alt_d = {q["qid"]: q.get("alt_query") for q in json.loads(
+            (dst / "benchmark/qa" / a / "persona_001/qa_questions.json").read_text())}
         pd_s, pd_d = (r / "generator_output/synthpkg-60" / a / "persona_001" for r in (src, dst))
         ds_s, ds_d = load_persona_dataset(pd_s), load_persona_dataset(pd_d)
         iri_s, iri_d = persona_iri(ds_s), persona_iri(ds_d)
@@ -107,8 +124,20 @@ def qa_sample(src: Path, dst: Path, personas: int, per_template: int) -> dict:
             s = LAB_RE.sub(lambda m: mapping.get((a, m.group(0)), m.group(0)), json.dumps(rs, default=str))
             if s != json.dumps(rd, default=str):
                 diffs.append((a, q["qid"], t))
+            alt = q.get("alt_query")
+            if alt:
+                as_, ae_ = _run(ds_s, alt, iri_s, 120)
+                ad, ae2 = _run(ds_d, alt_d[q["qid"]], iri_d, 120)
+                if ae_ or ae2:
+                    errors.append((a, q["qid"], ae_, ae2))
+                else:
+                    sa = LAB_RE.sub(lambda m: mapping.get((a, m.group(0)), m.group(0)), json.dumps(as_, default=str))
+                    if sa != json.dumps(ad, default=str):
+                        alt_diffs.append((a, q["qid"], t))
+                    if json.dumps(rd, default=str) != json.dumps(ad, default=str):
+                        gold_alt_diffs.append((a, q["qid"], t))
     return {"personas": chosen, "questions": n, "templates": len(seen_templates), "differences": diffs,
-            "errors": errors}
+            "alt_differences": alt_diffs, "gold_alt_differences": gold_alt_diffs, "errors": errors}
 
 
 def main(argv=None) -> int:
@@ -128,15 +157,24 @@ def main(argv=None) -> int:
           f"clinic nodes {st['clinic_nodes_src']} -> {st['clinic_nodes_dst']}; retyping triples removed: "
           f"{st['retyped_triples']}; link/triple mismatches: {st['link_mismatch'][:3]}")
     fail |= st["event_and_clinic"] != 0 or bool(st["link_mismatch"])
+    badq = check_no_clinic_queries(a.dst)
+    print(f"query texts with MedicalClinic + medicalSpecialty: {len(badq)} {badq[:3]}")
+    fail |= bool(badq)
     if not a.skip_qa:
         qa = qa_sample(a.src, a.dst, a.qa_personas, a.qa_per_template)
         print(f"QA gold queries: {qa['questions']} questions over {len(qa['personas'])} personas, "
               f"{qa['templates']} templates; differences {len(qa['differences'])}; errors {len(qa['errors'])}")
+        print(f"alt_query src-vs-dst differences {len(qa['alt_differences'])}; "
+              f"gold-vs-alt on dst differences {len(qa['gold_alt_differences'])}")
+        for d in qa["alt_differences"][:10]:
+            print("  ALT-DIFF", d)
+        for d in qa["gold_alt_differences"][:10]:
+            print("  GOLD-ALT", d)
         for d in qa["differences"][:10]:
             print("  DIFF", d)
         for e in qa["errors"][:10]:
             print("  ERR", e)
-        fail |= bool(qa["differences"])
+        fail |= bool(qa["differences"] or qa["alt_differences"] or qa["gold_alt_differences"])
     print("FAIL" if fail else "OK")
     return 1 if fail else 0
 

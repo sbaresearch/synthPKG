@@ -9,12 +9,16 @@ Two corrections (the source tree is never modified; the output is a new director
    neutral ``persona_NNN_labobs_<k:05d>``; ``k`` counts the old IRIs of one persona in one archetype directory in
    sorted order, from 1. (Persona ids repeat across archetype directories, so the mapping is per archetype directory.)
 2. Appointments (nodes typed both ``schema:Event`` and ``schema:MedicalClinic``) lose the ``schema:MedicalClinic``
-   type. Facilities that are only typed ``schema:MedicalClinic`` are untouched.
+   type. Facilities that are only typed ``schema:MedicalClinic`` are untouched. The ``alt_query`` texts of
+   ``benchmark/qa/*/*/qa_questions.json`` that detect appointments by ``schema:MedicalClinic`` (t02, t03, t47, t48)
+   are rewritten to the ``schema:Event`` pattern of ``privpkg/generator/qa_alt_queries_blind.py``.
 
 All ``.ttl``, ``.nq``, ``.json`` and ``.jsonl`` files are scanned; only the exact IRI pattern is replaced, so unrelated
 ``_lab_`` strings (``benchmark_lab_protocol.md`` ...) are left alone. Other files are copied byte for byte. With
 verification (default) ``SHA256SUMS`` and ``EVALUATED-SHA256SUMS`` of the source are checked first and the run aborts on
-any mismatch. The output gets regenerated checksum files (same path lists) and ``lab_iri_mapping.csv``.
+any mismatch. The output gets a regenerated ``SHA256SUMS`` (same path lists), the input ``EVALUATED-SHA256SUMS`` copied
+unchanged as ``EVALUATED-SHA256SUMS.original`` (the evaluated files were modified, so it no longer verifies), and
+``lab_iri_mapping.csv``. The tree is built in a temporary directory next to ``--dst`` and renamed at the end.
 
 Standard library only.
 """
@@ -27,10 +31,12 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
 SUMS_FILES = ("SHA256SUMS", "EVALUATED-SHA256SUMS")
+EVAL_ORIG = "EVALUATED-SHA256SUMS.original"
 TEXT_SUFFIXES = {".ttl", ".nq", ".json", ".jsonl"}
 ARCH_RE = re.compile(r"^[A-Z]{2}_[A-Za-z0-9_]+$")
 
@@ -70,6 +76,8 @@ def verify_sums(root: Path) -> int:
     for name in SUMS_FILES:
         sums = root / name
         if not sums.is_file():
+            if name == "EVALUATED-SHA256SUMS" and (root / EVAL_ORIG).is_file():
+                continue  # corrected tree: SHA256SUMS covers every file
             raise ChecksumError(f"missing {name} in {root}")
         for digest, rel in read_sums(sums):
             n += 1
@@ -102,6 +110,8 @@ def collect_labs(files: list[tuple[Path, Path]]) -> dict[tuple[str, str], list[s
             continue
         arch = archetype_of(rel)
         for m in LAB_RE.finditer(src.read_text(encoding="utf-8")):
+            if not arch:
+                raise ValueError(f"lab IRI {m.group(0)} in {rel}: archetype directory cannot be determined")
             found[(arch, m.group(1))].add(m.group(0))
     return {k: sorted(v) for k, v in found.items()}
 
@@ -145,6 +155,22 @@ def _drop_clinic_nq(text: str, retyped: set[str]) -> str:
     return "".join(out)
 
 
+_QA_ALT_REWRITES = (
+    # t02: appointments counted by clinic typing
+    ("?a a schema:MedicalClinic }", "?a a schema:Event ; schema:medicalSpecialty ?_sp }"),
+    # t03 / t47 / t48: appointments with a specialty
+    ("?a a schema:MedicalClinic ; schema:medicalSpecialty", "?a a schema:Event ; schema:medicalSpecialty"),
+)
+
+
+def rewrite_qa_queries(text: str) -> str:
+    """Make appointment-detecting query texts use schema:Event (the retyped appointments no longer match
+    schema:MedicalClinic). Textual, so the JSON layout is kept; works on the escaped JSON form too."""
+    for old, new in _QA_ALT_REWRITES:
+        text = text.replace(old, new)
+    return text
+
+
 def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], retyped: set[str]) -> tuple[str, int]:
     arch = archetype_of(rel)
     n_lab = 0
@@ -155,6 +181,8 @@ def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], rety
         return mapping[(arch, m.group(0))]
 
     new = LAB_RE.sub(sub, text)
+    if rel.name == "qa_questions.json":
+        new = rewrite_qa_queries(new)
     if rel.suffix == ".ttl":
         new = _drop_clinic_ttl(new, retyped)
     elif rel.suffix == ".nq":
@@ -179,6 +207,20 @@ def correct_tree(src: Path, dst: Path, verify: bool = True) -> dict:
         raise FileExistsError(f"{dst} exists and is not empty (never overwritten)")
     if verify:
         verify_sums(src)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f".{dst.name}.tmp-", dir=dst.parent))
+    try:
+        counts = _build(src, work)
+        if dst.exists():
+            dst.rmdir()  # empty (checked above)
+        work.rename(dst)
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+    return counts
+
+
+def _build(src: Path, dst: Path) -> dict:
     files = [(p, p.relative_to(src)) for p in sorted(src.rglob("*")) if p.is_file()]
     labs = collect_labs(files)
     mapping = build_mapping(labs)
@@ -188,7 +230,11 @@ def correct_tree(src: Path, dst: Path, verify: bool = True) -> dict:
     for p, rel in files:
         out = dst / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        if rel.as_posix() in SUMS_FILES or not _is_text(rel):
+        if rel.as_posix() in SUMS_FILES:
+            if rel.as_posix() == "EVALUATED-SHA256SUMS":
+                shutil.copy2(p, dst / EVAL_ORIG)
+            continue
+        if not _is_text(rel):
             shutil.copy2(p, out)
             continue
         text = p.read_text(encoding="utf-8")
@@ -209,18 +255,28 @@ def correct_tree(src: Path, dst: Path, verify: bool = True) -> dict:
             if LAB_RE.search(t):
                 raise RuntimeError(f"lab IRI left in {rel}")
 
-    with (dst / "lab_iri_mapping.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["archetype_dir", "old_iri", "new_iri"])
-        for (arch, old), new in sorted(mapping.items()):
-            w.writerow([arch, old, new])
+    for _, rel in files:
+        if rel.name == "qa_questions.json":
+            t = (dst / rel).read_text(encoding="utf-8")
+            if "MedicalClinic ; schema:medicalSpecialty" in t or "?a a schema:MedicalClinic }" in t:
+                raise RuntimeError(f"appointment query still typed MedicalClinic in {rel}")
 
-    # regenerate checksums over the same path lists (EVALUATED first: SHA256SUMS lists it)
-    for name in ("EVALUATED-SHA256SUMS", "SHA256SUMS"):
-        s = src / name
-        if s.is_file():
-            lines = [f"{sha256_file(dst / rel)}  {rel}" for _, rel in read_sums(s)]
-            (dst / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # an idempotent re-run (nothing renamed) keeps the mapping copied from the input
+    if mapping or not (dst / "lab_iri_mapping.csv").exists():
+        with (dst / "lab_iri_mapping.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["archetype_dir", "old_iri", "new_iri"])
+            for (arch, old), new in sorted(mapping.items()):
+                w.writerow([arch, old, new])
+
+    # regenerate SHA256SUMS over the same path lists; the input EVALUATED-SHA256SUMS is kept as .original
+    s = src / "SHA256SUMS"
+    if s.is_file():
+        lines = []
+        for _, rel in read_sums(s):
+            rel = EVAL_ORIG if rel == "EVALUATED-SHA256SUMS" else rel
+            lines.append(f"{sha256_file(dst / rel)}  {rel}")
+        (dst / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     return {"lab_iris_renamed": len(mapping), "appointments_retyped": len(retyped_nodes),
             "files_rewritten": rewritten}

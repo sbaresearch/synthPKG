@@ -3168,15 +3168,15 @@ data:persona_001_interest_1 synthpkg:sourceProjection "core"^^xsd:string .
 
 data:persona_001_lab synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_labobs_00001 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_lab_anxiety_0_0 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_labobs_00002 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_lab_anxiety_0_1 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_labobs_00003 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_lab_anxiety_0_2 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_labobs_00004 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_lab_anxiety_0_3 synthpkg:sourceProjection "health"^^xsd:string .
 
-data:persona_001_labobs_00005 synthpkg:sourceProjection "health"^^xsd:string .
+data:persona_001_lab_anxiety_0_4 synthpkg:sourceProjection "health"^^xsd:string .
 
 data:persona_001_life_event_0 synthpkg:sourceProjection "core"^^xsd:string .
 

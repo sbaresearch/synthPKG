@@ -1,5 +1,6 @@
 /* Persona tab: the LLMP card as markup. cardHtml is pure (no DOM) so it runs under Node. */
 import { esc } from "./graph.js";
+import { portraitUrl } from "./api.js";
 
 const has = (v) => v !== null && v !== undefined && v !== "";
 const section = (title, body, cls = "") => `<section class="card-sec ${cls}"><h3 class="sec-title">${title}</h3>${body}</section>`;
@@ -18,7 +19,7 @@ export function ageOn(birth, ref) {
 /* Age at the timeline anchor (the simulated year), never at today's date: the data describe that year. */
 function headerHtml(card) {
   const id = card.identity || {}, p = card.portrait || {};
-  const img = p.available ? `<img class="portrait" src="/portrait/${esc(card.id)}" alt="">`
+  const img = p.available ? `<img class="portrait" src="${esc(portraitUrl(card.id))}" alt="">`
                           : `<div class="portrait placeholder">${esc(initials(id.full_name))}</div>`;
   const ref = id.age_reference_date;
   const computed = ageOn(id.birth_date, ref);

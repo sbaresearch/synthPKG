@@ -5,8 +5,10 @@ const OTHER = "Other";
 const byText = (a, b) => a.localeCompare(b);
 
 /* info: [{id, country, archetype, name}] -> [{country, archetypes: [{archetype, personas: [{id, name}]}]}]
-   Countries A-Z with "Other" (unparsed) last; archetypes and names A-Z; query matches country, archetype or name. */
-export function groupPersonas(info, query) {
+   Countries A-Z with "Other" (unparsed) last; archetypes and names A-Z; query matches country, archetype or name.
+   order (optional, static export only): persona ids; countries, archetypes and personas then follow it instead of A-Z. */
+export function groupPersonas(info, query, order = null) {
+  if (order) { const at = (p) => (order.includes(p.id) ? order.indexOf(p.id) : order.length); info = [...info].sort((a, b) => at(a) - at(b)); }
   const q = String(query || "").trim().toLowerCase();
   const tree = new Map();
   for (const p of info) {
@@ -17,12 +19,13 @@ export function groupPersonas(info, query) {
     if (!arch.has(archetype)) arch.set(archetype, []);
     arch.get(archetype).push({ id: p.id, name: p.name });
   }
-  const last = (a, b) => (a === OTHER) - (b === OTHER) || byText(a, b);
+  const last = order ? () => 0 : (a, b) => (a === OTHER) - (b === OTHER) || byText(a, b);
+  const byName = order ? () => 0 : (a, b) => byText(a.name, b.name);
   return [...tree.keys()].sort(last).map((country) => ({
     country,
     archetypes: [...tree.get(country).keys()].sort(last).map((archetype) => ({
       archetype,
-      personas: tree.get(country).get(archetype).sort((a, b) => byText(a.name, b.name)),
+      personas: tree.get(country).get(archetype).sort(byName),
     })),
   }));
 }

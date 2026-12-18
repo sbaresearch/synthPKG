@@ -36,3 +36,9 @@ def test_html_selected_and_empty():
     assert out.count("<details open>") >= 3
     assert 'data-pid="p3"' in out and out.count("chip on") == 1
     assert "No personas match." in run_js("out(P.personasHtml([], null))", P="personas.js")
+
+
+def test_order_keeps_given_order_and_default_still_sorts():
+    got = run_js(INFO + "out(P.groupPersonas(info, '', ['p3', 'p2', 'p4', 'p1']).map((g) => [g.country, g.archetypes.map((a) => a.archetype)]))", P="personas.js")
+    assert got == [["AT", ["student", "frequent traveler"]], ["Other", ["Other"]], ["DE", ["student"]]]
+    assert run_js(INFO + "out(P.groupPersonas(info, '', null).map((g) => g.country))", P="personas.js") == ["AT", "DE", "Other"]

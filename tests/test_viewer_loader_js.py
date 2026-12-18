@@ -51,6 +51,7 @@ const make = (personas, session = {}) => {
     getSession: async () => ({run: {path: '/r', personas, config: null, warnings: []}, persona: null, picker: true, ...session}),
     postPersona: async () => ({warnings: []}),
     getPersonas: async () => personas.map((id) => ({id})),
+    getPersonaOrder: () => null,
   };
   const loader = L.createLoader(root, {api, onRun() {}, onPersona: async (p) => { calls.push(p); }, onError: (e) => { throw e; }});
   return {loader, calls};

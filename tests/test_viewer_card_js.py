@@ -64,7 +64,7 @@ def test_card_chip_and_meter_markup():
     assert 'class="chip dislike"' in out and "--strength:1" in out
     assert out.count('class="meter"') == 5
     assert 'data-n="4"' in out and "width:70%" in out and "n/a" in out
-    assert 'src="/portrait/persona_001"' in out and "Retired" in out and "Insomnia" in out
+    assert 'src="portrait/persona_001"' in out and "Retired" in out and "Insomnia" in out
 
 
 def test_card_escapes_and_initials():

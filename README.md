@@ -22,7 +22,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | SynthPKG-60 | 60 personas: 12 archetypes, 5 locales (AT, DE, FR, GB, US), one year each | Zenodo record, `synthpkg-60-v1.0.tar.gz` | Turtle, N-Quads |
 | SynthPKG-2 | 2 personas for tutorials and offline reproduction | [`collections/synthpkg-2/`](collections/synthpkg-2/) | Turtle, N-Quads |
 | QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
-| Viewer | read-only persona viewer that runs locally | [`viewer/`](viewer/README.md) | Python, JS |
+| Viewer | read-only persona viewer that runs locally; a [static copy of SynthPKG-2](https://sbaresearch.github.io/synthPKG/viewer/) is online | [`viewer/`](viewer/README.md) | Python, JS |
 
 The QA evaluation reported in the paper uses 214 questions from nine templates over 48 evaluation personas; two conditions, mean F1 0.407 and 0.654 (87 and 140 exact matches), documented in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/). The 12 dev personas are the few-shot example pool and are not evaluated; the 36 train and 12 test personas are evaluated together (the split file `benchmark/splits.json` is part of the archived dataset). An earlier setup that also scored the dev personas (263 questions) is kept in [`results/eval-r3/archive/qa-subset-263/`](results/eval-r3/archive/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
 
@@ -32,7 +32,7 @@ Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTIC
 
 ## Quickstart
 
-Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key).
+Browse the bundled SynthPKG-2 dataset in the viewer (Python 3.10+, no API key). A read-only copy of SynthPKG-2 is also online at <https://sbaresearch.github.io/synthPKG/viewer/> (no Load or Run; the full viewer runs locally).
 
 ### Local
 

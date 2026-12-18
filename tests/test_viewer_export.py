@@ -1,6 +1,7 @@
 """The static Pages exporter (viewer/export.py): layout, parity with the live API, determinism, containment."""
 import itertools
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -69,12 +70,39 @@ def test_export_matches_api(built):
         assert (d / "portrait.png").read_bytes() == client.get(f"/portrait/{pid}").content
 
 
-def test_export_deterministic(viewer_run, built, tmp_path):
-    _, first, _ = built
-    export(viewer_run, tmp_path / "again")
-    a = {p.relative_to(first): p.read_bytes() for p in first.rglob("*") if p.is_file()}
-    b = {p.relative_to(tmp_path / "again"): p.read_bytes() for p in (tmp_path / "again").rglob("*") if p.is_file()}
-    assert a == b
+def _tree(root: Path) -> dict:
+    return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_export_deterministic(viewer_run, tmp_path):
+    """Two exports in separate processes with different hash seeds must be byte-identical."""
+    import os
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    run = tmp_path / "run"
+    shutil.copytree(viewer_run, run)
+    # Several classes on one node: the classes table is interned in iteration order, which hash seeds shuffle.
+    classes = ", ".join(f"<https://example.org/C{c}>" for c in "ABCDEFGHIJ")
+    with open(next(run.rglob("private_truth.ttl")), "a", encoding="utf-8") as f:
+        f.write(f"\n<https://w3id.org/synthpkg/data/AT_student/persona_001> a {classes} .\n")
+    outs = []
+    for seed in ("1", "2"):
+        out = tmp_path / f"seed{seed}"
+        subprocess.run([sys.executable, "-m", "viewer.export", "--collection", str(run), "--out", str(out)],
+                       check=True, cwd=root, env={**os.environ, "PYTHONHASHSEED": seed}, capture_output=True)
+        outs.append(_tree(out))
+    assert outs[0].keys() == outs[1].keys()
+    assert [k for k in outs[0] if outs[0][k] != outs[1][k]] == []
+
+
+def test_export_refuses_unrelated_non_empty_out(viewer_run, tmp_path):
+    victim = tmp_path / "docs"
+    victim.mkdir()
+    (victim / "precious.txt").write_text("keep")
+    with pytest.raises(ValueError, match="not a previous export"):
+        export(viewer_run, victim)
+    assert (victim / "precious.txt").read_text() == "keep"
 
 
 def test_static_key_normalises_order():
@@ -89,7 +117,8 @@ def test_export_never_touches_siblings(viewer_run, tmp_path):
     sibling.parent.mkdir()
     sibling.write_text("keep", encoding="utf-8")
     out = tmp_path / "docs" / "viewer"
-    out.mkdir(parents=True)
+    (out / "data").mkdir(parents=True)
+    (out / "data/index.json").write_text("{}", encoding="utf-8")   # marks out as a previous export
     (out / "stale.txt").write_text("old", encoding="utf-8")
     export(viewer_run, out)
     assert sibling.read_text(encoding="utf-8") == "keep"

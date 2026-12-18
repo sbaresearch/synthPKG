@@ -123,7 +123,7 @@ def _cases(graph) -> list[dict]:
     return cases
 
 
-def test_export_is_deterministic_json(setup):
+def test_export_graph_shape_and_json_roundtrip(setup):
     _, graph, pid = setup
     assert graph["persona"] == pid and graph["sources"] == list(SOURCES)
     assert graph["nodes"][graph["root"]][3] == pid

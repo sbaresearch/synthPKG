@@ -76,6 +76,8 @@ def export(collection: Path, out: Path) -> dict:
     files["data/index.json"] = _dump({"personas": personas, "status": statuses[0], "warnings": warnings})
 
     if out.exists():
+        if any(out.iterdir()) and not (out / "data/index.json").is_file():
+            raise ValueError(f"--out {out} is not empty and is not a previous export (no data/index.json); refusing to delete it")
         shutil.rmtree(out)
     for rel, data in files.items():
         target = out / rel

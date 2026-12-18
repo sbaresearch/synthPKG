@@ -75,7 +75,7 @@ def export_graph(store: GraphStore, persona: str) -> dict:
             ll.append([None if c is None else str(c) for c in coords] if any(c is not None for c in coords) else None)
             out.append(items)
             inc.append(back)
-            cls.append(sorted(classes(n) for n in names))
+            cls.append(sorted(classes(n) for n in sorted(names)))
         records[node] = {"mask": mask, "pers": pers_mask, "cls": cls, "ll": ll, "out": out, "inc": inc}
         for edges in (*out, *inc):
             todo.extend(e[1] for e in edges if len(e) == 3)

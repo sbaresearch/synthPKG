@@ -19,7 +19,7 @@ export function ageOn(birth, ref) {
 /* Age at the timeline anchor (the simulated year), never at today's date: the data describe that year. */
 function headerHtml(card) {
   const id = card.identity || {}, p = card.portrait || {};
-  const img = p.available ? `<img class="portrait" src="${portraitUrl(esc(card.id))}" alt="">`
+  const img = p.available ? `<img class="portrait" src="${esc(portraitUrl(card.id))}" alt="">`
                           : `<div class="portrait placeholder">${esc(initials(id.full_name))}</div>`;
   const ref = id.age_reference_date;
   const computed = ageOn(id.birth_date, ref);

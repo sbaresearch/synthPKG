@@ -32,9 +32,10 @@ export async function initMode() {
 const dataUrl = (persona, name) => `data/${persona}/${name}.json`;
 const keyOf = (sources) => staticKey(sources ? [...sources].join(",") : "");
 async function graphOf() {
-  if (!currentPersona) throw new Error("no persona loaded");
-  if (!graphs.has(currentPersona)) graphs.set(currentPersona, await get(dataUrl(currentPersona, "graph")));
-  return graphs.get(currentPersona);
+  const pid = currentPersona;   // captured: the persona may switch while the graph loads
+  if (!pid) throw new Error("no persona loaded");
+  if (!graphs.has(pid)) graphs.set(pid, await get(dataUrl(pid, "graph")));
+  return graphs.get(pid);
 }
 
 export function focusUrl({ node, domain, sources, offset = 0, limit = 50 }) {

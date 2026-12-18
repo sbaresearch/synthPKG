@@ -24,8 +24,6 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
 | Viewer | read-only persona viewer that runs locally; a [static copy of SynthPKG-2](https://sbaresearch.github.io/synthPKG/viewer/) is online | [`viewer/`](viewer/README.md) | Python, JS |
 
-The QA evaluation reported in the paper uses 214 questions from nine templates over 48 evaluation personas; two conditions, mean F1 0.407 and 0.654 (87 and 140 exact matches), documented in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/). The 12 dev personas are the few-shot example pool and are not evaluated; the 36 train and 12 test personas are evaluated together (the split file `benchmark/splits.json` is part of the archived dataset). An earlier setup that also scored the dev personas (263 questions) is kept in [`results/eval-r3/archive/qa-subset-263/`](results/eval-r3/archive/qa-subset-263/); reproduce the numbers with the command under [Reproducing the paper](#reproducing-the-paper).
-
 Availability: SynthPKG-60 is archived on Zenodo, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); the code, ontology, SynthPKG-2 and evaluation results are in the [GitHub repository](https://github.com/sbaresearch/synthPKG) (tag `v1.0`); see [`CITATION.cff`](CITATION.cff).
 
 Third-party terms (OpenStreetMap, SNOMED CT, LOINC, RxNorm, LLMP) are in [`NOTICE`](NOTICE).
@@ -183,7 +181,9 @@ make ontology-checks     # HermiT consistency check (Docker), report in out/onto
 
 ## Reproducing the paper
 
-The paper's QA numbers (214 questions, 48 personas) come from [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/); the QA rows of [`docs/eval-reporting.md`](docs/eval-reporting.md) describe a larger run. [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
+**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407, 87 exact matches) and schema plus three examples (mean F1 0.654, 140 exact matches). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The example personas are the ones labelled `dev` in `benchmark/splits.json` (part of the archived dataset); the evaluation does not use the other split labels. Results and a verification script are in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/). An earlier run that also scored the example personas (263 questions) is kept in [`results/eval-r3/archive/qa-subset-263/`](results/eval-r3/archive/qa-subset-263/) for transparency.
+
+[`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
 
 Run from the repository root. Most commands need SynthPKG-60 and no key:
 

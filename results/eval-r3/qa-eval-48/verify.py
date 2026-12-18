@@ -43,13 +43,12 @@ def collect(src, ids):
             uid = persona + "/" + q["qid"]
             check(q["answerable_by_condition"] and not q["gold_empty"], uid)
             check(sample[uid]["stratum"] == q["template_id"] + "|" + q["answer_type"], uid)
-            split = ("test" if persona in meta["test_personas"] else
-                     "dev" if persona in meta["dev_personas"] else "train")
-            check(split == sample[uid]["split"], uid)
-            if split == "dev":  # dev personas are the few-shot example pool, not evaluated
+            example = persona in meta["dev_personas"]
+            check(example == (sample[uid]["split"] == "dev"), uid)
+            if example:  # the 12 example personas supply the few-shot examples and are not evaluated
                 continue
             base = dict(persona=persona, qid=q["qid"], template_id=q["template_id"],
-                        split=split, reference_answer=q["gold"])
+                        reference_answer=q["gold"])
             row = groups.setdefault(uid, dict(**base, scores={}))
             check(all(row[k] == v for k, v in base.items()) and mode not in row["scores"], uid)
             row["scores"][mode] = {k: q[k] for k in (
@@ -69,23 +68,17 @@ def summarize(rows):
 def verify(rows, ids):
     check(len({(r["persona"], r["qid"]) for r in rows}) == len(rows), "Duplicate key")
     check({r["template_id"] for r in rows} == set(ids), "Template coverage")
-    check(all(r["split"] != "dev" for r in rows), "Dev persona in evaluation set")
     for row in rows:
         check(set(row["scores"]) == set(MODES), "Missing paired result")
         for score in row["scores"].values():
             check(score["f1"] == float(score["em"]), "Unexpected partial match")
     result = {}
     for label, valid in [("all", ids)] + [(i, [i]) for i in ids]:
-        result[label] = {}
-        for group in ("all", "test"):
-            sub = [r for r in rows if r["template_id"] in valid
-                   and (group == "all" or r["split"] == group)]
-            stats = summarize(sub)
-            result[label][group] = stats
-            if label == "all":
-                expected = (48, 214, 87, 140) if group == "all" else (12, 51, 22, 35)
-                check((stats["personas"], stats["n"], *(stats[m]["exact"] for m in MODES))
-                      == expected, "Summary mismatch")
+        stats = summarize([r for r in rows if r["template_id"] in valid])
+        result[label] = {"all": stats}
+        if label == "all":
+            check((stats["personas"], stats["n"], *(stats[m]["exact"] for m in MODES))
+                  == (48, 214, 87, 140), "Summary mismatch")
     return result
 
 
@@ -116,11 +109,10 @@ def main():
     check(stats == load(HERE / "summary.json"), "Stored and recomputed summaries differ")
     if args.source:
         check(collect(args.source, ids) == rows, "Saved run differs from the exported questions")
-    print("Scope      Questions   Schema F1   Three-example F1    Test N    Test F1 (schema / examples)")
+    print("Scope      Questions   Schema F1   Three-example F1")
     for key, values in stats.items():
-        a, t = values["all"], values["test"]
-        print(f"{key:7} {a['n']:11} {a[MODES[0]]['mean_f1']:11.3f} {a[MODES[1]]['mean_f1']:18.3f}"
-              f" {t['n']:9} {t[MODES[0]]['mean_f1']:11.3f} / {t[MODES[1]]['mean_f1']:.3f}")
+        a = values["all"]
+        print(f"{key:7} {a['n']:11} {a[MODES[0]]['mean_f1']:11.3f} {a[MODES[1]]['mean_f1']:18.3f}")
     if args.dataset:
         output = list(enrich(rows, args.dataset))
         with args.out.open("x", encoding="utf-8") as dest:

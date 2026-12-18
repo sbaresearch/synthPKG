@@ -3,7 +3,6 @@
     "persona": "AT_entrepreneur/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -30,7 +29,6 @@
     "persona": "AT_parent_caregiver/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "test",
     "reference_answer": [
       [
         "grocery"
@@ -57,7 +55,6 @@
     "persona": "AT_retiree/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -84,7 +81,6 @@
     "persona": "AT_tradesperson/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -111,7 +107,6 @@
     "persona": "DE_academic_researcher/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -138,7 +133,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -165,7 +159,6 @@
     "persona": "DE_remote_employee/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "test",
     "reference_answer": [
       [
         "grocery"
@@ -192,7 +185,6 @@
     "persona": "DE_tradesperson/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -219,7 +211,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -246,7 +237,6 @@
     "persona": "FR_healthcare_worker/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -273,7 +263,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "test",
     "reference_answer": [
       [
         "cafe"
@@ -300,7 +289,6 @@
     "persona": "FR_retiree/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -327,7 +315,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "cafe"
@@ -354,7 +341,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "test",
     "reference_answer": [
       [
         "grocery"
@@ -381,7 +367,6 @@
     "persona": "GB_gig_worker/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "test",
     "reference_answer": [
       [
         "grocery"
@@ -408,7 +393,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -435,7 +419,6 @@
     "persona": "US_academic_researcher/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -462,7 +445,6 @@
     "persona": "US_gig_worker/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "grocery"
@@ -489,7 +471,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_7",
     "template_id": "t07",
-    "split": "train",
     "reference_answer": [
       [
         "cafe"
@@ -516,7 +497,6 @@
     "persona": "AT_expat/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -543,7 +523,6 @@
     "persona": "AT_freelancer/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -570,7 +549,6 @@
     "persona": "AT_parent_caregiver/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "test",
     "reference_answer": [
       [
         "EUR"
@@ -597,7 +575,6 @@
     "persona": "AT_remote_employee/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -624,7 +601,6 @@
     "persona": "DE_entrepreneur/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -651,7 +627,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -678,7 +653,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "test",
     "reference_answer": [
       [
         "EUR"
@@ -705,7 +679,6 @@
     "persona": "FR_retiree/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -732,7 +705,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "EUR"
@@ -759,7 +731,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "test",
     "reference_answer": [
       [
         "EUR"
@@ -786,7 +757,6 @@
     "persona": "GB_gig_worker/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "test",
     "reference_answer": [
       [
         "GBP"
@@ -813,7 +783,6 @@
     "persona": "GB_healthcare_worker/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "GBP"
@@ -840,7 +809,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "GBP"
@@ -867,7 +835,6 @@
     "persona": "US_frequent_traveler/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "USD"
@@ -894,7 +861,6 @@
     "persona": "US_parent_caregiver/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "USD"
@@ -921,7 +887,6 @@
     "persona": "US_remote_employee/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "USD"
@@ -948,7 +913,6 @@
     "persona": "US_retiree/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "test",
     "reference_answer": [
       [
         "USD"
@@ -975,7 +939,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_9",
     "template_id": "t09",
-    "split": "train",
     "reference_answer": [
       [
         "USD"
@@ -1002,7 +965,6 @@
     "persona": "AT_freelancer/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Sena Weidinger"
@@ -1029,7 +991,6 @@
     "persona": "AT_frequent_traveler/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Igor Danninger"
@@ -1056,7 +1017,6 @@
     "persona": "AT_remote_employee/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Lotta Roth"
@@ -1083,7 +1043,6 @@
     "persona": "AT_retiree/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Johanna Luttenberger"
@@ -1110,7 +1069,6 @@
     "persona": "DE_academic_researcher/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Jose Wagner"
@@ -1137,7 +1095,6 @@
     "persona": "DE_entrepreneur/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Agnes Jäntsch"
@@ -1164,7 +1121,6 @@
     "persona": "DE_gig_worker/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Hansjörg Hübel"
@@ -1191,7 +1147,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Angelica Holsten"
@@ -1218,7 +1173,6 @@
     "persona": "FR_academic_researcher/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Stéphanie Pires"
@@ -1245,7 +1199,6 @@
     "persona": "FR_expat/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "test",
     "reference_answer": [
       [
         "Dr. Thibaut Leroux"
@@ -1272,7 +1225,6 @@
     "persona": "FR_freelancer/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Sophie Bruneau"
@@ -1299,7 +1251,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Bertrand Lecoq"
@@ -1326,7 +1277,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Alfred Mendès"
@@ -1353,7 +1303,6 @@
     "persona": "GB_frequent_traveler/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Anna Byrne"
@@ -1380,7 +1329,6 @@
     "persona": "GB_healthcare_worker/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Stephanie Scott"
@@ -1407,7 +1355,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Sian Andrews"
@@ -1434,7 +1381,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Tony Smith"
@@ -1461,7 +1407,6 @@
     "persona": "US_entrepreneur/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Evelyn Haynes"
@@ -1488,7 +1433,6 @@
     "persona": "US_parent_caregiver/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Mark Cain"
@@ -1515,7 +1459,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_18",
     "template_id": "t18",
-    "split": "train",
     "reference_answer": [
       [
         "Dr. Sarah Drake"
@@ -1542,7 +1485,6 @@
     "persona": "AT_expat/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "9"
@@ -1569,7 +1511,6 @@
     "persona": "AT_frequent_traveler/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1596,7 +1537,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "test",
     "reference_answer": [
       [
         "0"
@@ -1623,7 +1563,6 @@
     "persona": "AT_remote_employee/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1650,7 +1589,6 @@
     "persona": "AT_student/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1677,7 +1615,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1704,7 +1641,6 @@
     "persona": "DE_gig_worker/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1731,7 +1667,6 @@
     "persona": "FR_academic_researcher/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1758,7 +1693,6 @@
     "persona": "FR_expat/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "test",
     "reference_answer": [
       [
         "11"
@@ -1785,7 +1719,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1812,7 +1745,6 @@
     "persona": "FR_healthcare_worker/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1839,7 +1771,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "test",
     "reference_answer": [
       [
         "0"
@@ -1866,7 +1797,6 @@
     "persona": "FR_retiree/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1893,7 +1823,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "test",
     "reference_answer": [
       [
         "0"
@@ -1920,7 +1849,6 @@
     "persona": "GB_academic_researcher/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "test",
     "reference_answer": [
       [
         "0"
@@ -1947,7 +1875,6 @@
     "persona": "GB_frequent_traveler/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -1974,7 +1901,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -2001,7 +1927,6 @@
     "persona": "US_academic_researcher/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -2028,7 +1953,6 @@
     "persona": "US_entrepreneur/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -2055,7 +1979,6 @@
     "persona": "US_remote_employee/persona_001",
     "qid": "persona_001_qa_19",
     "template_id": "t19",
-    "split": "train",
     "reference_answer": [
       [
         "0"
@@ -2082,7 +2005,6 @@
     "persona": "AT_expat/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Vienna"
@@ -2109,7 +2031,6 @@
     "persona": "AT_freelancer/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Linz"
@@ -2136,7 +2057,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "test",
     "reference_answer": [
       [
         "Kalsdorf bei Graz"
@@ -2163,7 +2083,6 @@
     "persona": "AT_student/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Sankt Pölten"
@@ -2190,7 +2109,6 @@
     "persona": "DE_entrepreneur/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Pinneberg"
@@ -2217,7 +2135,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Bernau bei Berlin"
@@ -2244,7 +2161,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Bremen"
@@ -2271,7 +2187,6 @@
     "persona": "DE_student/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Wiesbaden"
@@ -2298,7 +2213,6 @@
     "persona": "DE_tradesperson/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Bernau bei Berlin"
@@ -2325,7 +2239,6 @@
     "persona": "FR_entrepreneur/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Nice"
@@ -2352,7 +2265,6 @@
     "persona": "FR_expat/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "test",
     "reference_answer": [
       [
         "Lille"
@@ -2379,7 +2291,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Saint-Nazaire"
@@ -2406,7 +2317,6 @@
     "persona": "FR_healthcare_worker/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Bordeaux"
@@ -2433,7 +2343,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "test",
     "reference_answer": [
       [
         "Toulouse"
@@ -2460,7 +2369,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Lille"
@@ -2487,7 +2395,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "test",
     "reference_answer": [
       [
         "Toulouse"
@@ -2514,7 +2421,6 @@
     "persona": "GB_expat/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "test",
     "reference_answer": [
       [
         "London"
@@ -2541,7 +2447,6 @@
     "persona": "GB_frequent_traveler/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Croydon"
@@ -2568,7 +2473,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Newcastle"
@@ -2595,7 +2499,6 @@
     "persona": "GB_remote_employee/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Bristol"
@@ -2622,7 +2525,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "York"
@@ -2649,7 +2551,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_20",
     "template_id": "t20",
-    "split": "train",
     "reference_answer": [
       [
         "Austin"
@@ -2676,7 +2577,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "test",
     "reference_answer": [
       [
         "bakery"
@@ -2748,7 +2648,6 @@
     "persona": "DE_academic_researcher/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -2823,7 +2722,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "test",
     "reference_answer": [
       [
         "bakery"
@@ -2898,7 +2796,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -2970,7 +2867,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3039,7 +2935,6 @@
     "persona": "DE_remote_employee/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "test",
     "reference_answer": [
       [
         "bakery"
@@ -3102,7 +2997,6 @@
     "persona": "DE_tradesperson/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3168,7 +3062,6 @@
     "persona": "FR_freelancer/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3219,7 +3112,6 @@
     "persona": "FR_retiree/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3282,7 +3174,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3357,7 +3248,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "test",
     "reference_answer": [
       [
         "bakery"
@@ -3429,7 +3319,6 @@
     "persona": "GB_freelancer/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "test",
     "reference_answer": [
       [
         "bakery"
@@ -3495,7 +3384,6 @@
     "persona": "GB_healthcare_worker/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3561,7 +3449,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3630,7 +3517,6 @@
     "persona": "GB_remote_employee/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3696,7 +3582,6 @@
     "persona": "GB_retiree/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -3759,7 +3644,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "cafe"
@@ -3810,7 +3694,6 @@
     "persona": "US_frequent_traveler/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "cafe"
@@ -3867,7 +3750,6 @@
     "persona": "US_gig_worker/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bank"
@@ -3924,7 +3806,6 @@
     "persona": "US_parent_caregiver/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bookshop"
@@ -3987,7 +3868,6 @@
     "persona": "US_remote_employee/persona_001",
     "qid": "persona_001_qa_24",
     "template_id": "t24",
-    "split": "train",
     "reference_answer": [
       [
         "bakery"
@@ -4053,7 +3933,6 @@
     "persona": "AT_entrepreneur/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Aleksandra Foidl"
@@ -4140,7 +4019,6 @@
     "persona": "AT_freelancer/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Amanda Werner"
@@ -4215,7 +4093,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "test",
     "reference_answer": [
       [
         "Adrian Haller"
@@ -4356,7 +4233,6 @@
     "persona": "AT_tradesperson/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Ajna Siller"
@@ -4482,7 +4358,6 @@
     "persona": "DE_entrepreneur/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Aleksej Förster B.Sc."
@@ -4575,7 +4450,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "test",
     "reference_answer": [
       [
         "Alicja Mälzer"
@@ -4695,7 +4569,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Abdullah Schüler"
@@ -4809,7 +4682,6 @@
     "persona": "DE_retiree/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Adelinde Ullmann"
@@ -4935,7 +4807,6 @@
     "persona": "DE_tradesperson/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Alena Mosemann B.Sc."
@@ -5031,7 +4902,6 @@
     "persona": "FR_academic_researcher/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Alfred Guichard"
@@ -5127,7 +4997,6 @@
     "persona": "FR_expat/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "test",
     "reference_answer": [
       [
         "Adrienne Brun"
@@ -5262,7 +5131,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "André Boulay"
@@ -5364,7 +5232,6 @@
     "persona": "FR_retiree/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Alfred Lévêque"
@@ -5487,7 +5354,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Antoine Vasseur"
@@ -5565,7 +5431,6 @@
     "persona": "FR_tradesperson/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "test",
     "reference_answer": [
       [
         "Agathe-Manon Klein"
@@ -5676,7 +5541,6 @@
     "persona": "GB_frequent_traveler/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Abdul Sullivan"
@@ -5808,7 +5672,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Abbie Williams"
@@ -5937,7 +5800,6 @@
     "persona": "GB_retiree/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Aaron Francis"
@@ -6063,7 +5925,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Ben Williams"
@@ -6210,7 +6071,6 @@
     "persona": "US_entrepreneur/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Adam Williams"
@@ -6387,7 +6247,6 @@
     "persona": "US_gig_worker/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Angela Jackson"
@@ -6498,7 +6357,6 @@
     "persona": "US_parent_caregiver/persona_001",
     "qid": "persona_001_qa_35",
     "template_id": "t35",
-    "split": "train",
     "reference_answer": [
       [
         "Alexander Bryant"
@@ -6576,7 +6434,6 @@
     "persona": "AT_expat/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6599,7 +6456,6 @@
     "persona": "AT_freelancer/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6622,7 +6478,6 @@
     "persona": "AT_frequent_traveler/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6645,7 +6500,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6668,7 +6522,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6691,7 +6544,6 @@
     "persona": "AT_parent_caregiver/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6714,7 +6566,6 @@
     "persona": "AT_tradesperson/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6737,7 +6588,6 @@
     "persona": "DE_academic_researcher/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6760,7 +6610,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6783,7 +6632,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6806,7 +6654,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6829,7 +6676,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6852,7 +6698,6 @@
     "persona": "DE_remote_employee/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6875,7 +6720,6 @@
     "persona": "DE_tradesperson/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6898,7 +6742,6 @@
     "persona": "FR_academic_researcher/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6921,7 +6764,6 @@
     "persona": "FR_entrepreneur/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6944,7 +6786,6 @@
     "persona": "FR_freelancer/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -6967,7 +6808,6 @@
     "persona": "FR_healthcare_worker/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -6990,7 +6830,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7013,7 +6852,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7036,7 +6874,6 @@
     "persona": "FR_student/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7059,7 +6896,6 @@
     "persona": "GB_expat/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7082,7 +6918,6 @@
     "persona": "GB_freelancer/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7105,7 +6940,6 @@
     "persona": "GB_frequent_traveler/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7128,7 +6962,6 @@
     "persona": "GB_healthcare_worker/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7151,7 +6984,6 @@
     "persona": "GB_healthcare_worker/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7174,7 +7006,6 @@
     "persona": "GB_parent_caregiver/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7197,7 +7028,6 @@
     "persona": "GB_remote_employee/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7220,7 +7050,6 @@
     "persona": "US_academic_researcher/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7243,7 +7072,6 @@
     "persona": "US_academic_researcher/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7266,7 +7094,6 @@
     "persona": "US_entrepreneur/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7289,7 +7116,6 @@
     "persona": "US_frequent_traveler/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7312,7 +7138,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_51_0",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7335,7 +7160,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_51_1",
     "template_id": "t51",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7358,7 +7182,6 @@
     "persona": "AT_expat/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7381,7 +7204,6 @@
     "persona": "AT_frequent_traveler/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7404,7 +7226,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7427,7 +7248,6 @@
     "persona": "AT_healthcare_worker/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7450,7 +7270,6 @@
     "persona": "AT_parent_caregiver/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7473,7 +7292,6 @@
     "persona": "AT_retiree/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7496,7 +7314,6 @@
     "persona": "AT_student/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7519,7 +7336,6 @@
     "persona": "AT_student/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7542,7 +7358,6 @@
     "persona": "AT_tradesperson/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7565,7 +7380,6 @@
     "persona": "DE_academic_researcher/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7588,7 +7402,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7611,7 +7424,6 @@
     "persona": "DE_expat/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7634,7 +7446,6 @@
     "persona": "DE_frequent_traveler/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7657,7 +7468,6 @@
     "persona": "DE_gig_worker/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7680,7 +7490,6 @@
     "persona": "DE_gig_worker/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7703,7 +7512,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7726,7 +7534,6 @@
     "persona": "DE_parent_caregiver/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7749,7 +7556,6 @@
     "persona": "FR_entrepreneur/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7772,7 +7578,6 @@
     "persona": "FR_expat/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7795,7 +7600,6 @@
     "persona": "FR_freelancer/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7818,7 +7622,6 @@
     "persona": "FR_freelancer/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7841,7 +7644,6 @@
     "persona": "FR_gig_worker/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7864,7 +7666,6 @@
     "persona": "FR_remote_employee/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7887,7 +7688,6 @@
     "persona": "GB_expat/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -7910,7 +7710,6 @@
     "persona": "GB_expat/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7933,7 +7732,6 @@
     "persona": "GB_freelancer/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7956,7 +7754,6 @@
     "persona": "GB_gig_worker/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "test",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -7979,7 +7776,6 @@
     "persona": "GB_remote_employee/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -8002,7 +7798,6 @@
     "persona": "GB_remote_employee/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8025,7 +7820,6 @@
     "persona": "GB_retiree/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8048,7 +7842,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {
@@ -8071,7 +7864,6 @@
     "persona": "GB_tradesperson/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8094,7 +7886,6 @@
     "persona": "US_academic_researcher/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8117,7 +7908,6 @@
     "persona": "US_gig_worker/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8140,7 +7930,6 @@
     "persona": "US_parent_caregiver/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8163,7 +7952,6 @@
     "persona": "US_remote_employee/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8186,7 +7974,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_56_0",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": false,
     "scores": {
       "schema+fewshot": {
@@ -8209,7 +7996,6 @@
     "persona": "US_student/persona_001",
     "qid": "persona_001_qa_56_1",
     "template_id": "t56",
-    "split": "train",
     "reference_answer": true,
     "scores": {
       "schema+fewshot": {

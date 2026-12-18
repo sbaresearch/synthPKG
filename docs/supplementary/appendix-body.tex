@@ -127,7 +127,7 @@ Persona: <persona IRI>\\
 Question: <question text>\\
 Return one SPARQL query that answers the question.\\
 Schema summary: one line per class in use (name, label, count) and per property in use (name, label, domain, range), sorted by frequency, cut at 4\,000 tokens.\\
-Examples (second condition only): three development questions with the highest word overlap, with their queries.
+Examples (second condition only): three example questions with the highest word overlap, with their queries.
 \end{minipage}}
 \caption{Structure of a QA prompt. A query runs with a 30\,s limit, rows are compared as a set of string tuples, and for a Boolean answer F1 equals exact match.}
 \label{fig:qa-prompt}
@@ -143,8 +143,8 @@ Setting & Definition \\
 Query limit and graph & 30\,s per query; queries run on the observed graph \\
 Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
-Question answering & 214 questions from nine templates over 48 personas (the 12 development personas serve only as the example pool; the training and test personas are evaluated together), answered by DeepSeek-V4-Pro in two conditions: schema summary only (mean F1 0.407, 87 of 214 exact), and schema summary plus three examples (mean F1 0.654, 140 of 214 exact) \\
-Examples & three question--query pairs from the 12 development personas, excluding the question's own persona and template; the three with the highest Jaccard word overlap, at most one per template, no randomness \\
+Question answering & 214 questions from nine templates over 48 personas (12 randomly selected example personas provide the few-shot examples and are not evaluated; the other 48 are), answered by DeepSeek-V4-Pro in two conditions: schema summary only (mean F1 0.407, 87 of 214 exact), and schema summary plus three examples (mean F1 0.654, 140 of 214 exact) \\
+Examples & three question--query pairs from the 12 example personas, excluding the question's own persona and template family; the three with the highest Jaccard word overlap, at most one per template family, no randomness \\
 Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
 \midrule
 Homonym pairs & \numErHardHomonymsMean{} pairs per persona: one contact takes the full name of another (2 pairs), or the first name and a surname with one vowel changed (2 pairs) \\

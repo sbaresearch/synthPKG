@@ -1,4 +1,4 @@
-"""QA evaluation covers the 48 non-example (train + test) personas: 214 questions."""
+"""QA evaluation covers the 48 non-example personas (the 12 example personas are excluded): 214 questions."""
 import json
 from pathlib import Path
 
@@ -18,7 +18,7 @@ def test_counts():
 
 def test_no_dev_persona():
     rows = json.loads((D / "question-results.json").read_text())
-    assert {r["split"] for r in rows} == {"train", "test"}
+    assert len({r["persona"] for r in rows}) == 48
     assert len({r["template_id"] for r in rows}) == 9
     if SPLITS.exists():
         dev = set(json.loads(SPLITS.read_text())["splits"]["dev"])

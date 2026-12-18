@@ -28,6 +28,7 @@ from rdflib.namespace import OWL, RDFS, SKOS
 
 from experiments.eswc.lib.layout import collection_dir, load_persona_dataset, persona_dirs
 from experiments.eswc.release import COLLECTIONS
+from privpkg.generator.health import is_medical_appointment
 from privpkg.turtle import serialize_turtle
 
 SEED = 2026
@@ -76,11 +77,17 @@ def persona_splits(persona_ids: list[str], seed: int = SEED) -> dict[str, list[s
             "test": sorted(ids[n_train + n_dev:])}
 
 
+def _is_context(g: Graph, s) -> bool:
+    """Shared context, not a removable record: a node typed in EXCLUDED_TYPES, or a medical appointment.
+    Keeps v1.0 behaviour: appointments were excluded via their former MedicalClinic typing."""
+    return bool(set(g.objects(s, RDF.type)) & EXCLUDED_TYPES) or is_medical_appointment(g, s)
+
+
 def record_subjects(observed: Graph) -> list[URIRef]:
     """Sorted IRI subjects having at least one rdf:type and none in EXCLUDED_TYPES."""
     out = []
     for s in set(observed.subjects(RDF.type, None)):
-        if isinstance(s, URIRef) and not (set(observed.objects(s, RDF.type)) & EXCLUDED_TYPES):
+        if isinstance(s, URIRef) and not _is_context(observed, s):
             out.append(s)
     return sorted(out)
 
@@ -262,7 +269,7 @@ def identity_nodes(observed: Graph) -> set[str]:
     """IRIs of the persona and of registry/identity nodes (contacts, organisations, merchants, places, ...):
     subjects typed in ``EXCLUDED_TYPES``. They are shared context, not something a projection observed."""
     return {str(s) for s in observed.subjects(RDF.type, None)
-            if isinstance(s, URIRef) and set(observed.objects(s, RDF.type)) & EXCLUDED_TYPES}
+            if isinstance(s, URIRef) and _is_context(observed, s)}
 
 
 def evidence_domains(ev: dict, subj: dict[str, set[str]], identity: set[str]) -> list[str]:

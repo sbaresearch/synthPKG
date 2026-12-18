@@ -140,3 +140,62 @@ def test_json_files_still_parse(out):
 def test_output_checksums_valid(out):
     dst, _ = out
     assert cs.verify_sums(dst) > 0
+
+
+# ---- fix wave -------------------------------------------------------------------------------------------------
+
+QA = "benchmark/qa/AT_a/persona_001/qa_questions.json"
+_OLD_QS = [
+    {"qid": "x1", "template_id": "t02", "alt_query":
+     "SELECT (COUNT(DISTINCT ?a) AS ?n) WHERE {\n  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic }"},
+    {"qid": "x2", "template_id": "t03", "alt_query":
+     "SELECT ?spec WHERE {\n  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ; schema:medicalSpecialty ?spec }"},
+    {"qid": "x3", "template_id": "t47", "alt_query":
+     "SELECT ?n WHERE { ?a a schema:MedicalClinic ; schema:medicalSpecialty ?spec . ?spec x:y ?c }"},
+]
+
+
+def test_qa_alt_queries_rewritten(src, tmp_path):
+    (src / QA).write_text(json.dumps(_OLD_QS, indent=1))
+    _write_sums(src)
+    dst = tmp_path / "d"
+    cs.correct_tree(src, dst)
+    got = json.loads((dst / QA).read_text())
+    for q in got:
+        assert "MedicalClinic" not in q["alt_query"]
+        assert "schema:Event ; schema:medicalSpecialty" in q["alt_query"]
+    assert got[0]["alt_query"].endswith("?a a schema:Event ; schema:medicalSpecialty ?_sp }")
+    assert "MedicalClinic" in json.loads((src / QA).read_text())[0]["alt_query"]  # source untouched
+
+
+def test_evaluated_sums_kept_original(src, out):
+    dst, _ = out
+    assert (dst / "EVALUATED-SHA256SUMS.original").read_bytes() == (src / "EVALUATED-SHA256SUMS").read_bytes()
+    assert not (dst / "EVALUATED-SHA256SUMS").exists()
+    assert cs.verify_sums(dst) > 0
+
+
+def test_mapping_not_overwritten_on_rerun(out, tmp_path):
+    dst, _ = out
+    dst2 = tmp_path / "again"
+    cs.correct_tree(dst, dst2)
+    assert (dst2 / "lab_iri_mapping.csv").read_bytes() == (dst / "lab_iri_mapping.csv").read_bytes()
+
+
+def test_lab_iri_without_archetype_fails(src, tmp_path):
+    (src / "stray.json").write_text('{"x": "persona_001_lab_anxiety_0_0"}')
+    _write_sums(src)
+    with pytest.raises(ValueError, match="archetype"):
+        cs.correct_tree(src, tmp_path / "d")
+    assert not (tmp_path / "d").exists()
+
+
+def test_failed_run_leaves_no_partial_dst(src, tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+    monkeypatch.setattr(cs, "_drop_clinic_ttl", boom)
+    dst = tmp_path / "d"
+    with pytest.raises(RuntimeError):
+        cs.correct_tree(src, dst)
+    assert not dst.exists()
+    assert [p.name for p in tmp_path.iterdir()] == ["src"]

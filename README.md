@@ -89,14 +89,17 @@ Details: [`results/eval-r3/README.md`](results/eval-r3/README.md). Supplementary
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff). The paper is under review at ESWC 2027 (Resource Track).
+See [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
-@inproceedings{ekelhart2027synthpkg,
+@misc{ekelhart2026synthpkg,
   author    = {Ekelhart, Andreas and Veas, Crist{\'o}bal and Ekaputra, Fajar J.},
   title     = {{SynthPKG}: A Semantic Resource and Extensible Generator for Multi-Domain Personal Knowledge Graphs},
-  booktitle = {ESWC 2027, Resource Track (under review)},
-  year      = {2027}
+  year      = {2026},
+  version   = {1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25186126},
+  url       = {https://github.com/sbaresearch/synthPKG}
 }
 ```
 

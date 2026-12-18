@@ -65,7 +65,7 @@ def test_result_time_is_xsd_datetime(run):
         assert isinstance(t, Literal) and t.datatype == XSD.dateTime, (o, t)
         datetime.datetime.fromisoformat(str(t))
         times[o] = str(t)
-    labs = [t for o, t in times.items() if "_lab_" in str(o)]
+    labs = [t for o, t in times.items() if "_labobs_" in str(o)]
     daily = [t for o, t in times.items() if _prop(obs, o) in ("steps", "sleep", "resting_hr")]
     assert labs and all(t.endswith("T08:00:00") for t in labs)
     assert daily and all(t.endswith("T23:59:59") for t in daily)

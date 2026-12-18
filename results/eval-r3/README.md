@@ -18,7 +18,7 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
 - ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (no observed records removed), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
   With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
 - Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.
-- Numbering: `cq6*` in `privacy.json`, "CQ6-rule" and the `cq_*` fields of `results/semantic_quality.json` use the old numbering
+- Numbering: cq6 in the result files = CQ7 in the paper. `cq6*` in `privacy.json`, "CQ6-rule" and the `cq_*` fields of `results/semantic_quality.json` use the old numbering
   (`queries/competency/cq6.rq`); the paper reports this query as CQ7 (`queries/competency-v2/` numbering).
 - Cost (Section 7, Availability): generating the narrative text of SynthPKG-60 took one LLM call per persona and cost about $2.36 at published list prices ($0.04 per persona); a full 60-persona writer run took about 9 minutes with 12 parallel jobs. SynthPKG-2 reuses these texts for its two personas and adds one portrait image per persona (gpt-image-2, 1024x1024), which was not priced. Rebuilding a persona offline from the cached responses takes 46.7 s for SynthPKG-60 and 87.9 s for SynthPKG-2 (`results/timings.json`). At the same list prices, the evaluation runs cost about $47 for the full question answering run and $4 for entity resolution. Prices: `experiments/eswc/lib/prices.yaml`.
 

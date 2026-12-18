@@ -22,7 +22,7 @@ SynthPKG generates fictional people with a year of multi-domain records as four 
 | SynthPKG-60 | 60 personas: 12 archetypes, 5 locales (AT, DE, FR, GB, US), one year each | Zenodo record, `synthpkg-60-v1.0.tar.gz` | Turtle, N-Quads |
 | SynthPKG-2 | 2 personas for tutorials and offline reproduction | [`collections/synthpkg-2/`](collections/synthpkg-2/) | Turtle, N-Quads |
 | QA / ER evaluation | the paper's question-answering and entity-resolution runs | [`results/eval-r3/`](results/eval-r3/) | JSON |
-| Viewer | read-only persona viewer that runs locally; a [static copy of SynthPKG-2](https://sbaresearch.github.io/synthPKG/viewer/) is online | [`viewer/`](viewer/README.md) | Python, JS |
+| Viewer | read-only persona viewer for SynthPKG-2, [online on GitHub Pages](https://sbaresearch.github.io/synthPKG/viewer/) (no installation); it can also run locally on your own personas | [`viewer/`](viewer/README.md) | Python, JS |
 
 Availability: SynthPKG-60 is archived on Zenodo, DOI [10.5281/zenodo.25186126](https://doi.org/10.5281/zenodo.25186126); the code, ontology, SynthPKG-2 and evaluation results are in the [GitHub repository](https://github.com/sbaresearch/synthPKG) (tag `v1.0`); see [`CITATION.cff`](CITATION.cff).
 

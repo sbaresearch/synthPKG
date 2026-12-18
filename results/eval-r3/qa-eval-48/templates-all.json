@@ -1,0 +1,542 @@
+{
+  "personas": 48,
+  "templates": [
+    {
+      "template": "behaviour_which",
+      "question": "not documented",
+      "n_questions": 73,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "answer withheld from the observed graph (category: behaviour)"
+    },
+    {
+      "template": "behaviour_why",
+      "question": "not documented",
+      "n_questions": 13,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "answer withheld from the observed graph (category: behaviour)"
+    },
+    {
+      "template": "t00",
+      "question": "What is the health condition of {name}?",
+      "n_questions": 21,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "answer withheld from the observed graph (category: condition)"
+    },
+    {
+      "template": "t01",
+      "question": "What medication does {name} take?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.05263157894736842,
+      "f1_schema_fewshot": 0.15789473684210525,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t02",
+      "question": "How many medical appointments does {name} have?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t03",
+      "question": "What is the specialty of the clinic {name} visits most? (ties: alphabetical first)",
+      "n_questions": 21,
+      "n_answerable": 21,
+      "observed_answerable": true,
+      "f1_schema": 0.3333333333333333,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t05",
+      "question": "What is the annual salary of {name}?",
+      "n_questions": 21,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "answer withheld from the observed graph (category: salary)"
+    },
+    {
+      "template": "t06",
+      "question": "How many financial transactions does {name} have?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.8421052631578947,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t07",
+      "question": "What is the most frequent transaction category for {name}? (ties: alphabetical first)",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.15789473684210525,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t09",
+      "question": "What currency does {name} use for transactions?",
+      "n_questions": 18,
+      "n_answerable": 18,
+      "observed_answerable": true,
+      "f1_schema": 0.7777777777777778,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t10",
+      "question": "How many calendar events does {name} attend?",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.5,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t11",
+      "question": "What work meetings does {name} have?",
+      "n_questions": 16,
+      "n_answerable": 16,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t13",
+      "question": "What is the title of the calendar event of {name} with the latest start (compare the stored start date-time text; ties: alphabetical first title)?",
+      "n_questions": 18,
+      "n_answerable": 18,
+      "observed_answerable": true,
+      "f1_schema": 0.6666666666666666,
+      "f1_schema_fewshot": 0.7777777777777778,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t15",
+      "question": "How many contacts does {name} have?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.21052631578947367,
+      "f1_schema_fewshot": 0.9473684210526315,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t16",
+      "question": "Who are the close-layer contacts of {name}?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.7368421052631579,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t18",
+      "question": "What are the names of {name}'s contacts whose role is 'doctor'?",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.25,
+      "f1_schema_fewshot": 0.7,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t19",
+      "question": "How many of {name}'s contacts have the role 'colleague'?",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.9,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t20",
+      "question": "What city does {name} live in?",
+      "n_questions": 22,
+      "n_answerable": 22,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.045454545454545456,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t21",
+      "question": "Where does {name} work?",
+      "n_questions": 16,
+      "n_answerable": 16,
+      "observed_answerable": true,
+      "f1_schema": 0.1875,
+      "f1_schema_fewshot": 0.16666666666666666,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t22",
+      "question": "How many location visits does {name} have?",
+      "n_questions": 21,
+      "n_answerable": 21,
+      "observed_answerable": true,
+      "f1_schema": 0.8095238095238095,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t23",
+      "question": "Does {name} have a recorded commute pattern?",
+      "n_questions": 22,
+      "n_answerable": 22,
+      "observed_answerable": true,
+      "f1_schema": 0.36363636363636365,
+      "f1_schema_fewshot": 0.8181818181818182,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t24",
+      "question": "What visit purposes are recorded for {name}'s location visits?",
+      "n_questions": 21,
+      "n_answerable": 21,
+      "observed_answerable": true,
+      "f1_schema": 0.7142857142857143,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t25",
+      "question": "How many email threads does {name} have?",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 1.0,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t26",
+      "question": "How many calls does {name} have in their call log?",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.6,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t28",
+      "question": "Who sends the most emails to {name}? (ties: alphabetical first)",
+      "n_questions": 19,
+      "n_answerable": 19,
+      "observed_answerable": true,
+      "f1_schema": 0.10526315789473684,
+      "f1_schema_fewshot": 0.6842105263157895,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t30",
+      "question": "Which of {name}'s contacts are mentioned by name in an email subject? (A contact is named when their first name occurs as a whole word, ignoring case. The first name is the first word of the name after any leading titles: Dr., Prof., Univ.Prof., Ing., Dipl.-Ing., Mag., Mr, Mrs, Ms, Miss, Mx, Frau, Herr, Mme, Mlle.)",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t31",
+      "question": "Which of {name}'s contacts are named in the title of a work meeting (a calendar event of category 'work')? (A contact is named when their first name occurs as a whole word, ignoring case. The first name is the first word of the name after any leading titles: Dr., Prof., Univ.Prof., Ing., Dipl.-Ing., Mag., Mr, Mrs, Ms, Miss, Mx, Frau, Herr, Mme, Mlle.)",
+      "n_questions": 14,
+      "n_answerable": 14,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.49523809523809526,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t35",
+      "question": "Which of {name}'s contacts also appear as a participant in the call log?",
+      "n_questions": 22,
+      "n_answerable": 22,
+      "observed_answerable": true,
+      "f1_schema": 0.0,
+      "f1_schema_fewshot": 0.045454545454545456,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t39",
+      "question": "Does {name} have both a transaction in the category 'salary' and recurring work meetings?",
+      "n_questions": 21,
+      "n_answerable": 21,
+      "observed_answerable": true,
+      "f1_schema": 0.42857142857142855,
+      "f1_schema_fewshot": 0.9047619047619048,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t44",
+      "question": "How many of {name}'s contacts are named in either the title of a work meeting (a calendar event of category 'work') or an email subject? (A contact is named when their first name occurs as a whole word, ignoring case. The first name is the first word of the name after any leading titles: Dr., Prof., Univ.Prof., Ing., Dipl.-Ing., Mag., Mr, Mrs, Ms, Miss, Mx, Frau, Herr, Mme, Mlle.)",
+      "n_questions": 20,
+      "n_answerable": 20,
+      "observed_answerable": true,
+      "f1_schema": 0.05,
+      "f1_schema_fewshot": 0.85,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t45",
+      "question": "Which health conditions are the medications that {name} takes prescribed for?",
+      "n_questions": 19,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "needs background graph"
+    },
+    {
+      "template": "t46",
+      "question": "What are the SNOMED CT codes of the conditions that {name}'s medications are indicated for?",
+      "n_questions": 21,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "needs background graph"
+    },
+    {
+      "template": "t47",
+      "question": "Which of {name}'s medications are indicated for a condition managed by a specialty in which {name} has a medical appointment?",
+      "n_questions": 17,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "needs background graph"
+    },
+    {
+      "template": "t48",
+      "question": "Which medical specialties of {name}'s appointments manage a condition that one of {name}'s medications is indicated for? (Answer with the specialty's display name.)",
+      "n_questions": 20,
+      "n_answerable": 0,
+      "observed_answerable": false,
+      "f1_schema": null,
+      "f1_schema_fewshot": null,
+      "in_paper": false,
+      "exclusion_reason": "needs background graph"
+    },
+    {
+      "template": "t49",
+      "question": "Is {name}'s health condition \"{arg}\" recorded and marked as sensitive?",
+      "n_questions": 39,
+      "n_answerable": 24,
+      "observed_answerable": true,
+      "f1_schema": 0.16666666666666666,
+      "f1_schema_fewshot": 0.16666666666666666,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t50",
+      "question": "Does {name} attend a medical appointment whose specialty is \"{arg}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+      "n_questions": 33,
+      "n_answerable": 33,
+      "observed_answerable": true,
+      "f1_schema": 0.3333333333333333,
+      "f1_schema_fewshot": 0.8787878787878788,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t51",
+      "question": "Does {name} have a recurring meeting titled \"{arg}\"?",
+      "n_questions": 34,
+      "n_answerable": 34,
+      "observed_answerable": true,
+      "f1_schema": 0.35294117647058826,
+      "f1_schema_fewshot": 0.7352941176470589,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t52",
+      "question": "Are there health-related emails for {name} created in the month \"{arg}\" (YYYY-MM)?",
+      "n_questions": 41,
+      "n_answerable": 41,
+      "observed_answerable": true,
+      "f1_schema": 0.24390243902439024,
+      "f1_schema_fewshot": 0.8048780487804879,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t53",
+      "question": "Does {name} have sensitive personal data in an email thread whose sender is \"{arg}\"?",
+      "n_questions": 40,
+      "n_answerable": 40,
+      "observed_answerable": true,
+      "f1_schema": 0.275,
+      "f1_schema_fewshot": 0.875,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t54",
+      "question": "Does {name} have both a health-category email thread and a medical appointment whose specialty is \"{arg}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+      "n_questions": 43,
+      "n_answerable": 43,
+      "observed_answerable": true,
+      "f1_schema": 0.46511627906976744,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t55",
+      "question": "Does {name} have both pharmacy transactions and the prescribed medication \"{arg}\"?",
+      "n_questions": 38,
+      "n_answerable": 38,
+      "observed_answerable": true,
+      "f1_schema": 0.34210526315789475,
+      "f1_schema_fewshot": 1.0,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t56",
+      "question": "Does {name} have a medical appointment in the month \"{arg}\" (YYYY-MM) and a pharmacy transaction in that same month?",
+      "n_questions": 38,
+      "n_answerable": 38,
+      "observed_answerable": true,
+      "f1_schema": 0.5263157894736842,
+      "f1_schema_fewshot": 0.5526315789473685,
+      "in_paper": true,
+      "exclusion_reason": ""
+    },
+    {
+      "template": "t57",
+      "question": "Does {name} have both a pharmacy transaction and a medical appointment whose specialty is \"{arg}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+      "n_questions": 39,
+      "n_answerable": 39,
+      "observed_answerable": true,
+      "f1_schema": 0.46153846153846156,
+      "f1_schema_fewshot": 0.9743589743589743,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t58",
+      "question": "Does {name} have both a sensitive-marked email thread and the prescribed medication \"{arg}\"?",
+      "n_questions": 40,
+      "n_answerable": 40,
+      "observed_answerable": true,
+      "f1_schema": 0.55,
+      "f1_schema_fewshot": 0.75,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t59",
+      "question": "Does {name} have both a contact whose role is 'doctor' and a medical appointment whose specialty is \"{arg}\" (the local name of a schema.org medical specialty IRI, e.g. Cardiovascular for schema:Cardiovascular)?",
+      "n_questions": 40,
+      "n_answerable": 40,
+      "observed_answerable": true,
+      "f1_schema": 0.6,
+      "f1_schema_fewshot": 0.975,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t60",
+      "question": "Does {name} have both a recorded location visit with the purpose \"{arg}\" and calendar events?",
+      "n_questions": 38,
+      "n_answerable": 38,
+      "observed_answerable": true,
+      "f1_schema": 0.39473684210526316,
+      "f1_schema_fewshot": 0.9473684210526315,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    },
+    {
+      "template": "t61",
+      "question": "Does {name} have both email threads and a work calendar event (category 'work') titled \"{arg}\"?",
+      "n_questions": 35,
+      "n_answerable": 35,
+      "observed_answerable": true,
+      "f1_schema": 0.5428571428571428,
+      "f1_schema_fewshot": 0.9142857142857143,
+      "in_paper": false,
+      "exclusion_reason": "not documented"
+    }
+  ],
+  "summary": {
+    "paper nine templates": {
+      "templates": 9,
+      "questions": 214,
+      "f1_schema": 0.40654205607476634,
+      "f1_schema_fewshot": 0.6542056074766355
+    },
+    "other observed-answerable templates": {
+      "templates": 30,
+      "questions": 773,
+      "f1_schema": 0.37257438551099614,
+      "f1_schema_fewshot": 0.8054333764553687
+    },
+    "all observed-answerable templates": {
+      "templates": 39,
+      "questions": 987,
+      "f1_schema": 0.3799392097264438,
+      "f1_schema_fewshot": 0.772644376899696
+    }
+  }
+}

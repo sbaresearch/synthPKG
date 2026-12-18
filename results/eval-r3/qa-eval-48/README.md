@@ -8,35 +8,35 @@ We evaluated a text-to-SPARQL baseline on **214 questions from nine templates** 
 |---|---:|---:|---:|
 | All 48 | 214 | 0.407 | 0.654 |
 
-Each score is the mean over questions. Both settings use exactly the same questions: 87 of 214 answers match exactly with the schema alone and 140 with three examples.
+Each score is the mean over questions. Both settings use exactly the same questions.
 
-**Which personas are evaluated.** 12 randomly selected personas provide the few-shot examples and are not evaluated (the 12 example personas are labelled `dev` in the archived `benchmark/splits.json`; other labels are not used). The remaining 48 personas are evaluated.
+**Which personas are evaluated.** 12 randomly selected personas provide the few-shot examples and are not evaluated (listed in `meta.dev_personas` of `results/eval-r3/qa_results.json`). The remaining 48 personas are evaluated.
 
-## Questions and scores by template
+## Questions by template
 
-The table preserves the question wording from the generator. `{name}` stands for the persona’s name. `{arg}` is a meeting title for `t51` and a calendar month in `YYYY-MM` format for `t56`.
+The table preserves the question wording from the generator. `{name}` stands for the persona’s name. `{arg}` is a meeting title for `t51` and a calendar month in `YYYY-MM` format for `t56`. `t35` and `t56` combine several life domains (cross-domain, 60 questions); the other seven templates are single-domain (154 questions). `verify.py` prints the scores per scope: single-domain 0.435 / 0.766, cross-domain 0.333 / 0.367.
 
-| ID | Question template | Questions | Schema F1 | With examples F1 |
-|---|---|---:|---:|---:|
-| `t07` | What is the most frequent transaction category for `{name}`? (ties: alphabetical first) | 19 | 0.158 | 1.000 |
-| `t09` | What currency does `{name}` use for transactions? | 18 | 0.778 | 1.000 |
-| `t18` | What are the names of `{name}`'s contacts whose role is 'doctor'? | 20 | 0.250 | 0.700 |
-| `t19` | How many of `{name}`'s contacts have the role 'colleague'? | 20 | 0.900 | 1.000 |
-| `t20` | What city does `{name}` live in? | 22 | 0.000 | 0.045 |
-| `t24` | What visit purposes are recorded for `{name}`'s location visits? | 21 | 0.714 | 1.000 |
-| `t35` | Which of `{name}`'s contacts also appear as a participant in the call log? | 22 | 0.000 | 0.045 |
-| `t51` | Does `{name}` have a recurring meeting titled "`{arg}`"? | 34 | 0.353 | 0.735 |
-| `t56` | Does `{name}` have a medical appointment in the month "`{arg}`" (YYYY-MM) and a pharmacy transaction in that same month? | 38 | 0.526 | 0.553 |
+| ID | Question template | Questions | Domains |
+|---|---|---:|---|
+| `t07` | What is the most frequent transaction category for `{name}`? (ties: alphabetical first) | 19 | single |
+| `t09` | What currency does `{name}` use for transactions? | 18 | single |
+| `t18` | What are the names of `{name}`'s contacts whose role is 'doctor'? | 20 | single |
+| `t19` | How many of `{name}`'s contacts have the role 'colleague'? | 20 | single |
+| `t20` | What city does `{name}` live in? | 22 | single |
+| `t24` | What visit purposes are recorded for `{name}`'s location visits? | 21 | single |
+| `t35` | Which of `{name}`'s contacts also appear as a participant in the call log? | 22 | cross |
+| `t51` | Does `{name}` have a recurring meeting titled "`{arg}`"? | 34 | single |
+| `t56` | Does `{name}` have a medical appointment in the month "`{arg}`" (YYYY-MM) and a pharmacy transaction in that same month? | 38 | cross |
 
 ## Evaluation
 
-**Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates, then removed the questions of the 12 example personas. The nine templates score 0.407 / 0.654. This is a retrospective analysis of saved runs, using the original prompts and examples.
+**Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates, then removed the questions of the 12 example personas.
 
 **Reference answers.** The generator fills the question and SPARQL templates with persona-specific values. The authors developed the templates and reference queries with assistance from Claude Opus 5.5. Claude Sonnet 5.5 generated alternative queries without seeing the originals. The benchmark retains questions when the two queries agree on a non-empty result or the same Boolean answer. Both yes and no are valid answers.
 
 **Baseline.** We used DeepSeek-V4-Pro via Azure at the provider’s default temperature with a 4,096-token output limit. The first prompt included the question and a summary of the classes and properties in the graph. The second added three question–query pairs from the 12 example personas, ranked by word overlap. We drew examples only from the example personas and excluded examples from the target persona or template family and used at most one example per family. The model did not receive the target reference query or answer.
 
-**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0. No response received partial credit in this subset, so the mean F1 scores equal the exact-match rates. The model matched 87 of 214 answers with the schema alone and 140 with examples.
+**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0.
 
 ## Reference queries and worked examples
 
@@ -222,9 +222,7 @@ ASK {
 
 ## Reproducing the scores
 
-The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added to the repository after that revision.
-
-1. In `results/eval-r3/qa_results.json`, drop the 12 example personas (`meta.dev_personas`) and filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
+1. In `results/eval-r3/qa_results.json`, drop the 12 example personas (`meta.dev_personas`) and filter `per_persona` to `rate = 0` (the complete graphs) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
 3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to confirm that the example personas are excluded. Confirm that all 214 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
 4. Average the stored `f1` values separately for each condition.
@@ -237,7 +235,7 @@ The generator defines the question and query templates in `privpkg/generator/qa_
 |---|---|
 | `templates.json` | All nine question templates and reference SPARQL templates from the generator. The strings follow Python’s `str.format` syntax. Use the persona IRI for `pid` and an escaped, quoted SPARQL string for `arg`. |
 | `question-results.json` | All 214 paired records with persona, question ID, template ID, reference answer, F1, exact match and failure flags for each setting. |
-| `summary.json` | Overall and per-template scores, with exact matches and unrounded mean F1. |
+| `summary.json` | Overall and per-template scores (unrounded mean F1 and exact-match counts). |
 | `tutorial-examples.json` | One populated question, reference query and verified answer per template from SynthPKG-2. |
 | `verify.py` | Python 3 script that recalculates both tables without network access or model calls. |
 | `question-files.sha256` | Checksums for the 48 evaluated persona question files, taken from `EVALUATED-SHA256SUMS`. |

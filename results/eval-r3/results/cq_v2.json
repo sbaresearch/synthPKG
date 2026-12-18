@@ -1,0 +1,41 @@
+{
+ "total": {
+  "personas": 60,
+  "applicable": 475,
+  "nonempty": 475
+ },
+ "per_cq": {
+  "cq1": {
+   "applicable": 55,
+   "nonempty": 55
+  },
+  "cq2": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq3": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq4": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq5": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq6": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq7": {
+   "applicable": 60,
+   "nonempty": 60
+  },
+  "cq8": {
+   "applicable": 60,
+   "nonempty": 60
+  }
+ }
+}

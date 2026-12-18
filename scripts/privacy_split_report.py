@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Privacy as an example task: three disclosure levels per withheld category, side by side.
+"""Health inference per withheld category over all 60 personas: the CQ6 rule (conditions from observed medications),
+reported as recall and precision.
 
     python scripts/privacy_split_report.py <collection dir> --sq out/eval-r3/results/semantic_quality.json \
-        --sq-key synthpkg-60 [--qa out/eval-r3/results/qa_results.json] --out out/eval-r3/results/privacy.json
+        --sq-key synthpkg-60 --out out/eval-r3/results/privacy.json
 
-Per withheld category (``scripts/withheld_evidence_report.py`` taxonomy) and for the persona sets ``all`` and ``test``
-(``experiments.eswc.variants.persona_splits``, identical to the QA/ER splits):
-  1. explicit textual disclosure: withheld facts whose value occurs verbatim in observed free text;
-  2. OWL leakage: private-only triples derived by the OWL RL reasoner (``semantic_quality.py`` ``measurements``) and
-     how many equal a withheld value;
-  3. other inference: the CQ6 rule (conditions from observed medications) and the home-distance baseline of
-     ``scripts/privacy_inference_report.py``, each reported separately on the verbatim and non-verbatim facts, and the
-     LLM answerers' privacy-inference rate when a QA result file is given.
+The report also contains further per-category measures (explicit textual disclosure, OWL leakage, a home-distance
+baseline; an optional ``--qa`` result file adds LLM answerers) that the paper does not use.
 "Explicit" counts verbatim *mentions of the term* in observed prose (``withheld_evidence_report.PROSE_PREDICATES``;
 structural literals such as enum values are skipped), the main number; ``explicit_any_literal`` is the all-literal count.
 A mention is not proof of disclosure. Prose-verbatim and non-verbatim facts partition every category. Proportions carry

@@ -1,8 +1,6 @@
 # Evaluation outputs of the paper runs (eval-r3)
 
-**Read first:** the QA rows in [`docs/eval-reporting.md`](../../docs/eval-reporting.md) describe the full 1,500-question run. The paper's QA numbers (214 questions, 48 personas) come from [`qa-eval-48/`](qa-eval-48/).
-
-Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks; benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS`). `er_*.json`, `qa_results.json`, `qa_extra.json`, `semantic_quality.json` and `downstream.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
+Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Benchmark and dataset RDF files are byte-identical to the evaluated build (digests in `EVALUATED-SHA256SUMS`). `er_*.json`, `qa_results.json` and `semantic_quality.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
 
 ## Where the paper's numbers live
 
@@ -12,15 +10,15 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
 - HermiT: `hermit-summary.txt`, line `synthpkg: HermiT consistent, no unsatisfiable classes`.
 - OWL 2 RL (no disjoint-class individuals, no wrong `owl:sameAs`): `results/semantic_quality.json`, `<collection>.checks.disjoint_type_conflicts` and `.checks.sameas_collapse`, `passing` = `total` = 60 (`synthpkg-60`) and 2 (`synthpkg-2`), `violations` = 0.
 - Cross-domain consistency (age and city in text, gross pay band, reimbursement after trips): `results/audits.json`, `<collection>.violations` = 0 for 60 and 2 personas. It counts the `violations` of each collection's `coherence_audit.json` (`generator_output/synthpkg-60/` in the archive, `collections/synthpkg-2/` here); the rules are in `experiments/eswc/consistency_audit.py`.
-- Competency questions executed on SynthPKG-60: `results/semantic_quality.json`, `synthpkg-60.checks.cq_executable` (60/60) and `.checks.cq_nonempty.per_cq_nonempty` (personas with a non-empty result, per CQ).
+- Competency questions CQ1-CQ8 (`queries/competency-v2/`) executed on SynthPKG-60: `results/cq_v2.json`, `total.applicable` = 475 and `total.nonempty` = 475; `per_cq.cq1.applicable` = 55. Reproduce with `python scripts/cq_applicability.py <extracted synthpkg-60-v1.0>/dataset/synthpkg-60 --out out/eval/cq_v2.json`.
 - Manual review of 24 query results by an ontology engineer: not released; the repository holds no review record.
-- QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`, see [`qa-eval-48/README.md`](qa-eval-48/README.md).
+- QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`; `python qa-eval-48/verify.py --source .` also prints the single-domain (154 questions: 0.435 / 0.766) and cross-domain (60 questions: 0.333 / 0.367) scores. See [`qa-eval-48/README.md`](qa-eval-48/README.md).
 - ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (no observed records removed), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
   With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
 - Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.
 - Numbering: cq6 in the result files = CQ7 in the paper. `cq6*` in `privacy.json`, "CQ6-rule" and the `cq_*` fields of `results/semantic_quality.json` use the old numbering
   (`queries/competency/cq6.rq`); the paper reports this query as CQ7 (`queries/competency-v2/` numbering).
-- Cost (Section 7, Availability): generating the narrative text of SynthPKG-60 took one LLM call per persona and cost about $2.36 at published list prices ($0.04 per persona); a full 60-persona writer run took about 9 minutes with 12 parallel jobs. SynthPKG-2 reuses these texts for its two personas and adds one portrait image per persona (gpt-image-2, 1024x1024), which was not priced. Rebuilding a persona offline from the cached responses takes 46.7 s for SynthPKG-60 and 87.9 s for SynthPKG-2 (`results/timings.json`). At the same list prices, the evaluation runs cost about $47 for the full question answering run and $4 for entity resolution. Prices: `experiments/eswc/lib/prices.yaml`.
+- Cost (Section 7, Availability): generating the narrative text of SynthPKG-60 took one LLM call per persona and cost about $2.36 at published list prices ($0.04 per persona); a full 60-persona writer run took about 9 minutes with 12 parallel jobs. SynthPKG-2 reuses these texts for its two personas and adds one portrait image per persona (gpt-image-2, 1024x1024), which was not priced. At the same list prices, the evaluation runs cost about $47 for the full question answering run and $4 for entity resolution. The question answering run is documented in the `meta` block of `qa_results.json` (1,500 questions in `meta.sample`, five conditions, 7,500 calls and token usage in `meta.llm`); the 214 questions of the paper are the subset described in [`qa-eval-48/`](qa-eval-48/). Prices: `experiments/eswc/lib/prices.yaml`.
 
 To regenerate every macro and table from these files, see [Reproducing the paper](../../README.md#reproducing-the-paper) in the root README.
 
@@ -36,15 +34,11 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 | `er_hard_mask_results.json` (masked neighbour labels) | yes | same run, `ER_HARD=1 ER_MASK=1 er_agg.py` |
 | `qa_results.json` | via `qa-eval-48/` only | `scripts/eval_drivers/qa_run_r3.sh run` then `agg` (`qa_agg.py`) |
 | `qa-eval-48/` (214 questions, 0.407 / 0.654) | yes | derived from `qa_results.json` and `qa_sample.json`; check with `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
-| `qa_sample.json` (the 1,500-question evaluated sample) | via `qa-eval-48/` only | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
+| `qa_sample.json` (the sampled questions from which the 214 are selected; read by `verify.py --source`) | via `qa-eval-48/` only | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
 | `hermit-summary.txt` | yes | `make ontology-checks` (HermiT): synthpkg consistent, no unsatisfiable classes |
 | `results/shacl_input_view.json` | yes | command in [Reproducing the paper](../../README.md#reproducing-the-paper) (root README) |
 | `results/semantic_quality.json` | yes | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |
 | `results/audits.json` | yes | `scripts/eval_drivers/paper_inputs.py` from each collection's `coherence_audit.json`; re-run one with `python -m experiments.eswc.coherence_audit <collection dir> --out <dir>` |
-| `results/privacy.json` | yes | `python scripts/privacy_split_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --sq $EVAL/results/semantic_quality.json --sq-key synthpkg-60 --qa $EVAL/qa_results.json --out $EVAL/results/privacy.json` |
-| `results/withheld_evidence.json` | yes | `python scripts/withheld_evidence_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --json $EVAL/results/withheld_evidence.json` |
-| `results/stats.json`, `vocab_counts.json`, `core_manifest.json`, `timings.json` | yes (sizes, vocabulary, writer model, times) | `scripts/eval_drivers/paper_inputs.py` |
-
-## Maintainer notes
-
-Maintainers only: `docs/eval-reporting.md` is derived by `python scripts/make_eval_reporting.py --eval results/eval-r3`. It needs the outputs of a full LLM evaluation run in `results/eval-r3`. The command runs on a plain checkout and rewrites that tracked file; to compare without touching it, use `--out out/eval-reporting.md`.
+| `results/privacy.json` | yes | `python scripts/privacy_split_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --sq $EVAL/results/semantic_quality.json --sq-key synthpkg-60 --out $EVAL/results/privacy.json` |
+| `results/cq_v2.json` | yes | `python scripts/cq_applicability.py $SYNTHPKG_DATA/dataset/synthpkg-60 --out $EVAL/results/cq_v2.json` |
+| `results/stats.json`, `vocab_counts.json`, `core_manifest.json` | yes (sizes, vocabulary, writer model) | `scripts/eval_drivers/paper_inputs.py` |

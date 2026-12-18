@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""EQ2 reporting ("What can researchers do with the resource?"): docs/eval-reporting.md and the rows of tables/eq2.tex.
+"""EQ2 reporting ("What can researchers do with the resource?"): out/eval-reporting.md and the rows of tables/eq2.tex.
 
-    python scripts/make_eval_reporting.py [--eval out/eval-r3] [--results out/eval-r3/results] [--out docs/eval-reporting.md]
+    python scripts/make_eval_reporting.py [--eval out/eval-r3] [--results out/eval-r3/results] [--out out/eval-reporting.md]
 
 Reads er_hard_results.json (headline "harder ER setting"), er_hard_mask_results.json (masked neighbour labels),
 qa_results.json and results/privacy.json. Per task and split (all personas / test personas): n, metric with its 95% CI,
@@ -215,7 +215,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--eval", type=Path, default=REPO / "out" / "eval-r3")
     ap.add_argument("--results", type=Path)
-    ap.add_argument("--out", type=Path, default=REPO / "docs" / "eval-reporting.md")
+    ap.add_argument("--out", type=Path, default=REPO / "out" / "eval-reporting.md")
     a = ap.parse_args()
     er, mask, qa, pr = load_inputs(a.eval, a.results or a.eval / "results")
     rows = eq2_rows(er, mask, qa, pr)

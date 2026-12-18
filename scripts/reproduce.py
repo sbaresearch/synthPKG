@@ -3,11 +3,11 @@
 
     python scripts/reproduce.py [--out DIR] [--mini DIR]
 
-1. Regenerates Mini with ``--strict-offline`` from the shipped caches and compares the SHA-256 of every
+1. Regenerates SynthPKG-2 with ``--strict-offline`` from the shipped caches and compares the SHA-256 of every
    regenerated file with ``<mini>/manifest.json["files"]``.
-2. Re-runs one deterministic experiment: semantic-quality checks on the regenerated Mini and the
+2. Re-runs one deterministic experiment: semantic-quality checks on the regenerated SynthPKG-2 and the
    non-LLM entity-resolution resolvers exact_label / fuzzy_label / tfidf on its no-identity
-   (alias) twin, also replayed offline from Mini's caches and compares the metrics
+   (alias) twin, also replayed offline from SynthPKG-2 caches and compares the metrics
    with ``<mini>/expected_results.json`` (floats rounded to 6 decimals).
 
 Exit status 0 only if every hash and every metric matches. LLM-based results are NOT part of the check.
@@ -21,7 +21,7 @@ Needs, in a repository checkout (everything else is part of the repo):
   <mini>/manifest.json, <mini>/expected_results.json   reference hashes and metrics (default: collections/synthpkg-2)
   <mini>/<group>/.narrative_cache/                     released LLM narrative replay cache
   <mini>/<group>/.portrait_cache/                      only when the reference was built with --portrait photo
-  <repo>/assets/osm_cache_mini/                        OSM geodata of Mini's cities (shipped in git); copied
+  <repo>/assets/osm_cache_mini/                        OSM geodata of SynthPKG-2's cities (shipped in git); copied
                                                        into <workdir>/.osm_cache without overwriting anything
 
 Writing the reference (maintainers; run on an OFFLINE rebuild so cached/trace fields match):
@@ -86,16 +86,16 @@ def _round(x):
 
 
 def build_alias_view(mini_dir: Path, out: Path) -> Path:
-    """No-identity twin of Mini (the entity-resolution view), replayed offline from Mini's caches."""
+    """No-identity twin of SynthPKG-2 (the entity-resolution view), replayed offline from SynthPKG-2 caches."""
     from experiments.eswc import build_collections as bc
     path = bc.build(COLLECTION, out, strict_offline=True, cache_from=mini_dir, portrait="none", no_identity=True)
     if json.loads(path.read_text())["failed"]:
-        raise ReproductionError("regeneration of the Mini alias view failed")
+        raise ReproductionError("regeneration of the SynthPKG-2 alias view failed")
     return out / COLLECTION
 
 
 def run_experiment(collection_dir: Path, alias_dir: Path) -> dict:
-    """Deterministic, offline metrics: semantic-quality summary of Mini + non-LLM ER resolvers on its alias view."""
+    """Deterministic, offline metrics: semantic-quality summary of SynthPKG-2 + non-LLM ER resolvers on its alias view."""
     from experiments.eswc import er_resolvers as R
     from experiments.eswc.describe import persona_dirs
     from experiments.eswc.er_benchmark import persona_seed, run as er_run

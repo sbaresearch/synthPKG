@@ -1,8 +1,8 @@
 """Semantic quality suite over a collection: SHACL, persona cards, LLMP usage, vocabulary closure,
 competency questions and unintended OWL-RL entailments, per persona.
 
-CLI: .venv/bin/python -m experiments.eswc.semantic_quality <CID> [--full|--shacl-only]
-Results are merged per collection into PAPER/data/semantic_quality.json and PAPER/tables/semantic_quality.tex.
+CLI: python -m experiments.eswc.semantic_quality <CID> [--full|--shacl-only] [--root DIR] [--out DIR]
+Writes <out>/data/semantic_quality.json (merged per collection).
 """
 from __future__ import annotations
 

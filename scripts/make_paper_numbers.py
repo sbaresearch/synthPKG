@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the paper's numbers and generated tables from the evaluation results of the final data.
 
-    python scripts/make_paper_numbers.py --data <results dir> --paper <overleaf-upload dir>
+    python scripts/make_paper_numbers.py --data <results dir> --paper <output dir>
 
 ``--data`` holds the files written by the evaluation runs (stats.json, semantic_quality.json, er_results.json,
 qa_results.json, qa_extra.json, downstream.json, vocab_counts.json, timings.json, language_tags.json, and optionally
@@ -10,10 +10,9 @@ qa_gate.json, audits.json, withheld_evidence.json from scripts/withheld_evidence
 (scripts/privacy_split_report.py) and privacy_inference.json from scripts/privacy_inference_report.py).
 The ER/QA result files of the evaluation run live in ``out/eval-r3/``; ``--collect-eval out/eval-r3`` copies them into
 ``--data`` (er_results, er_hard_results, er_hard_mask_results, qa_results, qa_extra) before the macros are built.
-Also writes ``tables/eq2.tex`` (EQ2: task x split, n, metric with CI, config id; rows from scripts/make_eval_reporting.py).
 EQ1 also needs four files that no evaluation driver writes; ``--prepare-eq1`` (re-runnable) creates the first three in
 ``--data``: qa_gate.json / qa_gate_mini.json (``scripts/eval_drivers/qa_gate_summary.py`` over collections/synthpkg-60 and
--2), blind_gold_t45_48.json (a copy of ``--blind-gold``, default out/task9/blind-gold-t45-48.json, the output of
+-2), blind_gold_t45_48.json (a copy of ``--blind-gold``, the output of
 ``python -m experiments.eswc.qa_gold_check --only t45,t46,t47,t48``). The fourth, reproduce.log, is a one-off run that
 takes minutes: ``scripts/reproduce.py | tee <data>/reproduce.log`` (or ``--prepare-eq1 --run-reproduce``).
 Writes ``<paper>/tables/{numbers,numbers-pending,collections,semantic_quality_paper,er_paper,qa,
@@ -785,7 +784,7 @@ def main() -> None:
     ap.add_argument("--ontology-checks", type=Path, default=REPO / "out" / "ontology-checks",
                     help="dir with summary.txt of the ontology checks (HermiT verdict)")
     ap.add_argument("--repo", type=Path, default=REPO, help="checkout holding ontology/ and collections/*/usage.jsonl")
-    ap.add_argument("--blind-gold", type=Path, default=REPO / "out" / "task9" / "blind-gold-t45-48.json")
+    ap.add_argument("--blind-gold", type=Path, default=REPO / "out" / "blind-gold-t45-48.json")
     ap.add_argument("--prepare-eq1", action="store_true", help="first (re)create the EQ1 input files in --data")
     ap.add_argument("--run-reproduce", action="store_true", help="with --prepare-eq1: also re-run scripts/reproduce.py")
     ap.add_argument("--collect-eval", type=Path, metavar="EVAL_DIR",

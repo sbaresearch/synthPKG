@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PROMISED = [
     "Makefile", "scripts/download_core.py", "scripts/reproduce.py", "scripts/combine_personas.py",
-    "docs/EXTENDING.md", "docs/eval-reporting.md", "docs/w3id/index.html",
+    "docs/EXTENDING.md", "docs/w3id/index.html",
     "ontology/synthpkg.ttl", "ontology/background_kg.ttl", "ontology/calibration.ttl",
     "NOTICE", "LICENSE", "LICENSE-DATA", "CITATION.cff", "viewer", "queries/competency", "results/eval-r3",
 ]

@@ -169,7 +169,7 @@ make ontology-checks     # HermiT consistency check (Docker), report in out/onto
 
 ## Reproducing the paper
 
-**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407, 87 exact matches) and schema plus three examples (mean F1 0.654, 140 exact matches). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The example personas are the ones labelled `dev` in `benchmark/splits.json` (part of the archived dataset); the evaluation does not use the other split labels. Results and a verification script are in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/).
+**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407) and schema plus three examples (mean F1 0.654). The 214 questions split into 154 single-domain questions (0.435 / 0.766) and 60 cross-domain questions (0.333 / 0.367). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The 12 example personas are listed in `meta.dev_personas` of `results/eval-r3/qa_results.json`. Results and a verification script are in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/).
 
 [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
 
@@ -184,13 +184,13 @@ mkdir -p out/eval
 
 | Paper result | Command (output) |
 |---|---|
-| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654) | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
-| SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` |
+| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654, single-domain 154 / 0.435 / 0.766, cross-domain 60 / 0.333 / 0.367) | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
+| SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` (results for both collections are merged into the same file) |
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
-| OWL 2 RL (disjoint classes, `owl:sameAs`) and CQ execution on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
+| OWL 2 RL (disjoint classes, `owl:sameAs`) on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |
+| Competency questions CQ1-CQ8 (`queries/competency-v2/`): CQ1 applicable to 55 personas, 475 applicable persona-question combinations, all non-empty (about 2 min; `out/eval/cq_v2.json`, `total`) | `python scripts/cq_applicability.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --out out/eval/cq_v2.json` |
 | Cross-domain consistency, 0 violations | `python -m experiments.eswc.coherence_audit data/synthpkg-60-v1.0/generator_output/synthpkg-60 --out out/eval/coherence-60` (about 1 min; `coherence_audit.json`); SynthPKG-2: `python -m experiments.eswc.coherence_audit collections/synthpkg-2 --out out/eval/coherence-2` |
-| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first, or pass the saved `results/eval-r3/results/semantic_quality.json` as `--sq` instead of running `semantic_quality --full`; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` (`--qa <qa_results.json>` is optional and adds the LLM level; `cq6_precision` 134/192 is the same without it) |
-| Withheld facts found in text (`out/eval/withheld_evidence.json`) | `python scripts/withheld_evidence_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --json out/eval/withheld_evidence.json` |
+| Health inference: precision 0.698 (134/192), recall 134/134 (about 3 min; run the `semantic_quality` command above first, or pass the saved `results/eval-r3/results/semantic_quality.json` as `--sq` instead of running `semantic_quality --full`; `out/eval/privacy.json`, `splits.all.categories.condition.other.cq6_precision`) | `python scripts/privacy_split_report.py data/synthpkg-60-v1.0/dataset/synthpkg-60 --sq out/eval/data/semantic_quality.json --sq-key synthpkg-60 --out out/eval/privacy.json` |
 | SynthPKG-2 offline rebuild, identical hashes | `make reproduce` (see Datasets) |
 | ER, LLM resolver: pairwise F1 0.584 / 0.657, masked 0.576 | `bash scripts/eval_drivers/er_run_r3.sh run`, then `agg` (needs `AZURE_API_KEY`; not bit-exact) |
 
@@ -201,7 +201,7 @@ mkdir -p out/eval-r3
 (cd out/eval-r3/data/synthpkg-60-v1.0/dataset/synthpkg-60 && ls -d */persona_*) > out/eval-r3/keys.txt
 ```
 
-To regenerate every paper macro and table (including cost and timing) from the shipped results, copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
+To regenerate every paper macro and table (including cost) from the shipped results, copy them first, because `--prepare-eq1` writes into `--data`. Never point `--data` at `results/eval-r3/results`.
 
 ```bash
 mkdir -p out/paper-data && cp -r results/eval-r3/results/. out/paper-data/

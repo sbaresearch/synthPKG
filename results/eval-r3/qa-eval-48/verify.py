@@ -113,6 +113,11 @@ def main():
     for key, values in stats.items():
         a = values["all"]
         print(f"{key:7} {a['n']:11} {a[MODES[0]]['mean_f1']:11.3f} {a[MODES[1]]['mean_f1']:18.3f}")
+    # Split by the "domain" field of templates.json: cross_domain templates join several life domains.
+    templates = load(HERE / "templates.json")
+    for label, cross in (("single-domain", False), ("cross-domain", True)):
+        a = summarize([r for r in rows if (templates[r["template_id"]]["domain"] == "cross_domain") == cross])
+        print(f"{label:13} {a['n']:5} {a[MODES[0]]['mean_f1']:11.3f} {a[MODES[1]]['mean_f1']:18.3f}")
     if args.dataset:
         output = list(enrich(rows, args.dataset))
         with args.out.open("x", encoding="utf-8") as dest:

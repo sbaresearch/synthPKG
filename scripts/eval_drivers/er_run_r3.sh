@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# ER on the data-freeze-12 release: standard reference setting, the harder ER setting (ER_HARD=1) and the harder
-# setting with masked neighbour labels (ER_HARD=1 ER_MASK=1). Modes: dry | run | agg. Resumable (per-persona result
-# files, prompt-keyed LLM cache). Run from the repo root:
-#   systemd-run --user --unit=er-r3 -p MemoryMax=12G -p MemorySwapMax=0 --working-directory=$PWD \
-#       scripts/eval_drivers/er_run_r3.sh run
+# ER on SynthPKG-60 v1.0: the harder ER setting (ER_HARD=1) and the masked setting (ER_HARD=1 ER_MASK=1; a standard
+# setting is also run). Modes: dry | run | agg. Resumable (per-persona result files, prompt-keyed LLM cache).
+# Run from the repo root: scripts/eval_drivers/er_run_r3.sh run
 set -u
 MODE="${1:-run}"; PAR="${ER_PAR:-4}"
 cd "$(dirname "$0")/../.."

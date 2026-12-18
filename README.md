@@ -151,18 +151,6 @@ SPARQL competency queries: [`queries/competency-v2/`](queries/competency-v2/) (C
 
 Supplementary material for the paper (appendix): [docs/supplementary-material.pdf](docs/supplementary-material.pdf)
 
-## Correcting the archived SynthPKG-60 dataset
-
-The SynthPKG-60 v1.0 archive on Zenodo has two defects: lab-observation identifiers embedded the condition name (so the
-identifier revealed a withheld diagnosis), and 460 appointments were typed as `schema:MedicalClinic` as well as `schema:Event`.
-The generator is fixed; for the already published data, a standard-library script writes a corrected copy (the Zenodo DOI is unchanged):
-
-```bash
-python scripts/correct_synthpkg60.py --src <zenodo_tree> --dst <out>
-bash scripts/verify_release.sh --src <zenodo_tree>   # end-to-end verification of the correction
-```
-
-Details: [`docs/correcting-synthpkg60.md`](docs/correcting-synthpkg60.md).
 
 ## Ontology
 
@@ -181,7 +169,7 @@ make ontology-checks     # HermiT consistency check (Docker), report in out/onto
 
 ## Reproducing the paper
 
-**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407, 87 exact matches) and schema plus three examples (mean F1 0.654, 140 exact matches). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The example personas are the ones labelled `dev` in `benchmark/splits.json` (part of the archived dataset); the evaluation does not use the other split labels. Results and a verification script are in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/). An earlier run that also scored the example personas (263 questions) is kept in [`results/eval-r3/archive/qa-subset-263/`](results/eval-r3/archive/qa-subset-263/) for transparency.
+**Question answering.** The paper's QA evaluation uses 214 questions from nine templates over 48 evaluation personas, in two conditions: schema only (mean F1 0.407, 87 exact matches) and schema plus three examples (mean F1 0.654, 140 exact matches). Twelve personas serve only as the pool from which the few-shot examples are drawn; the remaining 48 personas are evaluated, so evaluation and example personas never overlap. The example personas are the ones labelled `dev` in `benchmark/splits.json` (part of the archived dataset); the evaluation does not use the other split labels. Results and a verification script are in [`results/eval-r3/qa-eval-48/`](results/eval-r3/qa-eval-48/).
 
 [`results/eval-r3/README.md`](results/eval-r3/README.md) names the file and key that hold each Section 6 result.
 

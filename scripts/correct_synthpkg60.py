@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Correct an archived SynthPKG-60 v1.0 tree (e.g. the Zenodo download) into a corrected copy.
+"""Rewrite an archived SynthPKG-60 v1.0 tree into a new directory with neutral laboratory identifiers and typed appointments.
 
     python scripts/correct_synthpkg60.py --src <zenodo_tree> --dst <out_dir> [--no-verify]
 
-Two corrections (the source tree is never modified; the output is a new directory):
+The script rewrites laboratory observation identifiers to neutral identifiers and types appointments as ``schema:Event``.
+The source tree is never modified; the output is a new directory (a non-empty ``--dst`` is refused).
 
-1. Lab-observation IRIs ``persona_NNN_lab_<condition-slug>_<n>_<m>`` embedded the condition name. They are renamed to
-   neutral ``persona_NNN_labobs_<k:05d>``; ``k`` counts the old IRIs of one persona in one archetype directory in
-   sorted order, from 1. (Persona ids repeat across archetype directories, so the mapping is per archetype directory.)
-2. Appointments (nodes typed both ``schema:Event`` and ``schema:MedicalClinic``) lose the ``schema:MedicalClinic``
-   type. Facilities that are only typed ``schema:MedicalClinic`` are untouched. The ``alt_query`` texts of
-   ``benchmark/qa/*/*/qa_questions.json`` that detect appointments by ``schema:MedicalClinic`` (t02, t03, t47, t48)
-   are rewritten to the ``schema:Event`` pattern of ``privpkg/generator/qa_alt_queries_blind.py``.
+1. Lab-observation IRIs ``persona_NNN_lab_<condition-slug>_<n>_<m>`` are renamed to ``persona_NNN_labobs_<k:05d>``;
+   ``k`` counts the old IRIs of one persona in one archetype directory in sorted order, from 1. (Persona ids repeat across
+   archetype directories, so the mapping is per archetype directory.)
+2. Appointments (nodes typed both ``schema:Event`` and ``schema:MedicalClinic``) keep only ``schema:Event``. Facilities that
+   are only typed ``schema:MedicalClinic`` are untouched. The ``alt_query`` texts of ``benchmark/qa/*/*/qa_questions.json``
+   that detect appointments by ``schema:MedicalClinic`` (t02, t03, t47, t48) are rewritten to the ``schema:Event`` pattern
+   of ``privpkg/generator/qa_alt_queries_blind.py``.
+
+Inputs: a SynthPKG-60 v1.0 tree (``--src``). Outputs: the rewritten tree in ``--dst`` with a regenerated ``SHA256SUMS``,
+the input ``EVALUATED-SHA256SUMS`` copied unchanged as ``EVALUATED-SHA256SUMS.original``, and ``lab_iri_mapping.csv``;
+the per-step counts are printed as JSON.
 
 All ``.ttl``, ``.nq``, ``.json`` and ``.jsonl`` files are scanned; only the exact IRI pattern is replaced, so unrelated
 ``_lab_`` strings (``benchmark_lab_protocol.md`` ...) are left alone. Other files are copied byte for byte. With
 verification (default) ``SHA256SUMS`` and ``EVALUATED-SHA256SUMS`` of the source are checked first and the run aborts on
-any mismatch. The output gets a regenerated ``SHA256SUMS`` (same path lists), the input ``EVALUATED-SHA256SUMS`` copied
-unchanged as ``EVALUATED-SHA256SUMS.original`` (the evaluated files were modified, so it no longer verifies), and
-``lab_iri_mapping.csv``. The tree is built in a temporary directory next to ``--dst`` and renamed at the end.
+any mismatch (``--no-verify`` skips this). The tree is built in a temporary directory next to ``--dst`` and renamed at
+the end.
 
 Standard library only.
 """
@@ -283,7 +287,8 @@ def _build(src: Path, dst: Path) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], epilog="\n\n".join(__doc__.split("\n\n")[1:]),
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--dst", required=True, type=Path)
     ap.add_argument("--no-verify", action="store_true", help="skip the SHA256SUMS check of the source")

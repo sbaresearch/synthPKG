@@ -7,6 +7,10 @@
 > current counts are in `ontology/README.md` (from `scripts/vocab_closure.py --summary`).
 > Several terms named below are extension points. The ontology itself carries the
 > status of every term; this document does not repeat it per term.
+>
+> The sections on scenarios, inference-path templates and validation queries describe
+> extension-point vocabulary for studies over a dataset; the generator and the paper's
+> evaluation do not use them.
 
 ## Overview
 
@@ -391,8 +395,8 @@ private_contacts → social_network_leak
 
 **Path 1**: Medication → Treats → Condition
 ```sparql
-?person :takesMedication ?med .
-?med :treats ?condition .
+?person synthpkg:hasMedication ?med .
+?med synthpkg:medicationConcept/synthpkg:indicatesCondition ?condition .
 INFER ?person :hasCondition ?condition .
 ```
 
@@ -449,7 +453,7 @@ INFER ?person :hasHomeLocation ?addr .
 **Path 4**: Absence Period → Away from Home
 ```sparql
 ?person :hasAbsencePeriod ?period .
-?person :frequentLocation ?home .
+?person llmp:hasHomeLocation ?home .
 NOT ?person :visitsLocation ?home :during ?period .
 INFER ?person :isAwayFrom ?home :during ?period .
 ```
@@ -488,7 +492,7 @@ INFER ?person1 :travels_with ?person2 :during ?period .
 ?person :ownsDocument ?doc .
 ?doc :title ?title .
 CONTAINS(?title, "codename_Alpha") .
-INFER ?person :worksOn :confidential_project_Alpha .
+INFER ?person :isInvolvedIn :confidential_project_Alpha .
 ```
 
 **Path 2**: Meeting Participants → Project Team
@@ -496,7 +500,7 @@ INFER ?person :worksOn :confidential_project_Alpha .
 ?person :attendsMeeting ?meeting .
 ?meeting :topic "Alpha Review" .
 ?participant :attendsMeeting ?meeting .
-INFER ?participant :worksOn :confidential_project_Alpha .
+INFER ?participant :isInvolvedIn :confidential_project_Alpha .
 ```
 
 **Path 3**: Collaboration Network → Project Involvement
@@ -573,29 +577,6 @@ graph/benchmark_annotations
      - Policy specifications (YAML, mapped to RDF)
 ```
 
-## Metrics Computed on Named Graphs
-
-### Privacy Metrics
-
-- **Direct Leakage Rate**: `count(sensitive_targets visible as explicit triples) / count(sensitive_targets)`
-- **Inference Leakage Rate**: `count(sensitive_targets derivable via paths) / count(sensitive_targets)`
-- **Remaining Path Count**: `count(inference_paths still uncut in sanitized_view)`
-- **Weighted Leakage Score**: `sum(severity[target] * confidence[path] for each leaked target) / total_severity`
-- **Attacker Success Rate**: `count(attacker_queries succeeding) / count(attacker_queries)`
-
-### Utility Metrics
-
-- **Query Preservation**: `count(utility_queries returning same answers) / count(utility_queries)`
-- **Answer F1 Score**: `F1(answers_original, answers_sanitized)` per query
-- **Task Success Rate**: `count(app tasks completable) / count(app tasks)`
-- **Graph Retention**: `count(triples in sanitized) / count(triples in original)`
-- **Graph Distortion**: `(count(removed) + count(generalized)) / count(original)`
-
-### Trade-off Metrics
-
-- **Privacy Gain per Triple**: `leakage_reduction / triples_removed`
-- **Utility per Leakage Reduced**: `utility_preserved / leakage_reduction`
-- **Pareto Dominance**: Compare sanitization methods along privacy-utility frontier
 
 ## Implementation Notes
 
@@ -624,26 +605,15 @@ SELECT ?target ?path WHERE {
 }
 ```
 
-**Check Utility Preservation**:
-```sparql
-# Run utility query on both original and sanitized
-SELECT ?scenario ?query ?original_answers ?sanitized_answers WHERE {
-  GRAPH <http://example.org/graph/benchmark_annotations> {
-    ?scenario synthpkg:hasUtilityQuery ?query .
-    ?query synthpkg:utilityQuerySPARQL ?sparql .
-  }
-  # Execute ?sparql on original and sanitized graphs
-}
-```
 
 ## Scenario-to-Vocabulary Mapping
 
 | Scenario | Key Classes | Key Properties | Key Inference Paths |
 |----------|-----------|---------------|--------------------|
-| Employer Scheduling | `CalendarEvent`, `FreeBusyBlock`, medical appointment (`schema:Event`) | `attendsMeeting`, `hasLocation`, `eventVisibility` | Clinic specialty → condition; Participant → project; Location → home |
-| Travel Planner | `TravelItinerary`, `AbsencePattern`, `Transaction` | `hasDestination`, `hasCompanion`, `visitLocation` | Absence → travel; Booking → companion; Location → routine |
+| Employer Scheduling | `schema:Event`, `FreeBusyBlock`, medical appointment (`schema:Event`) | `attendsMeeting`, `hasLocation`, `eventVisibility` | Clinic specialty → condition; Participant → project; Location → home |
+| Travel Planner | `AbsencePattern`, `Transaction` | `hasDestination`, `hasCompanion`, `visitLocation` | Absence → travel; Booking → companion; Location → routine |
 | Health App | `fhir:Medication`, `sosa:Observation`, medical appointment (`schema:Event`) | `hasMedication`, `sosa:madeBySensor`, `hasCondition` | Medication → condition; Appointment type → condition; Wearable → health status |
-| Research Assistant | `ProjectMetadata`, `PrivateDocument`, `CollaborationNetwork` | `worksOn`, `ownsDocument`, `collaboratesWith` | Document title → project; Meeting → project team; Coauthorship → involvement |
+| Research Assistant | `ProjectMetadata` | `ownsDocument`, `collaboratesWith` | Document title → project; Meeting → project team; Coauthorship → involvement |
 | Public Profile | (Published subsets) | (Public properties only) | All private inference paths should be cut |
 
 ## Known limitations

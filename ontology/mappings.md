@@ -459,14 +459,3 @@ other REL terms (`rel:spouseOf`, `childOf`, `parentOf`, `siblingOf`, `friendOf`,
 for future natures and are not emitted. `rel:lifePartnerOf` is declared there as a
 sub-property of `llmp:hasRelationship`.
 
-## Implementation Checklist
-
-- [ ] Load synthpkg.ttl into RDF store
-- [ ] Validate ontology with OWL reasoner (Hermit, Pellet)
-- [ ] Create background KG (medication→condition, clinic→specialty mappings)
-- [ ] Implement persona generator using `synthpkg:ArchetypeScheme` concepts
-- [ ] Implement domain generators for each scenario (calendar, health, work, etc.)
-- [ ] Create SPARQL queries for inference path detection
-- [ ] Implement sanitization methods as graph transformations
-- [ ] Create evaluation queries for metrics computation
-- [ ] Export results to RDF (provenance, metrics, leakage findings)

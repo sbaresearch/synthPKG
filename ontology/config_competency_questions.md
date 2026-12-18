@@ -43,10 +43,7 @@ corrupted dataset from its matched original, which is the leak the operators
 exist to avoid. Every structure reports its state, so the signature is
 constant and only the object differs.
 
-CCQ8 was added after a test found `consumesBackboneField` answering no question
-and carrying no data. The dependency structure it records is stated in prose in
-the paper (Table: domain projections and the shared state they consume); making
-it queryable is the point of describing an instantiation at all.
+CCQ8 records which shared state each domain projection consumes, so that dependency is queryable.
 
 ## Non-goals, stated so the boundary is testable
 

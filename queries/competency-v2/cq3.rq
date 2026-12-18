@@ -1,9 +1,9 @@
-# CQ3: What are the persona's interests, preferences, and goals?
+# CQ3: What are the persona's interests and preferences?
 # Graphs read: observed_pkg. The observed graph carries interests only (llmp:hasInterest,
-#   each with a polarity and a topic). Goals (llmp:hasGoal) and the dietary preference are
+#   each with a polarity and a topic). Goals (llmp:hasGoal) and other preferences are
 #   emitted only in private_truth / persona_card, so this query cannot return them.
-# Applicable when: the persona card has interests, preferences, or goals.
-# Truth: persona_card (interests + preferences + goals).
+# Applicable when: the persona card has interests or preferences.
+# Truth: persona_card (interests + preferences).
 # truth_source: hidden truth
 PREFIX synthpkg: <https://w3id.org/synthpkg/>
 PREFIX graph: <https://w3id.org/synthpkg/graph/>

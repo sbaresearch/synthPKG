@@ -33,7 +33,7 @@ node shapes: 10 in shapes-config.ttl, 6 in shapes-llmp-card.ttl, 40 in shapes.tt
 
 - **emitted**: the generator emits it, a shipped query reads it, a competency question names it, a published study produces it, or the vocabulary itself uses it. Some sit on probabilistic or multi-persona paths and do not occur in every sample.
 - **extension point**: vocabulary for reporting a study *over* a dataset that no shipped study yet produces. Each carries `synthpkg:termStatus "extension-point"` and a `skos:note` saying what it is for.
-- **deprecated**: none. The 34 terms deprecated in earlier releases (10 classes, 24 properties, each superseded by a term the generator emits, mostly an LLMP term) were removed from the ontology on 2026-12-11, so a reader of the ontology meets no superseded term.
+- **deprecated**: none.
 
 The number of terms that occur in the released sample is data-derived and is reported by
 `vocab_closure.py` ("released sample exercises N"): 201 of the 378 declared IRIs (the 368 terms above plus the 10 node shapes of `shapes-config.ttl`) in the v1.0 example (`examples/dataset.nq`).
@@ -43,39 +43,7 @@ several hundred terms appears in a dataset that uses a smaller part of it. Part 
 deliberately an extension layer for studies run *over* a released dataset, and it says
 so in the ontology rather than in prose.
 
-The layer is no longer only declared. Two worked studies use it.
-The location-leak study is an attack and a countermeasure: a path-based
-attacker recovers the home coordinate from the first commute waypoint, a
-`synthpkg:LocationGeneralization` cuts the path, and both sides are measured.
-The scenario study is a purpose-bound disclosure: a third-party
-scheduling assistant is granted the PKG for the purpose `scheduling` with the health
-and financial categories denied, and the resulting view keeps 98.8% of the graph and
-92-99% of each declared capability while the health evidence reachable by the app
-falls from 10 rows to 0.
-
-Between them they moved terms from "declared" to "exercised" (the extension-point count
-fell accordingly; the current figure is in the block above). A further 25 terms were
-deleted outright (see below). What remains unexercised is the alternative attacker models, the
-sanitization methods neither study applies, and the leakage and metric vocabulary
-beyond what these two record.
-
-### 25 terms removed on 2026-09-23
-
-An ontology is judged on what it does, not on how much it declares. Twenty-five
-terms were modelling slots the generator never filled and no study produced —
-`ClinicalEncounter`, `MedicationRegimen`, `WearableTrace`, `SocialNetwork`,
-`worksOn`, `logs`, `frequentLocation` and the like. They were deleted rather
-than deprecated, because deprecation is for a term something might still
-reference: none of these ever appeared in any released dataset, in any query,
-or in any axiom that survives them, so nothing can break. Three near-neighbours
-were kept because an axiom that survives does point at them
-(`PersonaArchetype` was the superclass of `pkgc:Archetype`; it was deprecated
-and removed with the other deprecated terms in 2026-12, see below. `ProjectMetadata`
-and `ContactRelationship` are the domain or range of terms that remain).
-`ontology/mappings.md` and `ontology/profile.md` lost the rows that described
-them.
-
-### Terms declared on 2026-09-20 (previously emitted but undeclared)
+### Observable properties and other generator terms
 
 * **Observable properties** (10): `steps`, `sleep`, `weight`, `bmi`, `resting_hr`,
   `blood_pressure_systolic`, `blood_pressure_diastolic`, `GAD-7_Score`,

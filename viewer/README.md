@@ -39,8 +39,7 @@ persona folder such as `out/demo`, a run, or a collection like `collections/synt
    dialog (macOS: `osascript`; Linux: zenity, with a tkinter fallback; Windows: tkinter; the server runs on your
    machine and opens it). Without a display (for example in Docker) Browse is hidden: type the path. Then press Load.
 2. A single generated persona folder opens directly. For a run or collection, the run panel shows the LLM config (`llm-config.json`) and one chip per persona folder.
-3. Pick a chip to load that persona. The Persona tab opens first; Graph, Timeline, Map and Analysis
-   follow as before.
+3. Pick a chip to load that persona. The Persona tab opens first; the other tabs are Graph, Timeline, Map and Analysis.
 
 The last loaded path is remembered in the browser's localStorage, so reopening the viewer offers it again.
 "Reload data" re-reads the current run and persona.
@@ -66,7 +65,7 @@ A run folder holds one `out/` folder with a directory per persona:
 ## Environment variables
 
 - `SYNTHPKG_OUT_DIR`: pre-fills the path box. If it points at a flat folder containing `observed_pkg.ttl`,
-  the viewer preloads it ("flat mode", used by docker compose and legacy outputs).
+  the viewer preloads it ("flat mode", used by docker compose).
 - `VIEWER_HOST`: bind address (default `127.0.0.1`).
 - `VIEWER_PORT`: port (default `8000`).
 

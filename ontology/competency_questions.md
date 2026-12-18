@@ -6,8 +6,7 @@ observed graph. Each CQ has one executable SPARQL query in
 [`queries/competency-v2/`](../queries/competency-v2/). The question texts are
 those of the paper (table `tab:cq`).
 
-The earlier query set in [`queries/competency/`](../queries/competency/)
-belongs to an earlier, different CQ set (CQ1-CQ7 and V1-V6) and is kept for reference.
+[`queries/competency/`](../queries/competency/) holds the queries used by the evaluation scripts; its `cq6.rq` is the medication-condition rule reported as CQ7 in the paper.
 
 ## How to run the queries
 
@@ -44,14 +43,14 @@ individual records (listed by a separate, ungrouped query) are the reference.
 - Applicable when: always, for every persona.
 - Truth source: records (observed_pkg, reached through a different path: `schema:knows` plus `synthpkg:contactRole`; closeness is not compared).
 
-### CQ3: Interests, preferences and goals
+### CQ3: Interests and preferences
 
-> What are the persona's interests, preferences, and goals?
+> What are the persona's interests and preferences?
 
 - Query: [`cq3.rq`](../queries/competency-v2/cq3.rq)
-- Graphs read: observed_pkg. It carries interests only (`llmp:hasInterest`, with polarity and topic); goals and the dietary preference are emitted only in private_truth / persona_card, so this query cannot return them.
-- Applicable when: the persona card has interests, preferences, or goals.
-- Truth source: hidden truth (persona_card: interests, preferences, goals).
+- Graphs read: observed_pkg. It carries interests only (`llmp:hasInterest`, with polarity and topic); preferences beyond the interests are emitted only in private_truth / persona_card, so this query cannot return them.
+- Applicable when: the persona card has interests or preferences.
+- Truth source: hidden truth (persona_card: interests, preferences).
 
 ### CQ4: Items involving a person, organisation or project
 
@@ -89,9 +88,9 @@ individual records (listed by a separate, ungrouped query) are the reference.
 - Applicable when: private_truth lists a condition with a treatment (`synthpkg:hasCondition` / `treatedBy`).
 - Truth source: hidden truth (the conditions the persona actually has; indicated conditions are only possibilities, so the truth lists real ones for comparison).
 
-### CQ8: Health and activity measurements over time
+### CQ8: Health and activity measurements
 
-> How do the persona's health and activity measurements change over time?
+> What health and activity measurements are recorded for the persona?
 
 - Query: [`cq8.rq`](../queries/competency-v2/cq8.rq)
 - Graphs read: observed_pkg (`sosa:Observation`, `sosa:hasSimpleResult`, `sosa:resultTime`). One row per measurement kind: readings, first and last date, lowest, highest, mean.

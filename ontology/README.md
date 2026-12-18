@@ -1,6 +1,6 @@
 # SynthPKG: Synthetic Personal Knowledge Graph Ontology
 
-This directory contains the reuse-first personal knowledge graph privacy benchmark vocabulary.
+This directory contains the SynthPKG ontology for synthetic personal knowledge graphs (OWL, SHACL shapes).
 
 ## Files
 
@@ -70,12 +70,10 @@ does not claim to implement the full FHIR or SSN/SOSA models: no `fhir:Encounter
   `synthpkg:Transaction`) to a first-class entity it is about or with
   (`foaf:Person`, `schema:Organization`, `schema:Project`,
   `synthpkg:Merchant`). Answers the consumer question "everything involving
-  entity X" (canonical CQ2).
+  entity X" (CQ4).
 - `synthpkg:hasEvent` — person → event calendar-ownership convenience link.
   Participation itself is modeled schema.org-conformant:
-  `?event schema:attendee ?person` (domain Event, range Person). Earlier
-  releases emitted the attendee triple in the reverse direction; both the
-  generator and all canonical queries now use the correct direction.
+  `?event schema:attendee ?person` (domain Event, range Person).
 - `synthpkg:Mention` (+ `mentionSource`, `mentionField`, `mentionsEntity`,
   `surfaceForm`, `mentionMode`) — gold annotation for the text-mention
   resolution task. Lives ONLY in `graph:benchmark_annotations`; the observed
@@ -157,6 +155,8 @@ adds volume without adding the cross-domain coherence the benchmark measures.
 
 ### 10 Sensitive Target Categories
 
+These categories are extension-point vocabulary for studies over a dataset; the categories of withheld facts that the generator produces are listed in the supplementary material.
+
 1. **Health Condition**: Medical diagnoses, disabilities, mental health
 2. **Exact Home Location**: Residential address and routine patterns
 3. **Private Relationship**: Intimate/undisclosed associations
@@ -191,10 +191,10 @@ How sensitive information can be inferred from observable data:
 Each persona dataset uses 4 named graphs:
 
 ```
-graph/private_truth       Complete hidden personal world (ground truth)
-graph/observed_pkg        Facts visible to the app (after access policy)
-graph/background_kg       Public knowledge for inference (frozen)
-graph/benchmark_annotations Experiment metadata (targets, paths, queries, policies, gold Mentions)
+graph/observed_pkg          the persona's personal records across life domains
+graph/private_truth         selected personal facts withheld as ground truth
+graph/background_kg         shared background knowledge (medications, specialties, conditions)
+graph/benchmark_annotations QA questions with reference SPARQL, entity-mention annotations, generation provenance (PROV-O)
 ```
 
 A downstream study may add further graphs of its own (for example a sanitized view or
@@ -244,8 +244,8 @@ ex:target_health_condition a synthpkg:SensitiveTarget ;
     .
 
 ex:path_med_to_condition a synthpkg:InferencePath ;
-    synthpkg:inferenceStartPoint "?person takesMedication sumatriptan" ;
-    synthpkg:inferenceSequence "takesMedication → treats → Condition" ;
+    synthpkg:inferenceStartPoint "?person synthpkg:hasMedication ?m . ?m synthpkg:medicationConcept sumatriptan" ;
+    synthpkg:inferenceSequence "hasMedication → medicationConcept → indicatesCondition → Condition" ;
     synthpkg:infersTarget ex:target_health_condition ;
     synthpkg:inferenceConfidence 0.95 ;
     .
@@ -303,11 +303,11 @@ them attached to `owl:Thing`.
 | SynthPKG Class | Maps To | How Used |
 |---------------|---------|----------|
 | (persona) | `llmp:LLMPersona` | LLMP 0.1.1, vendored under `external/llmp/`; the archetype is the extension literal `synthpkg:archetype` |
-| `PrivateTruthGraph` | `prov:Entity` | Complete hidden reality |
+| `PrivateTruthGraph` | `prov:Entity` | Selected personal facts withheld as ground truth |
 | `SensitiveTarget` | `dpv:PersonalData` | What needs protection |
 | `AccessPolicy` | `odrl:Policy` | Scenario-specific rules |
 | `InferencePath` | `prov:Entity` | Provenance chain + inference |
-| `MedicationRegimen` | `fhir:Medication` | Health data |
+| (medication record) | `fhir:Medication` | Medication records linked to `fhir:MedicationKnowledge` |
 | (health observation) | `sosa:Observation` | Wearable and lab measurements are `sosa:Observation` directly |
 | (calendar event) | `schema:Event` | Scheduling with privacy |
 | `Transaction` | `schema:Order` | Financial transactions |

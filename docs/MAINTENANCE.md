@@ -8,18 +8,16 @@ maintained, by whom, and for how long.
 Maintainers: the authors, SBA Research.
 Issues and pull requests: the GitHub repository. We plan to maintain and extend
 SynthPKG as part of research on agentic systems and neurosymbolic AI for
-cybersecurity within a Christian Doppler Laboratory at the University of Vienna,
-scheduled to start in January 2027 with a planned duration of seven years.
-Requirements arising from these activities will guide updates to the generator,
-ontology, and datasets.
-
-The team is small; that is a real bus factor and is stated rather than hidden.
+cybersecurity within a Christian Doppler Laboratory at the University of Vienna
+(planned until 2034). SynthPKG will also be used and extended at WU Vienna in the
+WWTF DORSET project. Requirements arising from these activities will guide updates
+to the generator, ontology, and datasets.
 
 ## What is maintained, and to what standard
 
 | Component | Commitment |
 |---|---|
-| `ontology/synthpkg.ttl` and the two other modules (`ontology/calibration.ttl` and `ontology/privpkg-config.ttl`) | Term IRIs are stable. A term is never repurposed. A term that appeared in any release, query or axiom is deprecated with `owl:deprecated true` and `dcterms:isReplacedBy`, and kept; a term that no release, query or surviving axiom ever used may be deleted outright (see `docs/vocabulary_rationale.md`, "25 terms removed"). |
+| `ontology/synthpkg.ttl` and the two other modules (`ontology/calibration.ttl` and `ontology/privpkg-config.ttl`) | Term IRIs of v1.0 are stable. From v1.0 on, a term is never repurposed; a removed term is first deprecated with `owl:deprecated true` and `dcterms:isReplacedBy`. |
 | `https://w3id.org/synthpkg/` | The registered w3id PURL, which outlives any hosting choice. The redirect target can move without changing a single emitted triple. |
 | Released datasets | Archived with a DOI; the version that a paper cites stays downloadable at that DOI independently of the repository. |
 | Generator | Maintained by the authors (planned maintenance, see Who); the release tags remain installable from source regardless. |

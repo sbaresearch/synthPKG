@@ -1,4 +1,4 @@
-# CQ8: How do the persona's health and activity measurements change over time?
+# CQ8: What health and activity measurements are recorded for the persona?
 # Graphs read: observed_pkg (sosa:Observation, sosa:hasSimpleResult, sosa:resultTime).
 # One row per measurement kind: number of readings, first and last date, lowest, highest, mean.
 # Applicable when: private_truth gives body measurements (synthpkg:weightKg).

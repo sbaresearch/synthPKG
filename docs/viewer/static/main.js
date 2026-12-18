@@ -351,7 +351,7 @@ function wire() {
   wire();
   try {
     await loadLabels();
-    await loader.restore();
+    await loader.restore({ initial: true, requested: new URLSearchParams(location.search).get("persona") });   // ?persona=<id> picks one, else the first opens
   } catch (e) { P.showError(e); }
 })();
 

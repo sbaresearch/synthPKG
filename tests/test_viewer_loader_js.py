@@ -128,3 +128,25 @@ const b = await recover(new Error('500 boom'));
 out(JSON.stringify([a, b, calls]));
 """, L="loader.js")
     assert out.strip() == "[true,false,1]"
+
+
+def test_start_persona_picks_requested_else_first():
+    js = "out([L.startPersona(['a','b'], 'b'), L.startPersona(['a','b'], 'zzz'), L.startPersona(['a','b'], null), L.startPersona([], 'a')])"
+    assert run_js(js, L="loader.js") == ["b", "a", "a", None]
+
+
+def test_restore_opens_first_persona_on_initial_load_only():
+    body = """
+const el = new Proxy({}, { get: (t, k) => k === 'addEventListener' || k === 'querySelector' ? () => el : k === 'classList' ? { toggle() {} } : k === 'value' ? '' : undefined, set: () => true });
+const root = { querySelector: () => el };
+const calls = [];
+const api = { getSession: async () => ({ flat: true, persona: null, picker: false }),
+  getPersonas: async () => [{ id: 'P1' }, { id: 'P2' }], getPersonaOrder: () => null };
+const mk = () => L.createLoader(root, { api, onRun() {}, onPersona: async (p) => calls.push(p), onError: (e) => { throw e; } });
+await mk().restore({ initial: true, requested: 'P2' });
+await mk().restore({ initial: true, requested: 'nope' });
+await mk().restore({ initial: true });
+await mk().restore();
+out(calls);
+"""
+    assert run_js(body, L="loader.js") == ["P2", "P1", "P1"]

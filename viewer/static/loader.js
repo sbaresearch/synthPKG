@@ -60,6 +60,9 @@ export function createRecovery(restore) {
   };
 }
 
+/* the persona to open on page load: the one the URL asks for, else the first of the list */
+export const startPersona = (ids, requested) => (ids.includes(requested) ? requested : ids[0] ?? null);
+
 export function createLoader(root, { api, onRun, onPersona, onError }) {
   const $ = (s) => root.querySelector(s);
   let personas = [], personaInfo = [], selected = null, runPath = null, serverPersona = null, personaWarnings = [];
@@ -129,7 +132,8 @@ export function createLoader(root, { api, onRun, onPersona, onError }) {
     return r;
   }
 
-  async function restore() {
+  /* initial: first page load, open `requested` (or the first persona) when the server holds none */
+  async function restore({ initial = false, requested = null } = {}) {
     try {
       const s = await api.getSession();
       $("#run-path").value = store.get() || s.suggested_path || "";
@@ -156,6 +160,7 @@ export function createLoader(root, { api, onRun, onPersona, onError }) {
         renderChips();
       }
       if (s.persona && (s.run || s.flat)) await onPersona(s.persona, { skipLoad: true });   // the server already holds it
+      else if (initial && personas.length) await pick(startPersona(personas, requested));
       else if (personas.length === 1) await pick(personas[0]);
     } catch (e) { onError(e); }
   }

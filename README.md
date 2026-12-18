@@ -28,10 +28,17 @@ You get an **ontology** (the shared vocabulary), a rule-based **generator** (an 
 | <img src="docs/figures/viewer-persona.png" width="420" alt="Viewer: persona tab"> | <img src="docs/figures/viewer-graph.png" width="420" alt="Viewer: graph tab"> |
 
 ## What's included
-Generator: [`privpkg/`](privpkg/), [docs/GENERATING.md](docs/GENERATING.md), [docs/EXTENDING.md](docs/EXTENDING.md). Ontology (vocabulary, validation shapes, eight SPARQL competency questions): [`ontology/`](ontology/README.md), [`queries/competency-v2/`](queries/competency-v2/), https://w3id.org/synthpkg/. Saved evaluation runs: [`results/eval-r3/`](results/eval-r3/README.md). Viewer: [`viewer/`](viewer/README.md).
+- **Generator**: [`privpkg/`](privpkg/) · how to use it: [docs/GENERATING.md](docs/GENERATING.md) · how to extend it: [docs/EXTENDING.md](docs/EXTENDING.md)
+- **Ontology**: vocabulary and validation shapes in [`ontology/`](ontology/README.md), published at <https://w3id.org/synthpkg/>
+- **Competency questions**: eight SPARQL queries in [`queries/competency-v2/`](queries/competency-v2/)
+- **Datasets**: SynthPKG-60 and SynthPKG-2 (see [Get the data](#get-the-data))
+- **Saved evaluation runs**: [`results/eval-r3/`](results/eval-r3/README.md)
+- **Viewer**: [`viewer/`](viewer/README.md)
 
 ## Get the data
-SynthPKG-60 is archived on Zenodo (DOI above). To download it, check its SHA-256 and unpack it into `data/`:
+Both datasets can be downloaded from the [v1.0 GitHub release](https://github.com/sbaresearch/synthPKG/releases/tag/v1.0). SynthPKG-60 is also archived on Zenodo (DOI above).
+
+To download SynthPKG-60, check its SHA-256 and unpack it into `data/`:
 
 ```bash
 bash scripts/reproduce/download_data.sh

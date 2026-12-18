@@ -47,6 +47,8 @@ def sample(rows: list[dict], per_template: int = 3, seed: int = 0) -> list[dict]
 def _answer(value) -> str:
     if isinstance(value, bool):
         return "Yes" if value else "No"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
     if isinstance(value, list):
         return ", ".join(" / ".join(map(str, v)) if isinstance(v, list) else str(v) for v in value)
     return str(value)

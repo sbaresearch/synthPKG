@@ -1,4 +1,13 @@
 /* One fetch wrapper per endpoint; URL builders are pure and exported for tests. */
+import { SOURCES } from "./graph.js";
+
+/* File key of a source subset in the static build: SOURCES order joined with "+"; empty or missing means all sources. */
+export function staticKey(sources) {
+  const wanted = new Set(sources ? String(sources).split(",").filter(Boolean) : []);
+  const picked = wanted.size ? SOURCES.filter((s) => wanted.has(s)) : SOURCES;
+  return picked.join("+");
+}
+
 async function get(url, init) {
   const r = await fetch(url, init);
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);

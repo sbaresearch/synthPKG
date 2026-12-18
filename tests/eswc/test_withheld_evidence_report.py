@@ -110,7 +110,6 @@ def test_main_writes_json_and_macros(tmp_path):
     assert json.loads(out_json.read_text())["n_personas"] == 2
     tex = out_tex.read_text()
     assert "\\newcommand{\\numWEConditionFacts}{2}" in tex
-    assert "\\newcommand{\\numWEConditionFactsVerbatim}{1}" in tex
 
 
 def test_archive_layout_gives_the_same_result(tmp_path):

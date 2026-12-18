@@ -19,7 +19,7 @@ def _tree(tmp_path, big=False):
 def test_ship_copies_and_skips_superseded(tmp_path):
     ev, out = _tree(tmp_path), tmp_path / "out"
     names = ship(ev, out)
-    assert "er_results.json" in names and "results/stats.json" in names and "results/table.csv" in names
+    assert "er_hard_results.json" in names and "results/stats.json" in names and "results/table.csv" in names
     assert not (out / "results" / "privacy.pre-qa.json").exists()
 
 
@@ -32,15 +32,15 @@ def test_ship_gzips_files_over_the_limit(tmp_path):
 
 def test_ship_makes_local_paths_relative(tmp_path):
     ev, out = _tree(tmp_path), tmp_path / "out"
-    (ev / "er_results.json").write_text('{"persona": "%s/data/synthpkg-60-v1.0/p1", "file": "%s/x.json"}'
+    (ev / "er_hard_results.json").write_text('{"persona": "%s/data/synthpkg-60-v1.0/p1", "file": "%s/x.json"}'
                                         % (ev.resolve(), REPO))
     ship(ev, out)
-    assert (out / "er_results.json").read_text() == '{"persona": "synthpkg-60-v1.0/p1", "file": "x.json"}'
+    assert (out / "er_hard_results.json").read_text() == '{"persona": "synthpkg-60-v1.0/p1", "file": "x.json"}'
 
 
 def test_ship_refuses_a_leftover_home_path(tmp_path):
     ev = _tree(tmp_path)
-    (ev / "qa_extra.json").write_text('{"p": "/home/someone/else"}')
+    (ev / "qa_results.json").write_text('{"p": "/home/someone/else"}')
     with pytest.raises(SystemExit):
         ship(ev, tmp_path / "out")
 

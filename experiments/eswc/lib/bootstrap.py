@@ -4,7 +4,7 @@ The persona is the resampling unit: the questions (or alias clusters) of one per
 drawn with replacement and every item of a drawn persona is kept. Deterministic: ``random.Random(seed)``, personas
 sorted by key.
 
-    python -m experiments.eswc.lib.bootstrap --er <er_results.json> --out <er_results_with_ci.json>
+    python -m experiments.eswc.lib.bootstrap --er <er_hard_results.json> --out <er_hard_results_with_ci.json>
 """
 from __future__ import annotations
 
@@ -87,7 +87,7 @@ def add_er_cis(res: dict) -> dict:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--er", required=True, type=Path, help="er_results.json to add CIs to")
+    ap.add_argument("--er", required=True, type=Path, help="er_hard_results.json to add CIs to")
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args(argv)
     res = add_er_cis(json.loads(a.er.read_text()))

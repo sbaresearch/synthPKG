@@ -3,7 +3,7 @@
 
     python scripts/ship_eval_results.py [--eval out/eval-r3] [--out results/eval-r3]
 
-Ships ``<eval>/{er,er_hard,er_hard_mask}_results.json``, ``qa_results.json``, ``qa_extra.json``, ``qa_sample.json`` and
+Ships ``<eval>/{er_hard,er_hard_mask}_results.json``, ``qa_results.json``, ``qa_sample.json`` and
 ``<eval>/results/*.json|*.csv`` (``privacy.pre-qa.json``, the superseded pre-QA privacy copy, is skipped) A file over 10 MB is written gzipped (``.gz``). Prints the shipped names.
 
 JSON files are shipped with local absolute paths made relative (``<eval>/data/`` removed, then the repository root),
@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-TOP = ("er_results.json", "er_hard_results.json", "er_hard_mask_results.json", "qa_results.json", "qa_extra.json", "qa_sample.json")
+TOP = ("er_hard_results.json", "er_hard_mask_results.json", "qa_results.json", "qa_sample.json")
 SKIP = {"privacy.pre-qa.json"}   # TOP files may also sit in results/ (copied there by make_paper_numbers --collect-eval)
 LIMIT = 10 * 1024 * 1024
 

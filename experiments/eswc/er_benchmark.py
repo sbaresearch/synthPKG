@@ -4,7 +4,7 @@ Instance: every foaf:Person of the observed graph (registry contacts plus the pe
 ``<contact>__cal|__comm|__life|__health``); ``--hard`` adds the name hard cases of ``er_hard_cases`` (variants, homonyms). Gold identity: alias IRI with the suffix stripped. Information
 loss: the nested record-removal variants of ``variants.py``. Resolvers: see ``er_resolvers``.
 
-    python -m experiments.eswc.er_benchmark --personas all --out PAPER/data/er_results.json \
+    python -m experiments.eswc.er_benchmark --personas all --out PAPER/data/er_hard_results.json \
         --table PAPER/tables/er.tex
 """
 from __future__ import annotations

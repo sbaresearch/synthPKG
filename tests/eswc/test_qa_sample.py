@@ -58,11 +58,3 @@ def test_qa_one_filter_respected(tmp_path):
     assert sampled_qids(None, "G/p") is None
     assert sampled_qids(str(sample), "G/p") == {"a", "c"}
     assert sampled_qids(str(sample), "G/other") == set()
-
-
-def test_qa_extra_prints_only_present_keys():
-    sys.path.insert(0, str(REPO / "scripts" / "eval_drivers"))
-    from sample_filter import present_keys
-    assert present_keys({"schema|0.0": 1, "balance": 2}, ("none|0.0", "schema|0.0", "schema|0.5")) == ["schema|0.0"]
-    src = (REPO / "scripts" / "eval_drivers" / "qa_extra.py").read_text()
-    assert "present_keys(out," in src and "for k in (\"none" not in src

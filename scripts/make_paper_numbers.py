@@ -3,20 +3,20 @@
 
     python scripts/make_paper_numbers.py --data <results dir> --paper <output dir>
 
-``--data`` holds the files written by the evaluation runs (stats.json, semantic_quality.json, er_results.json,
-qa_results.json, qa_extra.json, downstream.json, vocab_counts.json, timings.json, language_tags.json, and optionally
+``--data`` holds the files written by the evaluation runs (stats.json, semantic_quality.json,
+qa_results.json, vocab_counts.json, timings.json, language_tags.json, and optionally
 qa_gate.json, audits.json, withheld_evidence.json from scripts/withheld_evidence_report.py, er_hard_results.json
 (ER_HARD=1 er drivers), er_hard_mask_results.json (ER_HARD=1 ER_MASK=1: masked neighbour labels), privacy.json
 (scripts/privacy_split_report.py) and privacy_inference.json from scripts/privacy_inference_report.py).
 The ER/QA result files of the evaluation run live in ``out/eval-r3/``; ``--collect-eval out/eval-r3`` copies them into
-``--data`` (er_results, er_hard_results, er_hard_mask_results, qa_results, qa_extra) before the macros are built.
+``--data`` (er_hard_results, er_hard_mask_results, qa_results) before the macros are built.
 The ontology and QA-gate numbers also need four files that no evaluation driver writes; ``--prepare-eq1`` (re-runnable) creates the first three in
 ``--data``: qa_gate.json / qa_gate_mini.json (``scripts/eval_drivers/qa_gate_summary.py`` over collections/synthpkg-60 and
 -2), blind_gold_t45_48.json (a copy of ``--blind-gold``, the output of
 ``python -m experiments.eswc.qa_gold_check --only t45,t46,t47,t48``). The fourth, reproduce.log, is a one-off run that
 takes minutes: ``scripts/reproduce.py | tee <data>/reproduce.log`` (or ``--prepare-eq1 --run-reproduce``).
-Writes ``<paper>/tables/{numbers,numbers-pending,collections,semantic_quality_paper,er_paper,qa,
-downstream_paper,vocabulary}.tex`` and, with withheld_evidence.json, ``withheld_evidence.tex``. Every macro the text uses is defined in numbers.tex; numbers-pending.tex only keeps
+Writes ``<paper>/tables/{numbers,numbers-pending,collections,semantic_quality_paper,er_hard_paper,er_hard_mask_paper,qa,
+vocabulary}.tex`` and, with withheld_evidence.json, ``withheld_evidence.tex``. Every macro the text uses is defined in numbers.tex; numbers-pending.tex only keeps
 the ``\\pending`` helper (and the macros listed in ``PENDING``, none when everything was produced).
 """
 from __future__ import annotations
@@ -277,7 +277,7 @@ def pi_from_privacy(pr: dict) -> dict:
 
 
 #: result files of the evaluation run (out/eval-r3/) that the macros read from --data
-EVAL_FILES = ("er_results.json", "er_hard_results.json", "er_hard_mask_results.json", "qa_results.json", "qa_extra.json")
+EVAL_FILES = ("er_hard_results.json", "er_hard_mask_results.json", "qa_results.json")
 
 
 def collect_eval(eval_dir: Path, data: Path) -> list[str]:
@@ -321,31 +321,6 @@ def pi_table(qa: dict) -> str:
     return "\n".join(lines + ["\\bottomrule", "\\end{tabular}", ""])
 
 
-def er_macros(m: dict, er: dict) -> None:
-    em = er["meta"]
-    m["ErPersonas"] = em["personas"]
-    m["ErLlmModel"] = em["llm_model"]
-    m["ErFuzzyThr"] = em["fuzzy_threshold"]
-    m["ErTfidfThr"] = m["ErEmbedThr"] = em.get("tfidf_threshold", em.get("embedding_threshold"))
-    m["ErLlmCalls"] = em["llm"]["calls"]
-    m["ErLlmErrors"] = em["llm"]["errors"]
-    m["ErLlmRetries"] = em["llm"]["retries"]
-    m["ErLlmParseFailures"] = em["llm"]["parse_failures"]
-    m["ErLlmUsd"] = f"{em['llm']['usd']:.2f}"
-    r0 = next(r for r in er["rows"] if r["resolver"] == "exact_label" and r["context"] == "off" and r["rate"] == 0)
-    m["ErAliasesMean"] = round(r0["n_aliases"])
-    m["ErContactsMean"] = round(r0["n_contacts"])
-    pp = [p for p in er["per_persona"] if p["resolver"] == "exact_label" and p["context"] == "off" and p["rate"] == 0]
-    m["ErUnlabelledPct"] = round(100 * sum(p["n_aliases"] - p["n_labelled_aliases"] for p in pp) / sum(p["n_aliases"] for p in pp))
-    _er_row_macros(m, er["rows"])
-    _er_row_macros(m, er.get("rows_test", []), "Test")
-    rows = {(r["resolver"], r["context"], r["rate"]): r for r in er["rows"]}
-    m["ErFuzzyMaxDiff"] = f3(max(abs(rows[("fuzzy_label", c, r)]["aa_pw_f"] - rows[("exact_label", c, r)]["aa_pw_f"])
-                                 for c in ("on", "off") for r in (0.0, 0.25, 0.5)))
-    m["ErMarginLlmExact"] = f3(rows[("llm", "on", 0.0)]["aa_pw_f"] - rows[("exact_label", "on", 0.0)]["aa_pw_f"])
-    put_ci(m, "ErMarginLlmExact", er.get("er_margins", {}).get("llm_vs_exact_label_on_0", {}).get("ci"))
-
-
 def er_table(er: dict) -> str:
     lines = ["\\begin{tabular}{llrrrrr}", "\\hline", "Resolver & Context & Rate & P$_{pw}$ & R$_{pw}$ & F1$_{pw}$ & F1$_{B^3}$ \\\\", "\\hline"]
     for r in er["rows"]:
@@ -364,7 +339,7 @@ def qa_size_macros(m: dict, qm: dict, first: dict) -> None:
     m["QaNSample"] = fmt(first["n"])
 
 
-def qa_macros(m: dict, qa: dict, extra: dict) -> None:
+def qa_macros(m: dict, qa: dict) -> None:
     qm = qa["meta"]
     rows = qa["rows"]
     first = rows[0]
@@ -402,42 +377,7 @@ def qa_macros(m: dict, qa: dict, extra: dict) -> None:
             put_ci(m, f"QaBoolAcc{t}", r.get("bool_acc_ci"))
             m[f"QaNSingle{t}"] = fmt(r["n_nonempty_single"])
             m[f"QaNCross{t}"] = fmt(r["n_nonempty_cross"])
-    m["QaFOneBgTplSchema"] = f3(extra["schema|0.0"]["bg_tpl_all"]["f1"])
-    m["QaFOneBgTplSchemaBg"] = f3(extra["schema+background|0.0"]["bg_tpl_all"]["f1"])
-    m["QaFOneBgTplNone"] = f3(extra["none|0.0"]["bg_tpl_all"]["f1"])
-    m["QaBgTplEmptySchemaBg"] = f3(extra["schema+background|0.0"]["bg_tpl_all"]["abstained"])  # share of t45-t48 answers returning an empty result
-    m["QaBgTplEmptySchemaBgFs"] = f3(extra["schema+background+fewshot|0.0"]["bg_tpl_all"]["abstained"])  # same share with few-shot examples
-    n_bg = extra["schema|0.0"]["bg_tpl_all"]["n"]
-    m["QaBgTplN"], m["QaBgTplTemplates"] = fmt(n_bg), word(n_bg // len(qm["personas"]))
-    for cond, tag in (("schema+fewshot", "SchemaFs"), ("schema+background+fewshot", "SchemaBgFs")):
-        bt = extra.get(f"{cond}|0.0", {}).get("bg_tpl_all")
-        m[f"QaFOneBgTpl{tag}"] = f3(bt["f1"]) if bt else "--"
-    # schema+background at rate 0 without the t45-t48 questions (all of them are in its non-empty subset)
-    sb = next(r for r in rows if r["condition"] == "schema+background" and r["rate"] == 0.0)
-    bg = extra["schema+background|0.0"]["bg_tpl_all"]
-    m["QaFOneNonBgSchemaBgZero"] = f3((sb["f1_nonempty"] * sb["n_nonempty"] - bg["f1"] * bg["n"]) / (sb["n_nonempty"] - bg["n"]))
-    b = extra["schema|0.0"]["boolean"]
-    m["QaBoolN"], m["QaBoolTrue"] = fmt(b["n_all"]), fmt(b["n_true"])
-    m["QaBoolConstTrueAcc"] = f3(b["const_true_acc_all"])
-    m["QaBoolFalse"] = fmt(b["n_false"])
-    for cond, tag in (("none", "None"), ("schema", "Schema"), ("schema+background", "SchemaBg")):
-        bc = extra[f"{cond}|0.0"]["boolean"]
-        # EM on the gold-true ASKs only (denominator n_true); "false or empty" = the query returned false or an empty set
-        m[f"QaBoolEmTrue{tag}"] = f3(bc["model_em_true"])
-        m[f"QaBoolFalseOrEmpty{tag}"] = f3(bc["model_abstain_on_true"])
-        m[f"QaBoolEmAll{tag}"] = f3(bc["model_em_all"])   # all boolean questions, gold-false ones included
-    bal = extra.get("balance", {})
     sc = next(r for r in rows if r["condition"] == "schema" and r["rate"] == 0.0)   # baselines: schema rate-0 subset
-    yes, no = b["n_true"], b["n_false"]
-    m["QaBoolYes"], m["QaBoolNo"] = fmt(yes), fmt(no)
-    m["QaBoolYesPct"] = f1(100 * yes / (yes + no)) if yes + no else "--"
-    m["QaNegTemplates"] = m["QaParamTemplates"] = bal.get("n_param_templates", 0)
-    # per-template yes/no balance: share of yes per boolean template (gold, schema rate 0)
-    shares = [v["yes"] / (v["yes"] + v["no"]) for v in bal.get("by_template", {}).values() if v["yes"] + v["no"]]
-    m["QaBoolTplN"] = len(shares)
-    m["QaBoolTplBalancedN"] = sum(abs(x - 0.5) < 1e-9 for x in shares)
-    m["QaBoolTplMinYesPct"] = f1(100 * min(shares)) if shares else "--"
-    m["QaBoolTplMaxYesPct"] = f1(100 * max(shares)) if shares else "--"
     for key, name in (("base_const_yes_f1", "QaBaseConstYesF"), ("base_majority_f1", "QaBaseMajorityF"),
                       ("base_const_yes_bool_acc", "QaBaseConstYesBoolAcc"), ("base_const_no_bool_acc", "QaBaseConstNoBoolAcc"),
                       ("base_majority_bool_acc", "QaBaseMajorityBoolAcc")):
@@ -508,52 +448,6 @@ def qa_table(qa: dict) -> str:
     out += ["\\midrule", f"\\multicolumn{{9}}{{p{{0.97\\linewidth}}}}{{\\footnotesize {note}}} \\\\", "\\bottomrule",
             "\\end{tabular}", ""]
     return "\n".join(out)
-
-
-def ds_macros(m: dict, ds: dict) -> None:
-    dp = ds["personas"]
-    m["DsPersonas"] = len(dp)
-    names = {"a": "Props", "b": "Event", "c": "Overlap", "d": "Refill"}
-    modes = {"none": "None", "rdfs": "Rdfs", "owlrl": "Owl"}
-
-    def mean(mode, q):
-        v = [p["counts"][mode][q] for p in dp.values()]
-        return sum(v) / len(v), sum(1 for x in v if x)
-
-    def cell(x):
-        s = f"{x:.1f}"
-        whole, dec = s.split(".")
-        return fmt(int(whole)) + "." + dec
-    for q, nm in names.items():
-        for mode, mk in modes.items():
-            mu, nz = mean(mode, q)
-            m[f"Ds{nm}{mk}"] = cell(mu)
-            m[f"Ds{nm}{mk}Nz"] = nz
-        m[f"Ds{nm}Direct"] = cell(mean("none", q + "_direct")[0])
-    m["DsEqual"] = int(all(p["counts"]["rdfs"] == p["counts"]["owlrl"] for p in dp.values()))
-    m["DsDirectEqual"] = int(all(p["counts"]["none"][q + "_direct"] == p["counts"]["rdfs"][q] for p in dp.values() for q in names))
-    for mode, mk in (("none", "None"), ("rdfs", "Rdfs"), ("owlrl", "Owlrl")):
-        m[f"DsSec{mk}"] = f1(ds["mean_seconds_per_persona"][mode])
-    demo = [h for q, h in ds["hierarchy_cost"].items() if ds["queries"][q]["kind"] == "demo"]
-    m["DsDemoQueries"] = word(len(demo))
-    m["DsReasonedTermsMin"] = word(min(h["reasoned_terms"] for h in demo))
-    m["DsReasonedTermsMax"] = word(max(h["reasoned_terms"] for h in demo))
-    m["DsEnumTermsMin"] = word(min(h["enumerated_terms"] for h in demo))
-    m["DsEnumTermsMax"] = word(max(h["enumerated_terms"] for h in demo))
-    m["DsTimeouts"] = sum(s["timeouts"] for q in ds["queries"].values() for s in q["reasoning"].values())
-
-
-def ds_table(ds: dict) -> str:
-    hc = ds["hierarchy_cost"]
-    rows = (("a", r"(a) \path{schema:participant}, \path{schema:location}", "Props"),
-            ("b", r"(b) all \path{schema:Event}", "Event"),
-            ("c", "(c) events overlapping a trip", "Overlap"),
-            ("d", "(d) refills within a trip", "Refill"))
-    lines = ["\\begin{tabular}{@{}lcrrrr@{}}", "\\toprule", "Query & Terms & Direct & None & RDFS & OWL RL \\\\", "\\midrule"]
-    for q, label, nm in rows:
-        terms = f"{hc[q]['reasoned_terms']} / {hc[q]['enumerated_terms']}"
-        lines.append(f"{label} & {terms} & \\numDs{nm}Direct & \\numDs{nm}None & \\numDs{nm}Rdfs & \\numDs{nm}Owl \\\\")
-    return "\n".join(lines + ["\\bottomrule", "\\end{tabular}", ""])
 
 
 #: Vocabulary table rows: prefix -> (name, what it is used for), in table order.
@@ -815,10 +709,8 @@ def main() -> None:
     sq_macros(m, sq)
     if (d / "shacl_input_view.json").is_file():
         shacl_view_macros(m, load(d, "shacl_input_view.json"))
-    er = load(d, "er_results.json")
-    er_macros(m, er)
     qa = load(d, "qa_results.json")
-    qa_macros(m, qa, load(d, "qa_extra.json"))
+    qa_macros(m, qa)
     m["BlindAgentModel"] = BLIND_AGENT_MODEL
     er_hard = load(d, "er_hard_results.json") if (d / "er_hard_results.json").is_file() else None
     if er_hard:
@@ -835,8 +727,6 @@ def main() -> None:
         gate_macros(m, load(d, "qa_gate.json"))
     if (d / "audits.json").is_file():           # coherence + consistency audit violations, all collections
         m["AuditViolations"] = fmt(sum(c["violations"] for c in load(d, "audits.json").values()))
-    ds = load(d, "downstream.json")
-    ds_macros(m, ds)
     m.update(eq)
     out = ["% generated by scripts/make_paper_numbers.py; do not edit"]
     out += [f"\\newcommand{{\\num{k}}}{{{v}}}" for k, v in m.items()]
@@ -846,7 +736,6 @@ def main() -> None:
     (tdir / "numbers-pending.tex").write_text("\n".join(pend) + "\n")
     (tdir / "collections.tex").write_text(collections_table())
     (tdir / "semantic_quality_paper.tex").write_text(sq_table(sq_rows(sq, lang)))
-    (tdir / "er_paper.tex").write_text(er_table(er))
     if er_hard:
         (tdir / "er_hard_paper.tex").write_text(er_table(er_hard))
     if er_mask:
@@ -854,7 +743,6 @@ def main() -> None:
     if "privacy_inference" in qa:
         (tdir / "privacy_inference.tex").write_text(pi_table(qa))
     (tdir / "qa.tex").write_text(qa_table(qa))
-    (tdir / "downstream_paper.tex").write_text(ds_table(ds))
     (tdir / "vocabulary.tex").write_text(vocab_table(vc))
     if (d / "withheld_evidence.json").is_file():
         from scripts.withheld_evidence_report import macros as withheld_macros

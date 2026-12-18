@@ -1,6 +1,0 @@
-# Baseline for (a): the asserted specific properties are named directly (plus the generic ones), run without reasoning.
-PREFIX schema: <https://schema.org/>
-PREFIX synthpkg: <https://w3id.org/synthpkg/>
-SELECT DISTINCT ?event ?x WHERE {
-  ?event (schema:participant|schema:location|synthpkg:callWith|synthpkg:visitedPlace) ?x .
-}

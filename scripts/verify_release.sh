@@ -65,7 +65,7 @@ assert (r["k"], r["n"]) == (134, 134) and r["rate"] == 1.0, r
 PYEOF
 
 step "6. evaluation provenance (results/eval-r3 stamps)"
-"$PY" scripts/check_eval_provenance.py results/eval-r3/{er_hard_mask_results,er_hard_results,er_results,qa_extra,qa_results}.json \
+"$PY" scripts/check_eval_provenance.py results/eval-r3/{er_hard_mask_results,er_hard_results,qa_results}.json \
   || echo "WARNING: provenance check fails on the baseline too (tag data-freeze-12 is not in this repository); not a correction regression"
 
 step "7. QA verify (Task 5 hook)"

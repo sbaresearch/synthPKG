@@ -1,6 +1,6 @@
 # Evaluation outputs of the paper runs (eval-r3)
 
-Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Benchmark and dataset RDF files are byte-identical to the evaluated build (digests in `EVALUATED-SHA256SUMS`). `er_*.json`, `qa_results.json` and `semantic_quality.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
+Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Benchmark and dataset RDF files are byte-identical to the evaluated build (digests in `EVALUATED-SHA256SUMS`). `er_hard_results.json`, `er_hard_mask_results.json`, `qa_results.json` and `semantic_quality.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
 
 ## Where the paper's numbers live
 
@@ -44,4 +44,4 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 | `results/privacy.json` | yes | `python scripts/privacy_split_report.py $SYNTHPKG_DATA/dataset/synthpkg-60 --sq $EVAL/results/semantic_quality.json --sq-key synthpkg-60 --out $EVAL/results/privacy.json` |
 | `results/cq_v2.json` | yes | `python scripts/cq_applicability.py $SYNTHPKG_DATA/dataset/synthpkg-60 --out $EVAL/results/cq_v2.json` |
 | `results/stats.json`, `vocab_counts.json`, `core_manifest.json` | yes (sizes, vocabulary, writer model) | `scripts/eval_drivers/paper_inputs.py` |
-| `qa_extra.json`, `er_results.json`, `results/{downstream,language_tags,withheld_evidence,timings,qa_gate,qa_gate_mini}.json`, `er-mask-spotcheck.txt` | no | inputs of `scripts/make_paper_numbers.py` and internal checks; not reported in the paper |
+| `results/{language_tags,withheld_evidence,timings,qa_gate,qa_gate_mini}.json`, `er-mask-spotcheck.txt` | no | inputs of `scripts/make_paper_numbers.py` and internal checks; not reported in the paper |

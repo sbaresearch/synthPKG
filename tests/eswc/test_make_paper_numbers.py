@@ -29,13 +29,6 @@ def _qa():
                      "background_required_count": 4}}
 
 
-def _extra():
-    bg = {"n": 4, "f1": 0.25, "em": 0.25, "abstained": 0.5, "parse_fail": 0}
-    boolean = {"n_all": 10, "n_true": 5, "n_false": 5, "const_true_acc_all": 0.5, "model_em_true": 0.4,
-               "model_abstain_on_true": 0.1, "model_em_all": 0.45}
-    return {f"{c}|0.0": {"bg_tpl_all": bg, "boolean": boolean} for c in CONDS + ("schema+background+fewshot",)} | {"balance": {"n_param_templates": 3}}
-
-
 def _er():
     rows, per = [], []
     for res in ("exact_label", "fuzzy_label", "tfidf", "llm"):
@@ -49,21 +42,17 @@ def _er():
                     per.append({"persona": pk, "resolver": res, "context": ctx, "rate": rate, "n_aliases": 10, "n_labelled_aliases": 8,
                                 "alias_anchored": {"pairwise": [v, v, v], "bcubed": [v, v, v]}})
     meta = {"personas": 3, "llm_model": "m", "fuzzy_threshold": 0.9, "tfidf_threshold": 0.8,
-            "llm": {"calls": 1, "errors": 0, "retries": 0, "parse_failures": 0, "usd": 0.1}}
+            "llm": {"calls": 1, "errors": 0, "retries": 0, "parse_failures": 0, "usd": 0.1},
+            "hard": {"variant_aliases_mean": 2.0, "homonym_pairs_mean": 1.0}}
     return {"rows": rows, "per_persona": per, "meta": meta}
 
 
 OLD_QA = ["QaPersonas", "QaNQuestions", "QaFOneNonEmptySchemaZero", "QaEmNonEmptyNoneHalf", "QaAbstSchemaBgQuarter",
           "QaDeltaNonEmptySchemaHalf", "QaNDeltaSchemaQuarter", "QaFOneSingleSchemaZero", "QaFOneCrossSchemaBgZero",
-          "QaFOneBgTplSchema", "QaFOneNonBgSchemaBgZero", "QaBoolN", "QaBoolTrue", "QaBoolFalse", "QaBoolConstTrueAcc",
-          "QaBoolEmTrueSchema", "QaBoolFalseOrEmptyNone", "QaBoolEmAllSchemaBg", "QaTqaFZero", "QaTqaN"]
-OLD_ER = ["ErPersonas", "ErPLlmOnZero", "ErRExactOffHalf", "ErFLlmOnZero", "ErBLlmOnZero", "ErFuzzyMaxDiff", "ErMarginLlmExact",
-          "ErAliasesMean", "ErUnlabelledPct"]
-
-
+          "QaTqaFZero", "QaTqaN"]
 def test_qa_macros_new_and_old():
     m = {}
-    M.qa_macros(m, _qa(), _extra())
+    M.qa_macros(m, _qa())
     for k in OLD_QA:
         assert k in m, k
     for t in ("SchemaZero", "SchemaHalf", "SchemaFsZero", "SchemaBgFsZero", "NoneQuarter"):
@@ -74,7 +63,6 @@ def test_qa_macros_new_and_old():
     assert (m["QaBaseConstYesF"], m["QaBaseConstYesBoolAcc"], m["QaBaseConstNoBoolAcc"]) == ("0.286", "0.500", "0.500")
     assert m["QaBaseMajorityF"] == "0.714" and m["QaBaseMajorityBoolAcc"] == "1.000"
     assert {"QaBaseConstYesFLo", "QaBaseConstYesFHi", "QaBaseMajorityFLo", "QaBaseMajorityFHi"} <= set(m)
-    assert (m["QaBoolYes"], m["QaBoolNo"], m["QaBoolYesPct"], m["QaNegTemplates"]) == ("5", "5", "50.0", 3)
     assert not any(k.startswith("QaDelta") and "Zero" in k for k in m)       # no delta at rate 0
 
 
@@ -83,7 +71,7 @@ def test_negative_delta_uses_signed_minus():
     row = next(r for r in qa["rows"] if r["condition"] == "schema" and r["rate"] == 0.5)
     row["delta_f1_vs_rate0_ne"], row["delta_f1_vs_rate0_ne_ci"] = -0.123, [-0.2, -0.05]
     m = {}
-    M.qa_macros(m, qa, _extra())
+    M.qa_macros(m, qa)
     assert m["QaDeltaNonEmptySchemaHalf"] == "$-$0.123" and m["QaDeltaNonEmptySchemaHalfLo"] == "$-$0.200"
 
 
@@ -93,7 +81,7 @@ def test_qa_macros_and_tables_survive_old_format_rows():
         for k in [k for k in r if k.endswith("_ci") or k.startswith("base_") or k in ("bool_acc", "n_bool", "n_bool_yes", "bool_yes_share", "f1_nonbool_ne")]:
             del r[k]
     m = {}
-    M.qa_macros(m, qa, _extra())
+    M.qa_macros(m, qa)
     assert m["QaFOneNonEmptySchemaZeroLo"] == "--" and m["QaBaseMajorityF"] == "--" and m["QaBoolAccSchemaZero"] == "--"
     tab = M.qa_table(qa)
     assert "--" in tab and "\\toprule" in tab and "\\midrule" in tab
@@ -117,17 +105,16 @@ def test_qa_table_layout():
     assert "0.29 [" in const and "0.50" in const
 
 
-def test_er_macros_with_cis_and_table():
+def test_er_hard_macros_with_cis_and_table():
     er = add_er_cis(_er())
     m = {}
-    M.er_macros(m, er)
-    for k in OLD_ER:
-        assert k in m, k
+    M.er_hard_macros(m, er)
+    assert {"ErHardVariantsMean", "ErHardHomonymsMean", "ErPLlmOnZeroHard", "ErRExactOffHalfHard", "ErBLlmOnZeroHard"} <= set(m)
     for key in "PRF":
-        assert f"Er{key}LlmOnZeroLo" in m and f"Er{key}ExactOffHalfHi" in m
-    assert {"ErMarginLlmExactLo", "ErMarginLlmExactHi"} <= set(m)
-    assert float(m["ErFLlmOnZeroLo"]) <= float(m["ErFLlmOnZero"]) <= float(m["ErFLlmOnZeroHi"])
-    assert m["ErMarginLlmExact"] == "0.100" and float(m["ErMarginLlmExactLo"]) == pytest.approx(0.1, abs=1e-9)
+        assert f"Er{key}LlmOnZeroHardLo" in m and f"Er{key}ExactOffHalfHardHi" in m
+    assert {"ErMarginLlmExactHardLo", "ErMarginLlmExactHardHi"} <= set(m)
+    assert float(m["ErFLlmOnZeroHardLo"]) <= float(m["ErFLlmOnZeroHard"]) <= float(m["ErFLlmOnZeroHardHi"])
+    assert m["ErMarginLlmExactHard"] == "0.100" and float(m["ErMarginLlmExactHardLo"]) == pytest.approx(0.1, abs=1e-9)
     tab = M.er_table(er)
     assert "0.600 [0.60, 0.62]" in tab or "0.600 [0.6" in tab
 
@@ -135,8 +122,8 @@ def test_er_macros_with_cis_and_table():
 def test_er_old_format_prints_dashes():
     er = _er()
     m = {}
-    M.er_macros(m, er)
-    assert m["ErFLlmOnZeroLo"] == "--" and m["ErMarginLlmExactHi"] == "--" and "ErFLlmOnZero" in m
+    M.er_hard_macros(m, er)
+    assert m["ErFLlmOnZeroHardLo"] == "--" and m["ErMarginLlmExactHardHi"] == "--" and "ErFLlmOnZeroHard" in m
     assert "0.600 -- &" in M.er_table(copy.deepcopy(er))
 
 
@@ -166,23 +153,5 @@ def test_gate_summary_counts_and_rejects_disagreements(tmp_path):
         gs.summarize(tmp_path)
 
 
-def test_word_and_new_qa_macros():
+def test_word():
     assert (M.word(4), M.word(10), M.word(12)) == ("four", "ten", 12)
-    m = {}
-    extra = _extra() | {"schema+background+fewshot|0.0": {"bg_tpl_all": {"n": 4, "f1": 0.5, "abstained": 0.5}}}
-    M.qa_macros(m, _qa(), extra)
-    assert m["QaFOneBgTplSchemaBgFs"] == "0.500" and m["QaFOneBgTplSchemaFs"] == "--"
-    assert m["QaBgTplTemplates"] == "one"          # 4 background questions over 3 personas -> 1 per persona
-
-
-def test_downstream_term_counts_use_demo_queries_only():
-    qs = "abcd"
-    counts = {mode: {k: 1 for q in qs for k in (q, q + "_direct")} for mode in ("none", "rdfs", "owlrl")}
-    ds = {"hierarchy_cost": {"a": {"enumerated_terms": 4, "reasoned_terms": 2}, "b": {"enumerated_terms": 5, "reasoned_terms": 1},
-                             "c": {"enumerated_terms": 6, "reasoned_terms": 2}, "d": {"enumerated_terms": 2, "reasoned_terms": 1}},
-          "queries": {q: {"kind": "constraint_check" if q == "d" else "demo", "reasoning": {"none": {"timeouts": 0}}} for q in qs},
-          "personas": {"p": {"counts": counts}}, "mean_seconds_per_persona": {"none": 1, "rdfs": 1, "owlrl": 1}}
-    m = {}
-    M.ds_macros(m, ds)
-    assert (m["DsReasonedTermsMin"], m["DsReasonedTermsMax"], m["DsEnumTermsMin"], m["DsEnumTermsMax"]) == ("one", "two", "four", "six")
-    assert m["DsDemoQueries"] == "three"

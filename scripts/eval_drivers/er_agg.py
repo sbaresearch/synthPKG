@@ -12,8 +12,8 @@ import os
 EV = Path(os.environ.get("EVAL_DIR", Path(__file__).resolve().parents[2] / "out" / "eval"))  # scratch/output root
 HARD = os.environ.get("ER_HARD") == "1"
 MASK = os.environ.get("ER_MASK") == "1"
-if MASK and not HARD: sys.exit("ER_MASK=1 requires ER_HARD=1")
-SUB, RESULT = ("er_hard_mask", "er_hard_mask_results.json") if MASK else ("er_hard", "er_hard_results.json") if HARD else ("er", "er_results.json")
+if not HARD: sys.exit("ER_HARD=1 required (the standard ER setting is not part of the release)")
+SUB, RESULT = ("er_hard_mask", "er_hard_mask_results.json") if MASK else ("er_hard", "er_hard_results.json")
 ORDER = ["exact_label", "fuzzy_label", "tfidf", "llm"]
 per, llm = [], {"calls": 0, "parse_failures": 0, "errors": 0, "retries": 0, "in": 0, "out": 0, "secs": 0}
 for f in sorted(glob.glob(str(EV / SUB / "*.json"))):
@@ -41,7 +41,7 @@ llm["usd"] = E._llm_usd(llm["in"], llm["out"])
 res = {"rows": rows_of(per), "per_persona": per,
        "meta": {"personas": len({p["persona"] for p in per}), "llm_model": R.LLM_SPEC["model"], "fuzzy_threshold": R.FUZZY_THRESHOLD,
                 "tfidf_threshold": R.TFIDF_THRESHOLD, "tfidf_method": R.TFIDF_METHOD, "llm": llm, "persona_set": "all",
-                "collection": "synthpkg-60-alias", "hard_cases": HARD, "masked_labels": MASK, "setting": "harder ER setting, masked labels" if MASK else "harder ER setting" if HARD else "standard ER setting",
+                "collection": "synthpkg-60-alias", "hard_cases": HARD, "masked_labels": MASK, "setting": "harder ER setting, masked labels" if MASK else "harder ER setting",
                 "llm_config": R.llm_config(), "n_personas_test": len(test), "test_personas": sorted(test)}}
 add_er_cis(res)        # persona-bootstrap CIs per row and the paired LLM - exact_label margin
 test_res = add_er_cis({"rows": rows_of(per_test), "per_persona": per_test})

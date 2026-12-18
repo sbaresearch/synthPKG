@@ -31,6 +31,6 @@ case "$MODE" in
     if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
       echo "AGG PENDING: tracked files differ from HEAD (provenance stamp refuses). Commit, then: scripts/eval_drivers/qa_run_r3.sh agg"; exit 2
     fi
-    "$PY" scripts/eval_drivers/qa_agg.py && "$PY" scripts/eval_drivers/qa_extra.py && echo "[$(date -Is)] agg done" ;;
+    "$PY" scripts/eval_drivers/qa_agg.py && echo "[$(date -Is)] agg done" ;;
   *) echo "usage: $0 dry|run|agg"; exit 64 ;;
 esac

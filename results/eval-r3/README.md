@@ -1,6 +1,6 @@
 # Evaluation outputs of the paper runs (eval-r3)
 
-**Read first:** the QA rows in [`docs/eval-reporting.md`](../../docs/eval-reporting.md) describe the full 1,500-question run. The paper's QA numbers (263 questions) come from [`qa-subset-263/`](qa-subset-263/).
+**Read first:** the QA rows in [`docs/eval-reporting.md`](../../docs/eval-reporting.md) describe the full 1,500-question run. The paper's QA numbers (214 questions, 48 personas) come from [`qa-eval-48/`](qa-eval-48/).
 
 Evaluation of the released data (archive `synthpkg-60-v1.0.tar.gz`, sha256 `6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7`). Result files are stamped with the digest `7363bbd8704376cad6d1d71f2a8be284f03af96b3a0951caac7d2df19c0680c3` of the build before the repacks; benchmark and dataset RDF files are byte-identical to the evaluated build (`EVALUATED-SHA256SUMS`). `er_*.json`, `qa_results.json`, `qa_extra.json`, `semantic_quality.json` and `downstream.json` carry `git_commit`, `git_dirty` and `data_sha256` (top level, `meta` or `provenance`); `results/provenance.json` stamps the other result files.
 
@@ -14,7 +14,7 @@ Section 6 (Evaluation). Paths are relative to this directory; `results/` is `res
 - Cross-domain consistency (age and city in text, gross pay band, reimbursement after trips): `results/audits.json`, `<collection>.violations` = 0 for 60 and 2 personas. It counts the `violations` of each collection's `coherence_audit.json` (`generator_output/synthpkg-60/` in the archive, `collections/synthpkg-2/` here); the rules are in `experiments/eswc/consistency_audit.py`.
 - Competency questions executed on SynthPKG-60: `results/semantic_quality.json`, `synthpkg-60.checks.cq_executable` (60/60) and `.checks.cq_nonempty.per_cq_nonempty` (personas with a non-empty result, per CQ).
 - Manual review of 24 query results by an ontology engineer: not released; the repository holds no review record.
-- QA, 263 questions: `qa-subset-263/summary.json`, `all.all.<condition>.mean_f1` (0.399 / 0.658), conditions `schema` and `schema+fewshot`, see [`qa-subset-263/README.md`](qa-subset-263/README.md).
+- QA, 214 questions on 48 personas: `qa-eval-48/summary.json`, `all.all.<condition>.mean_f1` (0.407 / 0.654), conditions `schema` and `schema+fewshot`, see [`qa-eval-48/README.md`](qa-eval-48/README.md). Earlier 263-question setup: `archive/qa-subset-263/`.
 - ER: alias-anchored pairwise F1 (`aa_pw_f`), LLM resolver, rate 0 (no observed records removed), rows of `er_hard_results.json`: context off 0.584, context on 0.657.
   With masked neighbour labels (`er_hard_mask_results.json`, context on): 0.576. ER model settings: 8,192 max output tokens, default temperature.
 - Health inference (`results/privacy.json`, `splits.all.categories.condition.other`): `cq6_precision` 0.698 (134/192 conditions); `cq6` recall 134/134.
@@ -34,9 +34,9 @@ Run commands start from the repository root with `export PYTHONPATH="$PWD" SYNTH
 |---|---|---|
 | `er_hard_results.json` (headline, "harder ER setting") | yes | `scripts/eval_drivers/er_run_r3.sh run` then `agg` (`ER_HARD=1 er_agg.py`) |
 | `er_hard_mask_results.json` (masked neighbour labels) | yes | same run, `ER_HARD=1 ER_MASK=1 er_agg.py` |
-| `qa_results.json` | via `qa-subset-263/` only | `scripts/eval_drivers/qa_run_r3.sh run` then `agg` (`qa_agg.py`) |
-| `qa-subset-263/` (263 questions, 0.399 / 0.658) | yes | derived from `qa_results.json` and `qa_sample.json`; check with `python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3` |
-| `qa_sample.json` (the 1,500-question evaluated sample) | via `qa-subset-263/` only | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
+| `qa_results.json` | via `qa-eval-48/` only | `scripts/eval_drivers/qa_run_r3.sh run` then `agg` (`qa_agg.py`) |
+| `qa-eval-48/` (214 questions, 0.407 / 0.654) | yes | derived from `qa_results.json` and `qa_sample.json`; check with `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
+| `qa_sample.json` (the 1,500-question evaluated sample) | via `qa-eval-48/` only | `python scripts/qa_sample.py --n 1500 --seed 0` (sha256 recorded in `qa_results.json` `meta.sample`) |
 | `hermit-summary.txt` | yes | `make ontology-checks` (HermiT): synthpkg consistent, no unsatisfiable classes |
 | `results/shacl_input_view.json` | yes | command in [Reproducing the paper](../../README.md#reproducing-the-paper) (root README) |
 | `results/semantic_quality.json` | yes | `scripts/eval_drivers/sq.py` per persona, then `sq_agg.py` |

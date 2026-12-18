@@ -23,14 +23,16 @@ from experiments.eswc.variants import select_persona_dirs
 DATA = data_root(REPO / "collections")
 split = {w: [persona_key_of(d) for d in select_persona_dirs(DATA, Q.QA_COLLECTION, w)] for w in ("train", "dev", "test")}
 fit = split["train"] + split["dev"]          # majority baseline: fitted on train+dev, never on the test split
+eval_personas = [p for p in sorted(bgreq) if p not in split["dev"]]   # dev personas are the few-shot pool: score train+test only (48)
 rows, rows_test = Q.aggregate(results, fit), Q.aggregate(results, fit, split["test"])
+rows_eval = Q.aggregate(results, fit, eval_personas)
 for r in rows + rows_test:
     r["base_majority_fit"] = "train+dev"
-res = {"rows": rows, "rows_test": rows_test, "tqa_rows": Q.aggregate_tqa(tqa), "per_persona": results, "tqa": tqa,
+res = {"rows": rows, "rows_test": rows_test, "rows_eval48": rows_eval, "tqa_rows": Q.aggregate_tqa(tqa), "per_persona": results, "tqa": tqa,
        "privacy_inference": Q.privacy_inference(results), "privacy_inference_test": Q.privacy_inference(results, split["test"]),
        "meta": {"personas": sorted(bgreq), "persona_set": "all", "model": spec.model, "rates": [0.0, 0.25, 0.5],
                 "background_required_count": bg_count,
-                "dev_personas": split["dev"], "test_personas": split["test"], "majority_fit": "train+dev", "fit_personas": fit,
+                "eval_personas": eval_personas, "dev_personas": split["dev"], "test_personas": split["test"], "majority_fit": "train+dev", "fit_personas": fit,
                 "fewshot": {"k": Q.K_SHOT, "pool": "dev split", "conditions": list(Q.FEWSHOT_CONDITIONS), "rates": [0.0]},
                 "bootstrap": {"B": 2000, "seed": 0, "unit": "persona"}, "background_required": bgreq,
                 "llm": {**u.__dict__, "attempts": Q.RETRY_ATTEMPTS, "usd": Q._usd(u.tokens_in, u.tokens_out, spec.model), "sum_condition_seconds": secs},

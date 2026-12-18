@@ -1,14 +1,16 @@
 # Question answering on SynthPKG-60
 
-We evaluated a text-to-SPARQL baseline on **263 questions from nine templates** across 60 synthetic personas. DeepSeek-V4-Pro generated a SPARQL query for each question. We executed the query on the persona’s observed graph and compared the answer with the reference answer.
+We evaluated a text-to-SPARQL baseline on **214 questions from nine templates** across 48 synthetic personas. DeepSeek-V4-Pro generated a SPARQL query for each question. We executed the query on the persona’s observed graph and compared the answer with the reference answer.
 
 ## Results
 
 | Personas | Questions | Schema only · mean F1 | Schema + 3 examples · mean F1 |
 |---|---:|---:|---:|
-| All 60 | 263 | 0.399 | 0.658 |
+| All 48 | 214 | 0.407 | 0.654 |
 
-Each score is the mean over questions. Both settings use exactly the same questions.
+Each score is the mean over questions. Both settings use exactly the same questions: 87 of 214 answers match exactly with the schema alone and 140 with three examples.
+
+**Which personas are evaluated.** The benchmark splits the 60 personas into 36 train, 12 dev and 12 test (`benchmark/splits.json` in the archived dataset). The 12 dev personas are the pool from which the three few-shot examples are drawn, so they are not evaluated. The 48 train and test personas are evaluated together. The 12 test personas alone (51 questions) score 0.431 and 0.686. An earlier setup that also scored the dev personas (263 questions, 0.399 / 0.658) is kept in [`../archive/qa-eval-48/`](../archive/qa-eval-48/).
 
 ## Questions and scores by template
 
@@ -16,25 +18,25 @@ The table preserves the question wording from the generator. `{name}` stands for
 
 | ID | Question template | Questions | Schema F1 | With examples F1 |
 |---|---|---:|---:|---:|
-| `t07` | What is the most frequent transaction category for `{name}`? (ties: alphabetical first) | 24 | 0.125 | 1.000 |
-| `t09` | What currency does `{name}` use for transactions? | 24 | 0.792 | 1.000 |
-| `t18` | What are the names of `{name}`'s contacts whose role is 'doctor'? | 25 | 0.200 | 0.680 |
-| `t19` | How many of `{name}`'s contacts have the role 'colleague'? | 25 | 0.880 | 1.000 |
-| `t20` | What city does `{name}` live in? | 25 | 0.000 | 0.040 |
-| `t24` | What visit purposes are recorded for `{name}`'s location visits? | 25 | 0.720 | 1.000 |
-| `t35` | Which of `{name}`'s contacts also appear as a participant in the call log? | 25 | 0.000 | 0.040 |
-| `t51` | Does `{name}` have a recurring meeting titled "`{arg}`"? | 41 | 0.341 | 0.732 |
-| `t56` | Does `{name}` have a medical appointment in the month "`{arg}`" (YYYY-MM) and a pharmacy transaction in that same month? | 49 | 0.490 | 0.531 |
+| `t07` | What is the most frequent transaction category for `{name}`? (ties: alphabetical first) | 19 | 0.158 | 1.000 |
+| `t09` | What currency does `{name}` use for transactions? | 18 | 0.778 | 1.000 |
+| `t18` | What are the names of `{name}`'s contacts whose role is 'doctor'? | 20 | 0.250 | 0.700 |
+| `t19` | How many of `{name}`'s contacts have the role 'colleague'? | 20 | 0.900 | 1.000 |
+| `t20` | What city does `{name}` live in? | 22 | 0.000 | 0.045 |
+| `t24` | What visit purposes are recorded for `{name}`'s location visits? | 21 | 0.714 | 1.000 |
+| `t35` | Which of `{name}`'s contacts also appear as a participant in the call log? | 22 | 0.000 | 0.045 |
+| `t51` | Does `{name}` have a recurring meeting titled "`{arg}`"? | 34 | 0.353 | 0.735 |
+| `t56` | Does `{name}` have a medical appointment in the month "`{arg}`" (YYYY-MM) and a pharmacy transaction in that same month? | 38 | 0.526 | 0.553 |
 
 ## Evaluation
 
-**Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates. This is a retrospective analysis of saved runs, using the original prompts and development examples.
+**Selection.** We reviewed the wording and reference queries and selected templates that can be answered from the observed graph. We excluded questions asking for totals already supplied in the schema summary. The question about the number of colleagues remains because it requires filtering contacts by role. We included every sampled question from the nine selected templates, then removed the questions of the 12 dev personas. This is a retrospective analysis of saved runs, using the original prompts and development examples.
 
 **Reference answers.** The generator fills the question and SPARQL templates with persona-specific values. The authors developed the templates and reference queries with assistance from Claude Opus 5.5. Claude Sonnet 5.5 generated alternative queries without seeing the originals. The benchmark retains questions when the two queries agree on a non-empty result or the same Boolean answer. Both yes and no are valid answers.
 
-**Baseline.** We used DeepSeek-V4-Pro via Azure at the provider’s default temperature with a 4,096-token output limit. The first prompt included the question and a summary of the classes and properties in the graph. The second added three question–query pairs from development personas, ranked by word overlap. We excluded examples from the target persona or template family and used at most one example per family. The model did not receive the target reference query or answer.
+**Baseline.** We used DeepSeek-V4-Pro via Azure at the provider’s default temperature with a 4,096-token output limit. The first prompt included the question and a summary of the classes and properties in the graph. The second added three question–query pairs from development personas, ranked by word overlap. We drew examples only from the dev personas and excluded examples from the target persona or template family and used at most one example per family. The model did not receive the target reference query or answer.
 
-**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0. No response received partial credit in this subset, so the mean F1 scores equal the exact-match rates. The model matched 105 of 263 answers with the schema alone and 173 with examples.
+**Scoring.** For a SELECT query, F1 measures the overlap between the distinct returned rows and the reference rows, regardless of order. An ASK query scores 1 for the correct Boolean answer and 0 otherwise. Unparseable queries, execution failures and timeouts score 0. No response received partial credit in this subset, so the mean F1 scores equal the exact-match rates. The model matched 87 of 214 answers with the schema alone and 140 with examples.
 
 ## Reference queries and worked examples
 
@@ -222,9 +224,9 @@ ASK {
 
 The evaluation files are unchanged since revision `b29a097edcafab8d5d5a80ab4d699d49992f0e16` (SynthPKG v1.0). This folder was added to the repository after that revision.
 
-1. In `results/eval-r3/qa_results.json`, filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
+1. In `results/eval-r3/qa_results.json`, drop the dev personas (`meta.dev_personas`) and filter `per_persona` to `rate = 0` (no observed records removed) and the conditions `schema` and `schema+fewshot`.
 2. Keep the nine template IDs in the table. Pair records by **persona path and question ID**. The question ID alone repeats across personas.
-3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to recover the split. Confirm that all 263 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
+3. Join the pairs with `results/eval-r3/qa_sample.json` using `persona/qid` to recover the split. Confirm that all 214 pairs have matching reference answers and are answerable from the observed graph; `verify.py --source` performs this check (`answerable_by_condition` true and a non-empty reference answer for every pair).
 4. Average the stored `f1` values separately for each condition.
 
 The generator defines the question and query templates in `privpkg/generator/qa_benchmark.py`. The released dataset stores the populated questions and queries in `benchmark/qa/<group>/<persona>/qa_questions.json`.
@@ -234,29 +236,29 @@ The generator defines the question and query templates in `privpkg/generator/qa_
 | File | Contents |
 |---|---|
 | `templates.json` | All nine question templates and reference SPARQL templates from the generator. The strings follow Python’s `str.format` syntax. Use the persona IRI for `pid` and an escaped, quoted SPARQL string for `arg`. |
-| `question-results.json` | All 263 paired records with persona, question ID, split, template ID, reference answer, F1, exact match and failure flags for each setting. |
+| `question-results.json` | All 214 paired records with persona, question ID, split, template ID, reference answer, F1, exact match and failure flags for each setting. |
 | `summary.json` | Overall and test scores for each template, with exact matches and unrounded mean F1. |
 | `tutorial-examples.json` | One populated question, reference query and verified answer per template from SynthPKG-2. |
 | `verify.py` | Python 3 script that recalculates both tables without network access or model calls. |
-| `question-files.sha256` | Checksums for the 60 released persona question files, taken from `EVALUATED-SHA256SUMS`. |
+| `question-files.sha256` | Checksums for the 48 evaluated persona question files, taken from `EVALUATED-SHA256SUMS`. |
 
-Run the following command from the repository root to compare all 263 records with the original saved runs in `results/eval-r3/` (`qa_results.json` and `qa_sample.json`).
+Run the following command from the repository root to compare all 214 records with the original saved runs in `results/eval-r3/` (`qa_results.json` and `qa_sample.json`).
 
 ```sh
-python results/eval-r3/qa-subset-263/verify.py --source results/eval-r3
+python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3
 ```
 
 To verify only the bundled scores, run the script without `--source`.
 
 ```sh
-python results/eval-r3/qa-subset-263/verify.py
+python results/eval-r3/qa-eval-48/verify.py
 ```
 
 The saved scoring records identify each question by persona and ID. To add the original wording and reference SPARQL for every instance from an extracted SynthPKG-60 release, run the command below. `--dataset` requires the extracted full `synthpkg-60-v1.0` archive, which contains `benchmark/qa/`; this repository has no `benchmark/` folder. `scripts/download_core.py` extracts it to `data/synthpkg-60-v1.0` by default. The script verifies the source checksums before writing a new file. The saved results do not contain the generated model queries or predicted result rows.
 
 ```sh
 mkdir -p out
-python results/eval-r3/qa-subset-263/verify.py --dataset data/synthpkg-60-v1.0 --out out/questions-with-text.json
+python results/eval-r3/qa-eval-48/verify.py --dataset data/synthpkg-60-v1.0 --out out/questions-with-text.json
 ```
 
 ## Attribution

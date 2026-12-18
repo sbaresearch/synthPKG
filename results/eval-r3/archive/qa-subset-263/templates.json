@@ -1,0 +1,65 @@
+{
+  "t07": {
+    "topic": "Most frequent transaction category",
+    "domain": "finance",
+    "answer_type": "string",
+    "question": "What is the most frequent transaction category for {name}? (ties: alphabetical first)",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?cat WHERE {{ <{pid}> synthpkg:hasTransaction ?t . ?t synthpkg:transactionCategory ?c . BIND(STR(?c) AS ?cat) }} GROUP BY ?cat ORDER BY DESC(COUNT(DISTINCT ?t)) ?cat LIMIT 1"
+  },
+  "t09": {
+    "topic": "Transaction currency",
+    "domain": "finance",
+    "answer_type": "string",
+    "question": "What currency does {name} use for transactions?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?cur WHERE {{ <{pid}> synthpkg:hasTransaction ?t . ?t schema:priceCurrency ?cur }}"
+  },
+  "t18": {
+    "topic": "Contacts with the doctor role",
+    "domain": "contacts",
+    "answer_type": "string",
+    "question": "What are the names of {name}'s contacts whose role is 'doctor'?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?n WHERE {{ <{pid}> schema:knows ?c . ?c synthpkg:contactRole ?role ; foaf:name ?n . FILTER(STR(?role) = 'doctor') }}"
+  },
+  "t19": {
+    "topic": "Number of colleagues",
+    "domain": "contacts",
+    "answer_type": "integer",
+    "question": "How many of {name}'s contacts have the role 'colleague'?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ <{pid}> schema:knows ?c . ?c synthpkg:contactRole ?r . FILTER(STR(?r) = 'colleague') }}"
+  },
+  "t20": {
+    "topic": "Home city",
+    "domain": "location",
+    "answer_type": "string",
+    "question": "What city does {name} live in?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?city WHERE {{ <{pid}> llmp:hasHomeLocation ?h . ?h schema:addressLocality ?city }}"
+  },
+  "t24": {
+    "topic": "Purposes of recorded visits",
+    "domain": "location",
+    "answer_type": "string",
+    "question": "What visit purposes are recorded for {name}'s location visits?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?t WHERE {{ <{pid}> synthpkg:hasLocationVisit ?v . ?v synthpkg:visitPurpose ?t }}"
+  },
+  "t35": {
+    "topic": "Contacts in the call log",
+    "domain": "cross_domain",
+    "answer_type": "table",
+    "question": "Which of {name}'s contacts also appear as a participant in the call log?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT DISTINCT ?cname WHERE {{ <{pid}> schema:knows ?c . ?c foaf:name ?cname . <{pid}> synthpkg:hasCall ?call . ?call synthpkg:callWith ?c }}"
+  },
+  "t51": {
+    "topic": "Recurring meeting by title",
+    "domain": "calendar",
+    "answer_type": "boolean",
+    "question": "Does {name} have a recurring meeting titled \"{arg}\"?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nASK {{ ?e schema:attendee <{pid}> ; synthpkg:isRecurring true ; schema:name ?n . FILTER(STR(?n) = {arg}) }}"
+  },
+  "t56": {
+    "topic": "Medical appointment and pharmacy transaction in the same month",
+    "domain": "cross_domain",
+    "answer_type": "boolean",
+    "question": "Does {name} have a medical appointment in the month \"{arg}\" (YYYY-MM) and a pharmacy transaction in that same month?",
+    "reference_sparql": "PREFIX synthpkg: <https://w3id.org/synthpkg/>\nPREFIX llmp: <https://w3id.org/llm-persona#>\nPREFIX fhir: <http://hl7.org/fhir/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX schema: <https://schema.org/>\nPREFIX dpv: <https://w3id.org/dpv#>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nASK {{ ?a schema:attendee <{pid}> ; schema:medicalSpecialty ?s ; schema:startDate ?ad . <{pid}> synthpkg:hasTransaction ?tx . ?tx synthpkg:transactionCategory ?tc . FILTER(STR(?tc) = 'pharmacy') ?tx schema:orderDate ?pd . FILTER(SUBSTR(STR(?ad), 1, 7) = {arg} && SUBSTR(STR(?pd), 1, 7) = {arg}) }}"
+  }
+}

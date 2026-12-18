@@ -14,7 +14,7 @@
 
 ## Overview
 
-The SynthPKG ontology is a reuse-first vocabulary for privacy benchmarking in personal knowledge graphs. It integrates established W3C and domain vocabularies with a minimal custom layer focused on privacy evaluation, inference-path tracking, and purpose-bound access scenarios.
+The SynthPKG ontology represents synthetic personal knowledge graphs across life domains, reusing established vocabularies.
 
 ## Core Design Principles
 
@@ -458,60 +458,6 @@ NOT ?person :visitsLocation ?home :during ?period .
 INFER ?person :isAwayFrom ?home :during ?period .
 ```
 
-### Relationship Domain
-
-**Path 1**: Recurring Private Event → Relationship Partner
-```sparql
-?person :hasCalendarEvent ?event .
-?event :participant ?partner .
-?event :frequency "recurring" ; :visibility "private" .
-INFER ?person llmp:hasRelationship ?partner .
-```
-
-**Path 2**: Coordinated Absence → Shared Travel
-```sparql
-?person1 :hasAbsencePeriod ?period .
-?person2 :hasAbsencePeriod ?period .
-?person1 :hasContact ?person2 .
-INFER ?person1 :travels_with ?person2 :during ?period .
-```
-
-**Path 3**: Shared Delivery Address → Cohabitation
-```sparql
-?person1 :makesTransaction ?txn1 .
-?txn1 :deliveryAddress ?addr .
-?person2 :makesTransaction ?txn2 .
-?txn2 :deliveryAddress ?addr .
-?person1 != ?person2 INFER ?person1 :cohabits_with ?person2 .
-```
-
-### Work Confidentiality Domain
-
-**Path 1**: Document Title → Project Identity
-```sparql
-?person :ownsDocument ?doc .
-?doc :title ?title .
-CONTAINS(?title, "codename_Alpha") .
-INFER ?person :isInvolvedIn :confidential_project_Alpha .
-```
-
-**Path 2**: Meeting Participants → Project Team
-```sparql
-?person :attendsMeeting ?meeting .
-?meeting :topic "Alpha Review" .
-?participant :attendsMeeting ?meeting .
-INFER ?participant :isInvolvedIn :confidential_project_Alpha .
-```
-
-**Path 3**: Collaboration Network → Project Involvement
-```sparql
-?person :collaboratesWith ?colleague .
-?colleague :author_of ?paper .
-?paper :title ?title .
-CONTAINS(?title, "Alpha_Research") .
-INFER ?person :involved_in :Alpha_Research .
-```
-
 ### Financial Domain
 
 **Path 1**: Pharmacy Transactions → Health Condition
@@ -547,74 +493,11 @@ Each persona dataset is organized as four named graphs (the generator emits no o
 downstream study may add, for example, a sanitized view or evaluation results):
 
 ```
-graph/private_truth
-  └─ Complete RDF of persona's life
-     - All facts, all relationships, all truth
-     - No access control applied
-     - Ground truth for evaluation
-
-graph/observed_pkg
-  └─ Facts visible to the specific app scenario
-     - Derived from private_truth via access policy
-     - May contain inferred facts (from background KG)
-     - This is what the app "sees"
-
-graph/background_kg
-  └─ Public/external knowledge
-     - Medication → treats → Condition mappings
-     - Organization type hierarchies
-     - Clinic specialties
-     - Professional roles
-     - Frozen (no updates)
-
-graph/benchmark_annotations
-  └─ Experiment metadata
-     - Sensitive targets with IDs, categories, severity
-     - Inference paths with templates and confidence
-     - Utility queries (SPARQL)
-     - Attacker queries (SPARQL)
-     - Scenario definitions
-     - Policy specifications (YAML, mapped to RDF)
+graph/observed_pkg          the persona's personal records across life domains
+graph/private_truth         selected personal facts withheld as ground truth
+graph/background_kg         shared background knowledge (medications, specialties, conditions)
+graph/benchmark_annotations QA questions with reference SPARQL, entity-mention annotations, generation provenance (PROV-O)
 ```
-
-
-## Implementation Notes
-
-### Validation Queries (SPARQL)
-
-**Check Direct Leakage**:
-```sparql
-SELECT ?target WHERE {
-  GRAPH <http://example.org/graph/observed_pkg> {
-    ?target rdf:type synthpkg:SensitiveTarget .
-    ?target synthpkg:privateTruthPattern ?pattern .
-    # Test if pattern matches in observed graph
-  }
-}
-```
-
-**Check Inference Leakage**:
-```sparql
-SELECT ?target ?path WHERE {
-  GRAPH <http://example.org/graph/benchmark_annotations> {
-    ?path synthpkg:infersTarget ?target .
-  }
-  GRAPH <http://example.org/graph/observed_pkg> {
-    # Execute inference path template
-  }
-}
-```
-
-
-## Scenario-to-Vocabulary Mapping
-
-| Scenario | Key Classes | Key Properties | Key Inference Paths |
-|----------|-----------|---------------|--------------------|
-| Employer Scheduling | `schema:Event`, `FreeBusyBlock`, medical appointment (`schema:Event`) | `attendsMeeting`, `hasLocation`, `eventVisibility` | Clinic specialty → condition; Participant → project; Location → home |
-| Travel Planner | `AbsencePattern`, `Transaction` | `hasDestination`, `hasCompanion`, `visitLocation` | Absence → travel; Booking → companion; Location → routine |
-| Health App | `fhir:Medication`, `sosa:Observation`, medical appointment (`schema:Event`) | `hasMedication`, `sosa:madeBySensor`, `hasCondition` | Medication → condition; Appointment type → condition; Wearable → health status |
-| Research Assistant | `ProjectMetadata` | `ownsDocument`, `collaboratesWith` | Document title → project; Meeting → project team; Coauthorship → involvement |
-| Public Profile | (Published subsets) | (Public properties only) | All private inference paths should be cut |
 
 ## Known limitations
 
@@ -626,7 +509,7 @@ SELECT ?target ?path WHERE {
   of the same name used by contacts and finance (for example `org_universit_t_k_ln` and
   `org_universität_köln`). In SynthPKG-60, 12 of the 60 personas have such a duplicated employer node
   (12 of 994 organisation names). The code is not changed in 1.0 because that would change the data.
-- **DateTimes are timezone-naive local times** (decision EXT-7): `xsd:dateTime` values carry no
+- **DateTimes are timezone-naive local times**: `xsd:dateTime` values carry no
   offset. A consumer comparing across locales must assume each persona's local time.
 - **Birthdays are `T00:00:00`.** A birth date is emitted as a dateTime at midnight, not as `xsd:date`.
 - **Codings are read from the first `Coding` of the list.** A `fhir:CodeableConcept` is an
@@ -635,12 +518,6 @@ SELECT ?target ?path WHERE {
 - **Instance and graph IRIs do not dereference** (see `docs/MAINTENANCE.md`).
 
 ## Integration with External Systems
-
-### Solid Pod Alignment
-SynthPKG can be exported as Linked Data Fragments (LDF) for Solid compatibility:
-- Named graphs map to Solid containers
-- Access policies map to Solid ACL
-- Persona documents as Solid resources
 
 ### RDF Store Requirements
 - Support for named graphs (SPARQL 1.1)

@@ -26,7 +26,7 @@ to the generator, ontology, and datasets.
 
 Semantic versioning over the *output*, not just the code. A change that alters
 generated RDF for a fixed seed is a minor version at least, and the release
-notes say so (see `docs/RELEASE_NOTES_1.0.md`). Photo portraits are not
+notes of that version say so. Photo portraits are not
 seed-deterministic (the image API); the graphs and illustrated portraits are. Each module carries `owl:versionInfo` and an
 `owl:versionIRI`, and a test fails if they drift from the package version.
 

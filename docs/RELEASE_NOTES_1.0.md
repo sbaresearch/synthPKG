@@ -18,5 +18,4 @@ First public release (Git tag `v1.0`). The generator, the ontology (version IRI
   [README](../README.md#reproducing-the-paper)).
 - **Viewer** (`viewer/`) for browsing a generated persona.
 
-Licences: `LICENSE` (code), `LICENSE-DATA` (data; OpenStreetMap-derived place data is under ODbL 1.0, besides the
-SNOMED CT and LOINC terms).
+Licences: `LICENSE` (code), `LICENSE-DATA` (data); third-party terms are in `NOTICE` (OpenStreetMap ODbL 1.0, SNOMED CT, LOINC, RxNorm, LLMP).

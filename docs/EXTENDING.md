@@ -178,7 +178,7 @@ is decided per projection, explicitly, and most seed fields are *not* private. M
   is shared too (private truth and the observed graph both use it, and the
   phases use `llmp:hasLifeEvent`/`hasResidenceEvent`/`hasEducationTrainingEvent` in the observed
   graph). The FHIR coding terms (`fhir:code`, `coding`, `display`, `system`, `v`) and the RDF list
-  terms (`rdf:first`, `rdf:rest`) now also appear in both graphs.
+  terms (`rdf:first`, `rdf:rest`) also appear in both graphs.
 
 A shared *predicate* is not a leak — the split is per **resource** and per
 **granularity**. Verified for the home address:
@@ -259,8 +259,7 @@ age_ranges:
 ```
 
 The factory reads these through `gc.archetypes[archetype]`, and the
-`ARCHETYPES` list is now derived from the configuration rather than
-hand-maintained, so **no code change is needed at all**: the new name is
+`ARCHETYPES` list is derived from the configuration, so **no code change is needed at all**: the new name is
 selectable and appears in `synthpkg list` as soon as the YAML declares it.
 `validate_archetypes()` runs at factory construction and names every missing
 key at once, so an incomplete declaration fails immediately instead of raising

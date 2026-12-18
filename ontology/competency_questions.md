@@ -4,7 +4,7 @@ The canonical competency questions are the paper's eight **consumer CQs**
 (CQ1-CQ8): questions a PKG owner or app would legitimately ask of the
 observed graph. Each CQ has one executable SPARQL query in
 [`queries/competency-v2/`](../queries/competency-v2/). The question texts are
-those of the paper (table `tab:cq`).
+those of the paper (the competency-question table of the paper).
 
 [`queries/competency/`](../queries/competency/) holds the queries used by the evaluation scripts; its `cq6.rq` is the medication-condition rule reported as CQ7 in the paper.
 

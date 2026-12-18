@@ -22,11 +22,7 @@ consumer. See `docs/EXTENDING.md` §2.
 | CCQ8 | Which shared backbone fields does each domain consume — i.e. what is the cross-domain dependency structure? | `Domain`, `consumesBackboneField` |
 | CCQ9 | For each group of generation parameters: what fixes its values — a cited source, a derivation, or a design choice — and which source? | `ParameterGroup`, `CalibrationSource`, `parameterPath`, `calibrationStatus`, `calibratedBy`, `calibrationRegister` |
 
-CCQ5's answer is only as good as the published locale files, and until
-2026-09-20 five of the predicates in them — the two shapes of a recurring
-holiday, and the sector keys on employers and utilities — were used by
-`ontology/locales/*.ttl` without being declared anywhere. The world facts were
-published; the vocabulary to read them was not.
+CCQ5's answer is only as good as the published locale files; every predicate they use is declared in `privpkg-config.ttl`.
 
 CCQ9 exists because eight of the eighteen top-level blocks in
 `generation.yaml` named a source in a comment and ten named nothing, so a

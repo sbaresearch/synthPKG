@@ -3,12 +3,11 @@
 > Every `synthpkg:` and `pkgc:` term named in this document is checked against
 > the ontology by `scripts/vocab_closure.py` (test:
 > `tests/test_vocabulary_closure.py`). A term documented here that the
-> vocabulary does not declare fails the suite. Until 2026-09-20 this document described a
-> design that the implementation had moved away from in five places.
+> vocabulary does not declare fails the suite.
 
 ## Current Namespace Alignment
 
-The ontology and generator now use the canonical custom vocabulary namespace:
+The ontology and generator use the canonical custom vocabulary namespace:
 
 ```text
 https://w3id.org/synthpkg/
@@ -363,64 +362,6 @@ No `fhir:Encounter`, `fhir:MedicationStatement` or `Medication.dosage` is emitte
 
 ---
 
-## Named Graph Usage by Scenario
-
-### Employer Scheduling
-
-```
-graph/private_truth
-  ├─ Calendar events (all, including private)
-  ├─ Health appointments (full details)
-  ├─ Home location (exact address)
-  └─ All relationships
-
-graph/observed_pkg (derived from policy)
-  ├─ Calendar events → free/busy blocks
-  ├─ Clinic appointments → marked unavailable, type hidden
-  ├─ Location → hidden
-  └─ Participants → redacted for private events
-
-graph/background_kg
-  └─ Clinic specialties (not used here)
-
-graph/benchmark_annotations
-  ├─ SensitiveTargets: health_condition, private_relationship, exact_home, confidential_project
-  ├─ InferencePaths: clinic_specialty→condition, participant→project, location→home
-  └─ UtilityQueries: find_conflicts, list_availability, check_attendance
-
-graph/sanitized_view
-  └─ Result of AccessControl + Generalization methods
-```
-
-### Travel Planner
-
-```
-graph/private_truth
-  ├─ All locations visited (detailed)
-  ├─ Travel plans and companions
-  ├─ Absence periods
-  └─ Financial transactions
-
-graph/observed_pkg (derived from policy)
-  ├─ Availability (yes/no only, no specific dates)
-  ├─ Destination preferences (city-level)
-  ├─ Companion names → hidden
-  └─ Budget → aggregate only
-
-graph/background_kg
-  └─ Geography, climate by destination
-
-graph/benchmark_annotations
-  ├─ SensitiveTargets: home_location, private_relationship, travel_companions, medical_travel_reasons
-  ├─ InferencePaths: absence→travel, booking→companion, destination→routine_area
-  └─ UtilityQueries: recommend_destination, check_availability, find_accommodation
-
-graph/sanitized_view
-  └─ Result of Generalization + AccessControl methods
-```
-
----
-
 ## LLMP alignment
 
 SynthPKG imports the LLM Persona Ontology 0.1.1 (`llmp:`, vendored under
@@ -432,7 +373,7 @@ relates to that layer.
 exists only where LLMP has no term for the privacy-relevant distinction (whether a
 statement is private), and then it is a declared `rdfs:subPropertyOf` an LLMP
 property (`hasDietaryPreference`, `hasPrivateLifeEvent`, the relationship natures).
-No `skos:closeMatch` link is used; a former twin of an LLMP property was removed from the ontology.
+No `skos:closeMatch` link is used.
 
 "Declared" rows are triples in
 `ontology/synthpkg.ttl`; "Planned" rows are mappings with no triple yet.

@@ -61,7 +61,7 @@ _QUERIES = {
 
 PREFIXES = _PREFIXES  # public alias for sibling modules
 
-_MEDICAL = rdflib.URIRef("https://schema.org/MedicalClinic")
+_SPECIALTY = rdflib.URIRef("https://schema.org/medicalSpecialty")
 _VITAL_PROPS = ("weight", "bmi", "resting_hr")
 _SENSOR_PROPS = ("steps", "sleep")
 
@@ -136,7 +136,7 @@ def _calendar(g) -> list[TimelineLine]:
     for r in g.query(_PREFIXES + _QUERIES["calendar"]):
         d, ts = _when(r.start)
         title = _s(r.name) or (_s(r.cat).replace("_", " ") + " event" if _s(r.cat) else "untitled")
-        medical = (r.x, rdflib.RDF.type, _MEDICAL) in g
+        medical = (r.x, _SPECIALTY, None) in g
         kind = "a medical appointment" if medical else "a calendar event"
         text = f"You had {kind} \"{title}\"{_clock(ts)}"
         if r.end is not None and isinstance(_py(r.end), datetime) and ts is not None:

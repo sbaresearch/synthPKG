@@ -148,7 +148,7 @@ high-level rationale is:
 - `synthpkg:FreeBusyBlock` ⊆ `time:Interval`
 - `schema:Person` (attendees)
 - `schema:Place` (meeting location)
-- `schema:MedicalClinic` (clinic appointment; its `schema:medicalSpecialty` reveals the condition category through `synthpkg:associatedConditionCategory`)
+- `schema:Event` with `schema:medicalSpecialty` (clinic appointment; its `schema:medicalSpecialty` reveals the condition category through `synthpkg:associatedConditionCategory`)
 
 **Key Properties**:
 - `schema:startDate`, `schema:endDate` (time)

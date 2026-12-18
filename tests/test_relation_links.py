@@ -1,6 +1,8 @@
 """Cross-domain relation links: bookings point at trips that exist."""
 from __future__ import annotations
 
+from tests.snapshot_helpers import medical_appointments
+
 from datetime import date, timedelta
 
 import pytest
@@ -155,7 +157,7 @@ def test_every_appointment_has_clinic_location(composed42, p42, state42):
     obs = _obs(composed42); person = DATA[p42.id]
     state, _ = state42
     clinics = {p.iri for p in state.backbone.places if p.key.startswith("clinic")}
-    appts = [a for a in obs.subjects(RDF.type, SCHEMA["MedicalClinic"])
+    appts = [a for a in medical_appointments(obs)
              if obs.value(a, SCHEMA["startDate"]) is not None]
     assert appts
     for a in appts:
@@ -170,7 +172,7 @@ def test_wellness_appointments_link_the_gp_and_specialist_ones_do_not(composed42
     """The doctor contact is the general practitioner: wellness checks involve them, specialist
     (condition) appointments do not."""
     obs = _obs(composed42); doctor = DATA[f"{p42.id}_contact_doctor"]
-    for a in obs.subjects(RDF.type, SCHEMA["MedicalClinic"]):
+    for a in medical_appointments(obs):
         s = str(a)
         if "_wellness_" in s:
             assert (a, PRIVPKG["involvesEntity"], doctor) in obs

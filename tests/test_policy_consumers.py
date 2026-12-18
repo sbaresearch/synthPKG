@@ -1,6 +1,8 @@
 """Policy consumers: shared time envelope and fixtures."""
 from __future__ import annotations
 
+from tests.snapshot_helpers import medical_appointments
+
 import random
 from datetime import date
 
@@ -501,7 +503,7 @@ def _health_policy(*intents):
 
 
 def _appt_ids(g):
-    return sorted(str(a) for a in g.subjects(RDF.type, SCHEMA["MedicalClinic"]))
+    return sorted(str(a) for a in medical_appointments(g))
 
 
 def test_window_envelope_shape():
@@ -525,7 +527,7 @@ def test_checkup_motivation_covers_only_moved_appointments(on_r42, off_r42):
 def test_appointment_count_unchanged(on_r42, off_r42):
     def n(run):
         obs = run[1].get_context(NAMED_GRAPHS["observed_pkg"])
-        return sum(1 for a in obs.subjects(RDF.type, SCHEMA["MedicalClinic"])
+        return sum(1 for a in medical_appointments(obs)
                    if obs.value(a, SCHEMA["startDate"]))
     assert n(on_r42) == n(off_r42)
 
@@ -554,7 +556,7 @@ def test_appointment_hours_follow_the_top_health_intent():
         g = Graph()
         health.add_observed_signals(g, p, narr, policy=policy)
         return [datetime.datetime.fromisoformat(str(d)).hour
-                for a in g.subjects(RDF.type, SCHEMA["MedicalClinic"])
+                for a in medical_appointments(g)
                 if "_nutritionist_" not in str(a)
                 for d in g.objects(a, SCHEMA["startDate"])]
     base = hours(None)
@@ -571,7 +573,7 @@ def test_scratch_and_projection_anchors_agree_with_policy_on(on_r42):
     state, cg = on_r42[0], on_r42[1]
     obs = cg.get_context(NAMED_GRAPHS["observed_pkg"])
     emitted = {str(a): str(obs.value(a, SCHEMA["startDate"]))[:10]
-               for a in obs.subjects(RDF.type, SCHEMA["MedicalClinic"])
+               for a in medical_appointments(obs)
                if obs.value(a, SCHEMA["startDate"])}
     anchors = {a["uri"]: a["date"].isoformat() for a in state.backbone.appointments}
     assert anchors and anchors == emitted
@@ -603,7 +605,7 @@ def test_appointments_motivated_only_when_the_policy_moved_them():
     g, priv = Graph(), Graph()
     health.add_observed_signals(g, p, narr, policy=pol, priv=priv)
     motivated = set(priv.subjects(PRIVPKG["motivatedBy"], None))
-    appts = set(g.subjects(RDF.type, SCHEMA["MedicalClinic"]))
+    appts = set(medical_appointments(g))
     assert motivated and motivated < appts          # some moved, not all
     for a in appts - motivated:
         assert start(g, a) == start(neutral, a)     # unmoved records carry no edge

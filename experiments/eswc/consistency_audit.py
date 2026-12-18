@@ -186,7 +186,7 @@ def extract_consistency(ds, me) -> dict:
                        "start": str(obs.value(v, SCHEMA.startDate) or "")})
     appointments = []
     for a in obs.objects(me, PRIVPKG.hasEvent):
-        if (a, RDF.type, SCHEMA.MedicalClinic) not in obs:
+        if (a, RDF.type, SCHEMA.Event) not in obs or (a, SCHEMA.medicalSpecialty, None) not in obs:
             continue
         loc = obs.value(a, SCHEMA.location)
         appointments.append({"specialty": str(obs.value(a, SCHEMA.medicalSpecialty) or "").rsplit("/", 1)[-1],

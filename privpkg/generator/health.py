@@ -36,6 +36,16 @@ RXNORM_SYSTEM = "http://www.nlm.nih.gov/research/umls/rxnorm"
 RXNORM_CSV = Path(__file__).resolve().parents[2] / "ontology" / "data" / "rxnorm_codes.csv"
 
 
+def is_medical_appointment(g: Graph, node) -> bool:
+    """A medical appointment is a schema:Event that names a schema:medicalSpecialty.
+
+    Appointments are typed schema:Event only (the clinic is their schema:location);
+    schema:MedicalClinic is reserved for the facility.
+    """
+    return ((node, RDF.type, SCHEMA["Event"]) in g
+            and (node, SCHEMA["medicalSpecialty"], None) in g)
+
+
 @lru_cache(maxsize=1)
 def _rxnorm_table() -> dict[str, dict[str, str]]:
     with RXNORM_CSV.open(newline="", encoding="utf-8") as f:
@@ -462,7 +472,6 @@ def add_observed_signals(g: Graph, persona: Persona,
             appt   = DATA[f"{persona.id}_appt_{i}_{j}"]
             g.add((appt, SCHEMA["attendee"], person))
             g.add((person, PRIVPKG["hasEvent"], appt))
-            g.add((appt, RDF.type, SCHEMA["MedicalClinic"]))
             g.add((appt, RDF.type, SCHEMA["Event"]))
             g.add((appt, SCHEMA["name"],
                    Literal(appt_names[j % len(appt_names)], lang="en")))
@@ -499,7 +508,6 @@ def add_observed_signals(g: Graph, persona: Persona,
         label  = senior_label if (k > 0 and persona.age >= 65) else default_label
         g.add((appt, SCHEMA["attendee"], person))
         g.add((person, PRIVPKG["hasEvent"], appt))
-        g.add((appt, RDF.type, SCHEMA["MedicalClinic"]))
         g.add((appt, RDF.type, SCHEMA["Event"]))
         g.add((appt, SCHEMA["name"],         Literal(label, lang="en")))
         g.add((appt, SCHEMA["startDate"],    Literal(dt.isoformat(), datatype=XSD.dateTime)))
@@ -530,7 +538,6 @@ def add_observed_signals(g: Graph, persona: Persona,
             appt   = DATA[f"{persona.id}_nutritionist_{k}"]
             g.add((appt, SCHEMA["attendee"], person))
             g.add((person, PRIVPKG["hasEvent"], appt))
-            g.add((appt, RDF.type, SCHEMA["MedicalClinic"]))
             g.add((appt, RDF.type, SCHEMA["Event"]))
             g.add((appt, SCHEMA["name"],      Literal(nutri_name, lang="en")))
             g.add((appt, SCHEMA["startDate"], Literal(dt.isoformat(), datatype=XSD.dateTime)))
@@ -546,10 +553,10 @@ def add_observed_signals(g: Graph, persona: Persona,
     # measured refills proper. Single source of truth now: finance.
 
     # --- Lab test results (quarterly for conditions that require monitoring) ---
-    lab_n = 0       # per-persona counter: the IRI must not reveal the condition a lab monitors
     _phases = condition_phases(persona) if any(
         t["name"] in SCORE_BANDS for c in persona.health_profiles for t in _LAB_SCHEDULE.get(c, [])) else {}
     lab_sensor = None
+    lab_n = 0       # per-persona counter: the IRI must not reveal the condition a lab monitors
     for i, condition_name in enumerate(persona.health_profiles):
         lab_tests = _LAB_SCHEDULE.get(condition_name, [])
         for lt_idx, test in enumerate(lab_tests):

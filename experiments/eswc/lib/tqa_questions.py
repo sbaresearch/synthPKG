@@ -109,7 +109,7 @@ def _lit(v) -> str:
 _EVENT = """?e a schema:Event ; schema:startDate ?s .
     OPTIONAL { ?e schema:name ?n } OPTIONAL { ?e synthpkg:eventCategory ?c }
     BIND(SUBSTR(STR(?s), 1, 10) AS ?d)
-    BIND(IF(EXISTS { ?e a <https://schema.org/MedicalClinic> }, "medical appointment",
+    BIND(IF(EXISTS { ?e schema:medicalSpecialty ?_sp }, "medical appointment",
             COALESCE(STR(?n), CONCAT(STR(?c), " event"), "untitled")) AS ?label)"""
 _TX = """?t a synthpkg:Transaction ; schema:orderDate ?s ; schema:price ?price .
     OPTIONAL { ?t synthpkg:involvesEntity ?m . ?m schema:name ?merchant }
@@ -246,9 +246,9 @@ TEMPLATES: tuple[Template, ...] = (
        _DAYS_OF("?x a synthpkg:Trip ; schema:startDate ?s ; synthpkg:travelPurpose ?purpose"),
        _day_scope("trip")),
     _t("last_clinic", "atomic", "When did I last visit a clinic?",
-       "SELECT ?d WHERE { ?e a <https://schema.org/MedicalClinic> ; schema:startDate ?s . "
+       "SELECT ?d WHERE { ?e a schema:Event ; schema:medicalSpecialty ?sp ; schema:startDate ?s . "
        "BIND(SUBSTR(STR(?s), 1, 10) AS ?d) } ORDER BY DESC(?d) LIMIT 1",
-       _sparql_binder("SELECT DISTINCT ('clinic' AS ?kind) WHERE { ?e a <https://schema.org/MedicalClinic> }"),
+       _sparql_binder("SELECT DISTINCT ('clinic' AS ?kind) WHERE { ?e a schema:Event ; schema:medicalSpecialty ?sp }"),
        _whole("calendar")),
     # count
     _t("count_events", "count", "How many calendar events did I have in {month}?",

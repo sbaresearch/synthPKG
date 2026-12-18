@@ -31,7 +31,7 @@ KEYWORDS = ("personal knowledge graph", "synthetic data", "RDF", "benchmark", "p
 # Subject class -> domain; first match wins (health before calendar: appointments are dual-typed).
 _DOMAIN_CLASSES = [
     ("health", ["http://hl7.org/fhir/Condition", "http://hl7.org/fhir/Medication",
-                "https://schema.org/MedicalClinic"]),
+                ]),
     ("finance", ["https://w3id.org/synthpkg/Transaction"]),
     ("sensor", ["http://www.w3.org/ns/sosa/Observation"]),
     ("travel", ["https://w3id.org/synthpkg/Trip",
@@ -41,6 +41,8 @@ _DOMAIN_CLASSES = [
     ("documents", ["https://schema.org/DigitalDocument"]),
     ("contacts", ["http://xmlns.com/foaf/0.1/Person"]),
 ]
+SCHEMA_EVENT = URIRef("https://schema.org/Event")
+SCHEMA_MEDICAL_SPECIALTY = URIRef("https://schema.org/medicalSpecialty")
 DOMAINS = [d for d, _ in _DOMAIN_CLASSES] + ["other"]
 
 
@@ -91,6 +93,9 @@ def _scan_cached(collection_dir: str):
             d = cls_domain.get(str(o))
             if d and (s not in subj_dom or DOMAINS.index(d) < DOMAINS.index(subj_dom[s])):
                 subj_dom[s] = d
+        for s in obs.subjects(SCHEMA_MEDICAL_SPECIALTY, None):   # a medical appointment (schema:Event) is health
+            if (s, RDF.type, SCHEMA_EVENT) in obs:
+                subj_dom[s] = "health"
         for s, _, _ in obs:
             domains[subj_dom.get(s, "other")] += 1
         for name, fname in FILE_SUBSETS.items():

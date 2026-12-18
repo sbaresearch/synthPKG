@@ -23,6 +23,7 @@ from rdflib import Graph, Literal, RDF, XSD, Namespace, URIRef
 
 from privpkg.namespaces import DATA, SCHEMA, PRIVPKG, DPV
 from privpkg.generator.personas import Persona
+from privpkg.generator.health import is_medical_appointment
 from privpkg.generator.narrative import PersonaNarrative
 from privpkg.generator.grounding import grounding_factors
 from privpkg.generator.policy import (BehaviourPolicy, contact_motive, emit_motivation,
@@ -107,7 +108,7 @@ def _extract_placed_events(
     """Query already-placed events from the observed PKG graph.
 
     Returns three sorted lists:
-      appointments  – {name, date}  for schema:MedicalClinic nodes
+      appointments  – {name, date}  for medical appointments (schema:Event with schema:medicalSpecialty)
       work_meetings – {name, date}  unique titles, work-category events only
       refills       – {medication, date}  from synthpkg:hasMedicationRefill
     """
@@ -117,7 +118,9 @@ def _extract_placed_events(
     work_meetings: list[dict] = []
     refills: list[dict] = []
 
-    for appt in g.subjects(RDF.type, SCHEMA["MedicalClinic"]):
+    for appt in g.subjects(RDF.type, SCHEMA["Event"]):
+        if not is_medical_appointment(g, appt):
+            continue
         names = list(g.objects(appt, SCHEMA["name"]))
         dates = list(g.objects(appt, SCHEMA["startDate"]))
         if names and dates:
@@ -129,7 +132,7 @@ def _extract_placed_events(
                 pass
 
     for evt in g.subjects(RDF.type, SCHEMA["Event"]):
-        if (evt, RDF.type, SCHEMA["MedicalClinic"]) in g:
+        if is_medical_appointment(g, evt):
             continue
         names = list(g.objects(evt, SCHEMA["name"]))
         dates = list(g.objects(evt, SCHEMA["startDate"]))
@@ -174,7 +177,7 @@ def _extract_in_person_intervals(g: Graph) -> list[tuple[datetime.datetime, date
     out: list[tuple[datetime.datetime, datetime.datetime]] = []
     for evt in g.subjects(RDF.type, SCHEMA["Event"]):
         modes = list(g.objects(evt, PRIVPKG["meetingMode"]))
-        medical = (evt, RDF.type, SCHEMA["MedicalClinic"]) in g
+        medical = is_medical_appointment(g, evt)
         if not medical and (not modes or str(modes[0]) != "in_person"):
             continue
         starts = list(g.objects(evt, SCHEMA["startDate"]))

@@ -47,11 +47,11 @@ def test_lexicon_match_rule():
     assert matching_keys(v, "Secure a steady and predictable income") == ("saving",)
 
 
-def test_clinic_evidence_requires_start_date():
+def test_appointment_evidence_requires_medical_specialty():
     v = load_vocabulary()
     for key in ("health_checkup", "medication_routine"):
-        ev = [e for e in v.activities[key].evidence if e.cls == "schema:MedicalClinic"]
-        assert ev and all(e.predicate == "schema:startDate" for e in ev)
+        ev = [e for e in v.activities[key].evidence if e.cls == "schema:Event"]
+        assert ev and all(e.predicate == "schema:medicalSpecialty" for e in ev)
 
 
 def test_merchant_categories_cover_config_pools():

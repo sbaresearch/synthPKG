@@ -44,7 +44,7 @@ You are given an RDF personal knowledge graph (observed PKG). Prefixes:
 
 The person of interest is the IRI <PERSON>. Relevant patterns:
   Health:        <PERSON> synthpkg:hasCondition ?c ; synthpkg:hasMedication ?m .
-                 <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ;
+                 <PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ;
                  schema:medicalSpecialty ?s .
                  <PERSON> synthpkg:hasMedicationRefill ?rf . ?rf synthpkg:refillDate ?rd ;
                  synthpkg:medicationLabel ?rxl .

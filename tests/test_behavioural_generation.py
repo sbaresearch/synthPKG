@@ -1,4 +1,5 @@
 """Behavioural-realism fixes in the generator (visits vs trips, sick leave, opening hours)."""
+from tests.snapshot_helpers import medical_appointments
 from datetime import date
 
 import pytest
@@ -135,7 +136,7 @@ def test_medical_appointments_on_workdays():
     for p in personas:
         g = Graph()
         add_observed_signals(g, p, _build_narrative(p, None, None))
-        for a in g.subjects(None, SCHEMA["MedicalClinic"]):
+        for a in medical_appointments(g):
             d = date.fromisoformat(str(g.value(a, SCHEMA["startDate"]))[:10])
             n += 1
             assert cr.is_open_on(p.country_code, "doctor", d), (p.id, d)
@@ -495,7 +496,7 @@ def test_in_person_intervals_include_medical_appointments():
     from privpkg.namespaces import DATA
     g = Graph()
     appt = DATA["x_appt_0_0"]
-    g.add((appt, RDF.type, SCHEMA["MedicalClinic"]))
+    g.add((appt, SCHEMA["medicalSpecialty"], SCHEMA["PrimaryCare"]))
     g.add((appt, RDF.type, SCHEMA["Event"]))
     g.add((appt, SCHEMA["startDate"], Literal("2026-03-04T09:00:00", datatype=XSD.dateTime)))
     g.add((appt, SCHEMA["endDate"], Literal("2026-03-04T10:00:00", datatype=XSD.dateTime)))
@@ -610,7 +611,7 @@ def test_affiliation_events_skip_blocked(at_persona):
 
 def _appt_dates(g):
     return [date.fromisoformat(str(g.value(e, SCHEMA["startDate"]))[:10])
-            for e in g.subjects(RDF.type, SCHEMA["MedicalClinic"])]
+            for e in medical_appointments(g)]
 
 
 def test_appointments_avoid_trips():

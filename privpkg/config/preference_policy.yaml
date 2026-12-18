@@ -301,7 +301,7 @@ activities:
     domain: health
     evidence:
       - [synthpkg:LocationVisit, synthpkg:visitPurpose, "^(pharmacy)$"]
-      - [schema:MedicalClinic, schema:startDate, "."]
+      - [schema:Event, schema:medicalSpecialty, "."]
   health_checkup:
     lexicon: ["medical appointments", "check-up", "checkup", "health services", "simple to reach"]
     cadence_per_week: 0
@@ -310,7 +310,7 @@ activities:
     with_role: doctor
     domain: health
     evidence:
-      - [schema:MedicalClinic, schema:startDate, "."]
+      - [schema:Event, schema:medicalSpecialty, "."]
   focus_time:
     lexicon: ["concentrate", "uninterrupted", "quiet time", "focus"]
     event_title: "Focus block"

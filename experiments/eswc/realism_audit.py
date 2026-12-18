@@ -176,7 +176,7 @@ def extract_realism(ds, me) -> dict:
         refill_dates[str(obs.value(r, PRIVPKG.medicationLabel))].append(_d(obs.value(r, PRIVPKG.refillDate)))
     doctor = URIRef(str(me) + "_contact_doctor")
     appointments = []
-    for a in obs.subjects(RDF.type, SCHEMA.MedicalClinic):
+    for a in obs.subjects(RDF.type, SCHEMA.Event):
         spec = obs.value(a, SCHEMA.medicalSpecialty)
         if spec is not None:
             appointments.append({"name": str(obs.value(a, SCHEMA.name)),

@@ -57,3 +57,8 @@ def alt_answers(g: Graph, person: str, ids=ALT_IDS) -> dict:
         ans[tid] = (bool(res.askAnswer) if res.type == "ASK"
                     else sorted([str(v) for v in row] for row in res))
     return ans
+
+
+def medical_appointments(g: Graph) -> list:
+    """Nodes that are medical appointments: a schema:Event with a schema:medicalSpecialty."""
+    return [a for a in g.subjects(RDF.type, SCHEMA["Event"]) if (a, SCHEMA["medicalSpecialty"], None) in g]

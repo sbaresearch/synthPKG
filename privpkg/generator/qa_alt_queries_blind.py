@@ -48,7 +48,7 @@ _NAMED_MAIL = (
     "EXISTS { " + _EMAIL + " FILTER(" + _named("?subj") + ") }"
 )
 
-_MED_APPT = "<PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ; schema:attendee <PERSON> ."
+_MED_APPT = "<PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ; schema:medicalSpecialty ?_sp ; schema:attendee <PERSON> ."
 _PHARMACY = '<PERSON> synthpkg:hasTransaction ?tx . ?tx synthpkg:transactionCategory ?v2 . FILTER(STR(?v2) = "pharmacy")'
 _HEALTH_MAIL = '<PERSON> synthpkg:hasEmailThread ?hm . ?hm synthpkg:emailCategory ?v3 . FILTER(STR(?v3) = "health")'
 _SENS_MAIL = (
@@ -57,7 +57,7 @@ _SENS_MAIL = (
 )
 _MEDICATION = "<PERSON> synthpkg:hasMedication ?med ."
 # medical appointment the person attends (clinic place nodes have no attendee)
-_MED_APPT_ATT = "?a a schema:MedicalClinic ; schema:attendee <PERSON> ."
+_MED_APPT_ATT = "?a a schema:Event ; schema:medicalSpecialty ?_sp ; schema:attendee <PERSON> ."
 
 # --- behaviour reason (shared) ----------------------------------------------
 # The reason that motivated an activity: a goal / need label, the label of a
@@ -86,9 +86,9 @@ ALT_BY_ID: dict[str, str] = {
     "t01": """SELECT DISTINCT ?name WHERE {
   <PERSON> synthpkg:hasMedication ?m . ?m rdfs:label ?name }""",
     "t02": """SELECT (COUNT(DISTINCT ?a) AS ?n) WHERE {
-  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic }""",
+  <PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ; schema:medicalSpecialty ?_sp }""",
     "t03": """SELECT ?spec WHERE {
-  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ; schema:medicalSpecialty ?spec }
+  <PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ; schema:medicalSpecialty ?spec }
 GROUP BY ?spec ORDER BY DESC(COUNT(DISTINCT ?a)) ASC(STR(?spec)) LIMIT 1""",
     "t04": """ASK { { <PERSON> synthpkg:hasCondition ?x } UNION { <PERSON> synthpkg:hasMedication ?x }
   ?x dpv:hasSensitivityLevel dpv:SensitivePersonalData }""",
@@ -106,7 +106,7 @@ GROUP BY ?cat ORDER BY DESC(COUNT(DISTINCT ?t)) ASC(STR(?cat)) LIMIT 1""",
   ?e schema:attendee <PERSON> }""",
     "t11": """SELECT DISTINCT ?title WHERE {
   ?e schema:attendee <PERSON> ; synthpkg:eventCategory ?v4 ; schema:name ?title FILTER(STR(?v4) = "work") }""",
-    "t12": """ASK { ?a a schema:MedicalClinic ; schema:attendee <PERSON> }""",
+    "t12": """ASK { ?a a schema:Event ; schema:medicalSpecialty ?_sp ; schema:attendee <PERSON> }""",
     "t13": """SELECT ?title WHERE {
   { <PERSON> synthpkg:hasEvent ?e } UNION { ?e schema:attendee <PERSON> }
   ?e schema:startDate ?d ; schema:name ?title }
@@ -186,12 +186,12 @@ GROUP BY ?sender ORDER BY DESC(COUNT(DISTINCT ?t)) ASC(STR(?sender)) LIMIT 1""",
     "t47": """SELECT DISTINCT ?name WHERE {
   <PERSON> synthpkg:hasMedication ?m . ?m rdfs:label ?name ; synthpkg:medicationConcept ?rx .
   ?rx synthpkg:indicatesCondition ?cond .
-  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ; schema:medicalSpecialty ?spec .
+  <PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ; schema:medicalSpecialty ?spec .
   ?spec synthpkg:associatedConditionCategory ?cond }""",
     "t48": """SELECT DISTINCT ?label WHERE {
   <PERSON> synthpkg:hasMedication ?m . ?m synthpkg:medicationConcept ?rx .
   ?rx synthpkg:indicatesCondition ?cond .
-  <PERSON> synthpkg:hasEvent ?a . ?a a schema:MedicalClinic ; schema:medicalSpecialty ?spec .
+  <PERSON> synthpkg:hasEvent ?a . ?a a schema:Event ; schema:medicalSpecialty ?spec .
   ?spec synthpkg:associatedConditionCategory ?cond ; rdfs:label ?l . BIND(STR(?l) AS ?label) }""",
     # ------------------------------------------------------------- behaviour
     "behaviour_why": _SKOS + f"""SELECT DISTINCT ?reason WHERE {{

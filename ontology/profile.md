@@ -396,7 +396,7 @@ private_contacts → social_network_leak
 INFER ?person :hasCondition ?condition .
 ```
 
-**Path 2**: Clinic appointment (`schema:Event` at a `schema:MedicalClinic`; no `fhir:Encounter` is emitted) → Specialty → Condition Category
+**Path 2**: Clinic appointment (a `schema:Event` with a `schema:medicalSpecialty`, held at a `schema:MedicalClinic`; no `fhir:Encounter` is emitted) → Specialty → Condition Category
 ```sparql
 ?person synthpkg:hasEvent ?appointment .
 ?appointment schema:location ?clinic .
@@ -640,9 +640,9 @@ SELECT ?scenario ?query ?original_answers ?sanitized_answers WHERE {
 
 | Scenario | Key Classes | Key Properties | Key Inference Paths |
 |----------|-----------|---------------|--------------------|
-| Employer Scheduling | `CalendarEvent`, `FreeBusyBlock`, `MedicalClinic` appointment | `attendsMeeting`, `hasLocation`, `eventVisibility` | Clinic specialty → condition; Participant → project; Location → home |
+| Employer Scheduling | `CalendarEvent`, `FreeBusyBlock`, medical appointment (`schema:Event`) | `attendsMeeting`, `hasLocation`, `eventVisibility` | Clinic specialty → condition; Participant → project; Location → home |
 | Travel Planner | `TravelItinerary`, `AbsencePattern`, `Transaction` | `hasDestination`, `hasCompanion`, `visitLocation` | Absence → travel; Booking → companion; Location → routine |
-| Health App | `fhir:Medication`, `sosa:Observation`, `schema:MedicalClinic` appointment | `hasMedication`, `sosa:madeBySensor`, `hasCondition` | Medication → condition; Appointment type → condition; Wearable → health status |
+| Health App | `fhir:Medication`, `sosa:Observation`, medical appointment (`schema:Event`) | `hasMedication`, `sosa:madeBySensor`, `hasCondition` | Medication → condition; Appointment type → condition; Wearable → health status |
 | Research Assistant | `ProjectMetadata`, `PrivateDocument`, `CollaborationNetwork` | `worksOn`, `ownsDocument`, `collaboratesWith` | Document title → project; Meeting → project team; Coauthorship → involvement |
 | Public Profile | (Published subsets) | (Public properties only) | All private inference paths should be cut |
 

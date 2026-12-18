@@ -58,6 +58,7 @@ out/
 /eval/
 /results/*
 !/results/eval-r3/
+!/results/cq-review/
 /out*/
 scratch/
 collections/*

@@ -1,0 +1,233 @@
+CQ,Question,Graphs read,SPARQL
+CQ1,"What are the persona's occupation, employer, working arrangement, and home city?",Graphs read: observed_pkg.,"PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?attribute ?value WHERE {
+  GRAPH graph:observed_pkg {
+    { ?persona llmp:hasOccupation/schema:name ?value . BIND(""Occupation"" AS ?attribute) }
+    UNION
+    { ?persona llmp:hasCareerPosition/schema:worksFor/schema:name ?value . BIND(""Employer"" AS ?attribute) }
+    UNION
+    { ?persona synthpkg:workMode ?value . BIND(""Working arrangement"" AS ?attribute) }
+    UNION
+    { ?persona llmp:hasHomeLocation/schema:addressLocality ?value . BIND(""Home city"" AS ?attribute) }
+  }
+}"
+CQ2,Who are the persona's contacts and how are they related to the persona?,Graphs read: observed_pkg (n-ary synthpkg:PersonalRelationship).,"PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?contact ?relationship WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona synthpkg:hasPersonalRelationship ?rel .
+    ?rel synthpkg:relContact ?c ;
+         synthpkg:relationshipType ?relationship .
+    ?c foaf:name ?contact .
+  }
+}
+ORDER BY ?contact"
+CQ3,"What are the persona's interests, preferences, and goals?",Graphs read: observed_pkg.,"PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?type ?value WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona llmp:hasInterest ?i .
+    ?i llmp:preferenceTarget/skos:prefLabel ?topic ;
+       llmp:preferencePolarity ?pol .
+    BIND(""Interest"" AS ?type)
+    BIND(CONCAT(STRAFTER(STR(?pol), ""vocab/""), "": "", STR(?topic)) AS ?value)
+  }
+}
+ORDER BY ?value"
+CQ4,"Which of the persona's events, conversations, documents, and transactions involve a particular person, organisation, or project?",Graphs read: observed_pkg.,"PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?entity (COUNT(DISTINCT ?item) AS ?items) (GROUP_CONCAT(DISTINCT ?kind; separator="", "") AS ?kinds) WHERE {
+  GRAPH graph:observed_pkg {
+    VALUES (?link ?cls ?kind) {
+      (synthpkg:hasEvent schema:Event ""event"")
+      (synthpkg:hasEmailThread sioc:Thread ""conversation"")
+      (synthpkg:hasDocument schema:DigitalDocument ""document"")
+      (synthpkg:hasTransaction synthpkg:Transaction ""transaction"")
+    }
+    ?persona ?link ?item .
+    ?item a ?cls ;
+          synthpkg:involvesEntity ?e .
+    OPTIONAL { ?e foaf:name ?fn }
+    OPTIONAL { ?e schema:name ?sn }
+    BIND(COALESCE(?fn, ?sn) AS ?entity)
+    FILTER(BOUND(?entity))
+  }
+}
+GROUP BY ?entity
+ORDER BY DESC(?items) ?entity"
+CQ4 (items),Companion to CQ4: the individual items behind each entity.,Graphs read: observed_pkg (synthpkg:involvesEntity).,"PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?entity ?kind ?date ?title WHERE {
+  GRAPH graph:observed_pkg {
+    VALUES (?link ?cls ?kind) {
+      (synthpkg:hasEvent schema:Event ""event"")
+      (synthpkg:hasEmailThread sioc:Thread ""conversation"")
+      (synthpkg:hasDocument schema:DigitalDocument ""document"")
+      (synthpkg:hasTransaction synthpkg:Transaction ""transaction"")
+    }
+    ?persona ?link ?item .
+    ?item a ?cls ;
+          synthpkg:involvesEntity ?e .
+    OPTIONAL { ?e foaf:name ?fn }
+    OPTIONAL { ?e schema:name ?sn }
+    OPTIONAL { ?item schema:name ?title }
+    OPTIONAL { ?item schema:startDate ?d1 }
+    OPTIONAL { ?item schema:dateCreated ?d2 }
+    OPTIONAL { ?item schema:orderDate ?d3 }
+    OPTIONAL { ?item schema:dateModified ?d4 }
+    BIND(COALESCE(?fn, ?sn) AS ?entity)
+    BIND(COALESCE(?d1, ?d2, ?d3, ?d4) AS ?date)
+    FILTER(BOUND(?entity))
+  }
+}
+ORDER BY ?entity ?kind ?date ?title"
+CQ5,"Which places does the persona visit, how often, and at what times?","Graphs read: observed_pkg (synthpkg:LocationVisit, visitedPlace, schema:startDate).","PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?place (COUNT(?v) AS ?visits) (MIN(SUBSTR(STR(?t), 12, 5)) AS ?earliest) (MAX(SUBSTR(STR(?t), 12, 5)) AS ?latest) WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona synthpkg:hasLocationVisit ?v .
+    ?v synthpkg:visitedPlace ?p ;
+       schema:startDate ?t .
+    OPTIONAL { ?p schema:name ?n }
+    OPTIONAL { ?v synthpkg:visitPurpose ?purpose }
+    BIND(COALESCE(?n, ?purpose) AS ?place)
+  }
+}
+GROUP BY ?place
+ORDER BY DESC(?visits) ?place"
+CQ6,"How much income does the persona receive each month, and how does it change over time?","Graphs read: observed_pkg (synthpkg:incomeTransaction true, schema:orderDate, schema:price).","PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?month (SUM(?price) AS ?amount) ?currency WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona synthpkg:hasTransaction ?tx .
+    ?tx synthpkg:incomeTransaction true ;
+        schema:orderDate ?d ;
+        schema:price ?price ;
+        schema:priceCurrency ?currency .
+    BIND(SUBSTR(STR(?d), 1, 7) AS ?month)
+  }
+}
+GROUP BY ?month ?currency
+ORDER BY ?month"
+CQ7,Which health conditions might be indicated by the persona's medications?,"Graphs read: observed_pkg (synthpkg:hasMedication, synthpkg:medicationConcept) and background_kg (synthpkg:indicatesCondition on the medication concept; condition labels).","PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?medication ?condition WHERE {
+  GRAPH graph:observed_pkg {
+    ?persona synthpkg:hasMedication ?m .
+    ?m rdfs:label ?medication ;
+       synthpkg:medicationConcept ?mk .
+  }
+  GRAPH graph:background_kg {
+    ?mk synthpkg:indicatesCondition ?c .
+    ?c rdfs:label ?condition .
+  }
+}
+ORDER BY ?medication ?condition"
+CQ8,How do the persona's health and activity measurements change over time?,"Graphs read: observed_pkg (sosa:Observation, sosa:hasSimpleResult, sosa:resultTime).","PREFIX synthpkg: <https://w3id.org/synthpkg/>
+PREFIX graph: <https://w3id.org/synthpkg/graph/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX schema: <https://schema.org/>
+PREFIX llmp: <https://w3id.org/llm-persona#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?measurement (COUNT(?o) AS ?readings) (MIN(?day) AS ?from) (MAX(?day) AS ?to)
+       (MIN(?val) AS ?lowest) (MAX(?val) AS ?highest) (AVG(?val) AS ?mean) ?unit WHERE {
+  GRAPH graph:observed_pkg {
+    ?o a sosa:Observation ;
+       sosa:hasFeatureOfInterest ?persona ;
+       sosa:observedProperty ?prop ;
+       sosa:hasSimpleResult ?val ;
+       synthpkg:resultDate ?day .
+    OPTIONAL { ?o schema:name ?name }   # absent on some observations (e.g. bmi, steps)
+    BIND(COALESCE(?name, STRAFTER(STR(?prop), ""synthpkg/"")) AS ?measurement)
+    OPTIONAL { ?o synthpkg:unit ?unit }
+  }
+}
+GROUP BY ?measurement ?unit
+ORDER BY ?measurement"

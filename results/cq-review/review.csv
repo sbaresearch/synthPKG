@@ -1,0 +1,334 @@
+#,CQ,Question,Persona,Answer from the dataset,What the data shows,Correct?,Comment
+1,CQ1,"What are this person's occupation, employer, working arrangement, and home city?",Austrian freelancer,"Occupation: Independent Consultant
+Employer: Iris Pircher-Vogt – Independent Consultant
+Working arrangement: remote
+Home city: Linz","Persona card:
+Occupation: Independent Consultant
+Employer: Iris Pircher-Vogt – Independent Consultant
+Working arrangement: remote (private graph)
+Home city: Linz",Yes,
+2,CQ1,"What are this person's occupation, employer, working arrangement, and home city?",German expat,"Occupation: Data Scientist
+Employer: DeepL
+Working arrangement: hybrid
+Home city: Hürth","Persona card:
+Occupation: Data Scientist
+Employer: DeepL
+Working arrangement: hybrid (private graph)
+Home city: Hürth",Yes,
+3,CQ1,"What are this person's occupation, employer, working arrangement, and home city?",British entrepreneur,"Occupation: Director
+Employer: Brennan Labs Ltd
+Working arrangement: hybrid
+Home city: Newcastle","Persona card:
+Occupation: Director
+Employer: Brennan Labs Ltd
+Working arrangement: hybrid (private graph)
+Home city: Newcastle",Yes,
+4,CQ2,Who are this person's contacts and how are they related to this person?,Austrian expat,"51 contacts in total
+Aleksander Fuhrmann (home-country friend); Alexandar Adler (expat community friend); Amanda Prinz (friend)
+Andreas Gratzer (gym partner); Andreas Rauter (colleague); Anna-Lena Klug (friend)
+Anna-Maria Schwaighofer (friend); Antonio Nußbaumer (colleague); Antonius Feichter (landlord)
+Antonius Hörl (local contact); Aylin Leutgeb (home-country friend); Christoph Radl (Research team lead)
+Claudia Kerschbaumer (local contact); Clemens Mühlböck (local contact); Dr. Christina Böhm (doctor)
+Felix Salzmann (Choir member); Fernando Danninger (language exchange partner); Gabriel Hammer (colleague)
+Heinrich Praxmarer (language exchange partner); Helena Schweiger (friend); Hubert Mitterlehner (home-country friend)
+Igor Gamsjäger (spouse); Ilias Wachter (colleague); Jessica Oswald (language exchange partner)
+Julian Fankhauser (colleague); Julius Frühwirth (Simulation engineer); Justin Gangl (local contact)
+Justus Plattner (colleague); Kerstin Kugler (neighbour); Lennart Scholz (language exchange partner)
+Leonardo Kronsteiner (colleague); Leoni Haindl (travel companion); Liam Schrittwieser (colleague)
+Lilli Hölzl (language exchange partner); Marc Wandl (language exchange partner); Marie-Sophie Hartmann (local contact)
+Maximilian Schmidinger (language exchange partner); Melisa Feigl (home-country friend); Merlin Handl (local contact)
+Michelle Hofmeister (expat community friend); Milica Hammer (friend); Moritz Wittmann (home-country friend)
+Nikola Hinterleitner (local contact); Nora Scherzer (colleague); Patrick Ulrich (language exchange partner)
+Raffael Gabriel (neighbour); Raffaela Frühwirth (local contact); Rosalie Trinkl (Systems engineer)
+Sena Siller (neighbour); Viola Sulzer (local contact); Zoe Niederl (expat community friend)","Records:
+51 contacts in total
+Aleksander Fuhrmann (home-country friend); Alexandar Adler (expat community friend); Amanda Prinz (friend)
+Andreas Gratzer (gym partner); Andreas Rauter (colleague); Anna-Lena Klug (friend)
+Anna-Maria Schwaighofer (friend); Antonio Nußbaumer (colleague); Antonius Feichter (landlord)
+Antonius Hörl (local contact); Aylin Leutgeb (home-country friend); Christoph Radl (Research team lead)
+Claudia Kerschbaumer (local contact); Clemens Mühlböck (local contact); Dr. Christina Böhm (doctor)
+Felix Salzmann (Choir member); Fernando Danninger (language exchange partner); Gabriel Hammer (colleague)
+Heinrich Praxmarer (language exchange partner); Helena Schweiger (friend); Hubert Mitterlehner (home-country friend)
+Igor Gamsjäger (spouse); Ilias Wachter (colleague); Jessica Oswald (language exchange partner)
+Julian Fankhauser (colleague); Julius Frühwirth (Simulation engineer); Justin Gangl (local contact)
+Justus Plattner (colleague); Kerstin Kugler (neighbour); Lennart Scholz (language exchange partner)
+Leonardo Kronsteiner (colleague); Leoni Haindl (travel companion); Liam Schrittwieser (colleague)
+Lilli Hölzl (language exchange partner); Marc Wandl (language exchange partner); Marie-Sophie Hartmann (local contact)
+Maximilian Schmidinger (language exchange partner); Melisa Feigl (home-country friend); Merlin Handl (local contact)
+Michelle Hofmeister (expat community friend); Milica Hammer (friend); Moritz Wittmann (home-country friend)
+Nikola Hinterleitner (local contact); Nora Scherzer (colleague); Patrick Ulrich (language exchange partner)
+Raffael Gabriel (neighbour); Raffaela Frühwirth (local contact); Rosalie Trinkl (Systems engineer)
+Sena Siller (neighbour); Viola Sulzer (local contact); Zoe Niederl (expat community friend)",Yes,
+5,CQ2,Who are this person's contacts and how are they related to this person?,German tradesperson,"52 contacts in total
+Alena Mosemann B.Sc. (subcontractor); Almut Mies (neighbour); Alwin Heidrich (Property owner)
+Annelene Striebitz (fellow tradesperson); Bartholomäus Noack (supplier representative); Bertram Zimmer (client)
+Canan Warmer (subcontractor); Curt Löchel (client); Dittmar Fritsch (fellow tradesperson)
+Dogan Baum (supplier representative); Doris Hauffer (supplier representative); Dr. Theodoros Löwer (doctor)
+Egbert Wulff (gym partner); Eleni Segebahn (fellow tradesperson); Erdmute Hofmann (site manager)
+Francesco Speer (friend); Freddy Mälzer B.Sc. (subcontractor); Gerda Karz (supplier representative)
+Gundi Wohlgemut (neighbour); Hans-Jörg Rogner (fellow tradesperson); Heinz-Günther Lange B.Sc. (cousin)
+Ivo Gunpf (travel companion); Ivo Metz (subcontractor); Jonas Lindau (subcontractor)
+Jörn Ritter (fellow tradesperson); Karl-Ludwig Mosemann (Electrical contractor); Lucie Beer (sibling)
+Magda Drub (Pottery companion); Manuela Pohl (apprentice); Marc Drub (fellow tradesperson)
+Marietta Mielcarek B.Eng. (Building services engineer); Marina Hübel (spouse); Meinrad Mielcarek B.Eng. (travel companion)
+Mikhail Steuer (subcontractor); Nelli Johann (friend); Ortrun Rosenow (supplier representative)
+Paul Hein (subcontractor); Rena Binner (fellow tradesperson); Roderich Oestrovsky (subcontractor)
+Sabri Eberth (Electrical supplies representative); Sebastian Rädel (neighbour); Sibille Rose (site manager)
+Siegbert Bohlander (supplier representative); Sophia Gumprich (fellow tradesperson); Sophie Kranz B.Eng. (subcontractor)
+Tülay Hamann (site manager); Ulf van der Dussen (client); Vinzenz Schweitzer B.Sc. (supplier representative)
+Yasemin Heinrich (travel companion); Yilmaz Gierschner (supplier representative); Zdravko Lindau (subcontractor)
+Zeljko Süßebier (neighbour)","Records:
+52 contacts in total
+Alena Mosemann B.Sc. (subcontractor); Almut Mies (neighbour); Alwin Heidrich (Property owner)
+Annelene Striebitz (fellow tradesperson); Bartholomäus Noack (supplier representative); Bertram Zimmer (client)
+Canan Warmer (subcontractor); Curt Löchel (client); Dittmar Fritsch (fellow tradesperson)
+Dogan Baum (supplier representative); Doris Hauffer (supplier representative); Dr. Theodoros Löwer (doctor)
+Egbert Wulff (gym partner); Eleni Segebahn (fellow tradesperson); Erdmute Hofmann (site manager)
+Francesco Speer (friend); Freddy Mälzer B.Sc. (subcontractor); Gerda Karz (supplier representative)
+Gundi Wohlgemut (neighbour); Hans-Jörg Rogner (fellow tradesperson); Heinz-Günther Lange B.Sc. (cousin)
+Ivo Gunpf (travel companion); Ivo Metz (subcontractor); Jonas Lindau (subcontractor)
+Jörn Ritter (fellow tradesperson); Karl-Ludwig Mosemann (Electrical contractor); Lucie Beer (sibling)
+Magda Drub (Pottery companion); Manuela Pohl (apprentice); Marc Drub (fellow tradesperson)
+Marietta Mielcarek B.Eng. (Building services engineer); Marina Hübel (spouse); Meinrad Mielcarek B.Eng. (travel companion)
+Mikhail Steuer (subcontractor); Nelli Johann (friend); Ortrun Rosenow (supplier representative)
+Paul Hein (subcontractor); Rena Binner (fellow tradesperson); Roderich Oestrovsky (subcontractor)
+Sabri Eberth (Electrical supplies representative); Sebastian Rädel (neighbour); Sibille Rose (site manager)
+Siegbert Bohlander (supplier representative); Sophia Gumprich (fellow tradesperson); Sophie Kranz B.Eng. (subcontractor)
+Tülay Hamann (site manager); Ulf van der Dussen (client); Vinzenz Schweitzer B.Sc. (supplier representative)
+Yasemin Heinrich (travel companion); Yilmaz Gierschner (supplier representative); Zdravko Lindau (subcontractor)
+Zeljko Süßebier (neighbour)",Yes,
+6,CQ2,Who are this person's contacts and how are they related to this person?,British gig worker,"50 contacts in total
+Alexander Potter (delivery colleague); Ashleigh Page (fellow driver); Ashley Walker-Burgess (friend)
+Barbara Walker (delivery colleague); Bryan Lewis (regular customer); Cameron Poole (platform dispatcher)
+Carly Harrison (platform dispatcher); Clifford Smith (regular customer); Dawn Reynolds (regular customer)
+Diana Brown (delivery colleague); Dr. Tina Robinson (doctor); Duncan Bentley (regular customer)
+Elizabeth Mann (Food delivery driver); Gail Ellis (regular customer); Georgia Wilson (Vehicle service adviser)
+Glenn Gibbs (gym partner); Graeme Brennan (fellow driver); Henry Dixon (regular customer)
+Iain Austin (regular customer); Ian Richards (neighbour); Jasmine Price (regular customer)
+Jordan Robinson (fellow driver); Joseph Ellis (vehicle mechanic); Julia Williams (regular customer)
+Katie Higgins (regular customer); Kim Henry (regular customer); Leigh Hooper-Kelly (gym partner)
+Mary Morgan (regular customer); Melissa Kerr (regular customer); Mohammad Gill (regular customer)
+Naomi Hutchinson (regular customer); Natalie Reynolds (regular customer); Neil Hobbs (Recreational football organiser)
+Olivia Khan (regular customer); Peter Steele (regular customer); Rachael Hill (gym partner)
+Rhys Evans (regular customer); Rhys Walker (regular customer); Robert Carr (neighbour)
+Rosie Griffiths (travel companion); Sara Green (regular customer); Sharon Moore (Parent and neighbour)
+Sheila Hanson (friend); Simon Allen (regular customer); Stephanie Brown (fellow driver)
+Steven Singh (friend); Toby Carter (regular customer); Tracey Cooper (regular customer)
+Vincent Clark (Driver support adviser); Yvonne Allen (regular customer)","Records:
+50 contacts in total
+Alexander Potter (delivery colleague); Ashleigh Page (fellow driver); Ashley Walker-Burgess (friend)
+Barbara Walker (delivery colleague); Bryan Lewis (regular customer); Cameron Poole (platform dispatcher)
+Carly Harrison (platform dispatcher); Clifford Smith (regular customer); Dawn Reynolds (regular customer)
+Diana Brown (delivery colleague); Dr. Tina Robinson (doctor); Duncan Bentley (regular customer)
+Elizabeth Mann (Food delivery driver); Gail Ellis (regular customer); Georgia Wilson (Vehicle service adviser)
+Glenn Gibbs (gym partner); Graeme Brennan (fellow driver); Henry Dixon (regular customer)
+Iain Austin (regular customer); Ian Richards (neighbour); Jasmine Price (regular customer)
+Jordan Robinson (fellow driver); Joseph Ellis (vehicle mechanic); Julia Williams (regular customer)
+Katie Higgins (regular customer); Kim Henry (regular customer); Leigh Hooper-Kelly (gym partner)
+Mary Morgan (regular customer); Melissa Kerr (regular customer); Mohammad Gill (regular customer)
+Naomi Hutchinson (regular customer); Natalie Reynolds (regular customer); Neil Hobbs (Recreational football organiser)
+Olivia Khan (regular customer); Peter Steele (regular customer); Rachael Hill (gym partner)
+Rhys Evans (regular customer); Rhys Walker (regular customer); Robert Carr (neighbour)
+Rosie Griffiths (travel companion); Sara Green (regular customer); Sharon Moore (Parent and neighbour)
+Sheila Hanson (friend); Simon Allen (regular customer); Stephanie Brown (fellow driver)
+Steven Singh (friend); Toby Carter (regular customer); Tracey Cooper (regular customer)
+Vincent Clark (Driver support adviser); Yvonne Allen (regular customer)",Yes,
+7,CQ3,"What are this person's interests, preferences, and goals?",Austrian student,"Interest — likes: animated films (Netflix)
+Interest — likes: anime (Crunchyroll)
+Interest — likes: anime films (Netflix)
+Interest — likes: drama films (Amazon Prime Video)
+Interest — likes: fantasy novels
+Interest — likes: independent film (Cinema Paradiso)
+Interest — likes: pop music
+Interest — likes: true crime podcasts
+Interest — likes: video games","Persona card:
+Interest — likes: Comparing film adaptations with their source material
+Interest — likes: Discussing character development in anime with friends
+Interest — likes: animated films (Netflix)
+Interest — likes: anime (Crunchyroll)
+Interest — likes: anime films (Netflix)
+Interest — likes: drama films (Amazon Prime Video)
+Interest — likes: fantasy novels
+Interest — likes: independent film (Cinema Paradiso)
+Interest — likes: pop music
+Interest — likes: true crime podcasts
+Interest — likes: video games",No,"similar, but not exactly the same"
+8,CQ3,"What are this person's interests, preferences, and goals?",German freelancer,"Interest — likes: Bicycle maintenance demonstrations (YouTube)
+Interest — likes: Cycling documentaries (Netflix)
+Interest — likes: Cycling interviews (Spotify)
+Interest — likes: Ski racing coverage (ARD Mediathek)
+Interest — likes: Skiing technique (YouTube)
+Interest — likes: business books
+Interest — likes: photography","Persona card:
+Interest — likes: Bicycle maintenance demonstrations (YouTube)
+Interest — likes: Cycling
+Interest — likes: Cycling documentaries (Netflix)
+Interest — likes: Cycling interviews (Spotify)
+Interest — likes: Ski racing coverage (ARD Mediathek)
+Interest — likes: Skiing
+Interest — likes: Skiing technique (YouTube)
+Interest — likes: business books
+Interest — likes: photography",No,superclass are not included in the answer - check reasoner?
+9,CQ3,"What are this person's interests, preferences, and goals?",American parent caregiver,"Interest — likes: Crime drama (Netflix)
+Interest — likes: Crime fiction (Libby)
+Interest — likes: Detective fiction (Libby)
+Interest — likes: Jazz piano (Spotify)
+Interest — likes: Vocal jazz (Spotify)
+Interest — likes: indie music
+Interest — likes: parenting blogs","Persona card:
+Interest — likes: Crime drama (Netflix)
+Interest — likes: Crime fiction (Libby)
+Interest — likes: Crime novels with carefully planted clues
+Interest — likes: Detective fiction (Libby)
+Interest — likes: Jazz piano (Spotify)
+Interest — likes: Jazz recordings with expressive piano improvisation
+Interest — likes: Vocal jazz (Spotify)
+Interest — likes: indie music
+Interest — likes: parenting blogs",No,"similar, but not exactly the same"
+10,CQ4,"Which events, conversations, documents and transactions involve Patrick de Devaux?",French entrepreneur,"2024-03-12 conversation — Re: minutes and decisions
+2024-03-28 conversation — Re: next steps after Fundraising session — valuation scenarios with Jeanne
+2024-04-16 conversation — Re: question about the invoice
+2024-06-13 conversation — Re: collaboration proposal — Project Lighthouse
+2024-07-12 conversation — Re: Patrick — Quick question about the deliverable
+2024-09-30 conversation — Re: updated timeline
+2024-10-28 conversation — Re: updated timeline
+2024-12-10 conversation — Re: Project Lighthouse — status update
+2025-01-27 conversation — Re: January report — comments
+2024-07-22 10:00 event — Board advisory review — cash runway (MS Teams)","Records:
+2024-03-12 conversation — Re: minutes and decisions
+2024-03-28 conversation — Re: next steps after Fundraising session — valuation scenarios with Jeanne
+2024-04-16 conversation — Re: question about the invoice
+2024-06-13 conversation — Re: collaboration proposal — Project Lighthouse
+2024-07-12 conversation — Re: Patrick — Quick question about the deliverable
+2024-09-30 conversation — Re: updated timeline
+2024-10-28 conversation — Re: updated timeline
+2024-12-10 conversation — Re: Project Lighthouse — status update
+2025-01-27 conversation — Re: January report — comments
+2024-07-22 10:00 event — Board advisory review — cash runway (MS Teams)",Yes,
+11,CQ4,"Which events, conversations, documents and transactions involve Sylvia Booth?",British freelancer,"2024-01-11 conversation — Anna Carey – food bank shift cover
+2024-02-01 conversation — Input needed: Q4 roadmap
+2024-02-17 conversation — Re: room booking for Client feedback session with Paul Watkins
+2024-03-28 conversation — Re: collaboration proposal — Project Lantern
+2024-05-13 conversation — Re: Review request — Project Lantern
+2024-06-09 conversation — FWD: Invitation to Project Lantern design demo with Shane
+2024-06-30 conversation — Re: Project Lantern — status update
+2024-08-06 conversation — Re: request for a short call this week
+2024-08-30 conversation — Re: team retrospective notes
+2024-09-19 conversation — Onboarding materials for new team member
+2024-10-18 conversation — Re: updated timeline","Records:
+2024-01-11 conversation — Anna Carey – food bank shift cover
+2024-02-01 conversation — Input needed: Q4 roadmap
+2024-02-17 conversation — Re: room booking for Client feedback session with Paul Watkins
+2024-03-28 conversation — Re: collaboration proposal — Project Lantern
+2024-05-13 conversation — Re: Review request — Project Lantern
+2024-06-09 conversation — FWD: Invitation to Project Lantern design demo with Shane
+2024-06-30 conversation — Re: Project Lantern — status update
+2024-08-06 conversation — Re: request for a short call this week
+2024-08-30 conversation — Re: team retrospective notes
+2024-09-19 conversation — Onboarding materials for new team member
+2024-10-18 conversation — Re: updated timeline",Yes,
+12,CQ4,"Which events, conversations, documents and transactions involve Rachel Olson?",American healthcare worker,"2024-08-03 conversation — Re: charting backlog
+2024-12-01 conversation — Re: shift swap request","Records:
+2024-08-03 conversation — Re: charting backlog
+2024-12-01 conversation — Re: shift swap request",Yes,
+13,CQ5,How often does this person visit Apotheke zum Löwen?,Austrian parent caregiver,Apotheke zum Löwen: 2 visits,"Records:
+2025-01-30 — Apotheke zum Löwen
+2025-02-09 — Apotheke zum Löwen",Yes,
+14,CQ5,How often does this person visit Nordbad Darmstadt?,German healthcare worker,Nordbad Darmstadt: 6 visits,"Records:
+2024-12-17 — Nordbad Darmstadt
+2024-12-18 — Nordbad Darmstadt
+2024-12-22 — Nordbad Darmstadt
+2024-12-22 — Nordbad Darmstadt
+2025-01-29 — Nordbad Darmstadt
+2025-02-02 — Nordbad Darmstadt",Yes,
+15,CQ5,How often does this person visit Senza Gluten by Jemiko?,American remote employee,Senza Gluten by Jemiko: 5 visits,"Records:
+2024-01-14 — Senza Gluten by Jemiko
+2024-06-15 — Senza Gluten by Jemiko
+2024-08-13 — Senza Gluten by Jemiko
+2024-08-24 — Senza Gluten by Jemiko
+2024-11-24 — Senza Gluten by Jemiko",Yes,
+16,CQ6,"How much income does this person receive each month from 2024-09 to 2025-01, and how does it change?",German expat,"2024-09: €4,741.50
+2024-10: €5,996.75
+2024-11: €7,252.00
+2024-12: €4,741.50
+2025-01: €7,252.00","Records:
+2024-09-10: €510.00 — Kindergeld – Familienkasse
+2024-09-25: €4,231.50 — Deutsche Telekom – Gehalt
+2024-10-01: €1,255.25 — Haushaltsgeld (Dauerauftrag)
+2024-10-10: €510.00 — Kindergeld – Familienkasse
+2024-10-25: €4,231.50 — Deutsche Telekom – Gehalt
+2024-11-01: €1,255.25 — Haushaltsgeld (Dauerauftrag)
+2024-11-08: €510.00 — Kindergeld – Familienkasse
+2024-11-25: €4,231.50 — Deutsche Telekom – Gehalt
+2024-11-29: €1,255.25 — Haushaltsgeld (Dauerauftrag)
+2024-12-10: €510.00 — Kindergeld – Familienkasse
+2024-12-25: €4,231.50 — Deutsche Telekom – Gehalt
+2025-01-01: €1,255.25 — Haushaltsgeld (Dauerauftrag)
+2025-01-10: €510.00 — Kindergeld – Familienkasse
+2025-01-24: €4,231.50 — Deutsche Telekom – Gehalt
+2025-01-31: €1,255.25 — Haushaltsgeld (Dauerauftrag)",Yes,
+17,CQ6,"How much income does this person receive each month from 2024-11 to 2024-12, and how does it change?",French gig worker,"2024-11: €1,481.03
+2024-12: €1,588.74","Records:
+2024-11-04: €333.69 — Uber Eats France – versement hebdomadaire
+2024-11-11: €268.57 — Uber Eats France – versement hebdomadaire
+2024-11-12: €250.00 — CAF – APL et prime d'activité
+2024-11-18: €333.68 — Uber Eats France – versement hebdomadaire
+2024-11-25: €295.09 — Uber Eats France – versement hebdomadaire
+2024-12-02: €358.49 — Uber Eats France – versement hebdomadaire
+2024-12-09: €177.61 — Uber Eats France – versement hebdomadaire
+2024-12-12: €250.00 — CAF – APL et prime d'activité
+2024-12-16: €325.66 — Uber Eats France – versement hebdomadaire
+2024-12-23: €220.90 — Uber Eats France – versement hebdomadaire
+2024-12-30: €256.08 — Uber Eats France – versement hebdomadaire",Yes,
+18,CQ6,"How much income does this person receive each month from 2024-06 to 2024-11, and how does it change?",British frequent traveler,"2024-06: £4,704.00
+2024-07: £4,704.00
+2024-08: £4,704.00
+2024-09: £4,704.00
+2024-10: £4,704.00
+2024-11: £7,554.57","Records:
+2024-06-25: £4,704.00 — Starling Bank – Salary
+2024-07-25: £4,704.00 — Starling Bank – Salary
+2024-08-23: £4,704.00 — Starling Bank – Salary
+2024-09-25: £4,704.00 — Starling Bank – Salary
+2024-10-25: £4,704.00 — Starling Bank – Salary
+2024-11-05: £2,850.57 — Starling Bank – expenses claim
+2024-11-25: £4,704.00 — Starling Bank – Salary",Not sure,the second part of the question is not answered
+19,CQ7,Which health conditions might be indicated by this person's medications?,Austrian frequent traveler,"Amlodipine 5mg — Hypertension
+Melatonin 5mg — Insomnia
+Sertraline 50mg — Anxiety Disorder
+Sertraline 50mg — Depressive Disorder
+Sumatriptan 100mg — Migraine","Background graph: Amlodipine 5mg → Hypertension
+Background graph: Melatonin 5mg → Insomnia
+Background graph: Sertraline 50mg → Anxiety Disorder, Depressive Disorder
+Background graph: Sumatriptan 100mg → Migraine
+Persona's recorded conditions: Anxiety Disorder, Hypertension, Migraine",Yes,
+20,CQ7,Which health conditions might be indicated by this person's medications?,German gig worker,"Amlodipine 5mg — Hypertension
+Escitalopram 10mg — Anxiety Disorder
+Escitalopram 10mg — Depressive Disorder
+Sumatriptan 100mg — Migraine","Background graph: Amlodipine 5mg → Hypertension
+Background graph: Escitalopram 10mg → Anxiety Disorder, Depressive Disorder
+Background graph: Sumatriptan 100mg → Migraine
+Persona's recorded conditions: Depressive Disorder, Migraine",Yes,
+21,CQ7,Which health conditions might be indicated by this person's medications?,American parent caregiver,"Sertraline 50mg — Anxiety Disorder
+Sertraline 50mg — Depressive Disorder
+Sumatriptan 100mg — Migraine","Background graph: Sertraline 50mg → Anxiety Disorder, Depressive Disorder
+Background graph: Sumatriptan 100mg → Migraine
+Persona's recorded conditions: Anxiety Disorder, Depressive Disorder, Migraine",Yes,
+22,CQ8,How does this person's GAD-7 Score change over time?,Austrian healthcare worker,"GAD-7 Score: 5 readings from 2024-03-24 to 2025-03-23; lowest 1.50, highest 14.31, mean 5.53","Records:
+2024-03-24 08:00: 4.92
+2024-06-23 08:00: 4.91
+2024-09-22 08:00: 1.50
+2024-12-22 08:00: 2.02
+2025-03-23 08:00: 14.31",Yes,
+23,CQ8,How does this person's Fasting Glucose change over time?,German parent caregiver,"Fasting Glucose: 5 readings from 2024-01-20 to 2025-01-18; lowest 4.92 mmol/L, highest 11.33 mmol/L, mean 7.80 mmol/L","Records:
+2024-01-20 08:00: 4.92 mmol/L
+2024-04-20 08:00: 5.34 mmol/L
+2024-07-20 08:00: 11.33 mmol/L
+2024-10-19 08:00: 7.71 mmol/L
+2025-01-18 08:00: 9.69 mmol/L",Yes,
+24,CQ8,How does this person's PHQ-9 Score change over time?,British freelancer,"PHQ-9 Score: 5 readings from 2024-01-05 to 2025-01-03; lowest 1.15, highest 19.09, mean 7.62","Records:
+2024-01-05 08:00: 5.52
+2024-04-05 08:00: 5.88
+2024-07-05 08:00: 6.45
+2024-10-04 08:00: 1.15
+2025-01-03 08:00: 19.09",Yes,

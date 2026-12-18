@@ -10,8 +10,6 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \section{SynthPKG Viewer}\label{app:viewer}
-% Screenshots go in images/. Until a file exists, a framed placeholder
-% is drawn so the paper still compiles.
 \newcommand{\viewershot}[1]{%
   \IfFileExists{images/#1}%
     {\includegraphics[width=\linewidth]{images/#1}}%
@@ -91,7 +89,7 @@ FHIR RDF & FHIR RDF terms \\
 \end{tabular}
 \end{table}
 
-\section{Generator Details}\label{app:generator} \begin{figure}[!htbp]   \centering   \resizebox{\textwidth}{!}{\input{figures/fig_overview_detail}}   \caption{Detailed SynthPKG pipeline and output files. Numbers give the stage order (Figure 2 of the paper), and orange labels mark model calls. Coloured arrows show where the ontology and background graph are consulted, and SHACL shapes validate the output afterwards. Files are grouped by the stage that writes them and by who may access them; \path{dataset.nq} extends \path{persona.nq} with the background graph.}   \label{fig:overview-detail} \end{figure}
+\section{Generator Details}\label{app:generator} \begin{figure}[!htbp]   \centering   \resizebox{\textwidth}{!}{\input{figures/fig_overview_detail}}   \caption{Detailed SynthPKG pipeline and output files. Numbers give the stage order (Figure 3 of the paper), and orange labels mark model calls. Coloured arrows show where the ontology and background graph are consulted, and SHACL shapes validate the output afterwards. Files are grouped by the stage that writes them and by who may access them; \path{dataset.nq} extends \path{persona.nq} with the background graph.}   \label{fig:overview-detail} \end{figure}
 \begin{table}[!htbp]
 \caption{Persona seed, LLM writer, archetypes, calibration, and extension. NHANES describes the United States and is the baseline in all locales, with scale factors for height and body mass index. A failed check repeats the writer call once with the defects appended; remaining description defects are logged as warnings. \path{docs/EXTENDING.md} gives extension steps.}\label{tab:writer}\label{tab:archetypes}\label{tab:extension}\label{tab:calibration}
 \centering\tabsetup
@@ -141,9 +139,8 @@ Setting & Definition \\
 Query limit and graph & 30\,s per query; queries run on the observed graph \\
 Answer rows & tuples of strings (IRI as full IRI, literal as lexical form without datatype or language tag, unbound variable as the empty string), compared as a set; labels are not mapped to IRIs \\
 Schema summary & one line per class and property in use, from the observed graph and the four ontology files, sorted by frequency and cut at 4\,000 tokens (one token per four characters) \\
-Question answering & 214 questions from nine templates over 48 personas (12 randomly selected example personas provide the few-shot examples and are not evaluated; the other 48 are), answered by DeepSeek-V4-Pro in two conditions: schema summary only (mean F1 0.407, 87 of 214 exact), and schema summary plus three examples (mean F1 0.654, 140 of 214 exact) \\
+Question answering & 214 questions from nine templates over 48 personas (12 randomly selected example personas provide the few-shot examples and are not evaluated; the other 48 are), answered by DeepSeek-V4-Pro in two conditions: schema summary only (mean F1 0.407), and schema summary plus three examples (mean F1 0.654) \\
 Examples & three question--query pairs from the 12 example personas, excluding the question's own persona and template family; the three with the highest Jaccard word overlap, at most one per template family, no randomness \\
-Explicit mentions & the value as whole tokens in lower-cased, accent-free text literals (names, titles, descriptions, e-mail bodies, medication notes, labels); conditions also match their background-graph label \\
 \midrule
 Homonym pairs & \numErHardHomonymsMean{} pairs per persona: one contact takes the full name of another (2 pairs), or the first name and a surname with one vowel changed (2 pairs) \\
 Name variants & about half of the alias nodes whose names come from records get one variant, drawn at random per node (\numErHardVariantsMean{} per persona on average): nickname, initial, or surname first; transliterated umlauts and accents, two adjacent surname letters swapped, or the surname of another contact \\

@@ -237,6 +237,7 @@ The generator defines the question and query templates in `privpkg/generator/qa_
 | `question-results.json` | All 214 paired records with persona, question ID, template ID, reference answer, F1, exact match and failure flags for each setting. |
 | `summary.json` | Overall and per-template scores (unrounded mean F1 and further counts). |
 | `tutorial-examples.json` | One populated question, reference query and verified answer per template from SynthPKG-2. |
+| `predictions.jsonl` | One line per question and setting (428): question text, raw model output, the SPARQL query that was executed, predicted rows on the observed graph (first 200 rows; `predicted_n_rows` is the full count), reference answer, F1 and exact match. Rebuilt offline from the original response cache by `scripts/qa_recover_predictions.py`. |
 | `verify.py` | Python 3 script that recalculates the overall, per-template and single-/cross-domain scores without network access or model calls. |
 | `question-files.sha256` | Checksums for the 48 evaluated persona question files, taken from `EVALUATED-SHA256SUMS`. |
 
@@ -252,7 +253,7 @@ To verify only the bundled scores, run the script without `--source`.
 python results/eval-r3/qa-eval-48/verify.py
 ```
 
-The saved scoring records identify each question by persona and ID. To add the original wording and reference SPARQL for every instance from an extracted SynthPKG-60 release, run the command below. `--dataset` requires the extracted full `synthpkg-60-v1.0` archive, which contains `benchmark/qa/`; this repository has no `benchmark/` folder. `scripts/download_core.py` extracts it to `data/synthpkg-60-v1.0` by default. The script verifies the source checksums before writing a new file. The saved results do not contain the generated model queries or predicted result rows.
+The saved scoring records identify each question by persona and ID. To add the original wording and reference SPARQL for every instance from an extracted SynthPKG-60 release, run the command below. `--dataset` requires the extracted full `synthpkg-60-v1.0` archive, which contains `benchmark/qa/`; this repository has no `benchmark/` folder. `scripts/download_core.py` extracts it to `data/synthpkg-60-v1.0` by default. The script verifies the source checksums before writing a new file.
 
 ```sh
 mkdir -p out

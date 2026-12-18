@@ -546,6 +546,7 @@ def add_observed_signals(g: Graph, persona: Persona,
     # measured refills proper. Single source of truth now: finance.
 
     # --- Lab test results (quarterly for conditions that require monitoring) ---
+    lab_n = 0       # per-persona counter: the IRI must not reveal the condition a lab monitors
     _phases = condition_phases(persona) if any(
         t["name"] in SCORE_BANDS for c in persona.health_profiles for t in _LAB_SCHEDULE.get(c, [])) else {}
     lab_sensor = None
@@ -555,7 +556,8 @@ def add_observed_signals(g: Graph, persona: Persona,
             test_date = start_date
             q_idx = 0
             while test_date <= end_date:
-                obs = DATA[f"{persona.id}_lab_{iri_slug(condition_name)}_{lt_idx}_{q_idx}"]
+                lab_n += 1
+                obs = DATA[f"{persona.id}_labobs_{lab_n:05d}"]
                 lo, hi = test["lo"], test["hi"]
                 status = phase_on(_phases.get(i, []), test_date) if test["name"] in SCORE_BANDS else None
                 if status in SCORE_BANDS.get(test["name"], {}):

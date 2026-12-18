@@ -1,0 +1,116 @@
+{
+ "person": "https://w3id.org/synthpkg/data/persona_001",
+ "conds": [
+  "hypertension",
+  "anxiety",
+  "insomnia"
+ ],
+ "labs": [
+  [
+   "Creatinine",
+   "103.85",
+   "2024-08-15T08:00:00"
+  ],
+  [
+   "Creatinine",
+   "106.66",
+   "2024-11-14T08:00:00"
+  ],
+  [
+   "Creatinine",
+   "126.33",
+   "2024-02-15T08:00:00"
+  ],
+  [
+   "Creatinine",
+   "58.08",
+   "2025-02-13T08:00:00"
+  ],
+  [
+   "Creatinine",
+   "72.74",
+   "2024-05-16T08:00:00"
+  ],
+  [
+   "GAD-7 Score",
+   "1.09",
+   "2024-05-16T08:00:00"
+  ],
+  [
+   "GAD-7 Score",
+   "15.13",
+   "2025-02-13T08:00:00"
+  ],
+  [
+   "GAD-7 Score",
+   "15.65",
+   "2024-02-15T08:00:00"
+  ],
+  [
+   "GAD-7 Score",
+   "3.08",
+   "2024-11-14T08:00:00"
+  ],
+  [
+   "GAD-7 Score",
+   "5.98",
+   "2024-08-15T08:00:00"
+  ],
+  [
+   "Lipid Panel LDL",
+   "2.09",
+   "2024-11-14T08:00:00"
+  ],
+  [
+   "Lipid Panel LDL",
+   "2.29",
+   "2024-02-15T08:00:00"
+  ],
+  [
+   "Lipid Panel LDL",
+   "2.32",
+   "2024-05-16T08:00:00"
+  ],
+  [
+   "Lipid Panel LDL",
+   "3.38",
+   "2025-02-13T08:00:00"
+  ],
+  [
+   "Lipid Panel LDL",
+   "4.71",
+   "2024-08-15T08:00:00"
+  ]
+ ],
+ "appts": [
+  "https://w3id.org/synthpkg/data/persona_001_appt_0_0",
+  "https://w3id.org/synthpkg/data/persona_001_appt_0_1",
+  "https://w3id.org/synthpkg/data/persona_001_appt_0_2",
+  "https://w3id.org/synthpkg/data/persona_001_appt_0_3",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_0",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_1",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_2",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_3",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_4",
+  "https://w3id.org/synthpkg/data/persona_001_appt_1_5",
+  "https://w3id.org/synthpkg/data/persona_001_appt_2_0",
+  "https://w3id.org/synthpkg/data/persona_001_nutritionist_0",
+  "https://w3id.org/synthpkg/data/persona_001_wellness_0"
+ ],
+ "n_mc_all": 18,
+ "alt": {
+  "t02": [
+   [
+    "13"
+   ]
+  ],
+  "t03": [
+   [
+    "https://schema.org/Psychiatric"
+   ]
+  ],
+  "t12": true,
+  "t47": [],
+  "t48": []
+ }
+}

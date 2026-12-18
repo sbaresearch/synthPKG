@@ -15,7 +15,7 @@
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-data:persona_001_lab_anxiety_0_0 a sosa:Observation ;
+data:persona_001_labobs_00001 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 3.13 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -25,7 +25,7 @@ data:persona_001_lab_anxiety_0_0 a sosa:Observation ;
     synthpkg:resultDate "2024-03-11"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_1 a sosa:Observation ;
+data:persona_001_labobs_00002 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 4.0 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -35,7 +35,7 @@ data:persona_001_lab_anxiety_0_1 a sosa:Observation ;
     synthpkg:resultDate "2024-06-10"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_2 a sosa:Observation ;
+data:persona_001_labobs_00003 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 13.22 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -45,7 +45,7 @@ data:persona_001_lab_anxiety_0_2 a sosa:Observation ;
     synthpkg:resultDate "2024-09-09"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_3 a sosa:Observation ;
+data:persona_001_labobs_00004 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 2.34 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -55,7 +55,7 @@ data:persona_001_lab_anxiety_0_3 a sosa:Observation ;
     synthpkg:resultDate "2024-12-09"^^xsd:date ;
     synthpkg:unit "score"^^xsd:string .
 
-data:persona_001_lab_anxiety_0_4 a sosa:Observation ;
+data:persona_001_labobs_00005 a sosa:Observation ;
     sosa:hasFeatureOfInterest data:persona_001 ;
     sosa:hasSimpleResult 5.62 ;
     sosa:madeBySensor data:persona_001_sensor_lab ;
@@ -29464,8 +29464,7 @@ data:persona_001_wearable a sosa:Platform ;
 data:org_business_administration_study_group a schema:Organization ;
     schema:name "Business Administration study group"@en .
 
-data:persona_001_appt_0_0 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_001_appt_0_0 a schema:Event ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-10-10T11:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;
@@ -29473,8 +29472,7 @@ data:persona_001_appt_0_0 a schema:Event,
     schema:name "Neurology – Routine Check"@en ;
     schema:startDate "2024-10-10T10:45:00"^^xsd:dateTime .
 
-data:persona_001_appt_1_0 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_001_appt_1_0 a schema:Event ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-03-26T10:35:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -29482,8 +29480,7 @@ data:persona_001_appt_1_0 a schema:Event,
     schema:name "Psychiatry – Assessment"@en ;
     schema:startDate "2024-03-26T09:45:00"^^xsd:dateTime .
 
-data:persona_001_appt_1_1 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_001_appt_1_1 a schema:Event ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-12-27T10:05:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
@@ -29807,8 +29804,7 @@ data:persona_001_trip_2 a time:Interval,
     synthpkg:travelPurpose "leisure"^^xsd:string ;
     synthpkg:travelReturn "2025-02-16"^^xsd:date .
 
-data:persona_001_wellness_0 a schema:Event,
-        schema:MedicalClinic ;
+data:persona_001_wellness_0 a schema:Event ;
     schema:attendee data:persona_001 ;
     schema:endDate "2024-11-12T09:20:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic ;

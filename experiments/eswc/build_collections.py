@@ -27,9 +27,16 @@ def _archetypes() -> list[str]:
     return list(yaml.safe_load(GENERATION_YAML.read_text())["archetypes"])
 
 
-def _executable() -> str:
-    sibling = Path(sys.executable).parent / "synthpkg"
-    return str(sibling) if sibling.is_file() else "synthpkg"
+def _executable() -> list[str]:
+    """Generator command prefix. NOT the ``synthpkg`` console script: it imports whichever privpkg is installed
+    in the venv (possibly another checkout). ``-m`` plus ``_subprocess_env`` pins it to this repository."""
+    return [sys.executable, "-m", "privpkg.cli"]
+
+
+def _subprocess_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join([str(REPO)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+    return env
 
 
 def _groups(variant: dict, spec: dict) -> list[tuple[str, str, int]]:
@@ -65,7 +72,7 @@ def _items(collection_id: str, out_root: Path, *, strict_offline: bool = False,
     years = variant["years"]
     for loc, arch, count in _groups(variant, spec):
         out = root / f"{loc}_{arch}"
-        cmd = [_executable(), "generate", "-a", arch, "-n", str(count), "-l", loc,
+        cmd = [*_executable(), "generate", "-a", arch, "-n", str(count), "-l", loc,
                "-s", str(spec["seed"]), "--years", str(years),
                "--sensor-days", str(int(365 * years)), "--per-persona-dirs", "-w", "1",
                "-o", str(out), "--llm-realism", "--refine-iters", "0",
@@ -168,7 +175,7 @@ def _build_group(cmd: list[str], out: Path, count: int, cache_from: Path | None,
             _clear_group(out)
         if cache_from is not None:
             _copy_cache(cache_from / out.name, out)
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, env=_subprocess_env())
         entry["built"] = _built(out)
         if res.returncode == 0 and entry["built"] == count:
             res = qa_gate(out)

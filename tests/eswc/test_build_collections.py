@@ -238,9 +238,9 @@ def test_strict_offline_missing_cache_fails_naming_persona(tmp_path):
     persona = PersonaFactory(seed=2026, locale_config=get_locale("AT")).generate_batch(1, archetype="student")[0]
     cfg = tmp_path / "llm.json"
     cfg.write_text(json.dumps(bc._spec()["llm"]["config"]))
-    env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")}
+    env = {k: v for k, v in bc._subprocess_env().items() if not k.endswith("_API_KEY")}
     res = subprocess.run(
-        [bc._executable(), "generate", "-a", "student", "-n", "1", "-l", "AT", "-s", "2026", "--years", "0.05",
+        [*bc._executable(), "generate", "-a", "student", "-n", "1", "-l", "AT", "-s", "2026", "--years", "0.05",
          "--sensor-days", "7", "--per-persona-dirs", "-w", "1", "-o", str(tmp_path / "g"), "--llm-realism",
          "--refine-iters", "0", "--llm-provider", "azure", "--llm-model", "gpt-6.1-sol", "--portrait", "none",
          "--llm-config", str(cfg), "--strict-offline"],
@@ -403,3 +403,12 @@ def test_crash_after_persona_written_counts_as_failed(tmp_path, monkeypatch):
     g = m["groups"]["AT_retiree"]
     assert g["built"] == 1 and g["status"] == "partial" and "stderr_tail" in g
     assert (m["succeeded"], m["failed"]) == (0, 1)
+
+
+def test_generator_subprocess_uses_this_checkout(tmp_path):
+    """Regression: the build ran the venv's `synthpkg` console script, i.e. another checkout's generator."""
+    for cmd in bc.plan_commands("synthpkg-2", tmp_path):
+        assert cmd[1:3] == ["-m", "privpkg.cli"] and "synthpkg" not in Path(cmd[0]).name
+    out = subprocess.check_output([*bc._executable()[:1], "-c", "import privpkg; print(privpkg.__file__)"],
+                                  env=bc._subprocess_env(), cwd=tmp_path, text=True).strip()
+    assert Path(out).resolve().is_relative_to(bc.REPO.resolve())

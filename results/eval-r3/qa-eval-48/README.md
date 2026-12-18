@@ -12,6 +12,25 @@ Each score is the mean over questions. Both settings use exactly the same questi
 
 **Which personas are evaluated.** 12 randomly selected personas provide the few-shot examples and are not evaluated (listed in `meta.dev_personas` of `results/eval-r3/qa_results.json`). The remaining 48 personas are evaluated.
 
+## How the questions were selected
+
+The benchmark was built in three steps. The counts come from `results/eval-r3/results/qa_gate.json` and `results/eval-r3/qa_sample.json`.
+
+| Step | Count |
+|---|---:|
+| Question templates in the generator | 52 |
+| Templates dropped by the quality gate | 5 |
+| Templates kept | 47 |
+| Questions asked on SynthPKG-60 | 3,946 |
+| Questions dropped (total) | 272 |
+| Questions dropped because their template was dropped | 252 |
+| Questions dropped because both queries returned an empty result | 20 |
+| Questions kept | 3,674 |
+| Questions sampled for the QA run (seed 0, stratified by template and answer type, 47 strata) | 1,500 |
+| Nine selected templates, 48 evaluation personas (example personas removed) | 214 |
+
+The nine templates are the ones described under "Selection" below: we reviewed the wording and reference queries and selected templates that can be answered from the observed graph.
+
 ## Questions by template
 
 The table preserves the question wording from the generator. `{name}` stands for the persona’s name. `{arg}` is a meeting title for `t51` and a calendar month in `YYYY-MM` format for `t56`. `t35` and `t56` combine several life domains (cross-domain, 60 questions); the other seven templates are single-domain (154 questions). `verify.py` prints the scores per scope: single-domain 0.435 / 0.766, cross-domain 0.333 / 0.367.

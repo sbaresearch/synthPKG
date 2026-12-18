@@ -29,3 +29,29 @@ def test_scores():
     s = _summary()
     assert round(s["schema"]["mean_f1"], 3) == 0.407 and s["schema"]["exact"] == 87
     assert round(s["schema+fewshot"]["mean_f1"], 3) == 0.654 and s["schema+fewshot"]["exact"] == 140
+
+
+def test_paper_table_printed():
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, str(D / "verify.py")], capture_output=True, text=True, check=True).stdout
+    lines = out.splitlines()
+    i = lines.index("Task                Setting                     Metric     Score")
+    assert [" ".join(x.split()) for x in lines[i + 1:i + 3]] == [
+        "Question answering Schema summary Answer F1 0.407",
+        "Summary and three examples Answer F1 0.654"]
+
+
+def test_funnel_numbers_in_readme():
+    root = D.parents[2]
+    gate = json.loads((root / "results" / "eval-r3" / "results" / "qa_gate.json").read_text())
+    sample = json.loads((root / "results" / "eval-r3" / "qa_sample.json").read_text())
+    readme = (D / "README.md").read_text()
+    section = readme.split("## How the questions were selected")[1].split("\n## ")[0]
+    for v in (gate["templates_total"], gate["templates_dropped"], gate["templates_kept"], gate["asked"],
+              gate["dropped_template"], gate["both_empty"], gate["dropped"], gate["kept"],
+              sample["n"], sample["seed"], sample["population"], sample["n_strata"], 214, 48):
+        assert f"{v:,}" in section or str(v) in section
+    assert gate["asked"] - gate["dropped"] == gate["kept"]
+    assert gate["dropped_template"] + gate["both_empty"] == gate["dropped"]
+    assert "retrospective" not in readme.lower()

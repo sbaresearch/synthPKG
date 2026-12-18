@@ -118,6 +118,12 @@ def main():
     for label, cross in (("single-domain", False), ("cross-domain", True)):
         a = summarize([r for r in rows if (templates[r["template_id"]]["domain"] == "cross_domain") == cross])
         print(f"{label:13} {a['n']:5} {a[MODES[0]]['mean_f1']:11.3f} {a[MODES[1]]['mean_f1']:18.3f}")
+    # The QA rows of the paper's results table (Table "Baseline results for the three example applications").
+    a = stats["all"]["all"]
+    print("\nPaper table (QA rows)")
+    print("Task                Setting                     Metric     Score")
+    print("Question answering  Schema summary              Answer F1  %.3f" % a[MODES[0]]["mean_f1"])
+    print("                    Summary and three examples  Answer F1  %.3f" % a[MODES[1]]["mean_f1"])
     if args.dataset:
         output = list(enrich(rows, args.dataset))
         with args.out.open("x", encoding="utf-8") as dest:

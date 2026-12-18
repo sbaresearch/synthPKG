@@ -184,7 +184,7 @@ mkdir -p out/eval
 
 | Paper result | Command (output) |
 |---|---|
-| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654, single-domain 154 / 0.435 / 0.766, cross-domain 60 / 0.333 / 0.367) | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
+| QA, 214 questions on 48 personas: F1 0.407 / 0.654 (checks the shipped scores against the saved run, offline; prints 214 / 0.407 / 0.654, single-domain 154 / 0.435 / 0.766, cross-domain 60 / 0.333 / 0.367, and the QA rows of the paper's results table: Schema summary 0.407, Summary and three examples 0.654) | `python results/eval-r3/qa-eval-48/verify.py --source results/eval-r3` |
 | SHACL, 24 and 40 shapes, 0 violations | `python -m experiments.eswc.shacl_input_view synthpkg-60 --root data/synthpkg-60-v1.0 --out out/eval/shacl_input_view.json`, then `python -m experiments.eswc.shacl_input_view synthpkg-2 --root collections --out out/eval/shacl_input_view.json` (results for both collections are merged into the same file) |
 | HermiT consistent | `make ontology-checks` (Docker; `out/ontology-checks/summary.txt`) |
 | OWL 2 RL (disjoint classes, `owl:sameAs`) on SynthPKG-60 (over 15 min; `out/eval/data/semantic_quality.json`, `checks`) | `python -m experiments.eswc.semantic_quality synthpkg-60 --full --root data/synthpkg-60-v1.0 --out out/eval` |

@@ -10,7 +10,7 @@ from rdflib.namespace import FOAF, PROV, SKOS
 
 from privpkg.namespaces import BIO, DPV, FHIR, LLMP, PRIVPKG, SCHEMA
 from viewer.card import Labels
-from viewer.graph import GraphStore
+from viewer.graph import GraphStore, iso_day
 
 GROUP_ORDER = ("Health", "Finance", "Beliefs", "Relationships", "Documents", "Location", "Other")
 
@@ -139,7 +139,23 @@ def _is_sensitive(g, node) -> bool:
     return any((node, p, None) in g for p in _SENSITIVE)
 
 
-def _other(store, labels, g, node, types) -> dict:
+def _life_event(store, g, node) -> dict | None:
+    """A life event shows only what it says: its own label, type and date; nothing to say -> no item."""
+    own = store._label(node)
+    kind = _str(_first(g, node, PRIVPKG.lifeEventType))
+    day = _str(_first(g, node, PRIVPKG.lifeEventDate))
+    parts = [kind.replace("_", " ").capitalize() if kind else None, iso_day(day) or day]
+    detail = " \u00b7 ".join(p for p in parts if p) or None
+    if own is None and detail is None:
+        return None
+    return {"label": own or "Life event", "detail": detail, "since": None}
+
+
+def _other(store, labels, g, node, types) -> dict | None:
+    if PRIVPKG.LifeEvent in types:
+        return _life_event(store, g, node)
     kind = labels.label(sorted(types, key=str)[0]) if types else None
-    return {"label": store._label(node) or kind or labels.label(node),
-            "detail": kind, "since": None}
+    label = store._label(node) or kind or labels.label(node)
+    return {"label": label, "detail": None if kind == label else kind, "since": None}
+
+

@@ -82,6 +82,19 @@ def verify(rows, ids):
     return result
 
 
+def check_predictions(rows, path):
+    """predictions.jsonl (generated queries and predicted rows) must carry exactly the saved per-question scores."""
+    preds = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    check(len(preds) == 2 * len(rows), "predictions.jsonl: expected 2 lines per question")
+    saved = {(r["persona"] + "/" + r["qid"], m): r["scores"][m] for r in rows for m in MODES}
+    seen = set()
+    for p in preds:
+        key = (p["id"], p["condition"])
+        check(key in saved and key not in seen, f"predictions.jsonl: unexpected or duplicate {key}")
+        seen.add(key)
+        check(p["f1"] == saved[key]["f1"] and p["exact"] == saved[key]["em"], f"predictions.jsonl: score differs for {key}")
+
+
 def enrich(rows, root):
     checksums = {s.split("  ", 1)[1]: s.split("  ", 1)[0] for s in
                  (HERE / "question-files.sha256").read_text().splitlines()}
@@ -107,6 +120,10 @@ def main():
     rows = load(HERE / "question-results.json")
     stats = verify(rows, ids)
     check(stats == load(HERE / "summary.json"), "Stored and recomputed summaries differ")
+    predictions = HERE / "predictions.jsonl"
+    if predictions.is_file():
+        check_predictions(rows, predictions)
+        print("predictions.jsonl: 428 predictions reproduce the saved scores")
     if args.source:
         check(collect(args.source, ids) == rows, "Saved run differs from the exported questions")
     print("Scope      Questions   Schema F1   Three-example F1")

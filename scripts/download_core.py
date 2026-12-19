@@ -51,7 +51,7 @@ def fetch(url: str, dest: Path) -> str:
 # SHA-256 of the released archives, pinned here so a tampered asset AND .sha256 pair is refused.
 PINNED_SHA256 = {
     "synthpkg-60-v1.0.tar.gz": "6897c8a807a1bcf77663fbf2cf735474d5804b9fe0e3a21312d395238bb5fdb7",
-    "synthpkg-2-v1.0.tar.gz": "ae9639d1fecd0447ebdf2d565052a13f47d0db468505f250d60006809b41ca7b",
+    "synthpkg-2-v1.0.tar.gz": "5725b30e5583a7c99999f1a35f070cf704d664840bb6445e9a95b2f33696d49a",
 }
 # Digest of the first build of the SynthPKG-60 archive (no NOTICE, old LICENSE-DATA). Its data files are byte-identical
 # to those in the released complete archive, which adds N-Quads, LLM traces, policy/QA-gate reports, build info and the

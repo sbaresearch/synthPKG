@@ -28,10 +28,11 @@ LANDING_PAGE = "https://doi.org/10.5281/zenodo.25186126"
 TITLES = {"synthpkg-60": "SynthPKG-60", "synthpkg-2": "SynthPKG-2", "synthpkg-60-alias": "SynthPKG-60 (per-domain alias view)"}
 KEYWORDS = ("personal knowledge graph", "synthetic data", "RDF", "benchmark", "privacy")
 
-# Subject class -> domain; first match wins (health before calendar: appointments are dual-typed).
+# Subject class -> domain; first match wins. Clinic facilities (MedicalClinic) and medical appointments
+# (Event with medicalSpecialty, see _scan_cached) are health.
 _DOMAIN_CLASSES = [
     ("health", ["http://hl7.org/fhir/Condition", "http://hl7.org/fhir/Medication",
-                ]),
+                "https://schema.org/MedicalClinic"]),
     ("finance", ["https://w3id.org/synthpkg/Transaction"]),
     ("sensor", ["http://www.w3.org/ns/sosa/Observation"]),
     ("travel", ["https://w3id.org/synthpkg/Trip",

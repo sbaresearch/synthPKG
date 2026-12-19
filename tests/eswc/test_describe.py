@@ -93,3 +93,27 @@ def test_no_dangling_access_url_and_version_follows_archive(tmp_path, collection
     assert not list(g.objects(None, URIRef(DCAT + "accessURL")))
     urls = {str(o) for o in g.objects(None, URIRef(DCAT + "downloadURL"))}
     assert all(u.endswith("-v2.1.tar.gz?download=1") for u in urls) and len(urls) == 1
+
+
+def test_health_domain_counts_clinics_and_appointments(tmp_path):
+    """Clinic facilities, their schema:event links and medical appointments are all health triples."""
+    from rdflib import Dataset
+    from privpkg.namespaces import NAMED_GRAPHS
+    S, D = "https://schema.org/", "https://w3id.org/synthpkg/data/AT_student/"
+    ds = Dataset()
+    obs = ds.graph(NAMED_GRAPHS["observed_pkg"])
+    clinic, appt, cal = URIRef(D + "p_clinic"), URIRef(D + "p_appt"), URIRef(D + "p_meeting")
+    obs.add((clinic, RDF.type, URIRef(S + "MedicalClinic")))                      # health: 1
+    obs.add((clinic, URIRef(S + "event"), appt))                                  # health: 2 (clinic subject)
+    obs.add((appt, RDF.type, URIRef(S + "Event")))
+    obs.add((appt, URIRef(S + "medicalSpecialty"), URIRef(S + "Dermatology")))
+    obs.add((appt, URIRef(S + "location"), clinic))                               # health: 3 appointment triples
+    obs.add((cal, RDF.type, URIRef(S + "Event")))                                 # calendar: 1
+    p = tmp_path / "CT" / "smoke" / "AT_student" / "persona_001"
+    p.mkdir(parents=True)
+    ds.serialize(p / "persona.nq", format="nquads")
+    obs.serialize(p / "observed_pkg.ttl", format="turtle")
+    stats = collection_stats(tmp_path / "CT")
+    assert stats["triples_per_domain"]["health"] == 5
+    assert stats["triples_per_domain"]["calendar"] == 1
+    assert stats["triples_per_domain"]["other"] == 0

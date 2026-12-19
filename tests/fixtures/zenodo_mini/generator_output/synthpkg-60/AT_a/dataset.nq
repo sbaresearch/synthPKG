@@ -6,3 +6,5 @@
 <https://w3id.org/synthpkg/data/AT_a/persona_001_appt_0_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Event> <https://w3id.org/synthpkg/graph/observed_pkg> .
 <https://w3id.org/synthpkg/data/AT_a/persona_001_appt_0_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/MedicalClinic> <https://w3id.org/synthpkg/graph/observed_pkg> .
 <https://w3id.org/synthpkg/data/AT_a/persona_001_location_clinic_X> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/MedicalClinic> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_a/persona_001_appt_0_0> <https://schema.org/location> <https://w3id.org/synthpkg/data/AT_a/persona_001_location_clinic_X> <https://w3id.org/synthpkg/graph/observed_pkg> .
+<https://w3id.org/synthpkg/data/AT_a/persona_001_appt_0_1> <https://schema.org/location> <https://w3id.org/synthpkg/data/AT_a/persona_001_location_clinic_X> <https://w3id.org/synthpkg/graph/observed_pkg> .

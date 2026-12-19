@@ -46,6 +46,7 @@ def test_counts_on_fixture(out):
     _, counts = out
     assert counts["lab_iris_renamed"] == 5
     assert counts["appointments_retyped"] == 3
+    assert counts["clinic_links_added"] == 3
     # observed(2 archetypes x 2) + nq(2 x 2) + removed.json(2) + story json(1) = 11
     assert counts["files_rewritten"] == 11
 
@@ -122,7 +123,7 @@ def test_idempotent(out, tmp_path):
     dst, counts = out
     dst2 = tmp_path / "dst_again"
     c2 = cs.correct_tree(dst, dst2)  # output tree carries valid regenerated sums
-    assert c2 == {"lab_iris_renamed": 0, "appointments_retyped": 0, "files_rewritten": 0}
+    assert c2 == {"lab_iris_renamed": 0, "appointments_retyped": 0, "clinic_links_added": 0, "files_rewritten": 0}
     for p in dst.rglob("*"):
         if p.is_file() and p.name != "lab_iri_mapping.csv":
             assert (dst2 / p.relative_to(dst)).read_bytes() == p.read_bytes(), p
@@ -213,3 +214,23 @@ def test_check_script_flags_clinic_queries(tmp_path):
     (d / "qa_questions.json").write_text(json.dumps([
         {"qid": "q", "gold_query": "x", "alt_query": cs.rewrite_qa_queries(_OLD_QS[1]["alt_query"])}]))
     assert chk.check_no_clinic_queries(tmp_path) == []
+
+
+def test_clinic_links_added_for_each_located_appointment(src, out):
+    """Each retyped appointment's clinic gains ``clinic schema:event appointment`` (ttl and nq), nothing else changes."""
+    dst, _ = out
+    ttl = (dst / AT_A / "observed_pkg.ttl").read_text()
+    for a in ("0_0", "0_1"):
+        assert f"data:persona_001_location_clinic_X schema:event data:persona_001_appt_{a} ." in ttl
+    nq = (dst / AT_A / "dataset.nq").read_text()
+    assert ("<https://w3id.org/synthpkg/data/AT_a/persona_001_location_clinic_X> <https://schema.org/event> "
+            "<https://w3id.org/synthpkg/data/AT_a/persona_001_appt_0_1> <https://w3id.org/synthpkg/graph/observed_pkg> .") in nq
+    # per file: triples = source - retyping triples + links (one per located appointment)
+    from rdflib import Graph, URIRef
+    for rel in ("observed_pkg.ttl", "persona_001/observed_pkg.ttl"):
+        g0, g1 = Graph().parse(src / AT_A / rel), Graph().parse(dst / AT_A / rel)
+        ev = URIRef("https://schema.org/event")
+        links = set(g1.subject_objects(ev))
+        assert len(links) == 2 and not set(g0.subject_objects(ev))
+        assert len(g1) == len(g0) - 2 + 2
+        assert all((a, URIRef("https://schema.org/location"), c) in g1 for c, a in links)

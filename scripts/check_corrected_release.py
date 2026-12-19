@@ -5,8 +5,9 @@
 
 1. no lab IRI embeds a condition slug (``persona_NNN_lab_<slug>_<n>_<m>``) anywhere in .ttl/.nq/.json/.jsonl;
 2. no node is typed both schema:Event and schema:MedicalClinic (all dataset.nq files); facilities keep their type;
-3. triple counts per file are unchanged between ``src`` and ``dst`` (communication records still link to the same
-   appointments, nothing was dropped except the retyping triples: the difference equals the retyped nodes);
+3. triple counts per file change only by the retyping (one triple removed per retyped appointment) and the clinic links
+   (one ``clinic schema:event appointment`` added per located retyped appointment; communication records still link
+   to the same appointments);
 4. QA gold queries give identical answers on both trees (lab IRIs of the original answers mapped to the new ones).
    A sample is checked: N personas spread over the sorted archetype list, up to K questions per template and persona.
 5. ``alt_query`` answers are identical on both trees, and gold vs alt answers agree on the corrected tree, for the
@@ -30,6 +31,8 @@ LAB_RE = re.compile(r"(?<![A-Za-z0-9_])persona_\d+_lab_[a-z][a-z0-9_]*?_\d+_\d+(
 TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 EVENT = {"<https://schema.org/Event>", "<http://schema.org/Event>"}
 CLINIC = {"<https://schema.org/MedicalClinic>", "<http://schema.org/MedicalClinic>"}
+SCHEMA_EVENT_P = {"<https://schema.org/event>", "<http://schema.org/event>"}
+SCHEMA_LOCATION_P = {"<https://schema.org/location>", "<http://schema.org/location>"}
 SUFFIXES = {".ttl", ".nq", ".json", ".jsonl"}
 
 
@@ -41,9 +44,10 @@ def check_no_lab_slugs(dst: Path) -> list[str]:
     return bad
 
 
-def nq_stats(p: Path) -> tuple[int, int, int, Counter]:
-    """(triples, event_and_clinic_nodes, clinic_nodes, appt-object link counts)."""
-    ev, cl, n, links = set(), set(), 0, Counter()
+def nq_stats(p: Path) -> tuple[int, int, int, Counter, set, set]:
+    """(triples, event_and_clinic_nodes, clinic_nodes, appt-object link counts excluding schema:event,
+    (clinic, appt) schema:event pairs, (clinic, appt) location pairs of event_and_clinic nodes)."""
+    ev, cl, n, links, events, locs = set(), set(), 0, Counter(), set(), set()
     for ln in p.read_text(encoding="utf-8").splitlines():
         parts = ln.split(None, 3)
         if len(parts) < 4:
@@ -54,24 +58,31 @@ def nq_stats(p: Path) -> tuple[int, int, int, Counter]:
                 ev.add(parts[0])
             elif parts[2] in CLINIC:
                 cl.add(parts[0])
+        elif parts[1] in SCHEMA_EVENT_P:
+            events.add((parts[0], parts[2]))
         elif "_appt_" in parts[2]:
             links[parts[1]] += 1
-    return n, len(ev & cl), len(cl), links
+        if parts[1] in SCHEMA_LOCATION_P:
+            locs.add((parts[2], parts[0]))
+    both = ev & cl
+    return n, len(both), len(cl), links, events, {(c, a) for c, a in locs if a in both}
 
 
 def check_types_and_links(src: Path, dst: Path) -> dict:
-    out = {"event_and_clinic": 0, "clinic_nodes_src": 0, "clinic_nodes_dst": 0, "retyped_triples": 0,
+    out = {"event_and_clinic": 0, "clinic_nodes_src": 0, "clinic_nodes_dst": 0, "retyped_triples": 0, "clinic_links": 0,
            "link_mismatch": [], "files": 0}
     for p in sorted(dst.rglob("dataset.nq")):
         rel = p.relative_to(dst)
-        n1, both1, c1, l1 = nq_stats(src / rel)
-        n2, both2, c2, l2 = nq_stats(p)
+        n1, both1, c1, l1, e1, x1 = nq_stats(src / rel)
+        n2, both2, c2, l2, e2, _ = nq_stats(p)
         out["files"] += 1
         out["event_and_clinic"] += both2
         out["clinic_nodes_src"] += c1
         out["clinic_nodes_dst"] += c2
         out["retyped_triples"] += n1 - n2
-        if l1 != l2 or n1 - n2 != both1:
+        out["clinic_links"] += len(e2 - e1)
+        # the only changes: retyping triples removed, one clinic -> appointment schema:event link per located appointment
+        if l1 != l2 or e2 - e1 != x1 or n2 != n1 - both1 + len(e2 - e1):
             out["link_mismatch"].append(str(rel))
     return out
 
@@ -154,8 +165,8 @@ def main(argv=None) -> int:
     fail |= bool(bad)
     st = check_types_and_links(a.src, a.dst)
     print(f"event+clinic nodes left: {st['event_and_clinic']} (dataset.nq files: {st['files']}); "
-          f"clinic nodes {st['clinic_nodes_src']} -> {st['clinic_nodes_dst']}; retyping triples removed: "
-          f"{st['retyped_triples']}; link/triple mismatches: {st['link_mismatch'][:3]}")
+          f"clinic nodes {st['clinic_nodes_src']} -> {st['clinic_nodes_dst']}; retyping triples removed minus links added: "
+          f"{st['retyped_triples']} (links added: {st['clinic_links']}); link/triple mismatches: {st['link_mismatch'][:3]}")
     fail |= st["event_and_clinic"] != 0 or bool(st["link_mismatch"])
     badq = check_no_clinic_queries(a.dst)
     print(f"query texts with MedicalClinic + medicalSpecialty: {len(badq)} {badq[:3]}")

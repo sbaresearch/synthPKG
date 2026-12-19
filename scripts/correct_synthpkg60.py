@@ -10,7 +10,8 @@ The source tree is never modified; the output is a new directory (a non-empty ``
    ``k`` counts the old IRIs of one persona in one archetype directory in sorted order, from 1. (Persona ids repeat across
    archetype directories, so the mapping is per archetype directory.)
 2. Appointments (nodes typed both ``schema:Event`` and ``schema:MedicalClinic``) keep only ``schema:Event``. Facilities that
-   are only typed ``schema:MedicalClinic`` are untouched. The ``alt_query`` texts of ``benchmark/qa/*/*/qa_questions.json``
+   are only typed ``schema:MedicalClinic`` are untouched. Each retyped appointment's clinic (its ``schema:location``) also
+   gains ``clinic schema:event appointment``, as the fixed generator emits (one added triple per located appointment). The ``alt_query`` texts of ``benchmark/qa/*/*/qa_questions.json``
    that detect appointments by ``schema:MedicalClinic`` (t02, t03, t47, t48) are rewritten to the ``schema:Event`` pattern
    of ``privpkg/generator/qa_alt_queries_blind.py``.
 
@@ -51,6 +52,7 @@ TYPE_STMT_RE = re.compile(rf"(?m)^(\S+)([ \t]+a[ \t]+)({_TYPE}(?:\s*,\s*{_TYPE})
 EVENT = {"schema:Event", "<https://schema.org/Event>", "<http://schema.org/Event>"}
 CLINIC = {"schema:MedicalClinic", "<https://schema.org/MedicalClinic>", "<http://schema.org/MedicalClinic>"}
 NQ_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
+NQ_LOCATION = {"https://schema.org/location", "http://schema.org/location"}
 
 
 class ChecksumError(RuntimeError):
@@ -129,18 +131,32 @@ def build_mapping(labs: dict[tuple[str, str], list[str]]) -> dict[tuple[str, str
     return mapping
 
 
-def _drop_clinic_ttl(text: str, retyped: set[str]) -> str:
+def _drop_clinic_ttl(text: str, retyped: set[str], links: set[tuple[str, str]]) -> str:
+    local: set[str] = set()
+
     def repl(m: re.Match) -> str:
         types = re.split(r"\s*,\s*", m.group(3))
         if not (set(types) & EVENT and set(types) & CLINIC):
             return m.group(0)
-        retyped.add(m.group(1))
+        local.add(m.group(1))
         kept = [t for t in types if t not in CLINIC]
         return f"{m.group(1)}{m.group(2)}{', '.join(kept)}"
-    return TYPE_STMT_RE.sub(repl, text)
+    text = TYPE_STMT_RE.sub(repl, text)
+    retyped |= local
+    pred = "schema:event" if re.search(r"(?m)^@prefix schema:", text) else "<https://schema.org/event>"
+    loc = r"(?:schema:location|<https?://schema\.org/location>)"
+    add = []
+    for subj in sorted(local):
+        block = re.search(rf"(?m)^{re.escape(subj)}[ \t][^\n]*(?:\n[ \t]+[^\n]*)*", text)
+        for clinic in re.findall(rf"{loc}[ \t]+(\S+?)[ \t]*[;.,]?(?=\s|$)", block.group(0) if block else ""):
+            links.add((clinic, subj))
+            add.append(f"{clinic} {pred} {subj} .\n")
+    if add:
+        text = text.rstrip("\n") + "\n\n" + "".join(add)
+    return text
 
 
-def _drop_clinic_nq(text: str, retyped: set[str]) -> str:
+def _drop_clinic_nq(text: str, retyped: set[str], links: set[tuple[str, str]]) -> str:
     lines = text.splitlines(keepends=True)
     events: set[tuple[str, str]] = set()  # (subject, graph) typed Event
     parsed = []
@@ -149,13 +165,25 @@ def _drop_clinic_nq(text: str, retyped: set[str]) -> str:
         parsed.append(parts)
         if len(parts) == 4 and parts[1] == NQ_TYPE and parts[2].strip("<>") in {t.strip("<>") for t in EVENT}:
             events.add((parts[0], parts[3].rsplit(".", 1)[0].strip()))
-    out = []
+    out, local = [], set()
     for ln, parts in zip(lines, parsed):
         if (len(parts) == 4 and parts[1] == NQ_TYPE and parts[2] in CLINIC
                 and (parts[0], parts[3].rsplit(".", 1)[0].strip()) in events):
             retyped.add(parts[0])
+            local.add((parts[0], parts[3].rsplit(".", 1)[0].strip()))
             continue
         out.append(ln)
+    add = []
+    for parts in parsed:
+        if (len(parts) == 4 and parts[1].strip("<>") in NQ_LOCATION
+                and (parts[0], parts[3].rsplit(".", 1)[0].strip()) in local):
+            graph = parts[3].rsplit(".", 1)[0].strip()
+            links.add((parts[2], parts[0]))
+            add.append(f"{parts[2]} {parts[1].replace('location', 'event')} {parts[0]} {graph} .\n")
+    if add:
+        if out and not out[-1].endswith("\n"):
+            out[-1] += "\n"
+        out.extend(add)
     return "".join(out)
 
 
@@ -175,7 +203,9 @@ def rewrite_qa_queries(text: str) -> str:
     return text
 
 
-def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], retyped: set[str]) -> tuple[str, int]:
+def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], retyped: set[str],
+                 links: set[tuple[str, str]] | None = None) -> tuple[str, int]:
+    links = set() if links is None else links
     arch = archetype_of(rel)
     n_lab = 0
 
@@ -188,9 +218,9 @@ def rewrite_text(rel: Path, text: str, mapping: dict[tuple[str, str], str], rety
     if rel.name == "qa_questions.json":
         new = rewrite_qa_queries(new)
     if rel.suffix == ".ttl":
-        new = _drop_clinic_ttl(new, retyped)
+        new = _drop_clinic_ttl(new, retyped, links)
     elif rel.suffix == ".nq":
-        new = _drop_clinic_nq(new, retyped)
+        new = _drop_clinic_nq(new, retyped, links)
     elif rel.suffix in (".json", ".jsonl") and new != text:
         # Values are ASCII IRIs, so a textual replacement equals parse -> replace -> dump; keep the file layout and
         # check that the result still parses.
@@ -230,6 +260,7 @@ def _build(src: Path, dst: Path) -> dict:
     mapping = build_mapping(labs)
 
     retyped_nodes: set[tuple[str, str]] = set()
+    link_nodes: set[tuple[str, str, str]] = set()
     lab_tokens = rewritten = 0
     for p, rel in files:
         out = dst / rel
@@ -243,9 +274,11 @@ def _build(src: Path, dst: Path) -> dict:
             continue
         text = p.read_text(encoding="utf-8")
         local: set[str] = set()
-        new, n = rewrite_text(rel, text, mapping, local)
+        file_links: set[tuple[str, str]] = set()
+        new, n = rewrite_text(rel, text, mapping, local, file_links)
         lab_tokens += n
         retyped_nodes |= {(archetype_of(rel), re.split(r'[/:#]', s.strip('<>'))[-1]) for s in local}
+        link_nodes |= {(archetype_of(rel), *(re.split(r'[/:#]', x.strip('<>'))[-1] for x in l)) for l in file_links}
         if new != text:
             rewritten += 1
             out.write_text(new, encoding="utf-8")
@@ -283,6 +316,7 @@ def _build(src: Path, dst: Path) -> dict:
         (dst / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     return {"lab_iris_renamed": len(mapping), "appointments_retyped": len(retyped_nodes),
+            "clinic_links_added": len(link_nodes),
             "files_rewritten": rewritten}
 
 

@@ -398,6 +398,8 @@ def add_observed_signals(g: Graph, persona: Persona,
         where = (clinics or {}).get(specialty) or clinic_iri
         if where is not None:
             g.add((appt, SCHEMA["location"], where))
+            # Support forward traversal from the hosting clinic to its appointments.
+            g.add((where, SCHEMA["event"], appt))
         if doctor:
             g.add((appt, PRIVPKG["involvesEntity"], doctor_iri))
 

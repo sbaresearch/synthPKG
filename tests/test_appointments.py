@@ -41,3 +41,12 @@ def test_detection_same_set(run):
 def test_alt_queries_same_answers(run):
     p, g = run
     assert alt_answers(g, BASELINE["person"]) == BASELINE["alt"]
+
+
+def test_every_located_appointment_is_linked_from_its_clinic(run):
+    """Each appointment with schema:location ?c has ?c schema:event ?appt; the links add nothing else."""
+    _, g = run
+    pairs = {(c, a) for a in medical_appointments(g) for c in g.objects(a, SCHEMA["location"])}
+    assert pairs
+    assert all((c, SCHEMA["event"], a) in g for c, a in pairs)
+    assert set(g.subject_objects(SCHEMA["event"])) == pairs

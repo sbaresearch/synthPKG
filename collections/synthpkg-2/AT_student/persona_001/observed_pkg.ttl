@@ -29097,6 +29097,7 @@ data:persona_001_fees_0 a synthpkg:Transaction ;
 
 data:persona_001_location_clinic a schema:MedicalClinic ;
     schema:addressLocality "Sankt Pölten"@en ;
+    schema:event data:persona_001_wellness_0 ;
     schema:geo data:persona_001_geo_clinic ;
     schema:medicalSpecialty schema:PrimaryCare ;
     schema:name "Ordination Dr. Varga"@en ;
@@ -29106,6 +29107,7 @@ data:persona_001_location_clinic a schema:MedicalClinic ;
 
 data:persona_001_location_clinic_Neurologic a schema:MedicalClinic ;
     schema:addressLocality "Sankt Pölten"@en ;
+    schema:event data:persona_001_appt_0_0 ;
     schema:geo data:persona_001_geo_clinic_Neurologic ;
     schema:medicalSpecialty schema:Neurologic ;
     schema:name "Universitätsklinikum St. Pölten – Neurologie"@en ;
@@ -29464,30 +29466,6 @@ data:persona_001_wearable a sosa:Platform ;
 data:org_business_administration_study_group a schema:Organization ;
     schema:name "Business Administration study group"@en .
 
-data:persona_001_appt_0_0 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-10-10T11:30:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Neurologic ;
-    schema:medicalSpecialty schema:Neurologic ;
-    schema:name "Neurology – Routine Check"@en ;
-    schema:startDate "2024-10-10T10:45:00"^^xsd:dateTime .
-
-data:persona_001_appt_1_0 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-03-26T10:35:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Psychiatric ;
-    schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Assessment"@en ;
-    schema:startDate "2024-03-26T09:45:00"^^xsd:dateTime .
-
-data:persona_001_appt_1_1 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-12-27T10:05:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Psychiatric ;
-    schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Review"@en ;
-    schema:startDate "2024-12-27T09:15:00"^^xsd:dateTime .
-
 data:persona_001_contact_l2_17 a foaf:Person ;
     foaf:name "Alex Marx"@en ;
     synthpkg:contactLayer "friend" ;
@@ -29804,17 +29782,34 @@ data:persona_001_trip_2 a time:Interval,
     synthpkg:travelPurpose "leisure"^^xsd:string ;
     synthpkg:travelReturn "2025-02-16"^^xsd:date .
 
-data:persona_001_wellness_0 a schema:Event ;
+data:persona_001_appt_0_0 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-11-12T09:20:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic ;
-    schema:medicalSpecialty schema:PrimaryCare ;
-    schema:name "GP – Annual Wellness Check"@en ;
-    schema:startDate "2024-11-12T09:00:00"^^xsd:dateTime ;
-    synthpkg:involvesEntity data:persona_001_contact_doctor .
+    schema:endDate "2024-10-10T11:30:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Neurologic ;
+    schema:medicalSpecialty schema:Neurologic ;
+    schema:name "Neurology – Routine Check"@en ;
+    schema:startDate "2024-10-10T10:45:00"^^xsd:dateTime .
+
+data:persona_001_appt_1_0 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-03-26T10:35:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Psychiatric ;
+    schema:medicalSpecialty schema:Psychiatric ;
+    schema:name "Psychiatry – Assessment"@en ;
+    schema:startDate "2024-03-26T09:45:00"^^xsd:dateTime .
+
+data:persona_001_appt_1_1 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-12-27T10:05:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Psychiatric ;
+    schema:medicalSpecialty schema:Psychiatric ;
+    schema:name "Psychiatry – Review"@en ;
+    schema:startDate "2024-12-27T09:15:00"^^xsd:dateTime .
 
 data:persona_001_location_clinic_Psychiatric a schema:MedicalClinic ;
     schema:addressLocality "Sankt Pölten"@en ;
+    schema:event data:persona_001_appt_1_0,
+        data:persona_001_appt_1_1 ;
     schema:geo data:persona_001_geo_clinic_Psychiatric ;
     schema:medicalSpecialty schema:Psychiatric ;
     schema:name "Universitätsklinikum St. Pölten – Psychiatrische Ambulanz"@en ;
@@ -29829,6 +29824,15 @@ data:persona_001_medication_2 a fhir:Medication ;
                         fhir:display [ fhir:v "melatonin" ] ;
                         fhir:system [ fhir:v "http://www.nlm.nih.gov/research/umls/rxnorm"^^xsd:anyURI ] ] ) ] ;
     synthpkg:medicationConcept bg:rx_melatonin .
+
+data:persona_001_wellness_0 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-11-12T09:20:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic ;
+    schema:medicalSpecialty schema:PrimaryCare ;
+    schema:name "GP – Annual Wellness Check"@en ;
+    schema:startDate "2024-11-12T09:00:00"^^xsd:dateTime ;
+    synthpkg:involvesEntity data:persona_001_contact_doctor .
 
 data:persona_001_sensor_lab a sosa:Sensor ;
     sosa:isHostedBy data:persona_001_lab .

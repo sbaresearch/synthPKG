@@ -122,6 +122,8 @@ schema:endDate synthpkg:emittedBy "calendar"^^xsd:string,
         "health"^^xsd:string,
         "travel"^^xsd:string .
 
+schema:event synthpkg:emittedBy "health"^^xsd:string .
+
 schema:geo synthpkg:emittedBy "commute"^^xsd:string .
 
 schema:knows synthpkg:emittedBy "contacts"^^xsd:string .
@@ -4121,15 +4123,20 @@ data:persona_001_labobs_00015 synthpkg:sourceProjection "health"^^xsd:string .
 
 data:persona_001_life_event_0 synthpkg:sourceProjection "core"^^xsd:string .
 
-data:persona_001_location_clinic synthpkg:sourceProjection "commute"^^xsd:string .
+data:persona_001_location_clinic synthpkg:sourceProjection "commute"^^xsd:string,
+        "health"^^xsd:string .
 
-data:persona_001_location_clinic_Cardiovascular synthpkg:sourceProjection "commute"^^xsd:string .
+data:persona_001_location_clinic_Cardiovascular synthpkg:sourceProjection "commute"^^xsd:string,
+        "health"^^xsd:string .
 
-data:persona_001_location_clinic_DietNutrition synthpkg:sourceProjection "commute"^^xsd:string .
+data:persona_001_location_clinic_DietNutrition synthpkg:sourceProjection "commute"^^xsd:string,
+        "health"^^xsd:string .
 
-data:persona_001_location_clinic_Neurologic synthpkg:sourceProjection "commute"^^xsd:string .
+data:persona_001_location_clinic_Neurologic synthpkg:sourceProjection "commute"^^xsd:string,
+        "health"^^xsd:string .
 
-data:persona_001_location_clinic_Psychiatric synthpkg:sourceProjection "commute"^^xsd:string .
+data:persona_001_location_clinic_Psychiatric synthpkg:sourceProjection "commute"^^xsd:string,
+        "health"^^xsd:string .
 
 data:persona_001_location_home synthpkg:sourceProjection "commute"^^xsd:string .
 

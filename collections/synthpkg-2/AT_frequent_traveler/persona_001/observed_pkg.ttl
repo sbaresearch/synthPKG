@@ -11489,22 +11489,6 @@ data:persona_001_addr_supermarket_5 a schema:PostalAddress ;
     schema:postalCode "8045"^^xsd:string ;
     schema:streetAddress "Rotmoosweg 40"^^xsd:string .
 
-data:persona_001_appt_0_3 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2025-01-02T08:15:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Neurologic ;
-    schema:medicalSpecialty schema:Neurologic ;
-    schema:name "Neurology – Headache Diary Review"@en ;
-    schema:startDate "2025-01-02T07:30:00"^^xsd:dateTime .
-
-data:persona_001_appt_2_3 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2025-01-14T14:20:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Psychiatric ;
-    schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Medication Check"@en ;
-    schema:startDate "2025-01-14T13:30:00"^^xsd:dateTime .
-
 data:persona_001_birthday_0 a schema:Event ;
     schema:attendee data:persona_001 ;
     schema:name "Carlo Siller – Birthday"@en ;
@@ -35957,13 +35941,21 @@ data:topic_tennis_interviews__spoti_60e6f2 a skos:Concept ;
 data:topic_travel_podcasts_7d934d a skos:Concept ;
     skos:prefLabel "travel podcasts"@en .
 
-data:persona_001_appt_1_2 a schema:Event ;
+data:persona_001_appt_0_3 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-11-26T13:15:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Cardiovascular ;
-    schema:medicalSpecialty schema:Cardiovascular ;
-    schema:name "Cardiology – ECG Review"@en ;
-    schema:startDate "2024-11-26T12:45:00"^^xsd:dateTime .
+    schema:endDate "2025-01-02T08:15:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Neurologic ;
+    schema:medicalSpecialty schema:Neurologic ;
+    schema:name "Neurology – Headache Diary Review"@en ;
+    schema:startDate "2025-01-02T07:30:00"^^xsd:dateTime .
+
+data:persona_001_appt_2_3 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2025-01-14T14:20:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Psychiatric ;
+    schema:medicalSpecialty schema:Psychiatric ;
+    schema:name "Psychiatry – Medication Check"@en ;
+    schema:startDate "2025-01-14T13:30:00"^^xsd:dateTime .
 
 data:persona_001_bp_cuff a sosa:Platform ;
     synthpkg:deviceModel "Blood Pressure Cuff"@en .
@@ -36301,6 +36293,7 @@ data:persona_001_income_4 a synthpkg:Transaction ;
 
 data:persona_001_location_clinic a schema:MedicalClinic ;
     schema:addressLocality "Graz"@en ;
+    schema:event data:persona_001_wellness_0 ;
     schema:geo data:persona_001_geo_clinic ;
     schema:medicalSpecialty schema:PrimaryCare ;
     schema:name "Ordination Dr. Danninger"@en ;
@@ -36310,6 +36303,7 @@ data:persona_001_location_clinic a schema:MedicalClinic ;
 
 data:persona_001_location_clinic_DietNutrition a schema:MedicalClinic ;
     schema:addressLocality "Graz"@en ;
+    schema:event data:persona_001_nutritionist_0 ;
     schema:geo data:persona_001_geo_clinic_DietNutrition ;
     schema:medicalSpecialty schema:DietNutrition ;
     schema:name "Unfallkrankenhaus Steiermark, Standort Graz – Diätologie"@en ;
@@ -36834,37 +36828,13 @@ data:persona_001_utility_9_3 a synthpkg:UtilityBill ;
 data:persona_001_wearable a sosa:Platform ;
     synthpkg:deviceModel "Garmin Forerunner 265"@en .
 
-data:persona_001_appt_0_0 a schema:Event ;
+data:persona_001_appt_1_2 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-02-13T12:30:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Neurologic ;
-    schema:medicalSpecialty schema:Neurologic ;
-    schema:name "Neurology – Routine Check"@en ;
-    schema:startDate "2024-02-13T11:45:00"^^xsd:dateTime .
-
-data:persona_001_appt_1_1 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-10-21T09:30:00"^^xsd:dateTime ;
+    schema:endDate "2024-11-26T13:15:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Cardiovascular ;
     schema:medicalSpecialty schema:Cardiovascular ;
-    schema:name "Cardiology – Follow-up"@en ;
-    schema:startDate "2024-10-21T09:00:00"^^xsd:dateTime .
-
-data:persona_001_appt_2_1 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-09-24T09:20:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Psychiatric ;
-    schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Review"@en ;
-    schema:startDate "2024-09-24T08:30:00"^^xsd:dateTime .
-
-data:persona_001_appt_2_2 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-09-25T11:20:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Psychiatric ;
-    schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Therapy Session"@en ;
-    schema:startDate "2024-09-25T10:30:00"^^xsd:dateTime .
+    schema:name "Cardiology – ECG Review"@en ;
+    schema:startDate "2024-11-26T12:45:00"^^xsd:dateTime .
 
 data:persona_001_contact_l3_28 a foaf:Person ;
     foaf:name "Viktoria Kopp"@en ;
@@ -36889,14 +36859,6 @@ data:persona_001_contact_l3_32 a foaf:Person ;
     synthpkg:contactLayer "acquaintance" ;
     synthpkg:contactRole "travel companion" ;
     synthpkg:interactionWeight 0.007 .
-
-data:persona_001_nutritionist_0 a schema:Event ;
-    schema:attendee data:persona_001 ;
-    schema:endDate "2024-04-04T09:30:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_DietNutrition ;
-    schema:medicalSpecialty schema:DietNutrition ;
-    schema:name "Dietitian – Weight Management Consultation"@en ;
-    schema:startDate "2024-04-04T08:45:00"^^xsd:dateTime .
 
 data:persona_001_order_5 a schema:Order ;
     schema:orderDate "2024-05-03"^^xsd:date ;
@@ -37337,33 +37299,49 @@ data:persona_001_utility_6_3 a synthpkg:UtilityBill ;
     schema:priceCurrency "EUR"^^xsd:string ;
     synthpkg:utilityCategory "water"^^xsd:string .
 
-data:persona_001_appt_0_1 a schema:Event ;
+data:persona_001_appt_0_0 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-02-28T10:00:00"^^xsd:dateTime ;
+    schema:endDate "2024-02-13T12:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Neurologic ;
     schema:medicalSpecialty schema:Neurologic ;
-    schema:name "Neurology – Follow-up"@en ;
-    schema:startDate "2024-02-28T09:15:00"^^xsd:dateTime .
+    schema:name "Neurology – Routine Check"@en ;
+    schema:startDate "2024-02-13T11:45:00"^^xsd:dateTime .
 
-data:persona_001_appt_1_0 a schema:Event ;
+data:persona_001_appt_1_1 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-03-27T10:30:00"^^xsd:dateTime ;
+    schema:endDate "2024-10-21T09:30:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Cardiovascular ;
     schema:medicalSpecialty schema:Cardiovascular ;
-    schema:name "Cardiology – Blood Pressure Check"@en ;
-    schema:startDate "2024-03-27T10:00:00"^^xsd:dateTime .
+    schema:name "Cardiology – Follow-up"@en ;
+    schema:startDate "2024-10-21T09:00:00"^^xsd:dateTime .
 
-data:persona_001_appt_2_0 a schema:Event ;
+data:persona_001_appt_2_1 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-04-03T11:50:00"^^xsd:dateTime ;
+    schema:endDate "2024-09-24T09:20:00"^^xsd:dateTime ;
     schema:location data:persona_001_location_clinic_Psychiatric ;
     schema:medicalSpecialty schema:Psychiatric ;
-    schema:name "Psychiatry – Assessment"@en ;
-    schema:startDate "2024-04-03T11:00:00"^^xsd:dateTime .
+    schema:name "Psychiatry – Review"@en ;
+    schema:startDate "2024-09-24T08:30:00"^^xsd:dateTime .
+
+data:persona_001_appt_2_2 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-09-25T11:20:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Psychiatric ;
+    schema:medicalSpecialty schema:Psychiatric ;
+    schema:name "Psychiatry – Therapy Session"@en ;
+    schema:startDate "2024-09-25T10:30:00"^^xsd:dateTime .
 
 data:persona_001_merchant_purpur_apotheke a synthpkg:Merchant ;
     schema:location data:persona_001_place_pharmacy_4 ;
     schema:name "Purpur Apotheke"@en .
+
+data:persona_001_nutritionist_0 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-04-04T09:30:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_DietNutrition ;
+    schema:medicalSpecialty schema:DietNutrition ;
+    schema:name "Dietitian – Weight Management Consultation"@en ;
+    schema:startDate "2024-04-04T08:45:00"^^xsd:dateTime .
 
 data:persona_001_order_10 a schema:Order ;
     schema:orderDate "2024-05-29"^^xsd:date ;
@@ -37445,14 +37423,29 @@ data:persona_001_utility_8_3 a synthpkg:UtilityBill ;
     schema:priceCurrency "EUR"^^xsd:string ;
     synthpkg:utilityCategory "water"^^xsd:string .
 
-data:persona_001_wellness_0 a schema:Event ;
+data:persona_001_appt_0_1 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-10-17T14:05:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic ;
-    schema:medicalSpecialty schema:PrimaryCare ;
-    schema:name "GP – Annual Wellness Check"@en ;
-    schema:startDate "2024-10-17T13:45:00"^^xsd:dateTime ;
-    synthpkg:involvesEntity data:persona_001_contact_doctor .
+    schema:endDate "2024-02-28T10:00:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Neurologic ;
+    schema:medicalSpecialty schema:Neurologic ;
+    schema:name "Neurology – Follow-up"@en ;
+    schema:startDate "2024-02-28T09:15:00"^^xsd:dateTime .
+
+data:persona_001_appt_1_0 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-03-27T10:30:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Cardiovascular ;
+    schema:medicalSpecialty schema:Cardiovascular ;
+    schema:name "Cardiology – Blood Pressure Check"@en ;
+    schema:startDate "2024-03-27T10:00:00"^^xsd:dateTime .
+
+data:persona_001_appt_2_0 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-04-03T11:50:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Psychiatric ;
+    schema:medicalSpecialty schema:Psychiatric ;
+    schema:name "Psychiatry – Assessment"@en ;
+    schema:startDate "2024-04-03T11:00:00"^^xsd:dateTime .
 
 data:persona_001_medication_3 a fhir:Medication ;
     rdfs:label "Melatonin 5mg"@en ;
@@ -37484,16 +37477,20 @@ data:persona_001_place_post_office_17 a schema:Place ;
     synthpkg:distanceFromHomeM 1644 ;
     synthpkg:placeType "post_office"^^xsd:string .
 
-data:persona_001_appt_0_2 a schema:Event ;
+data:persona_001_wellness_0 a schema:Event ;
     schema:attendee data:persona_001 ;
-    schema:endDate "2024-06-17T09:30:00"^^xsd:dateTime ;
-    schema:location data:persona_001_location_clinic_Neurologic ;
-    schema:medicalSpecialty schema:Neurologic ;
-    schema:name "Neurology – Medication Review"@en ;
-    schema:startDate "2024-06-17T08:45:00"^^xsd:dateTime .
+    schema:endDate "2024-10-17T14:05:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic ;
+    schema:medicalSpecialty schema:PrimaryCare ;
+    schema:name "GP – Annual Wellness Check"@en ;
+    schema:startDate "2024-10-17T13:45:00"^^xsd:dateTime ;
+    synthpkg:involvesEntity data:persona_001_contact_doctor .
 
 data:persona_001_location_clinic_Cardiovascular a schema:MedicalClinic ;
     schema:addressLocality "Graz"@en ;
+    schema:event data:persona_001_appt_1_0,
+        data:persona_001_appt_1_1,
+        data:persona_001_appt_1_2 ;
     schema:geo data:persona_001_geo_clinic_Cardiovascular ;
     schema:medicalSpecialty schema:Cardiovascular ;
     schema:name "Krankenhaus der Barmherzigen Brüder Graz"@en ;
@@ -37513,6 +37510,14 @@ data:persona_001_medication_0 a fhir:Medication ;
 data:persona_001_merchant_fitino a synthpkg:Merchant ;
     schema:location data:persona_001_place_gym_7 ;
     schema:name "fitino"@en .
+
+data:persona_001_appt_0_2 a schema:Event ;
+    schema:attendee data:persona_001 ;
+    schema:endDate "2024-06-17T09:30:00"^^xsd:dateTime ;
+    schema:location data:persona_001_location_clinic_Neurologic ;
+    schema:medicalSpecialty schema:Neurologic ;
+    schema:name "Neurology – Medication Review"@en ;
+    schema:startDate "2024-06-17T08:45:00"^^xsd:dateTime .
 
 data:persona_001_merchant_curves a synthpkg:Merchant ;
     schema:location data:persona_001_place_gym_8 ;
@@ -37542,6 +37547,10 @@ data:persona_001_place_bank_16 a schema:Place ;
 
 data:persona_001_location_clinic_Neurologic a schema:MedicalClinic ;
     schema:addressLocality "Graz"@en ;
+    schema:event data:persona_001_appt_0_0,
+        data:persona_001_appt_0_1,
+        data:persona_001_appt_0_2,
+        data:persona_001_appt_0_3 ;
     schema:geo data:persona_001_geo_clinic_Neurologic ;
     schema:medicalSpecialty schema:Neurologic ;
     schema:name "Unfallkrankenhaus Steiermark, Standort Graz – Neurologie"@en ;
@@ -37551,6 +37560,10 @@ data:persona_001_location_clinic_Neurologic a schema:MedicalClinic ;
 
 data:persona_001_location_clinic_Psychiatric a schema:MedicalClinic ;
     schema:addressLocality "Graz"@en ;
+    schema:event data:persona_001_appt_2_0,
+        data:persona_001_appt_2_1,
+        data:persona_001_appt_2_2,
+        data:persona_001_appt_2_3 ;
     schema:geo data:persona_001_geo_clinic_Psychiatric ;
     schema:medicalSpecialty schema:Psychiatric ;
     schema:name "Unfallkrankenhaus Steiermark, Standort Graz – Psychiatrische Ambulanz"@en ;

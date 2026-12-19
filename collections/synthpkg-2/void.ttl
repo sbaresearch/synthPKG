@@ -26,7 +26,7 @@
         <https://w3id.org/synthpkg/dataset/synthpkg-2/persona_card>,
         <https://w3id.org/synthpkg/dataset/synthpkg-2/private_truth>,
         <https://w3id.org/synthpkg/dataset/synthpkg-2/source_projection> ;
-    void:triples 77218 ;
+    void:triples 77235 ;
     void:vocabulary <http://hl7.org/fhir/>,
         <http://purl.org/vocab/bio/0.1/>,
         <http://rdfs.org/sioc/ns#>,
@@ -70,7 +70,7 @@
 
 <https://w3id.org/synthpkg/dataset/synthpkg-2/observed_pkg> a void:Dataset ;
     rdfs:label "observed_pkg" ;
-    void:triples 65734 ;
+    void:triples 65751 ;
     sd:name <https://w3id.org/synthpkg/graph/observed_pkg> .
 
 <https://w3id.org/synthpkg/dataset/synthpkg-2/persona_card> a void:Dataset ;
@@ -86,5 +86,5 @@
 <https://w3id.org/synthpkg/dataset/synthpkg-2/source_projection> a void:Dataset ;
     rdfs:label "source_projection" ;
     dct:description "source_projection.ttl per persona (a file, not a named graph; answer key)" ;
-    void:triples 9242 .
+    void:triples 9252 .
 
